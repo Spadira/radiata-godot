@@ -1,0 +1,11 @@
+rem Copy to local.cmd and set the paths.
+rem RADIATA_DISC: a folder for the unpacked disc (about 5 GB); SETUP.cmd fills it from the image
+set RADIATA_DISC=H:\path\to\extracted
+rem GODOT: Godot 4.5 or newer
+set GODOT=C:\path\to\Godot.exe
+rem RADIATA_ISO: the image of your own disc, American edition (SLUS-21262)
+set RADIATA_ISO=H:\path\to\Radiata Stories.iso
+rem RADIATA_PLAY: play.py of the PC version, which is not published (only for BRIDGE.cmd)
+set RADIATA_PLAY=C:\path\to\radiata-recomp\engine\play.py
+rem BLENDER: Blender 5.2 or newer (only for MODEL.cmd)
+set BLENDER=C:\path\to\blender.exe

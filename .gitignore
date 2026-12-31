@@ -1,0 +1,14 @@
+# made from the game's files: stays on this PC
+data/
+mods/*/textures/
+mods/*/persons/
+mods/*/engine/
+mods/*/rooms/*.glb
+!mods/off-example-hat/persons/
+!mods/README.md
+# this PC's paths
+local.cmd
+godot/.godot/
+__pycache__/
+*.tmp
+/build/

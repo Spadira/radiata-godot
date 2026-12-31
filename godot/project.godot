@@ -1,0 +1,119 @@
+config_version=5
+
+[application]
+config/name="Radiata room test"
+config/use_custom_user_dir.template=true
+config/custom_user_dir_name.template="Radiata Stories Port"
+config/windows_native_icon="res://port/pictures/program.ico"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0, 0, 0, 1)
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[physics]
+common/physics_jitter_fix=0.0
+common/max_physics_steps_per_frame=3
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(0.02, 0.02, 0.03, 1)
+
+[shader_globals]
+
+drop_near={
+"type": "float",
+"value": 0.0
+}
+drop_beside={
+"type": "vec2",
+"value": Vector2(2.13, 2.06)
+}
+
+light={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+fog={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+fog_curve={
+"type": "vec2",
+"value": Vector2(1, 0)
+}
+fog_on_shadows={
+"type": "float",
+"value": 0.0
+}
+shade_a={
+"type": "sampler2D",
+"value": ""
+}
+shade_b={
+"type": "sampler2D",
+"value": ""
+}
+shade_light_a={
+"type": "vec4",
+"value": Vector4(0, 0, 0, -1)
+}
+shade_light_b={
+"type": "vec4",
+"value": Vector4(0, 0, 0, -1)
+}
+shade_c={
+"type": "sampler2D",
+"value": ""
+}
+shade_d={
+"type": "sampler2D",
+"value": ""
+}
+shade_light_c={
+"type": "vec4",
+"value": Vector4(0, 0, 0, -1)
+}
+shade_light_d={
+"type": "vec4",
+"value": Vector4(0, 0, 0, -1)
+}
+shade_tone_a={
+"type": "vec4",
+"value": Vector4(0.07451, 0.2, 0.168627, 0)
+}
+shade_tone_b={
+"type": "vec4",
+"value": Vector4(0.07451, 0.2, 0.168627, 0)
+}
+shade_tone_c={
+"type": "vec4",
+"value": Vector4(0.07451, 0.2, 0.168627, 0)
+}
+shade_tone_d={
+"type": "vec4",
+"value": Vector4(0.07451, 0.2, 0.168627, 0)
+}
+shade_middle_a={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 30)
+}
+shade_middle_b={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 30)
+}
+shade_middle_c={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 30)
+}
+shade_middle_d={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 30)
+}
+
