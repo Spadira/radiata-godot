@@ -36,6 +36,8 @@ For Mod Tools:
 1. Go to Releases. Download latest package. Run it -- it will take around 10 mins to install first time as it moves source asssets.
 2. Play.
 
+OR
+
 1. **Get this repository**: green button *Code*, *Download ZIP*, and unpack it. Spaces in the path do no harm.
 2. **Say where things are.** Copy `local.cmd.example` to `local.cmd` and open the copy in Notepad (right click, *Edit*). Set three paths, without quotation marks:
    * `RADIATA_ISO`: the image of your disc
