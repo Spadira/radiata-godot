@@ -6,10 +6,11 @@ game_files/music.py opens the packed sound.
 A film on the disc is scrambled (Movie_Unscramble 001aea50). Below that it is a usual MPEG-2 stream. Its sound is a private stream: after ff 90 00 comes the channel, 0 = plain samples (films 1 to 5), 1024 of the
 left side and then 1024 of the right, over and over, not in turns as players expect; 1 = packed in the same way as the music (films 6 to 9; Movie_TakeSoundA and B, Stream_PlayFilm). Both have 48000 samples a second, two sides."""
 import argparse, json, os, shutil, struct, subprocess, sys, tempfile, wave
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, 'tools', 'game_files'))
-import disc, disc_key, music
+import disc, disc_key, music, told
 # what the eight words of a block are mixed with, on top of the key of the program files
 WORDS = [0x432f96439f773428, 0x7726fdc15439f654, 0x35f437939fff7ccd, 0x64327fccdf7ef358, 0x5432678932464312, 0xccdefacd32432146, 0x43299f7658321943, 0x7739fd014df73254]
 
@@ -58,8 +59,14 @@ def film(n, d, to):
             w.setparams((2, 2, 48000, 0, 'NONE', ''))
             w.writeframes(sound(whole).tobytes())
         # every picture whole (-g 1): with others between, ffmpeg's libtheora writes broken blocks
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', picture, '-i', noise, '-map', '0:v', '-map', '1:a', '-vf', 'yadif=0:0:1', '-pix_fmt', 'yuv420p', '-c:v', 'libtheora', '-q:v', '8', '-g', '1', '-c:a', 'libvorbis', '-q:a', '6', out], stdin=subprocess.DEVNULL, check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '1', '-filter_threads', '1', '-i', picture, '-i', noise, '-map', '0:v', '-map', '1:a', '-vf', 'yadif=0:0:1', '-pix_fmt', 'yuv420p', '-c:v', 'libtheora', '-q:v', '8', '-g', '1', '-c:a', 'libvorbis', '-q:a', '6', '-fflags', '+bitexact', out], stdin=subprocess.DEVNULL, check=True)
     os.replace(out, os.path.join(to, '%d.ogv' % n))
+
+
+def one(job):
+    """one film, for a process of its own"""
+    n, iso, to = job
+    film(n, disc.Disc(iso), to)
 
 
 def length(path):
@@ -73,10 +80,8 @@ if __name__ == '__main__':
         print('No ffmpeg: films left out')
         sys.exit()
     os.makedirs(a.folder, exist_ok=True)
-    d = disc.Disc(a.iso)
-    for n in a.n:
-        if not os.path.exists('%s/%d.ogv' % (a.folder, n)):
-            film(n, d, a.folder)
+    with ProcessPoolExecutor(told.WORKERS) as pool:                       # the encoder uses one processor for each film
+        list(pool.map(one, [(n, a.iso, a.folder) for n in a.n if not os.path.exists('%s/%d.ogv' % (a.folder, n))]))
     longs = {n: round(length('%s/%d.ogv' % (a.folder, n)), 3) for n in range(1, 10) if os.path.exists('%s/%d.ogv' % (a.folder, n))}
     json.dump(longs, open(a.folder + '/long.json', 'w', newline='\n'))
     print(longs)

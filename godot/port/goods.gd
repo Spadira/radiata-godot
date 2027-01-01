@@ -78,7 +78,10 @@ static func lines(state: PortState, data: String, how: int, seller: int, buyer: 
 	var out := []
 	var seen := {}
 	var rate := PortBonus.rate(state, data)
-	for e: Array in PortBag.entries(state, data, seller):
+	var entries := PortBag.entries(state, data, seller)
+	if how == BUY:
+		entries = Mods.content.shop(seller, entries)
+	for e: Array in entries:
 		var n: int = e[0]
 		var t := PortBag.thing(data, n)
 		if not t:

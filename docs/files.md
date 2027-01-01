@@ -758,6 +758,7 @@ Nothing here is part of the game. How to run them, and what each proves: [checks
 | auto_combo_check | The computer leads Jack: he strikes the combo the player has built to its end |
 | japan_check | The Japanese voices and their line in the settings, with a small list of its own |
 | auto_stand_check | The computer leads Jack: he never stands about for three seconds while he could strike |
+| blast_holds_check | When companions use their volty attack by themselves: never while Jack leads the group, else from 30 seconds on |
 | menu_in_link_check | The big menu in the middle of a link: every fighter is afterwards as he was |
 | midnight_floor_check | A room made anew while he stands on a floor that rises or sinks: he stands on one afterwards and gets away |
 | minds_check | How fighters make up their minds, as far as it differs for those the computer leads |
@@ -967,6 +968,24 @@ Nothing here is part of the game. How to run them, and what each proves: [checks
 | `make_mod.py` | Changes a model the way a person would in Blender; tests/check_models.py says what must come of it |
 | `texts.py` | Own texts, tested without the game: builds the engine's player_texts.cpp alone |
 | `check_engine_mods.cmd`, `engine_mods.cpp` | the mod loader of the PC version of the original, built and tried alone |
+
+## setup/
+
+The download for players ([setup.md](setup.md)).
+
+| File | What it is for |
+|---|---|
+| `window.cpp`, `window.rc`, `window.manifest` | The window "Radiata Stories Setup" |
+| `work.py` | What happens behind the window: looks at the images, runs the steps side by side, puts the data in its place |
+| `batch.py` | Reads the steps out of SETUP.cmd |
+| `step.py` | Starts one tool with the Python of the package |
+| `order.json` | What each step needs before it, how long it takes and how much memory; measured |
+| `trace.py` | Notes while a tool runs what it reads, writes and asks for |
+| `measure.py` | Turns those notes into `order.json` |
+| `disc.json` | By what an unchanged image is known |
+| `check.py` | Looks through a finished zip for anything of the game, of this computer or of its owner |
+| `check_pack.gd` | The part of it that looks into the packed file of the program |
+| `README.txt`, `gpl-3.0.txt` | What lies in the zip for the player; a licence that belongs to ffmpeg |
 
 ## mods/
 

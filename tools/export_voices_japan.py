@@ -1,4 +1,4 @@
-"""export_voices_japan.py [--iso FILE] [--out FOLDER] -- the Japanese voices, from your own Japanese disc (SLPM-65800), beside the English ones. What is played stays the American game.
+"""export_voices_japan.py [--iso FILE] [--out FOLDER] [--lines] -- the Japanese voices, from your own Japanese disc (SLPM-65800), beside the English ones. What is played stays the American game.
 Both discs number their voices alike, so each Japanese one is found by the number of the English one:
   FOLDER/sound/japanese/speech, voices, voices2/NUMBER.ogg   lines, cries, volty attacks; only those that differ from the American disc
   FOLDER/sound/japanese/noises/KEY.ogg                       cries that lie in the sets of noises of people and scenes
@@ -103,10 +103,12 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument('--iso', default=os.environ.get('RADIATA_ISO_JAPAN', ''))
     a.add_argument('--out', default=X.HERE + '/data')
+    a.add_argument('--lines', action='store_true', help='only what is spoken, which needs nothing of the English sound; the next call without it does the rest')
     a = a.parse_args()
+    lines = a.out + '/sound/japanese_lines.json'
     ours_iso = os.environ.get('RADIATA_ISO', '')
     wrong = wrong_disc(a.iso) or ('' if shutil.which('ffmpeg') else 'ffmpeg is not in the PATH (ffmpeg.org).') \
-        or ('' if os.path.exists(a.out + '/sound/sound.json') else 'The English voices are not there yet: run SETUP.cmd with the American disc first.')
+        or ('' if a.lines or os.path.exists(a.out + '/sound/sound.json') else 'The English voices are not there yet: run SETUP.cmd with the American disc first.')
     if wrong:
         sys.exit('No Japanese voices: %s The game works without them.' % wrong)
     ours, theirs = Disc(ours_iso, places(ours_iso)), japanese(a.iso)
@@ -115,13 +117,21 @@ def main():
         os.makedirs(out + '/' + x, exist_ok=True)
     found = {kind: {} for kind in X.VOICES}
     with ProcessPoolExecutor(told.WORKERS) as pool:
-        jobs = [(kind, items[i:i + 40], a.iso, theirs.at[X.VOICES[kind][1]][0], out) for kind, items in other_voices(ours, theirs).items() for i in range(0, len(items), 40)]
+        if os.path.exists(lines) and not a.lines:                           # made before, by a call with --lines
+            found, jobs = json.load(open(lines)), []
+        else:
+            jobs = [(kind, items[i:i + 40], a.iso, theirs.at[X.VOICES[kind][1]][0], out) for kind, items in other_voices(ours, theirs).items() for i in range(0, len(items), 40)]
         for (kind, items, *_), (_, some) in zip(jobs, pool.map(X.voice, jobs)):
             for key, at, size in items:
                 if key in some:
                     theirs.f.seek(theirs.at[X.VOICES[kind][1]][0] * SECTOR + at)
                     b = theirs.f.read(min(size, 0x400))
                     found[kind][key] = some[key] + [P.places_of(b), limit_of(b)]
+        if a.lines:
+            with open(lines + '.new', 'w', newline='\n') as f:
+                json.dump(found, f, separators=(',', ':'))
+            os.replace(lines + '.new', lines)
+            return
         rows = []
         for d, iso in ((ours, ours_iso), (theirs, a.iso)):
             items, x = list(places_of_sets(d).items()), {}
@@ -141,12 +151,16 @@ def main():
                     limits.setdefault(name, {})[n] = limit
         usual = {key for name in ('noises', 'swells') if os.path.exists('%s/sound/%s.json' % (a.out, name)) for key in json.load(open('%s/sound/%s.json' % (a.out, name)))['noises']}
         where, done = places_of_sets(theirs), {}
-        for x in pool.map(X.render, [(name, where[name], [(n, key)], a.iso, X.everywhere(theirs), out) for key, (name, n) in first.items() if key not in usual], chunksize=4):
+        for x in pool.map(X.render, X.by_set({key: x for key, x in first.items() if key not in usual}, where, a.iso, X.everywhere(theirs), out)):
             done.update(x)
+        done = {key: done[key] for key in first if key in done}
     found |= {'sets': {name: {n: key for n, key in x.items() if key in done or key in usual} for name, x in sets.items()}, 'noises': done, 'limits': limits}
     fresh = a.out + '/sound/japanese.json.new'
-    json.dump(found, open(fresh, 'w', newline='\n'), separators=(',', ':'))
+    with open(fresh, 'w', newline='\n') as f:
+        json.dump(found, f, separators=(',', ':'))
     os.replace(fresh, a.out + '/sound/japanese.json')
+    if os.path.exists(lines):
+        os.remove(lines)
     told.tell()
     for kind in X.VOICES:
         print('%s: %d, %.0f minutes' % (kind, len(found[kind]), sum(v[0] for v in found[kind].values()) / 60))

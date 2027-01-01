@@ -115,6 +115,7 @@ var _came := 0.0  # rounds it has
 var _rest := 0.0                   # seconds the piece still has, INF = no end
 var _line: Voice                   # what is being said in a message
 var _files := {}  # data/sound/sound.json: lengths, loops, mouths
+static var _with_japanese := {}    # folder of sounds -> has it Japanese voices
 var _japan := {}                   # data/sound/japanese.json of tools/export_voices_japan.py: what differs in Japanese, by the same numbers. Empty = there are no such voices
 var _spoken := 0                   # the language the noises read ahead are for
 var _data := ""  # folder of the sounds
@@ -470,7 +471,10 @@ func say(kind: String, key: int, loud: float, mark := 0, place := Callable()) ->
 	var full := _single(loud)
 	v.gain = mini(63 * int(known[1]) * full >> 6, 16383) / 16383.0 * SETTLED
 	v.player = AudioStreamPlayer.new()
-	v.player.stream = AudioStreamOggVorbis.load_from_file(_data.path_join("%s%s/%d.ogg" % ["japanese/" if own else "", kind, key]))
+	var voice_path := _data.path_join("%s%s/%d.ogg" % ["japanese/" if own else "", kind, key])
+	v.player.stream = Mods.content.wave(voice_path)
+	if Mods.content.has(voice_path) and v.player.stream:
+		v.rounds = v.player.stream.get_length() * 60
 	v.player.volume_linear = v.gain * middle()
 	v.player.bus = PortSettings.bus("voices")
 	if _before(v, limit):
@@ -722,8 +726,11 @@ func _file_of(name_of: String, n: String) -> String:
 
 
 ## Are there Japanese voices in this folder of sounds? The list alone is not enough: without the waves everybody would be silent.
+## Looked for once: Setup may still be making them while the game runs, and then they are there from the next start on.
 static func has_japanese(folder_of: String) -> bool:
-	return FileAccess.file_exists(folder_of.path_join("japanese.json")) and ["speech", "noises"].all(func(d: String) -> bool: return DirAccess.dir_exists_absolute(folder_of.path_join("japanese/" + d)))
+	if not _with_japanese.has(folder_of):
+		_with_japanese[folder_of] = FileAccess.file_exists(folder_of.path_join("japanese.json")) and ["speech", "noises"].all(func(d: String) -> bool: return DirAccess.dir_exists_absolute(folder_of.path_join("japanese/" + d)))
+	return _with_japanese[folder_of]
 
 
 ## What the Japanese disc has in place of the usual: a voice of a kind, or the noises or limits of a set that differ. usual = it is the same there, or English is chosen.
@@ -739,7 +746,7 @@ func folder(file: String) -> String:
 ## The wave of a noise, with the place it goes back to if it never ends. Nothing if the file is not there.
 func _noise_file(file: String) -> AudioStreamOggVorbis:
 	var known: Array = _noises["noises"][file]
-	var stream := AudioStreamOggVorbis.load_from_file(_data.path_join("%s/%s.ogg" % [folder(file), file]))
+	var stream := Mods.content.wave(_data.path_join("%s/%s.ogg" % [folder(file), file]))
 	if stream:
 		stream.loop = known[1] >= 0
 		stream.loop_offset = maxf(known[1], 0)

@@ -936,6 +936,13 @@ func _help_for(sort: int) -> int:
 	return NONE_FITS
 
 
+## Jack has to have learned the volty attack for his kind of weapon; in the original his pad asks that (PadBrain_Update), and no script leads him. All others have theirs.
+func _knows_blast() -> bool:
+	if not style or not me.links or not me.links.state:
+		return true
+	return me.links.state.flags[PortVolty.LEARNED + int(me.values.weapon["weapon"]["sort"] if me.values.weapon else 0)] == 1
+
+
 ## Script_PickMove and BattleScript_Attack.
 func _attack(sort: int) -> void:
 	var walked_up := me.plan == PortFighter.APPROACH     # then the order only ends that walk, and the attack is refused for this once (Fighter_CanAttack asks for the plan, which falls later)
@@ -978,7 +985,7 @@ func _attack(sort: int) -> void:
 		else:
 			return
 	if n == VOLTY_ATTACK:
-		me.asks_blast = PortBlast.possible(me) and not all.any(func(o: PortFighter) -> bool: return o.asks_blast or o.waits_for_blast)      # one wish at a time in the whole fight (Fight_AskForBlast)
+		me.asks_blast = PortBlast.possible(me) and _knows_blast() and not all.any(func(o: PortFighter) -> bool: return o.asks_blast or o.waits_for_blast)      # one wish at a time in the whole fight (Fight_AskForBlast)
 		me.could_blast = me.asks_blast
 		r[0] = int(me.asks_blast)
 		return

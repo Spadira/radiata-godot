@@ -7,6 +7,7 @@ const DAY := 24 * HOUR  # 24 hours
 const COMBOS := [[0x92, 0x96, 0x9a, 0x9e, 0xa2], [0xa6, 0xaa, 0xae, 0xb2, 0xb6], [0xba, 0xbe, 0xc2, 0xc6, 0xca], [0xce, 0xde, 0xe2, 0xe6, 0xea]]      # table 372680: the first of four flags
 const ROUND := 60                  # a real second is a minute there
 
+var mod_quests := {}  # stable quest id -> accepted or finished, retained while disabled
 var flags := PackedByteArray()     # 8192
 var vars := PackedInt32Array()     # 256 that are saved; 0 is the next number by chance
 var clock := 12 * HOUR             # with the days
@@ -85,7 +86,7 @@ const LATEST := DAY - 3600         # 23:59: here the clock waits for the night
 ## One round. In a scene, and with flag 63, the clock stands. true = it is a minute to midnight, where it is held, and nothing keeps the night from beginning (Field_Walk).
 func step() -> bool:
 	if not clock_stands and not waits and not flags[0] and not flags[0x63]:
-		clock += ROUND
+		clock += roundi(ROUND * Mods.content.rules.clock)
 	if second() < LATEST:
 		return false
 	clock -= second() - LATEST

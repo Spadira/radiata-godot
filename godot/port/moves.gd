@@ -310,16 +310,18 @@ static func _set_of(data: String, name: String, numbers: Dictionary) -> Dictiona
 static func _whole_of(data: String, name: String, numbers: Dictionary) -> Dictionary:
 	var path := data.path_join("moves/%s.json" % name)
 	var words := ""
-	var packed := _packed(data.path_join("moves_packed/%s.moves" % name), path, numbers)
+	var packed := {} if Mods.content.has(path) else _packed(data.path_join("moves_packed/%s.moves" % name), path, numbers)
 	if packed:
 		return packed
 	if FileAccess.file_exists(path):
 		words = FileAccess.get_file_as_string(path)
 	elif FileAccess.file_exists(path + ".gz"):           # those of fights
 		words = FileAccess.get_file_as_bytes(path + ".gz").decompress_dynamic(-1, FileAccess.COMPRESSION_GZIP).get_string_from_utf8()
-	else:
+	elif not Mods.content.has(path):
 		return {}
-	var all: Dictionary = JSON.parse_string(words)
+	var all: Variant = Mods.content.read(path, words)
+	if not all is Dictionary:
+		return {}
 	var out := {}
 	for k: String in all:
 		out[int(k)] = _move(all[k], numbers)

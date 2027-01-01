@@ -96,7 +96,7 @@ static func order_one(path: String) -> void:
 	_unwanted.erase(path)
 	if not _all.has(path) and not _tasks.has(path):
 		var out := []                                    # the thread also asks whether there is such a file: on a busy disc that alone has stopped the game for a second
-		_tasks[path] = [WorkerThreadPool.add_task(func() -> void: out.append(_read(path) if FileAccess.file_exists(path) else {})), out]
+		_tasks[path] = [WorkerThreadPool.add_task(func() -> void: out.append(_read(path) if Mods.content.exists(path) else {})), out]
 
 
 ## Somebody else has read it for all.
@@ -150,7 +150,7 @@ static func json(path: String) -> Variant:
 			_tasks.erase(path)
 			_unwanted.erase(path)
 		else:
-			_all[path] = _read(path) if FileAccess.file_exists(path) else {}
+			_all[path] = _read(path) if Mods.content.exists(path) else {}
 	return _all[path]
 
 
@@ -167,4 +167,4 @@ static func take(path: String) -> Variant:
 
 ## The reading itself, in whatever thread.
 static func _read(path: String) -> Variant:
-	return JSON.parse_string(FileAccess.get_file_as_string(path))
+	return Mods.content.read(path)

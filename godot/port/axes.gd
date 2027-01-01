@@ -10,9 +10,9 @@ var _rest := Vector3.ZERO  # what an axis without a track has: 0, for a size 1
 ## Puts the tracks of a set where the movements in `all` (number -> PortMoves.Move) look for them. numbers: name of a node -> its number.
 static func add_to(all: Dictionary, data: String, name: String, numbers: Dictionary) -> void:
 	var path := data.path_join("moves_axes/%s.json" % name)
-	if not FileAccess.file_exists(path):
+	if not Mods.content.exists(path):
 		return
-	var from: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var from: Dictionary = Mods.content.read(path)
 	for k: String in from:
 		var m: PortMoves.Move = all.get(int(k))
 		if not m:

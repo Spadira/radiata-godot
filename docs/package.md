@@ -63,7 +63,7 @@ Set by `config/use_custom_user_dir.template` in `project.godot`: only a program 
 
 ## 1387 What of data/ and tools/ a player needs
 
-- `tools/`: nothing. They make `data/` (Python, numpy, Pillow, ffmpeg). Without them somebody else cannot make his own `data/`: a setup for others is a task of its own.
+- `tools/`: nothing. They make `data/` (Python, numpy, Pillow, ffmpeg). For somebody without them there is a download with everything in it: [setup.md](setup.md).
 - `data/`: not needed are `catalog` (20 MB), `hunt` (10), `jack-test` (5), `texts.txt` (2), `items.txt`, `shops.txt`, `music.txt`. Found by looking for their names in the code, not tried without them.
 - `data/moves` (1,045 MB) looks like a double of `data/moves_packed`, but it is not free to go: `missiles.gd`, `missile_shapes.gd` and `played.gd` read it themselves.
 - State: open whether to leave anything out; everything together works.

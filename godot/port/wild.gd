@@ -76,7 +76,7 @@ func _of(who: int) -> Dictionary:
 	if not _sets.has(n):
 		var file := "scripts/%s/%d.json" % ["people" if n < 1000 else "wild", n]
 		var path := people.data.path_join(file)
-		_sets[n] = PortPageNames.put(people.data, file, PortKnown.take(path)) if FileAccess.file_exists(path) else {}
+		_sets[n] = PortPageNames.put(people.data, file, PortKnown.take(path)) if Mods.content.exists(path) else {}
 	return _sets[n].get(str(b.behaviour), {})
 
 

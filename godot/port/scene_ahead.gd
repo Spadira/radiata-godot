@@ -33,8 +33,8 @@ func step(data: String, room: int, scene: int, after: int) -> void:
 		_parts = parts
 		_task = WorkerThreadPool.add_task(func() -> void:
 			for f: String in files:
-				if FileAccess.file_exists(f):
-					named_in(JSON.parse_string(FileAccess.get_file_as_string(f)), out, parts))
+				if Mods.content.exists(f):
+					named_in(Mods.content.read(f), out, parts))
 
 
 ## Has those read that are named and forgets the others.

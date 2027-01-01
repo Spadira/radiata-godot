@@ -1469,11 +1469,17 @@ func _round_done() -> void:
 		to = fight.target + fight_show.asks.quake.shift[PortShot.TARGET_SWINGS]
 		view = opening.view() if is_instance_valid(opening) and opening.flies() and fight.held_by else fight.rails.view if fight.rails else PortFight.VIEW
 		near = fight.camera.zoom
+	var settings := Mods.content.camera
+	if settings and not film and (fight or not shot.on):
+		from = to + (from - to) * float(settings.get("battle_distance" if fight else "distance", 1.0))
+		if not fight:
+			from.y += float(settings.get("height", 0.0))
+			view = clampf(view * float(settings.get("fov", 1.0)), 1.0, 170.0)
 	if fight:
 		walls.step(from, to, shot.numbers[PortShot.ROLL] if film != null else 0.0, _jumped or film != null and shot.jumped)
 	elif not PortSkip.now:                               # after the camera; when it has jumped nothing fades (bit 0 of the room's +1502)
 		var scenes := shot.on
-		walls.step(shot.eye if scenes else rails.eye, shot.target if scenes else rails.target, shot.numbers[PortShot.ROLL] if scenes else 0.0, _jumped or shot.jumped)
+		walls.step(shot.eye if scenes else (from - shot.shift[0] if settings else rails.eye), shot.target if scenes else rails.target, shot.numbers[PortShot.ROLL] if scenes else 0.0, _jumped or shot.jumped)
 	var seen := walls.opacity() if not PortSkip.now else {}
 	for n: int in seen:
 		_paint(n, seen[n])

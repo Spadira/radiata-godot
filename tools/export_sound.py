@@ -8,7 +8,7 @@ Turns the game's music, voices and noises into OGG files Godot plays (docs/sound
                                 noises: file -> loudness, second to go back to (-1 = ends), loudness when it has no place
   OUT/sound/sound.json          music: seconds, where the loop begins (-1 = once); voices: seconds, loudness, when the mouth opens and shuts (1/60 s)
 Needs ffmpeg; game_files/music.py unpacks the music."""
-import argparse, json, os, struct, subprocess, sys
+import argparse, json, os, struct, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 import told
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,6 +22,22 @@ def ogg(path, how, data, quality):
     tmp = path[:-4] + '.tmp.ogg'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *how, '-i', '-', '-c:a', 'libvorbis', '-q:a', str(quality), '-fflags', '+bitexact', tmp], input=data, check=True)
     os.replace(tmp, path)
+
+
+def oggs(rows):
+    """several OGG files with one start of ffmpeg, which takes longer than a short voice does: rows of what ogg() takes. The bytes are the same as one by one"""
+    if not rows:
+        return
+    with tempfile.TemporaryDirectory() as t:
+        how, to = [], []
+        for i, (path, form, data, quality) in enumerate(rows):
+            with open('%s/%d' % (t, i), 'wb') as f:
+                f.write(data)
+            how += [*form, '-i', '%s/%d' % (t, i)]
+            to += ['-map', '%d:a' % i, '-c:a', 'libvorbis', '-q:a', str(quality), '-fflags', '+bitexact', path[:-4] + '.tmp.ogg']
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', *how, *to], stdin=subprocess.DEVNULL, check=True)
+    for path, *_ in rows:
+        os.replace(path[:-4] + '.tmp.ogg', path)
 
 
 # plays piece n into a file: its length and where it begins again, seconds, -1 = never
@@ -61,7 +77,7 @@ def mouth(b, q):
 # lines or shouts: number -> length in seconds, loudness, how the mouth moves
 def voice(job):
     kind, items, iso, start, out = job
-    done = {}
+    done, files = {}, []
     with open(iso, 'rb') as f:
         for key, at, size in items:
             f.seek(start * SECTOR + at)
@@ -76,8 +92,9 @@ def voice(job):
             end = next((i + 16 for i in range(0, len(pcm) - 15, 16) if pcm[i + 1] & 1), len(pcm) // 16 * 16)
             rate = round(24012 * 2 ** ((60 + trans + fine / 64 - 47.21875) / 12))
             vag = struct.pack('>4s4I12x16s', b'VAGp', 0x20, 0, end, rate, b'voice') + pcm[:end]
-            ogg('%s/%s/%d.ogg' % (out, kind, key), ['-f', 'vag'], vag, 4)
+            files.append(('%s/%s/%d.ogg' % (out, kind, key), ['-f', 'vag'], vag, 4))
             done[key] = [round(end / 16 * 28 / rate, 3), left, mouth(b, head + total)]
+    oggs(files)
     return kind, done
 
 
@@ -125,16 +142,25 @@ def render(job):
     import numpy as np
     name, place, wanted, iso, below, out = job
     s = noises.Set(set_bytes(place, iso), None if name == '0' else shared(iso, below))
-    done = {}
+    done, files = {}, []
     for n, key in wanted:
         r = s.play(n)
         if not r or np.abs(r[0]).max() < 8:
             continue
         wave, back, left = r
         top = float(np.abs(wave).max())
-        ogg('%s/noises/%s.ogg' % (out, key), ['-f', 's16le', '-ar', '48000', '-ac', '1'], np.round(wave * (30000 / top)).astype('<i2').tobytes(), 5)
+        files.append(('%s/noises/%s.ogg' % (out, key), ['-f', 's16le', '-ar', '48000', '-ac', '1'], np.round(wave * (30000 / top)).astype('<i2').tobytes(), 5))
         done[key] = [round(top / 30000, 5), round(back / 48000, 5) if back >= 0 else -1, round(63 * left / 64 * 128 / 16383, 4)]
+    oggs(files)
     return done
+
+
+def by_set(first, where, iso, below, out):
+    """jobs for render out of {key: (set, number)}: up to 12 numbers of one set together"""
+    sets = {}
+    for key, (name, n) in first.items():
+        sets.setdefault(name, []).append((n, key))
+    return [(name, where[name], some[i:i + 12], iso, below, out) for name, some in sets.items() for i in range(0, len(some), 12)]
 
 
 # every set of noises; what is the same in several sets becomes one file
@@ -153,11 +179,8 @@ def noises_of(d, iso, folder, out, pool):
     for name, _ in sets:
         for n, key in names.get(name, {}).items():
             first.setdefault(key, (name, n))
-    by = {}
-    for key, (name, n) in first.items():
-        by.setdefault(name, []).append((n, key))
     where, done = dict(sets), {}
-    for x in told.spread(pool, render, [(name, where[name], some[i:i + 12], iso, below, out) for name, some in by.items() for i in range(0, len(some), 12)]):
+    for x in told.spread(pool, render, by_set(first, where, iso, below, out)):
         done.update(x)
     names = {name: {n: key for n, key in x.items() if key in done} for name, x in names.items()}
     json.dump({'sets': {k: v for k, v in names.items() if v}, 'noises': done}, open(out + '/noises.json', 'w'), separators=(',', ':'))

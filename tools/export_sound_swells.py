@@ -69,8 +69,9 @@ def main():
             for n, key in names.get(name, {}).items():
                 first.setdefault(key, (name, n))
         rows = {}
-        for x in pool.map(X.render, [(name, where[name], [(n, key)], iso, below, work) for key, (name, n) in first.items()], chunksize=4):
+        for x in pool.map(X.render, X.by_set(first, where, iso, below, work)):
             rows.update(x)
+    rows = {key: rows[key] for key in first if key in rows}
     for key in rows:
         shutil.move('%s/noises/%s.ogg' % (work, key), '%s/swells/%s.ogg' % (out, key))
     os.rmdir(work + '/noises')

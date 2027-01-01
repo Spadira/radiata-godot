@@ -41,11 +41,26 @@ func _ready() -> void:
 		args[a.get_slice("=", 0)] = a.get_slice("=", 1)
 	if PortHome.packed() and not args.has("walk"):          # somebody has opened the program itself: the title, nothing for makers
 		args["title"] = "1"
-	if PortHome.packed():
+	if PortHome.packed() and not args.has("scene-map"):
 		PortProgram.begin(self)
 	data = args.get("data", data)
 	mods_folder = args.get("mods", mods_folder)
 	mods = Mods.new(mods_folder, args.has("original"))
+	if args.has("scene-map"):
+		set_process(false)
+		mods.mount(data)
+		var destination := ProjectSettings.globalize_path("user://scene-map.html")
+		if not preload("res://scene_map.gd").new().save(data, destination):
+			push_error("Could not write " + destination)
+			get_tree().quit(1)
+			return
+		print("Scene map saved to ", destination)
+		if args["scene-map"] == "open":
+			OS.shell_open(destination)
+		get_tree().quit()
+		return
+	if args.has("title") or args.has("walk"):
+		mods.mount(data)
 	if args.has("people"):
 		set_process(false)
 		get_tree().quit(_test_people(args["people"].split(",")))

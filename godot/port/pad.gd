@@ -16,12 +16,65 @@ static var _mask := ""             # all buttons that were held when came_again(
 static var _stood := {}            # controller -> [picture, where its stick was in the one before, where it is]
 const TWINS := 80                  # ms: some programs show one controller twice, so that each press comes from two
 ## name -> button; a controller of Microsoft's kind as Godot counts them
-const BUTTONS := {cross = [JOY_BUTTON_A], circle = [JOY_BUTTON_B], square = [JOY_BUTTON_X], triangle = [JOY_BUTTON_Y], L1 = [JOY_BUTTON_LEFT_SHOULDER], R1 = [JOY_BUTTON_RIGHT_SHOULDER], L3 = [JOY_BUTTON_LEFT_STICK], R3 = [JOY_BUTTON_RIGHT_STICK],
+const DEFAULT_BUTTONS := {cross = [JOY_BUTTON_A], circle = [JOY_BUTTON_B], square = [JOY_BUTTON_X], triangle = [JOY_BUTTON_Y], L1 = [JOY_BUTTON_LEFT_SHOULDER], R1 = [JOY_BUTTON_RIGHT_SHOULDER], L3 = [JOY_BUTTON_LEFT_STICK], R3 = [JOY_BUTTON_RIGHT_STICK],
 		start = [JOY_BUTTON_START], select = [JOY_BUTTON_BACK], up = [JOY_BUTTON_DPAD_UP], down = [JOY_BUTTON_DPAD_DOWN], left = [JOY_BUTTON_DPAD_LEFT], right = [JOY_BUTTON_DPAD_RIGHT], L2 = [], R2 = []}
+static var BUTTONS := DEFAULT_BUTTONS.duplicate()
 const TRIGGERS := {L2 = JOY_AXIS_TRIGGER_LEFT, R2 = JOY_AXIS_TRIGGER_RIGHT}  # these two have a way, past the middle counts as pressed
 ## name -> keys that do the same
-const KEYS := {cross = [KEY_SPACE], circle = [KEY_E, KEY_ENTER, KEY_KP_ENTER], square = [KEY_V], triangle = [KEY_T, KEY_ESCAPE], L1 = [KEY_C], R1 = [KEY_TAB], L3 = [KEY_R], R3 = [KEY_F], start = [KEY_P, KEY_PAUSE], select = [KEY_B],
+const DEFAULT_KEYS := {cross = [KEY_SPACE], circle = [KEY_E, KEY_ENTER, KEY_KP_ENTER], square = [KEY_V], triangle = [KEY_T, KEY_ESCAPE], L1 = [KEY_C], R1 = [KEY_TAB], L3 = [KEY_R], R3 = [KEY_F], start = [KEY_P, KEY_PAUSE], select = [KEY_B],
 		up = [KEY_W, KEY_UP], down = [KEY_S, KEY_DOWN], left = [KEY_A, KEY_LEFT], right = [KEY_D, KEY_RIGHT], L2 = [KEY_Q], R2 = [KEY_G]}
+static var KEYS := DEFAULT_KEYS.duplicate(true)
+
+
+## Digital buttons use a permutation of the default layout.
+static func bind_buttons(mapping: Dictionary) -> void:
+	BUTTONS = DEFAULT_BUTTONS.duplicate()
+	if mapping.is_empty():
+		return
+	var changed := DEFAULT_BUTTONS.duplicate()
+	var used := {}
+	for key: String in mapping:
+		if not DEFAULT_BUTTONS.has(key) or TRIGGERS.has(key):
+			Mods.wrong("mods/buttons/content.json", "Unknown digital action " + key)
+			return
+	for key: String in DEFAULT_BUTTONS:
+		var button: Variant = mapping.get(key, key)
+		if not button is String or not DEFAULT_BUTTONS.has(button) or used.has(button):
+			Mods.wrong("mods/buttons/content.json", "Invalid or repeated button for " + key)
+			return
+		changed[key] = DEFAULT_BUTTONS[button]
+		used[button] = true
+	BUTTONS = changed
+
+
+## Reject ambiguous bindings as a group to keep every action accessible.
+static func bind_keys(bindings: Dictionary) -> void:
+	KEYS = DEFAULT_KEYS.duplicate(true)
+	if bindings.is_empty():
+		return
+	var changed := DEFAULT_KEYS.duplicate(true)
+	for action: String in bindings:
+		var names: Variant = bindings[action]
+		if not changed.has(action) or not names is Array or not names:
+			Mods.wrong("mods/controls/content.json", "Invalid keyboard action " + action)
+			return
+		changed[action] = []
+		for label in names:
+			var code := OS.find_keycode_from_string(label) if label is String else KEY_NONE
+			if code == KEY_NONE or code == KEY_UNKNOWN:
+				Mods.wrong("mods/controls/content.json", "Unknown key " + str(label))
+				return
+			changed[action].append(code)
+	var used := {}
+	for action: String in changed:
+		for code: int in changed[action]:
+			if used.has(code):
+				Mods.wrong("mods/controls/content.json", "Duplicate key " + OS.get_keycode_string(code))
+				return
+			used[code] = true
+	KEYS = changed
+
+
 const LEAVES := {L2 = KEY_PAGEUP, R2 = KEY_PAGEDOWN}      # two that turn pages and come again like the directions, with a second key for each that counts in menus alone
 const LOOKS := {KEY_J: Vector2.LEFT, KEY_L: Vector2.RIGHT, KEY_I: Vector2.UP, KEY_K: Vector2.DOWN}      # the right stick
 const WAYS := {up = Vector2.UP, down = Vector2.DOWN, left = Vector2.LEFT, right = Vector2.RIGHT}  # y grows downwards

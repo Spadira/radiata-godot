@@ -76,7 +76,7 @@ func _go() -> void:
 	PortLook.data = ProjectSettings.globalize_path(OWN)
 	_say(PortSettings.lines() == PortSettings.LINES, "without them the settings have no line for it")
 	FileAccess.open(kept, FileAccess.WRITE).store_string(JSON.stringify(list))
-	PortSettings._has_japan.clear()
+	PortSound._with_japanese.clear()
 	PortSettings.now.language = 0
 	_s = PortSound.new()
 	root.add_child(_s)
@@ -120,7 +120,7 @@ func _go() -> void:
 	PortSettings.change("language", PortSettings.JAPANESE)
 	var waves := to.path_join("japanese/speech")
 	DirAccess.rename_absolute(waves, waves + "_away")
-	PortSettings._has_japan.clear()
+	PortSound._with_japanese.clear()
 	var later := PortSound.new()
 	root.add_child(later)
 	later.open(ProjectSettings.globalize_path(OWN), Mods.new("", false))

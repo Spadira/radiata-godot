@@ -15,6 +15,7 @@ To look things up:
 |---|---|
 | [data.md](data.md) | every file of `data/`: who makes it, its shape, who reads it |
 | [formats.md](formats.md) | how rooms, figures, pictures, floors and doors are stored on the disc |
+| [setup.md](setup.md) | the download for players: a window that makes `data/` from a disc image, without Godot or Python |
 | [package.md](package.md) | the port as a program of its own in a folder: how it is made, what lies beside it, what was tried |
 | [modding.md](modding.md) | making mods: pictures, objects, models, music, texts, prices |
 | [bridge.md](bridge.md) | the other half of the project: Godot draws along with the running original |

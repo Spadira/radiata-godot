@@ -5,7 +5,7 @@ With several mods the later name in the alphabet wins.
 
 Three programs show mods, and not all of them show everything:
 
-* **The port** (`PLAY.cmd`): pictures, objects, models and music. They are always on, and read once: start it again after a change. There is no switch in it; put `off-` before the name of a folder, or take the folder away.
+* **The port** (`PLAY.cmd`): pictures, objects, models, music and the content mods below. They are always on, and read once: start it again after a change. There is no switch in it; put `off-` before the name of a folder, or take the folder away.
 * **The room viewer** (`Godot --path godot -- room=a3`): one room with Jack standing in for a player, for a quick look. **M** switches the mods off and on. With `persons=1083_1` somebody else walks. It is the "Godot test" below.
 * **The real game** in its PC version (`recomp`, to be built by yourself) ("the real game", `PLAY.bat` below): all of it, texts, prices and shops too.
 
@@ -40,7 +40,88 @@ Switch it on with *Mods* in the game (menu, Settings, page Play); that also read
 * About as loud as the original is right: many modern recordings are much louder. Any sampling rate, mono or stereo.
 * Don't share music that isn't yours.
 
-## Texts
+## Godot content mods
+
+Copy [the disabled example](../mods/off-example-content/content.json) to `mods/my-mod/content.json` and start `PLAY.cmd a3`. The traveller in Jack's room asks to see item 823. Speak again with it in your bag to earn item 824 once. Rename the folder to `off-my-mod` and restart to disable it. Earned items and quest progress stay in the save. Use a separate save when testing.
+
+The port reads each active folder in name order. A file at `mods/my-mod/data/scripts/menu.json` replaces the whole corresponding table. The same mod's `content.json` applies next. Prefer small patches so other mods can change unrelated entries. Use paths relative to `data/`, forward slashes and the exact case on disk. The port uses JSON for these changes. The recomp's text files below use a separate format.
+
+```json
+{
+  "patches": {
+    "scripts/room_texts/a3.json": {"0": {"1": {"0": {"text": "Garden room"}}}},
+    "scripts/menu.json": {"captions": {"0": "Might"}},
+    "battle/things.json": {"823": {"name": "Village Tea", "whole": 100}},
+    "scripts/trade.json": {"things": {"823": {"0": 7, "1": 3}}}
+  },
+  "shops": {"112": {"only": [823, 824]}}
+}
+```
+
+Look up IDs and record layouts in your extracted files. Each nested object edits matching keys or zero-based array positions. An array replaces the entire list. Use the original field types. New dictionary keys can add records. An invalid index or type change skips that file's patch. The loader cannot validate every game record or script. Keep backups of saves and use trusted mods.
+
+* **Text and trade** — Preserve dialogue control codes. The trade indices 0 and 1 set buy and resale prices. Each seller ID can have `only` to reset stock, then `add` and `remove` lists of item IDs. These change the buy screen.
+* **Voices and effects** — Mirror the existing Ogg Vorbis path under your mod, for example `data/sound/speech/123.ogg` or `data/sound/noises/005cadbf39d3.ogg`. Match the language folder and existing sound ID. Effects keep their loop settings.
+* **Movement** — Patch `moves/1083.json` by movement number. Supply a complete length and tracks record for a new number. Use tracks matching the figure's skeleton. A script or game action must request the number. Changes to a set bypass its packed cache.
+* **Walking** — Patch `rooms/a3/walk.json` under `floor`. For example, `{"floor":{"0":{"off":1}}}` disables the first piece. Check the index first and keep entrances usable. Layer 0 controls ground. Keep triangles, bounds, walls and indices consistent when editing geometry.
+* **Characters and quests** — Use a free character ID from 305 through 999 and an installed figure. The room ID is hexadecimal, position is [x, y, z] in centimetres and heading is in degrees. A later definition replaces the entire guest. Omit `quest` for ordinary dialogue. Use a unique stable quest ID. The required item stays in the bag. If the reward won't fit, speak again after making space. These characters are room visitors and cannot join the party.
+* **Scenes** — Add `data/scripts/scenes/9001.json` with an unused decimal number and set `"scene": 9001, "part": 1` on the character. This starts on talk or on the next conversation after quest completion. Use the port's native scene format with a part key such as `"1"` and an empty-string key for its command array. See [the script interpreter](../godot/port/scripts.gd). The scene must release control when finished.
+
+## Gameplay settings
+
+Rename [off-example-gameplay](../mods/off-example-gameplay/content.json) to `example-gameplay` under `mods/` and restart. Try `PLAY.cmd a3`. This example swaps cross and square on both keyboard and controller. Put `off-` back to restore the defaults. Each mod can supply just the sections and keys it needs. Later folders override earlier settings by key. Arrays replace previous arrays.
+
+```json
+{
+  "rules": {"experience": 1.5, "dagols": 2, "clock": 0.5},
+  "auto_battle": {"delay": 12, "guard": 35, "retry": 25, "force": 100, "threat": 450},
+  "menu": {"order": ["Items", "Status", "Save"], "hide": ["Links"]},
+  "controls": {"cross": ["V"], "square": ["Space"]},
+  "buttons": {"cross": "square", "square": "cross"},
+  "camera": {"distance": 1.15, "height": 15, "fov": 1.05, "battle_distance": 1.1}
+}
+```
+
+| Section | What changes |
+| --- | --- |
+| rules | Experience and dagols multiply victory payouts after equipment bonuses (0–100). Clock multiplies ordinary field time (0–10, rounded to 1/60 increments). Zero freezes it. Scripted time changes still apply. |
+| auto_battle | With auto battle enabled, Jack waits **delay** rounds before trying to attack (1–600), or at least **guard** when threatened (0–600). **retry** sets rounds between attempts (1–600). **force** sets when to override the AI script (1–3600). **threat** measures enemy striking distance in cm (0–5000). Defaults are 20, 50, 40, 150 and 400 respectively. |
+| menu | List pause menu actions first with **order**. Unlisted actions follow in normal order. **hide** removes entries. Choices are Status, Items, Links, Friends, Settings, Save, Load and Quit. Quit always remains. Game restrictions still apply. |
+| controls | Physical keyboard keys by Godot key name. Each action takes a nonempty list. When swapping keys, change both actions. Unknown or duplicate keys restore the default keyboard layout. Dedicated shortcuts and camera keys remain separate. |
+| buttons | Map each digital action to another action’s default controller button. Map both sides of a swap. Invalid layouts restore default controller buttons. Analog triggers and sticks stay fixed. |
+| camera | **distance** and **battle_distance** multiply eye distance (0.25–4). **height** adds to field eye Y in cm (−1000 to 1000). **fov** scales field view angle (0.5–2). Scripted shots and special attack films retain their own framing. Extreme distances may put walls in view. |
+
+Control action names are `cross circle square triangle L1 R1 L3 R3 start select up down left right`. Keyboard bindings also accept `L2 R2`. See [the defaults](../godot/port/pad.gd). Changes apply at startup without running scripts from mods. New algorithms and custom menu screens still require engine code.
+
+## Scene map and dialogue editor
+
+Run [SCENE-MAP.cmd](../SCENE-MAP.cmd) from the project or launch the updated game executable with `-- scene-map=open`. The game reads the installed data plus active mods, writes a local HTML report to its user data folder and opens it in your browser. Run again after editing. The report is a snapshot. Copy any draft before reloading.
+
+1. Start at **Shared story**. Use **Previous** and **Next** to follow the main quest in play order. Search by chapter or scene and part, such as `500.13`. Repeated scenes have separate steps. Two options at a single step are alternatives. At `516.2` Jack chooses a side. Both choices run `516.4` before **Meet Larks** goes to `650.1` or **Follow Ridley** goes to `750.1`. The route buttons jump directly to each branch. Both routes end at `808.1`.
+
+   The timeline follows the base game's main quest. A step may require a battle, a night, a flag or player action. It does not simulate a save or recalculate the story when a mod changes a trigger. **All scripts** includes rooms, optional scenes, side quests and parallel scripts. Select a step to see its actual script references from the active data. **Load** changes the active file. **Start** runs a part. **Wait for** asks the caller to wait for that part. Word offsets start at zero. Back retraces clicks.
+
+2. Check **Visitors & dialogue** to trace a guest’s conversation. **Issues** lists missing targets, truncated commands and broken or cyclic dialogue sequences. Native links are static possibilities from room and scene scripts. Conditions, jumps, other actors and runtime state can change which calls occur. An inferred file uses the last load seen in word order. A question mark means the file is unknown. File membership and numeric IDs do not determine playback order.
+3. Open **Build a dialogue sequence**, give it a unique name, enter one page per step and use the arrows to reorder pages. Copy the JSON. Merge its `dialogues` entries into your mod’s `content.json`. Set the visitor’s `dialogue` to the first ID. Keep the visitor’s required `text` as a fallback.
+
+```json
+{
+  "characters": {
+    "901": {
+      "name": "Guide", "room": "a3", "figure": "1084", "at": [-40, 0, -225],
+      "text": "Welcome!", "dialogue": "guide.1"
+    }
+  },
+  "dialogues": {
+    "guide.1": {"text": "Ready for a walk?", "next": "guide.2"},
+    "guide.2": {"text": "Look for the door."}
+  }
+}
+```
+
+Omit `next` on the last page. Missing links and loops fall back to the visitor’s text. A valid native scene takes priority over dialogue. A quest plays its own lines until the conversation after completion. The editor builds dialogue pages. Native action, camera and branching commands still use the scene format above.
+
+## Texts (recomp only)
 
 `mods/<name>/texts/<any name>.txt` changes what people say and the texts of the menus in the real game. `TEXTS.cmd` writes and opens the list of
 all of them (about a minute and a half); `TEXTS.cmd some words` shows only the texts with these words. Copy an entry with its number and write other words below it:
@@ -61,7 +142,7 @@ all of them (about a minute and a half); `TEXTS.cmd some words` shows only the t
 * Not changed this way: names of people; names of things are in *Things and shops*. Not in Godot.
 * The list is the game's own text: it stays on your PC. Don't share it.
 
-## Things and shops
+## Things and shops (recomp only)
 
 `mods/<name>/items.txt` changes prices and names of things, `mods/<name>/shops.txt` what a shop sells. `ITEMS.cmd` writes and opens lists of all things and all shops in this
 form; `ITEMS.cmd some words` shows the things with these words and who sells them.

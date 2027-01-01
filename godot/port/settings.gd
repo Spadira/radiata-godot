@@ -16,7 +16,6 @@ const OUTPUT := {1: [16, "Mono", -1, "For one speaker."], 0: [18, "Stereo", -1, 
 		3: [20, "Headphones", 21, "For headphones."]}      # the same for its sound (SettingSound_Values); -1 = our own words: lines 17 and 19 there speak of a mono and a stereo television, and this is a PC
 const BUSES := {music = "Music", noises = "Noises", voices = "Voices"}  # setting -> bus of the sound
 
-static var _has_japan := {}        # folder of the data -> are there Japanese voices
 static var kept_in := "user://settings.json"  # one for all saved games; tests that change settings take a file of their own
 static var now := USUAL.duplicate()  # the values in force
 static var _known := false  # the file has been read
@@ -31,9 +30,7 @@ var _hand := ""                    # after which one (PortControls.in_hand)
 
 ## The lines of the page, without "Controls" and what follows.
 static func lines() -> Array:
-	if not _has_japan.has(PortLook.data):
-		_has_japan[PortLook.data] = PortSound.has_japanese(PortLook.data.path_join("sound"))
-	if not _has_japan[PortLook.data]:
+	if not PortSound.has_japanese(PortLook.data.path_join("sound")):
 		return LINES
 	var all := LINES.duplicate()
 	all.insert(LINES.find_custom(func(l: Array) -> bool: return l[0] == "speech") + 1, LANGUAGE)

@@ -21,6 +21,21 @@ var _cards: Rows                   # the party's cards: whose page "Status" open
 var _hint := Label.new()  # explains the entry
 
 
+## Keep the painted menu and its selectable actions in the same order.
+static func entries() -> Array:
+	var options := Mods.content.menu
+	if options.is_empty():
+		return ENTRIES
+	var order: Array = options.order if options.get("order") is Array else []
+	var hidden: Array = options.hide if options.get("hide") is Array else []
+	var out := []
+	for name in order + ENTRIES.map(func(e: Array) -> String: return e[0]):
+		for e: Array in ENTRIES:
+			if name == e[0] and (name == "Quit" or not name in hidden) and not out.has(e):
+				out.append(e)
+	return out
+
+
 ## Over this game, above everything else.
 static func open(of: PortField) -> PortMenu:
 	var m := PortMenu.new()
@@ -88,7 +103,7 @@ static func name_of(data: String, who: int) -> String:
 	if not _names or _names_of != data:
 		_names_of = data
 		var path := data.path_join("names.json")
-		_names = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else {none = ""}
+		_names = Mods.content.read(path) if FileAccess.file_exists(path) else {none = ""}
 	return _names.get(str(PortPeople.file_of(who)), "Somebody")
 
 
@@ -121,7 +136,7 @@ static func seen_of(state: PortState) -> Array:
 ## Fills the list with what this moment allows, and the cards of the party. PauseMenu_FillList.
 func _ready() -> void:
 	var rows := []
-	for e: Array in ENTRIES:
+	for e: Array in entries():
 		var may := how(e, field)
 		if may % 2 == 0 and not passed_by(e, field):     # 1 and 3: not in the list
 			_entries.append(e[0])

@@ -26,7 +26,7 @@ version = re.search(r'const VERSION := "([\d.]+)"', (PORT / 'program.gd').read_t
 preset = (HERE / 'godot/export_presets.cfg').read_text(encoding='utf8')
 if preset.count(f'_version="{version}.0"') != 2: raise SystemExit(f'export_presets.cfg does not say {version}.0 twice, as program.gd does')
 # tables of data/ that the scripts name: what is there today must be there for the player
-data = HERE / 'data'; needed = set()
+data = HERE / 'data'; needed = {'form.json'}  # written by Setup even when the developer uses an older data folder
 # tables the game runs without: the reason why, and what the log says is missing then. Only those whose absence the scripts ask for, and that change nothing but the look
 SPARED = {
     'battle/miracle_names.json': 'the names of miracles across the picture',             # miracle.gd _tell: without a name there is no title, the miracle works

@@ -250,13 +250,13 @@ func open(folder: String, with: Mods, of: PortState) -> bool:
 	_text_answers = JSON.parse_string(FileAccess.get_file_as_string(rows)) if FileAccess.file_exists(rows) else {}
 	var list := data.path_join("names.json")
 	if FileAccess.file_exists(list):
-		names = JSON.parse_string(FileAccess.get_file_as_string(list))
+		names = Mods.content.read(list)
 	var path := data.path_join("scripts/plans.json")
-	if not FileAccess.file_exists(path):
+	if not Mods.content.exists(path):
 		return false
 	_plans = PortKnown.take(path)
 	if FileAccess.file_exists(data.path_join("scripts/jobs.json")):
-		_job_texts = JSON.parse_string(FileAccess.get_file_as_string(data.path_join("scripts/jobs.json")))
+		_job_texts = Mods.content.read(data.path_join("scripts/jobs.json"))
 	for k: String in _plans:
 		var one := One.new()
 		one.id = int(k)
@@ -708,7 +708,7 @@ func play_scene(file: int, number: int, jumped := true, own := 0) -> void:
 
 ## Is there a file for this scene? Two orders of fights (creature 1051, person 32) name one that is not on the disc.
 func has_scene(file: int) -> bool:
-	return FileAccess.file_exists(data.path_join("scripts/scenes/%d.json" % file))
+	return Mods.content.exists(data.path_join("scripts/scenes/%d.json" % file))
 
 
 ## What a talk or a scene has left on the screen goes before a fight begins: the pictures of those who spoke at once, then the black bars slide out.
@@ -750,6 +750,7 @@ func windows_go_on() -> void:
 
 ## The message is over, however it ended (Message_Close).
 func _message_closed() -> void:
+	_visitor_message = false
 	if _bars_go:
 		_bars_to = 0
 	_bars_go = false
@@ -826,7 +827,7 @@ func enter(number: int, floor_now: PortGround, info: Dictionary) -> void:
 			if number != room:
 				_leave(one)
 			continue
-		if scene_goes_on and one.actor and (not loose_go or one.actor.hung_on if one.guest and one.id >= FIRST_LOOSE else not one.number):      # whom the scene has brought comes along (Room_SwitchUpdate)
+		if scene_goes_on and one.actor and not _visitors.has(one.id) and (not loose_go or one.actor.hung_on if one.guest and one.id >= FIRST_LOOSE else not one.number):      # whom the scene has brought comes along (Room_SwitchUpdate)
 			one.room = number
 			one.actor.ground = floor_now
 			one.actor._grounded = Vector3.INF
@@ -880,6 +881,65 @@ func enter(number: int, floor_now: PortGround, info: Dictionary) -> void:
 				_next_elsewhere(one)
 		_come(one)
 	areas.opening = PortAreas.OPENING
+	_visitors.clear()
+	for id: int in Mods.content.guests:
+		var guest: Dictionary = Mods.content.guests[id]
+		if guest.room.hex_to_int() != room or ones.has(id):
+			continue
+		_visitors[id] = guest
+		var visitor := _bring(id, 1)
+		if not visitor.actor:
+			_visitors.erase(id)
+			ones.erase(id)
+			continue
+		var at: Array = guest.at
+		visitor.actor.enter(ground, Vector3(at[0], at[1], at[2]), deg_to_rad(guest.get("heading", 0.0)))
+		visitor.actor.shown = true
+		visitor.actor.untold = false
+
+
+## Room-local visitors never enter the party, timetable or saved plan list.
+var _visitors := {}
+var _visitor_message := false
+
+
+func _visit(guest: Dictionary) -> bool:
+	var line: String = guest.text
+	var scene := int(guest.get("scene", 0))
+	var dialogue: String = guest.get("dialogue", "")
+	if guest.has("quest"):
+		var q: Dictionary = guest.quest
+		var stage: int = state.mod_quests.get(q.id, 0)
+		if stage == 0:
+			state.mod_quests[q.id] = 1
+		elif stage == 1:
+			var has: Dictionary = state.things.get(state.leads, {})
+			if int(has.get(int(q.need), 0)) < 1:
+				line = q.get("reminder", line)
+			elif PortBag.add(state, data, state.leads, int(q.reward), 1) == 1:
+				state.mod_quests[q.id] = 2
+				line = q.done
+			else:
+				line = "Make room in your bag and come back."
+		else:
+			line = q.done
+		if stage < 2:
+			scene = 0
+			dialogue = ""
+	if scene and has_scene(scene):
+		var part := int(guest.get("part", 1))
+		var script: Variant = PortKnown.json(data.path_join("scripts/scenes/%d.json" % scene))
+		if script is Dictionary and script.get(str(part)) is Dictionary and script[str(part)].get("") is Array and script[str(part)][""].size() >= 4:
+			play_scene(scene, part, false)
+			return true
+	var lines := Mods.content.sequence(dialogue)
+	if not lines:
+		lines.append(line)
+	var pages := []
+	for text: String in lines:
+		pages.append({who = 0, text = str(guest.name) + "\n" + text, wait = -1, key = true, ends = true})
+	_visitor_message = message.start(0, [[], pages], Callable(), 0)
+	return _visitor_message
 
 
 ## What its scripts say (tools/export_room_texts.py): signs, locked doors, somebody in passing.
@@ -887,7 +947,7 @@ func _texts_of_room() -> Dictionary:
 	var key := "text %x" % room
 	if not _rooms_read.has(key):
 		var path := data.path_join("scripts/room_texts/%x.json" % room)
-		_rooms_read[key] = PortPageNames.put(data, "scripts/room_texts/%x.json" % room, JSON.parse_string(FileAccess.get_file_as_string(path))) if FileAccess.file_exists(path) else {}
+		_rooms_read[key] = PortPageNames.put(data, "scripts/room_texts/%x.json" % room, Mods.content.read(path)) if Mods.content.exists(path) else {}
 	return _rooms_read[key]
 
 
@@ -895,7 +955,7 @@ func _texts_of_room() -> Dictionary:
 func scripts_of_room(number: int) -> Dictionary:
 	if not _rooms_read.has(number):
 		var path := data.path_join("scripts/rooms/%x.json" % number)
-		_rooms_read[number] = PortKnown.take(path) if FileAccess.file_exists(path) else {}
+		_rooms_read[number] = PortKnown.take(path) if Mods.content.exists(path) else {}
 	return _rooms_read[number]
 
 
@@ -962,6 +1022,10 @@ func _make(one: One) -> bool:
 	a.leans = one.id & 0xffff in _leaning
 	var number := file_of(one.id)
 	var file := figure_of(data, one.id, one.wears if one.wears else maxi(one.clothes, 1))
+	if _visitors.has(one.id):
+		file = _visitors[one.id].figure
+		if not FileAccess.file_exists(data.path_join("persons/%s/person.json" % file)):
+			return false
 	if not file:
 		file = figure_of(data, one.id, 1)
 	var bare := not file and PortMarkSparks.knows(data, str(number))      # smoke, dust or light and no body
@@ -1375,7 +1439,7 @@ func stop_leader(from: Vector3) -> void:
 
 ## Does anybody talk to the leader?
 func talking() -> bool:
-	return scripts.running(13, 0) != null
+	return _visitor_message and message.up or scripts.running(13, 0) != null
 
 
 ## Does anybody, a person, a creature or a thing, answer the leader because he was spoken to or kicked? So long the player does not have him, not even his kick or a door;
@@ -1402,7 +1466,7 @@ func whom_to_talk_to() -> One:
 		var limit := 45.0 if Vector2(to.x, to.z).length() < 150 else 35.0
 		if absf(wrapf(atan2(to.x, to.z) - leader.heading, -PI, PI)) > deg_to_rad(limit):
 			continue
-		if one.id & 0xffff <= PEOPLE and temper(ones.get(one.id & 0xffff, one)) == 3 or not words_of(13, 0, one.id):
+		if not _visitors.has(one.id) and (one.id & 0xffff <= PEOPLE and temper(ones.get(one.id & 0xffff, one)) == 3 or not words_of(13, 0, one.id)):
 			continue
 		near_by = d
 		best = one
@@ -1417,6 +1481,8 @@ func talk() -> bool:
 	if _rest_from_talk or holds_leader():
 		return false
 	var one := whom_to_talk_to()
+	if one and _visitors.has(one.id):
+		return _visit(_visitors[one.id])
 	if not one or one.id & 0xffff >= PortWild.LAST_WHO_ANSWERS or one.id <= PEOPLE and one.actor.marks or not scripts.start(13, 0, one.id):
 		return false
 	if one.id <= PEOPLE:
@@ -1796,7 +1862,7 @@ func _file_of(who: int) -> Dictionary:
 	var n := PortSave.person(who)
 	if not _own.has(n):
 		var path := data.path_join("scripts/people/%d.json" % n)
-		_own[n] = PortPageNames.put(data, "scripts/people/%d.json" % n, PortKnown.take(path)) if FileAccess.file_exists(path) else {}
+		_own[n] = PortPageNames.put(data, "scripts/people/%d.json" % n, PortKnown.take(path)) if Mods.content.exists(path) else {}
 	return _own[n]
 
 
@@ -2073,7 +2139,7 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 				scene = int(a[0]) & 0x7fff
 				scripts.file_changes()
 				var path := data.path_join("scripts/scenes/%d.json" % scene)
-				_of_scene = PortPageNames.put(data, "scripts/scenes/%d.json" % scene, PortKnown.take(path)) if FileAccess.file_exists(path) else {}
+				_of_scene = PortPageNames.put(data, "scripts/scenes/%d.json" % scene, PortKnown.take(path)) if Mods.content.exists(path) else {}
 			return true
 		0x5a, 0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x68, 0x69, 0x6a, 0x7c, 0x7d:
 			return show.command(op, bits, a)
@@ -3013,7 +3079,7 @@ static func _camera_name(word: int) -> String:
 ## The flight that lies in this room for a camera or for what it looks at (tools/export_camera_ways.py); null = none.
 func _flight(node: String) -> PortTrack:
 	var path := data.path_join("friends/camera_ways.json")
-	var all: Dictionary = PortKnown.json(path).get("%x" % room, {}) if FileAccess.file_exists(path) else {}
+	var all: Dictionary = PortKnown.json(path).get("%x" % room, {}) if Mods.content.exists(path) else {}
 	return PortTrack.open(all[node]) if all.has(node) else null
 
 

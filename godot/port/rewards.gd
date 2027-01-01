@@ -183,8 +183,8 @@ func hand_out(fight: PortFight, result: int, lesson := false) -> Dictionary:
 	things.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	_into_bag(out)
 	var leader := PortRecords.of(_state, _folder, _state.leads)
-	dagols = mini(raised(dagols, _helps(MORE_DAGOLS, fight, true)), PortRecords.MOST_MONEY)
-	experience = mini(raised(experience, _helps(MORE_EXPERIENCE, fight, true)), PortRecords.MOST_EXPERIENCE)
+	dagols = mini(roundi(raised(dagols, _helps(MORE_DAGOLS, fight, true)) * Mods.content.rules.dagols), PortRecords.MOST_MONEY)
+	experience = mini(roundi(raised(experience, _helps(MORE_EXPERIENCE, fight, true)) * Mods.content.rules.experience), PortRecords.MOST_EXPERIENCE)
 	leader["money"] = mini(int(leader["money"]) + dagols, PortRecords.MOST_MONEY)
 	for f in fight.fighters:
 		if f.side or f.joined or f.id >= PortRecords.PEOPLE or not has_place(_state, f.id):
