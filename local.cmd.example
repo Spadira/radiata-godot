@@ -1,4 +1,4 @@
-rem Copy to local.cmd and set the paths.
+rem Copy to local.cmd and set the first three paths. Then run SETUP.cmd once, and PLAY.cmd to play.
 rem RADIATA_DISC: a folder for the unpacked disc (about 5 GB); SETUP.cmd fills it from the image
 set RADIATA_DISC=H:\path\to\extracted
 rem GODOT: Godot 4.5 or newer

@@ -16,7 +16,10 @@ const NEWS := 0x12                 # noise of a notice, and of a card that chang
 const COUNTS := 0x10               # noise of each round in which experience is counted (WindowSound_Slot21)
 const CLOSES := 30  # rounds until the page is gone
 const NOTE_STAYS := 30             # rounds a notice stands before a button takes it away (ResultNotice_Update, AbilityNotice_Update)
-const LOST_FOR := 30  # rounds the picture stands after a defeat
+const LOST_WAITS := 2              # rounds from the end of a fight that brings no pages until it gets dark, or white (FightEnd_CountUp, script 1 of the scenes beside a fight, words 464 to 526)
+const LOST_FLIES := 300            # rounds it waits at most for who still falls: one who is stiff in the air would never come down, and it would never get dark. Our own limit, a fall takes about 60
+const LOST_CLOSES := 30            # and in which it does; black comes from the upper left and takes longer by what the last corner waits
+const LOST_FROM := 8               # number of that way in PortFade
 const CROSSES := 15.0              # rounds in which the last picture of the fight gives way to the winners
 const BLURS := 30.0                # rounds in which what is behind the page gets soft
 const CLEAR_AT := [2000.0, 100.0]  # cm from the camera where it is clear, before and after
@@ -57,6 +60,8 @@ var _list := Label.new()  # things
 var _note := Label.new()  # one thing learned
 var _note_box := PanelContainer.new()  # round it
 var _dark := ColorRect.new()  # over everything at the end
+var _fallen := 0                   # rounds waited for him so far
+var _lost_dark := PortFade.new()   # the same after a defeat, from the corner
 
 
 ## summary: of PortRewards.hand_out(); {} = the fight was not won. practice: one of the book of lessons. There the camera goes round Jack after a defeat too, a word says how it was, and no
@@ -99,7 +104,11 @@ func _init(fight: PortFight, folder: String, summary: Dictionary, sound: PortSou
 	if not won and not practice:
 		stage = LOSE
 		sound.clear(1, 120)
-		add_child(_dark)
+		_lost_dark.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_lost_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lost_dark.color = Color(_dark.color, 1)
+		_lost_dark.modulate.a = 0
+		add_child(_lost_dark)
 		return
 	if practice:
 		word = PortPractice.word(folder, mods, not won.is_empty())
@@ -130,10 +139,10 @@ func _init(fight: PortFight, folder: String, summary: Dictionary, sound: PortSou
 		_keep_picture()
 
 
-## After a lost fight the plain boxes never came onto the screen: nobody else gives them back.
+## What never came onto the screen, as the plain boxes after a lost fight: nobody else gives it back.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
-		for c: Variant in [_page, _sums, _list, _note, _note_box]:
+		for c: Variant in [_page, _sums, _list, _note, _note_box, _dark, _lost_dark]:
 			if is_instance_valid(c) and not (c as Node).get_parent():
 				(c as Node).free()
 
@@ -196,17 +205,22 @@ func step(pressed: bool, all := false, scroll := 0.0) -> bool:
 		var way := minf((_rounds - _opened) / BLURS, 1)
 		lens.numbers[PortShot.FOCUS] = lerpf(CLEAR_AT[0], CLEAR_AT[1], way * way)
 	for f in _fight.fighters:
-		if stage == LOSE and _fight.end.fled.has(f) and f.actor.shown:
-			f.actor.act(_fight._others(f))
-			f.actor.note()
+		if stage == LOSE:
+			if f.actor.shown:
+				_fight.lives_on(f)
 		elif f.actor.shown:
 			f.actor.live()
 			if _poses.has(f.actor):
 				_poses[f.actor].step(f.actor)
 			f.actor.note()
 	if stage == LOSE:
-		_dark.color.a = clampf((_rounds - LOST_FOR + CLOSES) / float(CLOSES), 0, 1)
-		return _rounds >= LOST_FOR
+		if _fallen < LOST_FLIES and _fight.thrown_by_blast():                     # behind the film of the attack the original first reads pictures, texts and movements from the disc, and he falls meanwhile
+			_rounds = 0
+			_fallen += 1
+		var way := LOST_FROM if _dark.color.r == 0 else 0      # white comes everywhere at once
+		var share := clampf((_rounds - LOST_WAITS) / (LOST_CLOSES * (1 + PortFade.longest(way))), 0, 1)
+		_lost_dark.cover(share, way)
+		return share >= 1
 	if word:
 		word.step()
 		if word.over:

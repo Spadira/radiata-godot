@@ -4,7 +4,7 @@ abilities   number -> [effect, value on level 1 to 5], names of effects in docs/
 points      kind of weapon -> what each of Jack's twelve attacks costs of the weapon's points, 255 = he cannot
 links       number -> [name, what is said of it]      shop   the texts of shops and boxes      whom   person -> [race, gender, what is said of them]
 books       number of the thing -> its pages          said   thing -> the longer text about it
-Needs RADIATA_ISO, and radiata-decomp beside this folder (RADIATA_DECOMP)."""
+Needs RADIATA_ISO."""
 import json, os, struct, sys
 import export_menu as M
 T = M.T

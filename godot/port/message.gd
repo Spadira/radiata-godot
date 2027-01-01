@@ -39,7 +39,7 @@ var spoken := false                # a voice has belonged to the line: from then
 var _names := {}  # person -> name
 var _name_of := Callable()  # gives the name of a person
 var words := Callable()            # page -> the page with the names and numbers it asks for (people.gd, PortTextWords)
-var leader_right := Callable()     # -> does the portrait of whoever leads stand at the right? Then his thoughts come from there (busts.gd)
+var leader_right := Callable()     # page -> does the portrait of whoever leads stand at the right? Then his thoughts come from there (busts.gd)
 var name_right := Callable()       # page -> does the name stand at the right? (busts.gd)
 var portrait := Callable()         # page -> where the portrait of its speaker stands: 0 left, 1 right, -1 = he has none (busts.gd)
 var is_there := Callable()         # person with the copy above 16 -> is there a figure of him?
@@ -206,7 +206,7 @@ func _open(n: int) -> void:
 		_look.ways = _asks[3]
 		_look.name_left = not name_right.is_valid() or not name_right.call(n)
 		_look.speaks = speaker() & 0xffff
-		if _thought() and _look.think(_name.text, _asked(), PackedStringArray(answers("\n")), leader_right.is_valid() and leader_right.call()):
+		if _thought() and _look.think(_name.text, _asked(), PackedStringArray(answers("\n")), leader_right.is_valid() and leader_right.call(n)):
 			_all_at_once()                                 # in a talk, as clouds; the first one is chosen (MessageCmd_Choice)
 			_look.choose(_choice)
 			_box.visible = false
@@ -282,6 +282,11 @@ func _rename() -> void:
 		if _note():
 			_look.dress(_asks[0])
 		_look.letters(_drawn())
+
+
+## Does it wait for the player himself: a question, or a paper he should read?
+func asks() -> bool:
+	return up and not _slides_out and (_choices() > 0 or _note())
 
 
 ## Letters are still being written.

@@ -16,7 +16,7 @@ const ABOVE := 205.0               # the arrow, over the feet
 const ROUND := 90.0                # the ring
 const LENT := 40                   # places in the set of movements for those of others
 const TEACHERS := [0x0c, 0x02, 0x03, 0xb3]      # whose script Jack follows, by his kind of weapon: one hand, two hands, axe, spear
-const STYLES := [[[100, 95, 90, 80], 25, 30], [[35, 0, 0, 0], 80, 10], [[90, 60, 20, 0], 50, 10], [[100, 0, 0, 0], 35, 60]]      # % that he goes on after each hit, that he ends with a volty blow, points for it
+const STYLES := [[25, 30], [80, 10], [50, 10], [35, 60]]      # % that he ends his combo with a volty blow, points for it
 
 ## The light of a prayer on its way to whom it is for.
 class Light:                       # of a prayer
@@ -72,7 +72,6 @@ var _lights: Array[Light] = []  # prayers under way
 var _scaled: Array = []            # [who, attack, as it was]
 var _scaled_for := 0.0  # rounds since then
 var _aim: Array = []               # [who, his enemy, the friend, rounds]
-var _was_side := 0  # side_way of the round before
 var _waits_for_him := false        # the pad does nothing in this round
 
 
@@ -206,6 +205,8 @@ func _to_script(f: PortFight.Fighter) -> void:
 	if not _brains.has(f):
 		_brains[f] = a.brain if a.brain else _jacks_brain(f) if f == _home and f.id == 1 else _fight.brain_for(f, maxi(f.brain, 1) if f.brain != PortFight.NO_SCRIPT else 1)
 	a.brain = _brains[f]
+	if a.brain and a.striking:                           # in the middle of a combo of the player's hand: whom that is meant for, not whom the last one of auto battle was
+		a.brain.struck_at = a.target
 	a.alone = true
 	if f != _home:
 		a.blows.combo = PortCompanion.record(_state, _data, f.id).get("combo", [])
@@ -219,7 +220,7 @@ func begins_anew(f: PortFight.Fighter) -> void:
 		(f.actor as PortFighter).alone = false
 
 
-## Jack holds another weapon since the menu of a fight: whoever lends him a script, and how often he goes on with a combo, go by its kind. If the computer leads him it is so at once.
+## Jack holds another weapon since the menu of a fight: whoever lends him a script, and how often he ends a combo with a volty blow, go by its kind. If the computer leads him it is so at once.
 func other_weapon(f: PortFight.Fighter) -> void:
 	var a := f.actor as PortFighter
 	if f.id != 1:

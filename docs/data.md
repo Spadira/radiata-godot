@@ -218,7 +218,16 @@ Later exporters read what earlier ones wrote. What must come before what:
 ## The unpacked disc, and the films
 
 `tools/unpack_disc.py` fills `RADIATA_DISC`: `kods/NUMBER_lbaSECTOR/` for every pack, with `_raw.bin` for packs that are looked up by the numbers of their pieces (movements), and `places.json`, where every file of the disc lies.
-**Films are not unpacked.** `export_movies.py` reads the nine films inside scenes from the disc image itself, with their sound (film N is file N + 7), and needs ffmpeg and radiata-decomp. A film that is in `data/films` already is left as it is.
+**Films are not unpacked.** `export_movies.py` reads the nine films inside scenes from the disc image itself, with their sound (film N is file N + 7), and needs ffmpeg. They are scrambled ("The key", below). A film that is in `data/films` already is left as it is.
+
+## The key
+
+The programs of the game (title, field, fight, menus) and its films are scrambled with one key of 16 bytes. **It stands nowhere in this repository, and must not:** `publish.py` refuses it in any spelling. It comes from each player's own disc.
+
+* `tools/game_files/disc_key.py`, the first step of `SETUP.cmd`, works it out as the game itself does when it starts (`StartUp`, `Sound_GetDiscKey`): four numbers out of the program of the sound processor, each mixed with two numbers of the start program. It knows only where they lie.
+* It tries the result on the scrambled program of the title: with one wrong bit that does not come out at its length. If it does not fit, the setup stops and says so.
+* It writes `disc_key.bin` into `data/`. Do not pass that file on. Without it everything works it out again; it takes less than a second.
+* Six of the steps need it: fight_zoom, menu, menu_more, pause_word, title, movies.
 
 ## Leftovers
 

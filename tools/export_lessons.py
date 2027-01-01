@@ -1,6 +1,6 @@
 """data/scripts/lessons.json: what the book of lessons of window 17 says, from the texts of script 3 of scene 800:
 [[caption, headline for each of the four kinds of weapon], [[what to do, column of the time, time] .. 20 for each kind]]
-RADIATA_ISO, RADIATA_DISC and RADIATA_DECOMP as for the other tools."""
+RADIATA_ISO and RADIATA_DISC as for the other tools."""
 import json
 import os
 import re
@@ -10,7 +10,7 @@ import sys
 import told
 
 told.no_options()
-import export_menu as M                                  # its disc.py is that of the decomp, the next one's is ours
+import export_menu as M                                  # its disc.py is that of game_files, the next one's the one beside this file
 
 own = sys.modules.pop('disc')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

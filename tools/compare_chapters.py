@@ -1,11 +1,11 @@
 """compare_chapters.py DISC-IMAGE FILE.. : is everybody where the original's own scripts want him, at any point of the story?
 FILE = what the order "chapter" of godot/port/day_film.gd has written (state before a night, plans, day, doors, goods). This program reads the scripts of the night, the plans of the day,
-the conditions of the doors and what scenes 800 and 516 hand out by itself, with storyscript.py and shops.py of radiata-decomp (RADIATA_DECOMP = its folder), and names whatever the port has otherwise.
+the conditions of the doors and what scenes 800 and 516 hand out by itself, with storyscript.py and shops.py of game_files, and names whatever the port has otherwise.
 Two things it does not know: a plan ordered less than a moment before the night outlives it (night_plans_check.gd), and 264, whose day asks where Jack is."""
 import json,sys,re,collections,os,struct
 sys.dont_write_bytecode=True
 HERE=os.path.dirname(os.path.abspath(__file__)); D=os.path.join(HERE,'..','data','')
-sys.path.insert(0,os.path.join(os.environ.get('RADIATA_DECOMP',os.path.join(HERE,'..','..','radiata-decomp')),'tools','py'))
+sys.path.insert(0,os.path.join(HERE,'game_files'))
 import disc,shops,storyscript
 SELLERS=[112,113,114,115,116,117,118,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,165,195,212,214,215,222,224,295,299,304]
 def words(w):

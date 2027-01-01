@@ -50,9 +50,9 @@ var step := -1  # within the state
 var fault := false                 # an impossible argument: from now on he only gets up
 var remembered: PortFighter  # fighter the script has noted
 var guards := false  # he wants to guard
-var style: Array = []              # of Jack while the computer leads him: [% that he goes on after each hit, % that he ends with a volty blow, points for it] (played.gd)
-var _rolled_at := -1               # the hit for which that was decided
-var _goes_on := false  # what was decided then
+var style: Array = []              # of Jack while the computer leads him: [% that he ends his combo with a volty blow, points for it] (played.gd)
+var struck_at: PortFighter         # of Jack: whom his combo is meant for
+var _rolled_at := -1               # the blow behind which that was decided
 var _unmet := false                # the script has let a next blow follow, and since then none of his has met anybody unguarded
 var chance := 0                    # percent, that the next blow of the combo follows
 var spell_level := 0               # which big spell, 0 = any he can (instruction 202a)
@@ -435,19 +435,18 @@ func blow_met() -> void:
 	_unmet = false
 
 
-## Decided once for each hit.
+## Jack's combo is the player's: it is struck to its end as by hand, whether a blow meets, throws the other over or not, as long as that one has HP.
+## Begun without a target, because the other had just fallen, it goes on where he stands, as by hand too.
 func _by_style() -> bool:
-	if _rolled_at != me.given["count"]:
-		_rolled_at = me.given["count"]
-		_goes_on = me.blows.at(me.made) >= 0 and _roll(0, 100) < style[0][clampi(me.made - 1, 0, 3)]
-	return _goes_on
+	return me.blows.at(me.made) >= 0 and (struck_at == null or struck_at.shown and not struck_at.without_hp())
 
 
-## Nothing more of his combo: a volty blow behind it?
+## Nothing more of his combo: a volty blow behind it? Decided once for each blow.
 func ends_with_volty() -> bool:
-	if me.planned == PortVolty.BLOW or me._stopped or not me._may_ask or _rolled_at == me.given["count"] or _by_style():
+	if me.planned == PortVolty.BLOW or me._stopped or not me._may_ask or _rolled_at == me.given["count"] or me.blows.at(me.made) >= 0 or not _fair(me.target) or me.target.without_hp():
 		return false
-	return me.can_volty() and me.gauge >= maxf(style[2], PortVolty.PRICE) and _roll(0, 100) < style[1]
+	_rolled_at = me.given["count"]
+	return me.can_volty() and me.gauge >= maxf(style[1], PortVolty.PRICE) and _roll(0, 100) < style[0]
 
 
 ## A whole number from `from` up to, but not including, `to`; counts the rolls so that checks can follow the dice.
@@ -976,6 +975,7 @@ func _attack(sort: int) -> void:
 		return
 	if style and sort in [100, 101, 108] and n != GO_ON and me.blows.at(0) >= 0:      # his script asks for a blow: the first of his combo; with an empty combo the one the script has picked
 		n = me.blows.at(0)
+	struck_at = me.target
 	if walked_up:
 		return
 	if me.instead.is_valid():

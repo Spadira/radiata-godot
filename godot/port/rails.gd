@@ -125,10 +125,35 @@ static func _value(v: Array) -> Variant:
 	return PortTrack.open(v) if v[0] is String else Vector3(v[0], v[1], v[2])
 
 
+var _owed := []                    # place and floor of the last round that was left out while a scene is skipped
+
+
+## The round that was left out, so that the next one glides from there and not from an old rail.
+func catch_up() -> void:
+	if not _owed:
+		return
+	var last := _owed
+	var starts := begins
+	_owed = []
+	begins = true
+	_follow(last[0], last[1], 1.0)
+	begins = starts
+
+
 ## area: the number of the camera area he stands in, 0 = none.
 func follow(p: Vector3, area: int, count := 1.0) -> void:
 	if not rails:
 		return
+	if PortSkip.now and begins:                          # a camera of a scene is on, so each round starts anew: nobody sees it, only the last one counts
+		_owed = [p, area]
+		begins = false
+		return
+	catch_up()
+	_follow(p, area, count)
+
+
+## The round itself.
+func _follow(p: Vector3, area: int, count: float) -> void:
 	if begins:
 		_often = 60.0                                      # every start says -1, which is 60, and forgets what the floor asked for (Camera_StartRails 00279d10, Rails_Start 002c01e0)
 		_wish = 0

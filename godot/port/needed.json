@@ -43,6 +43,7 @@
 "battle/shapes.json",
 "battle/shown.json",
 "battle/signs.json",
+"battle/spells.json",
 "battle/things.json",
 "battle/trails.json",
 "battle/used_things.json",

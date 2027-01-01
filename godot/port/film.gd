@@ -48,7 +48,6 @@ var _walker_was := Callable()      # who looked up actors before
 var _eye_was := Vector3.ZERO       # the camera in the round before, for a slower game
 var _target_was := Vector3.ZERO    # and what it looked at
 var _rounds := 0                   # since it began
-var _own_paint := false            # the colours of the room were made by the film
 
 
 ## The film for this attack, begun; null = it is not converted, then the fight only plays the movement (blast.gd).

@@ -53,7 +53,7 @@ These need `data/` only (a few take saved games of the original as well). All of
 | second_game | `[new, saved, cards] [from=game] [rounds=N]` | 3 min a kind | `--fixed-fps` 60 | a game begun after another one holds the same as in a fresh program; when somebody blinks next is not compared, that is chance |
 | (hours) | `HOURS SEED FOLDER` | 20 min an hour | `--fixed-fps` 60; with a window also for what only pictures hold | `hours.gd`: one program for as long as a player plays; numbers.csv tells what grows. It stops below 4 GB of free memory |
 | (long_evening) | `HOURS SEED FOLDER [one] [say]` | as long as it says | `--rendering-driver opengl3 --position 4000,4000 --resolution 640x480`, never `--fixed-fps` | `long_evening.gd`: the same at the speed of play: pictures.csv has the time of every picture, minutes.csv how much there is of everything, slow.txt what went on in the late ones |
-| film_pace | `[plain] [FILE ..]` | 12 s a film | a window; not `--fixed-fps` | films run evenly when they are read ahead, and 300 orders without rest hold nobody up; `plain`: how they run without. Only a film that Windows does not have in its memory shows a difference |
+| film_pace | `[plain] [FILE ..]` or `ends [turbo] [slow] [N ..]` | 12 s a film; `ends`: as long as the films are | a window; not `--fixed-fps` | `ends`: as a scene plays it, a film is seen and heard to the last picture and sound of the disc, also with turbo and with 12 pictures a second (film 3 with turbo in every run). Else: films run evenly when they are read ahead, and 300 orders without rest hold nobody up; `plain`: how they run without. Only a film that Windows does not have in its memory shows a difference |
 | folders |  | 10 s |  | files of `data/` that are missing, damaged or come from another folder, and files that cannot be written |
 | safe |  | 20 s |  | settings, saved games, mods and tables of `data/` that are cut, empty, wrong or from a later version; two games that write at once; the program stopped while it saves, write-protected files and folders; an hour of sleep in a film; the last controller pulled out |
 | after_over |  | 20 s |  | game over, title, Load, the next fight won |
@@ -108,7 +108,7 @@ These need `data/` only (a few take saved games of the original as well). All of
 | thing_talk | [EVERY FIRST] [`each`] [`kick`] | 35 s a part; all: `6 0` to `6 5` |  | creatures, guards, signs and things that rooms place with a script: spoken to or kicked, each says or does something and ends. `ONLY=1061` takes one |
 | talk | [FIRST LAST] [`kick`] | 50 s, then it stops |  | everybody spoken to once: the talks end. 222 of 272 speak |
 | answers | [FILE to write all answers to] | 1 min |  | every question of the disc: as many answers as the original counts, the pen before the first line of the chosen one, and the script hears that one |
-| clouds | [FOLDER for pictures: needs a window] | 1 min | `--fixed-fps` 60 | the clouds round the answers of a talk: places, order, colours, choosing with controller, stick, keyboard and mouse; every question of the disc fits in |
+| clouds | [FOLDER for pictures: needs a window] | 1 min | `--fixed-fps` 60 | the clouds round the answers of a talk: places, order, colours, their side in shops and at a smith, choosing with controller, stick, keyboard and mouse; every question of the disc fits in |
 | sides | [FOLDER for a picture: needs a window] | 1 min | `--fixed-fps` 60 | the choice of sides with real presses: the answer read before the pen is the side that comes |
 
 ### Rooms
@@ -124,6 +124,7 @@ These need `data/` only (a few take saved games of the original as well). All of
 | guard_flash |  | 1 min |  | two flashes of who strikes right after a guarded blow; the defeated grow black as they fade |
 | room_values | [`look FOLDER`: needs a window] | 10 s |  | lights and the strength of the glow that go by the hour (1465), wind that swells, the skies of the last fight, wings and rings whose picture slides |
 | chests | `FROM-TO` (places in its list, 0 to 74) or `ROOM ..` | 20 min for all, 10 chests 2 min |  | every chest kicked open once: what comes out, open and empty after loading and when he comes back |
+| chests_back | `[ways=duel,door ..] [ROOM ..]`, or `pictures=FOLDER [copies] ROOM ..` | not timed; begin with a few rooms | for pictures | emptied chests and all else that scripts move, seen again after each way back into the room: a door, a fight, a fight with a person, a night, an order, a loaded game |
 | finds | `LIST` (finds.csv of radiata-decomp) `[FROM-TO or ROOM ..]` | 5 min for all 164 rooms |  | everything hidden in crates, trees and pots, without the chests: what a kick brings, nothing at the second, nothing after he has been out, again after a night where the disc says so. He is put beside it, not walked |
 | behind_doors | `FROM-TO` (places in the list of rooms with doors) or `ROOM ..` | hours for all; in parts |  | every door gone through once: the room and place its record names, ground, free, room to walk. Doors that refuse, talk or begin a scene are told, not judged |
 | door_people | `[ROOM ..]` | 3 min |  | other people at the swinging doors: one who comes and one who goes in ten rooms, the door opens, is heard, shuts, Jack stays free in his room. In 3ac two in a row, Jack in the doorway, Jack through it right behind; a door that is locked for Jack |
@@ -182,7 +183,7 @@ These need `data/` only (a few take saved games of the original as well). All of
 | load |  | 20 s |  | every script can be read. Run it first: a script that a change elsewhere has broken is found by nobody until it is used |
 | sound |  | 90 s |  | of music and noises what can be proved without ears |
 | music_ways |  | 60 s | `--fixed-fps` 60 | the music on every way: doors, a night, fights (also behind the old picture that dissolves), a scene after a fight, the page for saving, a loaded game and older saved ones, the settings of the title |
-| sound_ways |  | 30 s | `--fixed-fps` 60 | what ends sounds and what keeps them: a change of room, the night, a closed message, a voice of the same group, people who are hidden |
+| sound_ways |  | 30 s | `--fixed-fps` 60 | what ends sounds and what keeps them: a change of room, the night, a closed message, a voice of the same group, people who are hidden; the noises of pages without a game at every picture rate |
 | room_sounds |  | 60 s | `--fixed-fps` 60 | noises without end (wind, water, fire) in six fight rooms, none in a lesson, none left or doubled behind it, the ear at the camera; menu and map silence the room, not the music and not themselves |
 | sound_wait | `times=N`, `guarded`, `unguarded`, `fights` | 3 min | with a window and `--audio-driver WASAPI`, never `--fixed-fps` | what the wait of `sound_guard.gd` costs in a town and a fight, with it and without in turn; without a sound it does not say anything |
 | sound_rates |  | 2 min | never `--fixed-fps` | noises and music at 30, 60, 120 and all pictures a second and in turbo: each noise once and at once, the music at its own speed |
@@ -208,7 +209,9 @@ These need `data/` only (a few take saved games of the original as well). All of
 | fight_end |  | 10 s |  | the rules that end a fight asked one by one, who may flee, the time left, running away |
 | mark_again |  | 20 s |  | signs, sparks and traces that are taken again: every movement behind every other gives what a new figure gives |
 | lent_moves |  | 10 s |  | movements that mages borrow from others fit their bodies: face and bones stay in place, the arms do what the donor does |
-| fight_after |  | 10 s |  | what flies when a fight is decided, who fled is still seen, white or black at the end |
+| fight_after |  | 10 s |  | what flies when a fight is decided, who fled is still seen, white or black at the end, who has lost falls to the ground and stays there until it is black |
+| ghost |  | 5 s | window, `--fixed-fps 240` | the look of a dream: the shot before melts away as fast as in the original, and nothing of it stays; a page over it is sharp at once, and the look goes on behind it from where it stood |
+| skip | `[FILE:SCRIPT,.. or new] [seconds=N] [say]` | 5 min |  | fourteen scenes, each watched and skipped from the same start: the game is the same afterwards, with the same questions and plates on the way |
 | fight_orders | [ROUNDS] [ROOM:FOE,FOE ..] | 40 s |  | what movements order besides blows: faces, noises that stop with their movement, nothing left over |
 | fight_sounds |  | 10 s |  | the noises a fight orders itself: how loud, from where, when none |
 | fight_floor | [ROOM ..] | 25 s |  | floor areas that are off in a fight, and back afterwards |
@@ -218,6 +221,7 @@ These need `data/` only (a few take saved games of the original as well). All of
 | fight_pause | [FOLDER for pictures: needs a window] | 15 s |  | the big menu in the middle of a fight |
 | fight_look | [FOLDER for pictures: needs a window] | 25 s |  | every page of the menu in a fight as it is drawn |
 | ailments |  | 10 s |  | ailments, death at once, Last Resort, critical hits, what a volty attack leaves out |
+| auto_combo |  | 2 min |  | Jack led by auto battle strikes his combo to its end: each kind of weapon, seven combos, blows that meet and blows that miss; and not at somebody without HP |
 | menu_in_link |  | 10 s |  | values of all before a link and after it with the big menu closed in between, Jack's style after a change of weapon, a chosen ability on the other side and away from the party, poison of opponents |
 | few_threads |  | 15 s | window | with four threads (override.cfg, see its head): figures with fur and files read ahead do not wait for each other for ever |
 | ill_walk |  | 50 s |  | how the ill walk, halt and stand; orders of a leader who is out; burning while a thing is used; the number of a healing |
@@ -253,8 +257,8 @@ These need `data/` only (a few take saved games of the original as well). All of
 | volty_start |  | 20 s |  | when a volty attack may begin |
 | film | [WHO_SET,.. or `all`] [FOLDER for pictures: needs a window] [ROUNDS] | 5 to 10 min for all |  | every volty attack with its film, from the button to the end. A person or set that was asked for and has no film is WRONG |
 | practice | [kinds of weapon, 1 to 4], or `fought [KINDS]` | 40 s a kind |  | the book of lessons: all 80 won one after the other, one lost, one left. Won by the button of the tests; `fought`: the first four of each kind really fought |
-| zoom |  | 20 s | **window** | a fight, then a lesson, begins in the field: how long the old picture lasts, that nothing moves behind it; where see-through parts are sorted |
-| zoom_ways | [FOLDER for pictures] | 60 s to 4 min | **window** | the same while the player presses everything, pauses or plays with turbo; two fights in a row, a save right after |
+| zoom |  | 20 s | **window** | as in a played game (`PortTitle.as_played`): a fight, then a lesson, begins in the field: how long the old picture lasts, that nothing moves behind it; where see-through parts are sorted |
+| zoom_ways | [FOLDER for pictures] | 60 s to 4 min | **window** | the same, also as in a played game, while the player presses everything, pauses or plays with turbo; two fights in a row, a save right after |
 | bands |  | 20 s |  | the bands six missiles draw behind them: how many, from when, how solid, and whether the hit takes them away. `PORT_TRAILS=FILE` tries another list |
 | kept |  | 30 s | window for pictures (`PIC=FOLDER`) | figures a fighter keeps beside him and sends off later: the four swords of Nyx; the cloud of a Deathclover that is hit and its ailments; what an attack still sends in the picture in which a hit breaks it off |
 | mark_seen |  | 20 s | window for pictures (`PIC=FOLDER`) | parts of thrown figures that no movement names are seen, unless the model file hides them |

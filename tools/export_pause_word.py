@@ -1,6 +1,6 @@
 """export_pause_word.py -- the word PAUSE four times side by side, 128 dots each, into data/flat/sign_pause.png (Time_DrawStandstill 002c4710).
 It lies in the program itself, not among the pictures.
-Run it after export_fight_show.py, with the same RADIATA_DISC, RADIATA_ISO and RADIATA_DECOMP. Some seconds."""
+Run it after export_fight_show.py, with the same RADIATA_DISC and RADIATA_ISO. Some seconds."""
 import os
 from PIL import Image
 import export_screens as X

@@ -145,17 +145,61 @@ static func _named(folder: String) -> Array:
 	return PortKnown.json(file).get(folder.get_file(), [])
 
 
-## One round.
-func step(clock: int) -> void:
+## One round. unseen: a scene is skipped and no floor moves here. Then only what scripts have ordered goes on, for they wait for it; catch_up() does the rest when somebody asks.
+func step(clock: int, unseen := false) -> void:
+	var hour := clock % PortState.DAY / DAY_STEP + shift
+	if unseen:
+		_owed = [time, hour]
+		time += speed
+		_step_orders()
+		_spin()
+		return
+	_owed = []
 	for p: Part in parts.values():
 		p.fresh = _jumped
-	for i in _always:
-		_set_values(parts[i], time)
-	if pictures:
-		pictures.own(time)
-	if values:
-		values.own(time)
+	_step_own(time)
 	time += speed
+	_step_orders()
+	_step_hours(hour)
+	_spin()
+	_step_places()
+	_jumped = false
+
+
+var _owed := []                    # time and hour of the last round of which only the orders were done
+
+
+## All parts where they are after that round, without a way between.
+func catch_up() -> void:
+	if not _owed:
+		return
+	var last := _owed
+	_owed = []
+	for p: Part in parts.values():
+		p.fresh = true
+	_step_own(last[0])
+	for i: int in orders:                                # an order comes after the room's own motion
+		if parts.has(i):
+			_set_values(parts[i], orders[i].time)
+	_step_hours(last[1])
+	_step_places()
+	for p: Part in parts.values():
+		p.was = p.world
+	_jumped = false
+
+
+## The room's own motion at this time.
+func _step_own(t: float) -> void:
+	for i in _always:
+		_set_values(parts[i], t)
+	if pictures:
+		pictures.own(t)
+	if values:
+		values.own(t)
+
+
+## A round of what scripts have ordered.
+func _step_orders() -> void:
 	for i: int in orders.keys():
 		var o: Order = orders[i]
 		o.time += driver_speed.call(o.driver) if o.driver and driver_speed else o.speed
@@ -176,17 +220,29 @@ func step(clock: int) -> void:
 			values.at(i, o.time)
 		if over:
 			orders.erase(i)
-	var hour := clock % PortState.DAY / DAY_STEP + shift
+
+
+## What goes by the hour.
+func _step_hours(hour: float) -> void:
 	for i in _by_hour:
-		var p: Part = parts[i]
-		_set_values(p, hour)
-		if p.spin:
-			p.spun = fmod(p.spun + deg_to_rad(p.spin), TAU)
-			p.fresh = true
+		_set_values(parts[i], hour)
 	if pictures:
 		pictures.by_hour(hour)
 	if values:
 		values.by_hour(hour)
+
+
+## What turns for ever.
+func _spin() -> void:
+	for i in _by_hour:
+		var p: Part = parts[i]
+		if p.spin:
+			p.spun = fmod(p.spun + deg_to_rad(p.spin), TAU)
+			p.fresh = true
+
+
+## Where the parts are in the room now.
+func _step_places() -> void:
 	for i: int in parts:
 		var p: Part = parts[i]
 		p.was = p.world
@@ -200,7 +256,6 @@ func step(clock: int) -> void:
 		if p.spin:
 			q = Quaternion(Vector3.UP, p.spun) * q
 		p.world = (above.world if above else p.fixed) * Transform3D(Basis(q).scaled_local(p.size), p.place)
-	_jumped = false
 
 
 ## Puts the values of all tracks at time t (1/60 s) into the part. Its place in the room is worked out by step().

@@ -29,7 +29,7 @@ static func most(fast: int) -> int:
 
 ## Has a 60th of a real second passed for the sound?
 static func sound_waits() -> bool:
-	if not on:
+	if not on or PortSkip.now:
 		return false
 	var now := Time.get_ticks_usec()
 	if now - _heard < ROUND:

@@ -1,10 +1,11 @@
 """music_list.py -- writes data/music.txt: every piece of the game's music, how long it is, where it repeats, and in which rooms the story scripts start it.
-For making own music (docs/modding.md, "Music"). Needs the unpacked disc (RADIATA_DISC) and radiata-decomp beside this folder (RADIATA_DECOMP)."""
+For making own music (docs/modding.md, "Music"). Needs the disc image (RADIATA_ISO) and the unpacked disc (RADIATA_DISC). The names of the rooms
+come from the PC version of the original (radiata-recomp) if it lies beside this folder; without it they are numbers."""
 import collections, glob, os, re, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); DECOMP = os.environ.get('RADIATA_DECOMP') or os.path.join(HERE, '..', '..', 'radiata-decomp')
-ENGINE = os.path.join(HERE, '..', '..', 'radiata-recomp', 'engine'); sys.path[:0] = [os.path.join(DECOMP, 'tools', 'py'), ENGINE]
-import rooms, sounds, storyscript
-DISC = os.environ.get('RADIATA_DISC') or sys.exit('RADIATA_DISC is not set: start MUSIC.cmd, which reads local.cmd')
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'game_files'))
+ENGINE = os.path.join(HERE, '..', '..', 'radiata-recomp', 'engine')
+import disc, music, sounds, storyscript
+DISC, ISO = (os.environ.get(x) or sys.exit(x + ' is not set: start MUSIC.cmd, which reads local.cmd') for x in ('RADIATA_DISC', 'RADIATA_ISO'))
 
 # names of the rooms from the engine's sources, empty without them
 def names():
@@ -25,14 +26,14 @@ def starts(folder):
 
 # writes the list
 def main():
-    N = names(); where = collections.defaultdict(list); folder = {int(os.path.basename(f)[:4]): f for f in glob.glob(DISC + '/kods/*')}
-    for room, n in sorted(rooms.FILES.items()):
-        for k in starts(folder[n]) if n in folder and os.path.isdir(folder[n]) else (): where[k].append(room)
+    N = names(); where = collections.defaultdict(list); D = disc.Disc(ISO); folder = {int(f.rpartition('_lba')[2]): f for f in glob.glob(DISC + '/kods/*_lba*')}      # by the sector where the file begins
+    for room in range(1000):
+        f = folder.get(D.at[206 + room])
+        for k in starts(f) if f and os.path.isdir(f) else (): where[k].append(room)
     out = ['The music of the game. Number = the name of your file: mods/<mod>/music/<number>.ogg. Times in minutes:seconds.', '']; t = lambda s: '%d:%05.2f' % (s // 60, s % 60)
     for k in range(1, 135):
-        f = next(iter(glob.glob('%s/*/%04d_*' % (DISC, 40 + k))), None)
-        m = sounds.Music(open(f, 'rb').read(0x200)) if f and os.path.isfile(f) else None
-        if not m or not m.fits(): continue
+        m = sounds.Music(D.read(D.at[k + music.FIRST_FILE], 0x200))
+        if not m.fits(): continue
         loop = m.loop(); seen = []
         for r in where[k]:
             n = (N[r] if r < len(N) else '') or 'room %x' % r

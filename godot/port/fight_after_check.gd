@@ -181,6 +181,48 @@ func _go() -> void:
 			field.fight.end.rules = [[0, 0], [0, 0], [22, 1]]
 		rounds(1)
 		tell("a volty attack is wished, the fight is decided in the same round: %s" % over, [field.fight.blast != null, field.showing != null], [not over, over])
+	for blasted: bool in [false, true]:                  # the party has lost: by a blow, or by a volty attack behind whose film he only begins to fall
+		await open()
+		var falls := field.fight.led.actor as PortFighter
+		rounds(60)
+		field.fight.end.rules = [[9, 0], [37, 0], [0, 0]]
+		falls.at += Vector3(200, 0, 0)
+		var blow: Array = [PortFighter.FALLS, PortFighter.LIES]
+		falls.values.record["hp"] = 0
+		falls.die()
+		falls.hurt = PortFighter.FALLS
+		falls._comes = [PortFighter.FALL, 3]
+		falls.push.prepare(12, 1, 0)                     # and is thrown
+		falls.push.begin()
+		var highest := falls.at.y      # up is less
+		var now_at := falls.at.y
+		falls.notes.was_blasted = blasted
+		var waited := 0
+		while not field.showing and waited < 300:
+			rounds(1)
+			waited += 1
+		var way := [falls.hurt]
+		var stood := false
+		var dark_after := 0
+		var lay_after := 0
+		var n := 0
+		while field.fight and n < 400:
+			rounds(1)
+			n += 1
+			if not field.fight:
+				break
+			highest = minf(highest, falls.at.y)
+			now_at = falls.at.y
+			stood = stood or not falls.moves.now in [PortFighter.FALL, PortFighter.LIE]
+			if blasted and falls.hurt == PortFighter.LIES and not lay_after:
+				lay_after = n
+			if Array(field.showing._lost_dark._corners).max() and not dark_after:
+				dark_after = n
+		tell("lost by a volty attack: %s. The fight is decided while he" % blasted, way[0], blow[0 if blasted else 1])
+		tell("he flies on and comes down", [highest < now_at - 5 if blasted else true, falls.push.flies()], [true, false])
+		tell("he does not stand up before it is black", stood, false)
+		tell("it gets dark 3 rounds behind the end; behind the film when he lies and 2 more have gone", dark_after - lay_after, 2 if blasted else 3)
+		tell("and takes 51 rounds", n - dark_after, 50)
 	await open()                                         # the game is over while something flies
 	var last := field.fight.led.actor as PortFighter
 	last.at += Vector3(300, 0, 0)

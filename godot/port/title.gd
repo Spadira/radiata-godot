@@ -79,13 +79,20 @@ func _exit_tree() -> void:
 		mods.enough = false
 
 
+## What a game has that somebody plays, and a check has not: it saves by itself, begins fights with the zoom, and writes no lines on the console.
+## A check that wants what the player has calls this too.
+static func as_played(yes: bool) -> void:
+	PortField.played = yes
+	PortField.silent = yes
+	PortAuto.on = yes
+
+
 ## The lines; "Continue" only with a saved game, "Load" also with those of the original. Without its pictures a plain page.
 func _ready() -> void:
 	PortPad.begin()
 	PortScreen.begin()
 	PortWarm.begin()
-	PortField.silent = get_tree().get_script() == null   # played, not run by a check
-	PortAuto.on = PortField.silent
+	as_played(get_tree().get_script() == null)           # not run by a check
 	PortSettings.apply()
 	get_window().title = "Radiata Stories"               # the project keeps its name: the folder of the saved games is called after it
 	look(data, mods)

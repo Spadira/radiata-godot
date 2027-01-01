@@ -105,6 +105,7 @@ var struck := 0                    # in this round his foot has 1 struck somethi
 var foot := false                  # his foot is out for a kick
 var flash := 0                     # rounds the flash of a kick that has met something is still to be seen
 var loose_go := false              # with it creatures, things and copies go that hang on nobody
+var asleep := false                # it is night and nobody lives on: from the dark until the new day is there (people_stopped of the original)
 var leaving := false               # a script has ordered the change of room
 var door_darkens := false          # he goes through a door, and it is getting dark for it: the change is under way (Room_SwitchOrder)
 var to_title := false              # or the end of the game
@@ -155,12 +156,13 @@ var way_in := 1                    # and by which way he comes in; 0 = at the no
 var back_at := Vector3.ZERO        # that place (cm): of command 1c, of the last fight, menu or saved game
 var back_turn := 0.0               # and which way he looks there (radians)
 var start_bits := 3                # how that room starts: 1 with the leader, 2 with its script 0
+var set_up_waits := false          # after a fight a scene is to start script 0 of the room: flag 63 is still on for it then (Cmd0a_Begin 002cd4c0; no part of the way back takes it off)
+var set_up_again := false          # that script 0 runs, and the flag goes with it (field.gd `_set_up`)
 var handed := 0                    # what was given in the window for that
 var _box := [0, 0, 0, 0]           # the shop or shelf that was described: which kind, whose things, for whom, only this kind of thing
 var hint := ""                     # what the player should know about a missing part
 var lacks := {}                    # what scripts asked for and is not there -> how often; for tests
 var missing := ""                  # the last line a script asked for that is not there; for tests
-var leader_was := Vector3.ZERO  # place in the round before
 var rest_from_kick := 0            # rounds until one can kick again
 var _rest_from_talk := 0  # rounds until one can talk again
 var _hangs := {}                   # person -> those who hang on him, as it was in the round of the next
@@ -225,7 +227,7 @@ func open(folder: String, with: Mods, of: PortState) -> bool:
 	busts = PortBusts.open(folder, with)
 	add_child(busts)
 	busts.carries = carried_by
-	message.leader_right = func() -> bool: return busts.at_right(1)
+	message.leader_right = func(page: int) -> bool: return busts.will_be_right(1, page, message, _walker, shot.eye if shot.on else rails_eye[0], shot.target if shot.on else rails_eye[1])
 	message.name_right = func(page: int) -> bool: return busts.name_right(page, message, _walker, shot.eye if shot.on else rails_eye[0], shot.target if shot.on else rails_eye[1])
 	message.portrait = func(page: int) -> int: return busts.side_of(page, message, _walker, shot.eye if shot.on else rails_eye[0], shot.target if shot.on else rails_eye[1])
 	message.is_there = func(who: int) -> bool: return _walker(who) != null
@@ -339,6 +341,13 @@ func _may_go(one: One) -> bool:
 ## In a scene and without a plan: neither the night nor another room takes him away (People_RunNewDay, Person_EnterLeave).
 func in_scene(one: One) -> bool:
 	return one.actor and not one.number and scripts.running(1, -1) != null
+
+
+## It is dark, and the night has begun: what everybody was at ends, and nothing new begins until the new day is there (People_NewDay, step 1; People_Update).
+func fall_asleep() -> void:
+	asleep = true
+	for one: One in ones.values():
+		scripts.stop_all_of(one.id)
 
 
 ## The first day, and each morning after a night: everybody takes up his plan from its beginning and is where it has him at this hour (People_RunNewDay). Whom a scene or room has brought stays.
@@ -493,10 +502,15 @@ func on_stage(who: int) -> bool:
 	return one != null and one.actor != null and one.actor.staged > 0      # not gone yet
 
 
+## Does the list decide about him? Creatures and such it leaves alone.
+static func _by_list(who: int) -> bool:
+	return who & 0xffff <= 4000 or who & 0xffff >= 4300
+
+
 ## Is somebody on the list, or are there reasons why it does not ask for him? (SceneCast_Apply)
 func _on_list(who: int) -> bool:
 	var n := who & 0xffff
-	if not cast or cast.has(who) or n > 4000 and n < 4300:                   # creatures and such the list leaves alone
+	if not cast or cast.has(who) or not _by_list(n):
 		return true
 	var one: One = ones.get(who)                         # who hangs on somebody comes and goes with him
 	return one != null and one.actor != null and one.actor.hung_on != 0 and (one.actor.hung_on == who or _on_list(one.actor.hung_on))
@@ -650,7 +664,7 @@ func hang_worn(one: One) -> void:
 
 ## What somebody no longer has in use goes from him by itself; copies and all without a record keep theirs (Worn_Update).
 func _look_after_worn() -> void:
-	for one: One in ones.values() + [led]:
+	for one: One in (here() if PortSkip.now else ones.values()) + [led]:      # who has no figure can wait until the scene is seen
 		if one.held and one.id < NO_RECORD:
 			var gone := one.held.keys().filter(func(n: int) -> bool: return not state.wears(one.id, n))
 			for n: int in gone:
@@ -659,21 +673,26 @@ func _look_after_worn() -> void:
 				hang_worn(one)
 
 
+## Is that what somebody hangs on there, with the part he hangs on?
+func _is_held(a: PortActor) -> bool:
+	var by := _walker(a.hung_on)
+	if not by or a.hung_at and by.moves.numbered(a.hung_at) < 0:
+		return false
+	return a.hung_on == 1 or not (by as PortActor)._is.is_empty() and by.shown
+
+
 ## Where what somebody hangs on is now. false = that one is not there.
 func _hold(a: PortActor) -> bool:
+	if not _is_held(a):
+		return false
 	var by := _walker(a.hung_on)
-	if not by:
-		return false
 	var node := by.moves.numbered(a.hung_at) if a.hung_at else 0
-	if node < 0:
-		return false
 	if a.hung_on == 1:                                   # he is only drawn up after everybody else
 		leader.moves.pose()
 		a.over = leader.moves.matrices(leader.at, leader.heading)[node]
 	else:
 		var other := by as PortActor
-		if not other._is or not other.shown:
-			return false
+		other.posed()
 		a.over = other._is[node]
 	return true
 
@@ -764,6 +783,7 @@ func _takes_his_words(who: int) -> void:
 
 ## The end of a scene: everything that was only for it.
 func scene_over() -> void:
+	set_up_waits = false                                 # it had no use for script 0
 	_drop_cast()
 	_bars_to = 0
 	show.clear()
@@ -838,6 +858,8 @@ func enter(number: int, floor_now: PortGround, info: Dictionary) -> void:
 	if start_bits & 2:
 		scripts.start(3, 0, 1)
 	start_bits = 3
+	set_up_waits = false
+	set_up_again = false
 	set_up_rounds = 0
 	for i in 60:                                         # the picture is still dark: the start script sets the room up first
 		if not scripts.running(3, 0):
@@ -1019,14 +1041,18 @@ func step() -> void:
 	_go_dark()
 	if not _begun:                                       # a scene that sets the clock to another day changes nothing about their plans (Cmd12_Clock)
 		begin_day()
+	var all := cast.is_empty()
 	for one: One in ones.values():
-		one.loads = maxi(one.loads - 1, 0)
+		if one.loads and not asleep:                     # in the night the order of a plan stays as young as it was
+			one.loads -= 1
 		if one.renewed:
 			one.renewed = false
 			give_plan(one, one.number, one.weight)
 			_catch_up(one)
 			_come(one)
-		if not cast or on_stage(one.id):                 # without a list everybody is; asked for some 275 people
+		if asleep:
+			continue
+		if all or (one.actor or cast.has(one.id) or not _by_list(one.id)) and on_stage(one.id):      # without a list everybody is. Asked for some 275 people a round: most are neither here nor on it
 			_keep_time(one)
 	sound.step(state.clock)
 	if leader is PortActor and not leader is PortFighter:
@@ -1045,7 +1071,7 @@ func step() -> void:
 					ones.erase(one.id)
 	if leader is PortActor:
 		(leader as PortActor).step_fades()
-	for one: One in [led] + ones.values():
+	for one: One in [led] + here():
 		if one and one.arms and one.actor:
 			one.arms.step(one.actor)
 	if paint:
@@ -1106,7 +1132,10 @@ func step() -> void:
 				_away(one.id, one.actor, bodies.treading(one.id))
 	for one: One in here():
 		if one.actor and one.actor.hung_on:
-			if _hold(one.actor):
+			if PortSkip.now and one.actor._is and _is_held(one.actor):      # unseen: only when somebody asks
+				one.actor.note()
+				one.actor.hangs = _hold.bind(one.actor)
+			elif _hold(one.actor):
 				one.actor.note()
 			else:
 				one.actor._is = []
@@ -1150,7 +1179,7 @@ func _away(who: int, w: PortJack, shape: Dictionary) -> bool:
 ## What his feet leave and sound like in this round, if he is in the picture. who: his number, the copy in the upper half
 func feet(who: int, w: PortJack) -> void:
 	var shape := bodies.treading(who)
-	if _away(who, w, shape):
+	if _away(who, w, shape) or PortSkip.now:             # asked in any case: who is out of the picture stands in nobody's way
 		if steps.tread:
 			steps.tread._of(w).flew = false              # a landing nobody sees is not made up for later
 			steps.tread._of(w).asks = 0                  # nor a kick or a puff of smoke
@@ -2371,6 +2400,10 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 				if shot.on:                                  # the camera for walking follows him again (Room_Start)
 					shot.leave(rails)
 			if bits & 2:
+				if set_up_waits:                               # by it the script opens the lids of emptied chests, some in its first part, which runs at once; it takes it off itself
+					state.flags[0x63] = 1
+					set_up_again = true
+				set_up_waits = false
 				if scripts.start(3, 0, 1):
 					r.waits.append([7, 0, 3, true])
 			return true
@@ -2791,6 +2824,7 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 					return true
 				p.hang(on, _name(w.slice(k)) if bits >> 2 & 3 == 1 else r.part if bits >> 2 & 3 == 2 else "")
 				if bits & 32 and _hold(p):                   # it stays where it is
+					p.posed()
 					var here := p.over.affine_inverse() * p.moves.matrices(p.at, p.heading, p.lean)[0]
 					p.at = Vector3(here.origin.x, -here.origin.y, -here.origin.z) * 100
 					var turned := here.basis.get_euler()
@@ -3290,6 +3324,7 @@ static func _ear_of(at: Vector3, heading: float) -> Transform3D:
 func _part_place(called: String) -> Vector3:
 	var i := motion._names.find(called) if motion else -1
 	if i > 0 and motion.parts.has(i):
+		motion.catch_up()
 		return motion.parts[i].world.origin
 	var m: Array = parts.get(called if called else "Root", [])
 	return Vector3(m[3], m[7], m[11]) if m else Vector3.INF
@@ -3309,6 +3344,7 @@ func _place_of(who: int, node := "") -> Vector3:
 	var n := w.moves.numbered(node) if node else -1
 	if n < 0 or n >= w._is.size():
 		return w.at
+	w.posed()
 	var o: Vector3 = w._is[n].origin * 100
 	return Vector3(o.x, -o.y, -o.z)
 
@@ -3425,6 +3461,8 @@ func _point(kind: int, w: PackedInt64Array, part_of: int, r: PortScripts.Run) ->
 			var n := o.moves.numbered(called) if called else 0
 			if n < 0 or n >= o._is.size():
 				return [o.at, o.heading, used] if n >= 0 else [Vector3.ZERO, 0.0, used]
+			if on:
+				on.posed()
 			var t: Transform3D = o._is[n]
 			const FLIP := Basis(Vector3(1, 0, 0), Vector3(0, -1, 0), Vector3(0, 0, -1))
 			return [Vector3(t.origin.x, -t.origin.y, -t.origin.z) * 100, 0.0, used, FLIP * t.basis * FLIP]

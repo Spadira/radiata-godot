@@ -240,7 +240,7 @@ def voices(score, find):
                 ch.bend = S('>h', bytes((a, v)))[0]      # one number with sign, high byte first, not the 14 bits of MIDI
                 changed(ch, out, t * TICK, False)
             continue
-        if s in on and on[s]['end'] > t * TICK - 1:                      # still sounds: only its length is renewed
+        if s in on and on[s]['end'] > t * TICK:                          # still sounds: only its length is renewed. One whose length ends in this tick is let go before (06:117c), and begins anew
             if v == 0:
                 on[s]['end'] = t * TICK
             elif a:

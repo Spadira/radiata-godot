@@ -11,8 +11,10 @@ const PIECE := 16 / 576.0           # a strip of the picture before it is stretc
 const STRIPS := [1.36, 1.315, 1.27, 1.23, 1.2, 1.17, 1.14, 1.12, 1.1, 1.08, 1.06, 1.04, 1.03, 1.02, 1.01, 1.01, 1.0, 1.0, 1.0, 1.0]  # the twenty strips from the edge to the middle: what is over 1 comes to the width, as so much of an unstretched strip
 
 const STOOD := 0.5                 # seconds: a picture longer than this, and the computer has slept or stood still
+const LATE := 8                    # rounds of the usual speed that may be made up for in one picture while a film runs
 
 var player: VideoStreamPlayer      # the film
+var _begun := false                # a picture of it has been seen
 
 
 ## Fills its parent and stops no clicks.
@@ -45,13 +47,26 @@ static func strip(i: int) -> float:
 func _process(delta: float) -> void:
 	if is_instance_valid(player) and player.paused != (delta > STOOD):
 		player.paused = delta > STOOD
+	Engine.max_physics_steps_per_frame = LATE * maxi(Engine.physics_ticks_per_second / 60, 1)
 	queue_redraw()
+
+
+## Between two pictures Godot counts no more time than it makes rounds for, also for a film, whose sound goes on meanwhile: with fewer than 20 pictures a second the film fell behind its sound, and
+## was still to be seen when that was long over. So it gets more rounds while a film runs; behind it as many as before.
+func _exit_tree() -> void:
+	Engine.max_physics_steps_per_frame = PortTurbo.most(maxi(Engine.physics_ticks_per_second / 60, 1))
+
+
+## Is there something to be seen of it? Over, the film is at 0 again; its last picture stays until whoever shows it takes it away, else the scene behind it would flash up.
+func shows() -> bool:
+	_begun = _begun or is_instance_valid(player) and player.stream_position > 0
+	return _begun
 
 
 ## Strip by strip.
 func _draw() -> void:
 	var from := player.get_video_texture() if is_instance_valid(player) else null
-	if not from or player.stream_position <= 0:
+	if not from or not shows():
 		return
 	var all := place(size)
 	var wide := size.x / size.y > 1.5

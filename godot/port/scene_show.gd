@@ -92,7 +92,7 @@ func command(op: int, bits: int, a: PackedInt64Array) -> bool:
 
 ## Keeps the picture as it is now and lets it fade over the new one. rounds: how long, wait: before it begins.
 func _cross(rounds: float, wait: float) -> void:
-	if rounds <= 0:
+	if rounds <= 0 or PortSkip.now:
 		return
 	cross = 1
 	_cross_wait = wait
@@ -105,7 +105,7 @@ func _cross(rounds: float, wait: float) -> void:
 
 ## Begins film n; its order says whether it lies before or behind the dark. A film that is not there is passed over. Without a window only its time runs.
 func _film(n: int, order: int) -> void:
-	if film or n == 0:
+	if film or n == 0 or PortSkip.now:                   # in a skipped scene it is over at once
 		return
 	var file := data.path_join("films/%d.ogv" % n)
 	if not FileAccess.file_exists(file):
@@ -130,6 +130,21 @@ func _film(n: int, order: int) -> void:
 	_screen = PortFilmPane.of(_player)
 	_films.add_child(_screen)
 	_player.play()
+
+
+## Where the film is after this round, in seconds. The scene asks the film itself: picture and sound of a film keep their speed while turbo makes three rounds out of one, and a film counted in rounds
+## was over then after a third of its length. The original counts the pictures that were shown, too (Film_Update, Wait_GoesOn). Behind its last picture, and without a window, the time of the rounds goes on.
+func _film_time() -> float:
+	if _player and _player.is_playing():
+		return maxf(film_at, _player.stream_position)
+	return film_at + (1.0 / Engine.physics_ticks_per_second if _player else 1 / 60.0)
+
+
+## A pause: the film stands in its picture and is silent, or goes on. Its pane would let it go on by itself.
+func stand(on: bool) -> void:
+	if _player:
+		_screen.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+		_player.paused = on
 
 
 ## The film is over.
@@ -180,7 +195,7 @@ func close_sign() -> void:
 func step() -> void:
 	layers.step()
 	if film:
-		film_at += 1 / 60.0
+		film_at = _film_time()
 		silent = silent and music_plays
 		if _player:
 			_player.volume = 0.0 if silent else 1.0

@@ -1,5 +1,5 @@
 """export_title.py -- the title of the game, into data/title/: its room (3de) with movement and pictures, and the firm's name before it.
-Needs RADIATA_DISC, RADIATA_ISO and RADIATA_DECOMP like export_screens.py; some seconds."""
+Needs RADIATA_DISC and RADIATA_ISO like export_screens.py; some seconds."""
 import os
 from PIL import Image
 import export_room, export_walk

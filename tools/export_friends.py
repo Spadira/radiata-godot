@@ -1,6 +1,6 @@
 """export_friends.py -- the two orders of the book of friends for the port: data/scripts/friends_order.json
 person -> [place in the fixed order (FriendBook_OrderTable), place inside his group (record +57)]; FriendBook_Sort of the game sorts by them.
-Needs RADIATA_ISO, RADIATA_DISC and RADIATA_DECOMP. A few seconds."""
+Needs RADIATA_ISO and RADIATA_DISC. A few seconds."""
 import json, os, struct
 import export_screens as X
 

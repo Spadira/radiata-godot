@@ -1,8 +1,8 @@
 """text_list.py [ROOM or WORDS ...] -- writes data/texts.txt: every line people say and every text of the menus, in the form that mods/<mod>/texts/*.txt has.
-With words: only the lines that contain them, on the screen. Needs the disc image (RADIATA_ISO) and radiata-decomp beside this folder (RADIATA_DECOMP). See docs/modding.md, "Texts".
+With words: only the lines that contain them, on the screen. Needs the disc image (RADIATA_ISO). See docs/modding.md, "Texts".
 The number of a line and what is shown of it must be the same as in the engine's player_texts.cpp; tests/texts.py checks that."""
 import os, re, struct, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); DECOMP = os.environ.get('RADIATA_DECOMP') or os.path.join(HERE, '..', '..', 'radiata-decomp'); sys.path.insert(0, os.path.join(DECOMP, 'tools', 'py'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'game_files'))
 import texts as T
 
 HIGH = {1: ['be00'], 2: ['a800', 'd000'], 3: ['8800', 'b000', 'd800']}; PLATE = {1: '7600', 2: '6000', 3: '4000'}

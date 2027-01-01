@@ -2,10 +2,10 @@
 captions    the menu (Equipment, Items, ..)        settings   its settings             save     the page for saving and loading
 things      number of a thing -> what is said of it   abilities   number -> its name     rooms    room (hex) -> name of the place
 beds        the places one can sleep in, as the list of saved games names them, by variable 60 (a small text file inside the program)
-Needs RADIATA_ISO, and radiata-decomp beside this folder (RADIATA_DECOMP)."""
+Needs RADIATA_ISO."""
 import json, os, re, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.environ.get('RADIATA_DECOMP') or os.path.join(HERE, '..', '..', 'radiata-decomp'), 'tools', 'py'))
+sys.path.insert(0, os.path.join(HERE, 'game_files'))
 import texts as T
 
 MENUS, FIGHT, FIRST_ROOM, PROGRAM = 204, 206, 206, 28                                        # files as the game counts

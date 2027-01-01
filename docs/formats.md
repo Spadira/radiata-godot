@@ -99,11 +99,11 @@ Heights grow downwards. The converter turns that round and divides by 100. One u
 
 The pairs of points after the triangles are the **walls**: the borders between open and closed ground. Layers, meaning of every number, and the rules for a step: `docs/walking.md` of radiata-decomp; `tools/py/floor.py` there reads the file.
 
-**Where a file is on the disc**: `docs/disc.md` of radiata-decomp (directory, rooms = 206 + number, persons, bundles that repeat figures). `tools/py/disc.py` there unpacks straight from the ISO.
+**Where a file is on the disc**: `docs/disc.md` of radiata-decomp (directory, rooms = 206 + number, persons, bundles that repeat figures). `tools/game_files/disc.py` unpacks straight from the ISO.
 
-**Shops and things**: `docs/shops.md` of radiata-decomp; `tools/py/shops.py` there gives goods, prices and the table of all things as CSV.
+**Shops and things**: `docs/shops.md` of radiata-decomp; `tools/game_files/shops.py` gives goods, prices and the table of all things as CSV.
 
-**Texts** (`RMF1`): `docs/texts.md` of radiata-decomp; `tools/py/texts.py` there shows, searches and changes them, `docs/rooms.csv` has the name of every room.
+**Texts** (`RMF1`): `docs/texts.md` of radiata-decomp; `tools/game_files/texts.py` shows, searches and changes them, `docs/rooms.csv` has the name of every room.
 
 **Music and sound sets** (`SEQW`, piece 7 of a room): `docs/sound.md` of radiata-decomp. vgmstream names the music format (TAC), so Godot can get ordinary sound files with loop points.
 

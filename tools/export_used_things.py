@@ -6,10 +6,10 @@ data/battle/mark_tones.json: file of a figure -> movement -> colour its script g
          picture that is green, golden or red by it
 and data/battle/mark_F.json for the file F of each figure (how its parts are coloured) with the movements data/moves/F_5_1.json.
 What the scripts 8 and 9 of person 1 do with them is in godot/port/thing_show.gd.
-Needs RADIATA_DISC, RADIATA_ISO and radiata-decomp beside this folder, as export_commands.py. After export_battle.py (battle/things.json)."""
+Needs RADIATA_DISC, RADIATA_ISO, as export_commands.py. After export_battle.py (battle/things.json)."""
 import json, os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.environ.get('RADIATA_DECOMP', os.path.join(HERE, '..', '..', 'radiata-decomp')) + '/tools/py')
+sys.path.insert(0, os.path.join(HERE, 'game_files'))
 import disc
 Disc, parts, pieces = disc.Disc, disc.parts, disc.pieces                       # the tools here have a disc.py of their own
 del sys.modules['disc'], sys.path[0]

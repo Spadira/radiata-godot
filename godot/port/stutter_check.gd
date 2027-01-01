@@ -131,9 +131,9 @@ func _go() -> void:
 	var data := ProjectSettings.globalize_path("res://").path_join("../data").simplify_path()
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 60
-	PortField.silent = true
+	PortTitle.as_played(true)
+	PortAuto.on = false
 	PortVeil.tried = true
-	PortFightZoom.wanted = true
 	PortKnown.order_game(data)                           # as while the title stands
 	PortStock.order_names(data)
 	PortWarm.begin()

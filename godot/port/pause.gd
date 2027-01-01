@@ -1,6 +1,7 @@
 class_name PortPause
 extends PortPage
-## Start: everything stands still until start is pressed again, or any other button that answers.
+## Start: everything stands still until start is pressed again, or any other button that answers. In a story scene or a film triangle skips it, with a sign in the corner that says so (skip.gd): an addition of this port.
+## It answers true for that, else null.
 
 const SOFTER := 0x17ff / float(0x3fff)      # what is left of the volume of everything while the word stands there
 
@@ -9,6 +10,9 @@ const WIDE := 128                  # from one of them to the next, dots
 const SIZE := Vector2(126, 62)     # what is seen of each, dots and columns
 const EACH := 4 / 30.0             # seconds one of them stands
 
+var offers_skip := false           # there is something to skip
+var _corner: PortFlat              # the sign that says so
+var _hand := ""                    # for what the player has in hand
 var _full := 1.0                   # how loud everything was
 var _stands := 0.0                 # seconds the word stands there
 
@@ -29,6 +33,7 @@ func _ready() -> void:
 	else:
 		ground(box(words("Pause", 30, GOLD)), 0.35)
 	PortPad.stand(true)
+	_show_corner()
 
 
 ## The word in the middle, four pictures in turn, so it trembles.
@@ -41,6 +46,19 @@ func _draw_on(word: Control, sheet: Texture2D) -> void:
 ## Time goes on for the word only.
 func _process(delta: float) -> void:
 	_stands += delta
+	if offers_skip and _hand != PortControls.in_hand():
+		_show_corner()
+
+
+## The sign of the button and "Skip", for the thing the player has in hand.
+func _show_corner() -> void:
+	if not offers_skip or not PortLook.data:
+		return
+	_hand = PortControls.in_hand()
+	if _corner:
+		_corner.queue_free()
+	_corner = PortSkip.prompt(PortLook.data, PortLook.mods)
+	add_child(_corner)
 
 
 ## As loud as before; a vibration goes on.
@@ -49,7 +67,7 @@ func _exit_tree() -> void:
 	PortPad.stand(false)
 
 
-## Any of these four buttons goes on, and a click; the mouse can be moved meanwhile.
+## Any of these four buttons goes on, and a click; the mouse can be moved meanwhile. Escape is triangle on the keyboard, too, but here it only goes on: it has opened the pause.
 func _input(e: InputEvent) -> void:
 	if e is InputEventMouse:
 		if e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
@@ -57,5 +75,8 @@ func _input(e: InputEvent) -> void:
 			close(null)
 		return
 	get_viewport().set_input_as_handled()
-	if PortPad.pressed(e) in ["start", "cross", "circle", "triangle"]:
+	var b := PortPad.pressed(e)
+	if b == "triangle" and offers_skip and not (e is InputEventKey and e.physical_keycode == KEY_ESCAPE):
+		close(true)
+	elif b in ["start", "cross", "circle", "triangle"]:
 		close(null)

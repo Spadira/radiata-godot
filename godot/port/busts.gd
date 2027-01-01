@@ -140,6 +140,30 @@ func at_right(who: int) -> bool:
 	return _all[1] != null and _all[1].who == who
 
 
+## Will his live portrait stand at the right on this page? false without one. The page's own orders count although they are carried out only later in the round: in the text they stand before the
+## answers (14.0 and 14.1 before 15.4), and a portrait counts from its order on (TalkPortrait_Start 002f03b0 notes at once that it is shown; MessageCmd_Choice 002f1cd0 asks for that and for its side).
+func will_be_right(who: int, page: int, message: PortMessage, actor_of: Callable, eye: Vector3, target: Vector3) -> bool:
+	_begin(message, actor_of, eye, target)
+	var side := -1
+	for i in 2:
+		if _all[i] and _all[i].who == who:
+			side = i
+	var all: Array = orders[page] if page < orders.size() else [1]
+	var each := [[_who.find(message.speaker()), int([1, 0, 2, 3][int(all[0])])]] if all[0] >= 0 else []      # [which of the line, what as in _order]
+	for o: Array in all.slice(1):
+		each.append([int(o[0]) - 1, int(o[1])])
+	for x: Array in each:
+		var n: int = x[0]
+		if x[1] < 1 or x[1] > 3 or n < 0 or n >= _who.size() or not _can(actor_of.call(_who[n])):
+			continue
+		var there: int = x[1] - 2 if x[1] > 1 else _sides[n]
+		if _who[n] == who:
+			side = there
+		elif side == there:                              # another one takes his place
+			side = -1
+	return side == 1
+
+
 ## What a page orders: the picture of the one before goes, even if it is the same one, and his own comes (MessageCmd_Speaker); then what is said of single ones (MessageCmd_Portrait, _PortraitTime).
 func _page(page: Array, message: PortMessage, actor_of: Callable) -> void:
 	if page[0] >= 0:

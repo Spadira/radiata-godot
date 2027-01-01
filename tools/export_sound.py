@@ -7,12 +7,11 @@ Turns the game's music, voices and noises into OGG files Godot plays (docs/sound
   OUT/sound/noises.json         sets: name of a set -> number -> file ("0" always there, "r163" of a room, "a10001" "b1" "c650030" by command 74, slots 1-6, 7, 9)
                                 noises: file -> loudness, second to go back to (-1 = ends), loudness when it has no place
   OUT/sound/sound.json          music: seconds, where the loop begins (-1 = once); voices: seconds, loudness, when the mouth opens and shuts (1/60 s)
-Needs ffmpeg, and radiata-decomp beside this folder (RADIATA_DECOMP) for the music."""
+Needs ffmpeg; game_files/music.py unpacks the music."""
 import argparse, json, os, struct, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 import told
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DECOMP = os.environ.get('RADIATA_DECOMP') or os.path.join(HERE, '..', 'radiata-decomp')
 S, SECTOR = struct.unpack_from, 2048
 SETS = {'a': (0x1b, 177), 'b': (0x1a, 178), 'c': (0x1f, 187)}      # sets that scripts load
 VOICES = {'speech': (0x1e, 179), 'voices': (0x1d, 175), 'voices2': (0x1c, 176)}      # list in file 5, file with the sounds
@@ -28,7 +27,7 @@ def ogg(path, how, data, quality):
 # plays piece n into a file: its length and where it begins again, seconds, -1 = never
 def music(job):
     n, iso, out = job
-    sys.path[:0] = [os.path.join(DECOMP, 'tools', 'py')]
+    sys.path[:0] = [os.path.join(HERE, 'tools', 'game_files')]
     import disc, music as M
     p = M.Piece(disc.Disc(iso).file(n + M.FIRST_FILE))
     wave, loop = p.play(), p.head.loop()

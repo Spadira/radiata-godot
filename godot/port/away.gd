@@ -1,7 +1,7 @@
 class_name PortAway
 extends Node
 ## Pauses the game by itself while the player is away: the window lies behind another one, the controller in use is gone, or the computer has slept. It is the pause of start, and start goes on.
-## Where the game allows no pause (a film, a way through a door, a night, a page of the menus) it comes a second after it is allowed again, if the player is still away then.
+## Where the game allows no pause (a way through a door, a night, a page of the menus) it comes a second after it is allowed again, if the player is still away then.
 ## The setting "Auto pause" leaves it out. The original has nothing like it; as in the translated version (player_away.cpp).
 
 const GRACE := 0.1                 # seconds one may be away for nothing: a window that changes to full screen loses the focus for a moment

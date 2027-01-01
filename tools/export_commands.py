@@ -1,10 +1,10 @@
 """export_commands.py -- the leader's commands as data: data/battle/commands.json
 number -> cost of the gauge, whom it is about (0, 3 nobody to choose, 1, 2 somebody; 2 = the leader himself, 3 = his target when none is named),
 time in 1/60 s (-1 = without an end, 0 = at once), ailments that forbid it (a bit each), and its hits with their effects (Commands_LoadTable, Command_ReadDisc).
-Needs RADIATA_ISO and radiata-decomp beside this folder, as export_battle.py."""
+Needs RADIATA_ISO, as export_battle.py."""
 import json, os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.environ.get('RADIATA_DECOMP', os.path.join(HERE, '..', '..', 'radiata-decomp')) + '/tools/py')
+sys.path.insert(0, os.path.join(HERE, 'game_files'))
 import disc
 del sys.modules['disc'], sys.path[0]
 sys.path.insert(0, HERE)

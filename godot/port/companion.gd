@@ -406,11 +406,6 @@ static func ornaments(state: PortState, data: String, who: int) -> Array:
 	return out
 
 
-## The ornaments he has on (things of kind 3).
-static func worn_ornaments(state: PortState, data: String, who: int) -> Array:
-	return state.worn_by(who).filter(func(n: int) -> bool: return int(PortBag.thing(data, n).get("kind", 0)) == 3)
-
-
 ## Puts this one on in the place of the old one (0 = the free line). false = he has no room for it.
 static func put_on(state: PortState, data: String, who: int, old: int, n: int, whose: int) -> bool:
 	if whose != who:

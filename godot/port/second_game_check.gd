@@ -16,7 +16,7 @@ const NOT_COMPARED := ["_kept", "_all", "_orders_of", "_dyes", "_none", "_trees"
 		"event", "r", "kept", "clock", "_button_in", "_looked", "_count"]
 
 ## Running numbers of one script only: another script may have a variable of that name that has to be the same.
-const NUMBERS_OF := {"room_lamps.gd": ["_changes", "_state_is", "_near_is"], "stage_ahead.gd": ["_here"]}
+const NUMBERS_OF := {"page.gd": ["_owed"], "room_lamps.gd": ["_changes", "_state_is", "_near_is"], "stage_ahead.gd": ["_here"]}
 
 var _seen := {}                    # objects that are written down already
 var _out := {}                     # way to a value -> the value

@@ -200,6 +200,7 @@ func _frame_of(other: PortActor) -> Variant:
 	var n := other.moves.numbered(at_part) if at_part else -1
 	if n < 0 or n >= other._is.size():
 		return Transform3D(Basis(Vector3.UP, other.heading), other.at)
+	other.posed()
 	return _turned(other._is[n].orthonormalized())
 
 

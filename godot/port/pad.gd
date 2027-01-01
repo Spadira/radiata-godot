@@ -371,7 +371,7 @@ static func _as_button(at: Vector2) -> String:
 
 ## For so many 60ths of a second: the large motor 0 to 255, the small one on or off. A new one takes the place of the old (Vibration_Once 00315900).
 static func shake(rounds: int, strong: int, small := false) -> void:
-	if not PortSettings.now.vibration or not by_pad:
+	if not PortSettings.now.vibration or not by_pad or PortSkip.now:
 		return
 	_force = [float(small), clampf(strong / 255.0, 0, 1)]
 	_shakes_to = Time.get_ticks_msec() + roundi(maxf(rounds / 60.0, 0.02) * 1000)

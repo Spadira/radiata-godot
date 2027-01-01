@@ -46,7 +46,7 @@ Nothing of the original game lies in the program or its pack. `data\` is made fr
 `tools/make_program.py FOLDER [--data FOLDER]` does all of it, with Godot's folders of its own in `build/godot`:
 
 1. compares the version in `port/program.gd` with the preset (raise both together);
-2. writes `port/needed.json`: the tables of `data/` that the scripts name and that are there today (133). Those the game runs without stand in `SPARED` of `make_program.py`, each with its reason; put a new one there only if its absence is asked for in the scripts and changes nothing but the look;
+2. writes `port/needed.json`: the tables of `data/` that the scripts name and that are there today (134), also those named without their folder `battle/` or `sound/`. Those the game runs without stand in `SPARED` of `make_program.py`, each with its reason; put a new one there only if its absence is asked for in the scripts and changes nothing but the look;
 3. imports, exports, writes the licences of Godot, `version.txt` with the commit, and the README from `program/README.txt`;
 4. puts the five files into FOLDER. The program and pack of before go to `before/`. `data`, `data.txt`, `mods` and saved games are never touched. While the game runs it stops and changes nothing.
 
@@ -63,7 +63,7 @@ Set by `config/use_custom_user_dir.template` in `project.godot`: only a program 
 
 ## 1387 What of data/ and tools/ a player needs
 
-- `tools/`: nothing. They make `data/` (Python, numpy, Pillow, ffmpeg, for fights and menus also radiata-decomp). Without them somebody else cannot make his own `data/`: a setup for others is a task of its own.
+- `tools/`: nothing. They make `data/` (Python, numpy, Pillow, ffmpeg). Without them somebody else cannot make his own `data/`: a setup for others is a task of its own.
 - `data/`: not needed are `catalog` (20 MB), `hunt` (10), `jack-test` (5), `texts.txt` (2), `items.txt`, `shops.txt`, `music.txt`. Found by looking for their names in the code, not tried without them.
 - `data/moves` (1,045 MB) looks like a double of `data/moves_packed`, but it is not free to go: `missiles.gd`, `missile_shapes.gd` and `played.gd` read it themselves.
 - State: open whether to leave anything out; everything together works.

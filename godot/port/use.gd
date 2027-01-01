@@ -142,8 +142,3 @@ static func in_fight(state: PortState, data: String, n: int) -> Dictionary:
 ## All but the nectar help who still stands, the nectar only who is gone.
 static func helps_in_fight(order: Dictionary, stands: bool) -> bool:
 	return stands != (order.get("effect", 0) == 124)
-
-
-## Percent that the Flee Ball works.
-static func flees(level: int, highest_of_others: int) -> int:
-	return 100 if level - highest_of_others >= 6 else 90

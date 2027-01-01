@@ -1,5 +1,5 @@
 """export_windows.py -> data/scripts/windows.json: the words of the windows of the story by number: "Obtained", "added to Friend List", the lines about money and things given.
-Needs RADIATA_ISO, and radiata-decomp beside this folder (RADIATA_DECOMP)."""
+Needs RADIATA_ISO."""
 import json, os, re
 import export_menu as M
 

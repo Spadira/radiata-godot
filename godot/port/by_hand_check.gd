@@ -149,7 +149,14 @@ func _title(p: PortByHand) -> void:
 			break
 		await p.round_()
 	await p.tap("start")
-	_say(p.field() != null and p.field().people.show.film > 0 and not p.page(), "title with the %s: start does not stop the game while the first film runs" % name_of)
+	await p.round_(40)
+	var at := p.field().people.show._film_time() if p.field() else 0.0
+	_say(p.page() is PortPause and p.field().people.show.film > 0, "title with the %s: start pauses the first film" % name_of)      # a wish of the player: from there it can be skipped (2110)
+	await p.round_(60)
+	_say(p.field() != null and p.field().people.show._film_time() == at, "title with the %s: it stands meanwhile" % name_of)
+	await p.tap("start")
+	await p.round_(60)
+	_say(p.field() != null and not p.page() and p.field().people.show._film_time() > at, "title with the %s: start again lets it go on" % name_of)
 	while p.rounds < 20000 and not p.ends and not (p.field() and p.field().people.message.up):
 		await p.goes_on()
 	_say(p.field() != null and p.field().people.message.up, "title with the %s: a new game, somebody speaks after %d rounds" % [name_of, p.rounds])

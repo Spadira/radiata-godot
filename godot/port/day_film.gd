@@ -7,6 +7,7 @@ extends SceneTree
 ##   every=ROUNDS       a picture this often; 0 = none
 ##   at=HH:MM           another hour of the day
 ##   in=ROOM[:WAY]      into a room
+##   sleep=HOW:HH:MM    a script lets the night pass until this hour (command c5): how 0 without its picture, 1 with it and a fade, 2 with it alone
 ##   by=WHO             beside somebody, wherever he is now
 ##   to=ROOM            he walks there through the doors
 ##   see=WHO            he walks up to somebody of this room
@@ -136,6 +137,12 @@ func _order(what: String, with: String) -> void:
 			_every = int(with)
 		"at":
 			_hour(int(p[0]) * PortState.HOUR + int(p[1]) * 3600)
+		"sleep":
+			field.people.days.wake(int(p[1]) << 8 | int(p[2]), int(p[0]))
+			await _wait(2)
+			while field.people.days.night:
+				await _wait(1)
+			await _wait(60)
 		"in":
 			if not field.enter(p[0], int(p[1]) if p.size() > 1 else 1):
 				print("  no such room")

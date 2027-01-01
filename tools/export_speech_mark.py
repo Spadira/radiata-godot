@@ -1,5 +1,5 @@
 """export_speech_mark.py -> data/flat/speech.json, speech_2c_0.png: the white corner that says "a button goes on" below what is spoken
-(MessageMarks_SetHand, animation 2 of picture pack 2), the cloud an answer stands in and the bubble that rises to it (MessageMarks_MakeBoxes, animations 3 and 4). Needs RADIATA_DISC and RADIATA_ISO, as the other export tools, and radiata-decomp beside this folder. Seconds."""
+(MessageMarks_SetHand, animation 2 of picture pack 2), the cloud an answer stands in and the bubble that rises to it (MessageMarks_MakeBoxes, animations 3 and 4). Needs RADIATA_DISC and RADIATA_ISO, as the other export tools. Seconds."""
 import json, os
 from PIL import Image
 import export_fight_show as F

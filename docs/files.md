@@ -309,6 +309,7 @@ Where a comment names something like `Fighter_TakeHit`, that is the function of 
 | title | The start: go on, a new game, load | `godot/main`, field, menu, save |
 | title_stage | What is seen and heard of the title: the firm's name, the poem with its pictures, the name of the game with the pen, and the film when nobody does anything | title |
 | pause | Start: everything stands still until start is pressed again, or any other button that answers | field |
+| skip | Skips a story scene or a film from the pause: its own scripts run to their end behind black, as far as the player is needed | field, pause |
 | clock | The dial of twelve hours while L1 is held outside (FieldClock_Build, FieldClock_Step): the hand turns with the time of day, the picture changes at 6 and at 18 o'clock | tell |
 | friends_picture | The large picture of the book of friends, once everybody is a friend (FriendBook_ShowPicture, FriendPicture_Build) | friends_page, look_friends_picture |
 | lessons_page | The book of lessons for the kind of weapon the leader wears (window 17, WeaponBook_*): 20 of them; two flags each say hidden, open or done | field, look_lessons |
@@ -524,6 +525,21 @@ Each says at its top what it writes and what it needs; what the files of `data/`
 | `pack_moves.py` | The movements of data/moves once more in a form the port reads in a moment: data/moves_packed/NAME.moves (port/moves.gd) |
 | `unpack_disc.py` | Unpacks rooms, figures and effects of your own disc into a folder, for all others |
 
+### `game_files/`: the packed files of the disc
+
+They come from the work on the original program (radiata-decomp) and know the files by the game's own numbers. `disc.py` here is another one than `tools/disc.py`: whoever needs it puts this folder first in the path.
+
+| File | What it is for |
+|---|---|
+| `disc.py` | What is where on the disc, and every packed file taken apart down to its pieces; opens the scrambled ones too |
+| `disc_key.py` | The key of the scrambled files, worked out from the player's own disc and kept in `data/disc_key.bin`; [data.md](data.md), "The key" |
+| `rs.py` | Bytes of the start program by their address in the console, read from the disc image |
+| `texts.py` | Everything people say and every text of the menus: letters, commands inside a text, changing one line |
+| `music.py` | Unpacks the game's music |
+| `sounds.py` | What is in a piece of music or a set of sounds; samples as WAV |
+| `storyscript.py` | The scripts of the story in words |
+| `shops.py` | Who sells what, for how much, and how that changes with the story |
+
 ### Shared by the others
 
 | File | What it is for |
@@ -537,7 +553,7 @@ Each says at its top what it writes and what it needs; what the files of `data/`
 | `missile_rows.py` | What the pattern reader of export_missiles.py cannot see in a script that sends figures off: whom its variables name, at which level of a big spell a figure is sent, and where it is put |
 | `named_check.py` | Is everything there that something names? Goes through all scripts, doors and tables of data/ and lists what is missing |
 | `keep_fog.py` | Rooms of a newer export with the fog marks of an older one, for a few rooms that are converted anew while their neighbours stay |
-| `make_button_signs.py` | Draws our own small signs of buttons into godot/port/pictures/button_signs.png; nothing in them is from the disc |
+| `make_button_signs.py` | Draws our own small signs of buttons into godot/port/pictures/button_signs.png and skip_signs.png; nothing in them is from the disc |
 | `noises.py` | The game's noises (steps, doors, weapons, water): little scores played on the instruments of a sound set |
 | `roomfile.py` | Reads the graphics of a room from an extracted disc: RMAC / FPS_ files (docs/formats.md) |
 | `rooms.py` | Room number <-> folder of the unpacked disc (kods/NNNN_...) |
@@ -611,6 +627,7 @@ Nothing here is part of the game. How to run them, and what each proves: [checks
 | carried_check | Is what people hold and wear really there to be seen: every weapon in fights, rooms, volty doubles and live pictures, and the parts of all bodies |
 | chain_run_check | A chain of scenes beside the main story, on foot out of a saved game: does the usual game come to set its flags? |
 | check | Walks like a recording of the real game and says how far off it is |
+| chests_back_check | Emptied chests, and all else that scripts move, seen again after each way back into the room; `ways=duel` for one way, `pictures=FOLDER` to look at them |
 | chests_check | Every chest is kicked open once: what comes out, and that it stays open and empty |
 | finds_check | Everything hidden in crates, trees and pots is kicked out once |
 | closet_check | Room 209: from every place of the closet one gets out with stick and button alone |
@@ -629,7 +646,7 @@ Nothing here is part of the game. How to run them, and what each proves: [checks
 | ends_check | Fights with creatures, played to their end and back into the room |
 | even_check | Does Jack glide evenly over the picture when more pictures are drawn than there are rounds? |
 | evening_check | How much memory a long evening takes: the same round of rooms, fights, scenes and pages again and again, or every room once |
-| film_pace_check | Whether films run evenly, read ahead and not |
+| film_pace_check | Whether films run evenly, read ahead and not, and to their last picture and sound |
 | extras_check | What the playtest has added, by the buttons themselves, in played fights without pictures |
 | face_clothes_check | Rules about heads and faces outside of fights: every figure has its own table |
 | fade_check | Do fades from a colour begin at the full colour, do corners begin later where a scene says so, and does a film lie where it should? |
@@ -736,6 +753,7 @@ Nothing here is part of the game. How to run them, and what each proves: [checks
 | menu_check | The title and the menu, by their own buttons |
 | menu_details_check | Small things of the menus as the original has them: noises of the maps, who leaves a full party, the paper of a link, the line of help, empty lists, question marks, the sign for no HP |
 | menu_fight_check | In a fight the menu counts what commands have added; a gain of 0 HP is shown; each thing that heals every second shows its own number; a fight without consequences |
+| auto_combo_check | The computer leads Jack: he strikes the combo the player has built to its end |
 | menu_in_link_check | The big menu in the middle of a link: every fighter is afterwards as he was |
 | midnight_floor_check | A room made anew while he stands on a floor that rises or sinks: he stands on one afterwards and gets away |
 | minds_check | How fighters make up their minds, as far as it differs for those the computer leads |
@@ -752,7 +770,7 @@ Nothing here is part of the game. How to run them, and what each proves: [checks
 | moves_beside_check | The scripts beside movements outside of fights (beside.gd): do they do each thing in the round the disc says? |
 | music_ways_check | The music on every way between two pieces, each gone once in play |
 | near_far_check | Is only one version there of what a room has for near and for far? The camera is put close by, far away and behind |
-| night_check | The night that begins by itself at 23:59, and the clock that waits while somebody talks |
+| night_check | The night that begins by itself at 23:59, the picture of a clock over it, and the hour that waits while somebody talks |
 | night_plans_check | Who keeps the plan a scene has ordered for him when a night follows |
 | night_story_check | Goes the story on after a night? |
 | nights_check | Who loses the plan a scene has ordered for him when the night comes right behind the order |
@@ -797,6 +815,7 @@ Nothing here is part of the game. How to run them, and what each proves: [checks
 | same_check | What is read earlier or looked up less often is still the same |
 | save_beside_check | Saved while a script runs beside the player, who is free to open the menu |
 | safe_check | Whether one bad file, a second game or a pulled out controller can cost the player anything |
+| skip_check | Whether the game after a skipped scene is the same as after a watched one, fourteen scenes twice each |
 | save_check | Saving and loading, without pictures |
 | scene_check | Plays scenes to their end with a button pressed now and then |
 | scene_rules_check | Orders of scenes, each against what the functions of the original do with them |
@@ -807,6 +826,7 @@ Nothing here is part of the game. How to run them, and what each proves: [checks
 | shade_reach_check | Does the map of the shadows say how high a body is, how dark, and where its shadow ends |
 | shadow_check | The lamps for the shadows of figures against saved moments of the real game |
 | shadow_plane_check | On which level the shadow of a stretched body ends, against saved moments of the original |
+| ghost_check | The look of a dream: the shot before melts away as fast as in the original, and nothing of it stays |
 | shadow_corner_shots | Pictures of the shadows by lamps that light every corner by itself, without and with |
 | shadow_place_check | The lamps for somebody's shadow are asked from the mesh, not from the feet |
 | shapes_check | Bodies that are rectangles: a hundred thousand pairs by chance, compared with the separating axes, which know for sure whether two shapes touch |
@@ -915,6 +935,7 @@ Nothing here is part of the game. How to run them, and what each proves: [checks
 | phys_shots | Jack is put somewhere, led by a stick, and photographed |
 | result_trial | For checks: a fight in which there is as much to tell afterwards as in the state of the original it is laid beside |
 | scene_shots | Pictures of moments of story scenes, without a player |
+| skip_shots | Pictures of the pause with the sign for skipping, and of a scene or film skipped by real presses |
 | sound_fight | Which noises and voices a fight orders |
 | sound_record | Records what the port would send to the loudspeakers |
 | sound_states | Puts the port into moments saved in the original and compares what sounds |

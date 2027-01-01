@@ -6,10 +6,12 @@
 
 ## Run it
 
-1. Get what [README](../README.md) lists: Windows, Python 3 with numpy and Pillow, Godot, ffmpeg, an image of the American disc. **The fights, menus, texts and sounds also need programs of radiata-decomp, which is not published**; without them only rooms and people can be converted, walked through and changed.
+1. Get what [README](../README.md) lists: Windows, Python 3 with numpy and Pillow, Godot, ffmpeg, an image of the American disc. Without ffmpeg there is no sound and no film.
 2. Copy `local.cmd.example` to `local.cmd` and set the paths in it.
-3. `SETUP.cmd a3 b4 1f5` converts three rooms, for a first try; `SETUP.cmd` converts everything. It says what is missing.
-4. `PLAY.cmd` starts at the title. The keys are in the README and in the game under Settings, "Controls".
+3. Run `SETUP.cmd` once and let it work: it converts the whole disc, and says first what is missing. How long that takes from a fresh copy has not been measured.
+4. `PLAY.cmd` starts the game at its title. The keys are in the README and in the game under Settings, "Controls".
+
+While working on the port a few rooms are enough: `SETUP.cmd a3 b4 142 1f5` converts Jack's room, two more and the ground of a fight, in about half an hour, and `PLAY.cmd a3` goes straight into one.
 
 ## Where things are
 

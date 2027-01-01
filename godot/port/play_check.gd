@@ -230,7 +230,10 @@ func _go() -> void:
 	field.people.show.film = 1                           # whatever the scene shows just now: a film runs
 	await _tap(JOY_BUTTON_START)
 	await _rounds(1)
-	tell("start does nothing while the first film runs", field.people.show.film > 0 and field.page == null, true)      # Pause_IsAllowed 002a8cc0
+	tell("start pauses a film", field.people.show.film > 0 and field.page is PortPause, true)      # a wish of the player, from there it can be skipped (2110); the original does nothing (Pause_IsAllowed 002a8cc0)
+	await _tap(JOY_BUTTON_START)
+	await _rounds(3)
+	tell("start again: the film goes on", field.people.show.film > 0 and field.page == null, true)
 	field.people.show.end_film()
 	await _tap(JOY_BUTTON_START)
 	field.people.held_down = -1                            # each round of the scene notes the buttons here; the clock of the day stands in this one

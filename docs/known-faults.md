@@ -5,7 +5,7 @@ Things that look like faults and are the original's own stand at the end. What w
 
 ## Setting up
 
-* **Without radiata-decomp the data of fights, menus and sound cannot be made,** and it is not published. Most of these steps of `SETUP.cmd` read its `disc.py` (opens the packed files of the disc) or `texts.py` (letters and texts), those for sound its `music.py`. `SETUP.cmd` passes over them and says so: rooms, figures and people are there then; fights, menus, maps and sound are not. The port says so in one sentence over its title, and every fight counts as won.
+* **The whole setup has not been tried on somebody else's PC.** Four rooms have, in a fresh copy on the PC it was made on with nothing but this repository and the disc; all rooms only where the port was made, step by step.
 
 ## Tests
 
@@ -50,7 +50,6 @@ Things that look like faults and are the original's own stand at the end. What w
 
 ## Fights
 
-* **After the zoom into a fight the original lets its camera fly for about 110 rounds,** in which nobody can move. Left out on purpose.
 * **Links:** what is open or was not compared stands at the end of _links.md (work notes, not in this repository). The wave of the Line and Wide Link does not end when the floor rises before it.
 * **A fighter who is not of size 1 sends off his figures from the same distance as others**; in the original from further away or nearer.
 * **In a fight whoever steps off an edge is put on the lower ground at once;** in the original he falls (`Throw_Update`).

@@ -3,7 +3,7 @@ rank      number of a thing -> its place in the order SELECT sorts by (entry 9 o
 places    link -> for each of the four of the party [first flag, how many flags]: where that one stands in the link, 0 to 3, 7 = nowhere
 picture   number of a thing -> which large picture shows it
 and data/flat/thing_1.png and so on, those large pictures; 4 stands for all commands.
-Needs RADIATA_DISC, RADIATA_ISO and RADIATA_DECOMP. A minute."""
+Needs RADIATA_DISC and RADIATA_ISO. A minute."""
 import json, os, struct
 from PIL import Image
 import export_screens as X

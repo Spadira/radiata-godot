@@ -4,10 +4,10 @@ creatures.json  the same for creatures, by variant      attacks/N.json  the atta
 sets.json       the sets of movements for fights: person -> {number of the set: [which kind, for which figure, for which weapon]}
 moves/F_3_N.json   the scripts beside the movements of set N of file F: when a blow begins and ends; the movements are in data/moves/F_3_N.json.gz
 scripts/*.bin   how fighters decide, as on the disc; scripts.json says which one is whose
-Needs RADIATA_DISC and RADIATA_ISO, as the other export tools, and radiata-decomp beside this folder for the letters."""
+Needs RADIATA_DISC and RADIATA_ISO, as the other export tools."""
 import gzip, hashlib, json, multiprocessing, os, re, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.environ.get('RADIATA_DECOMP', os.path.join(HERE, '..', '..', 'radiata-decomp')) + '/tools/py')
+sys.path.insert(0, os.path.join(HERE, 'game_files'))
 import disc, texts
 del sys.modules['disc'], sys.path[0]                                            # this folder has a disc.py of its own
 sys.path.insert(0, HERE)

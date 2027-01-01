@@ -1,5 +1,5 @@
 """check_setup.py -- looks whether everything SETUP.cmd needs is there, before anything is converted, and says in plain words what is missing.
-Ends with 1 if it cannot go on: Python too old, numpy or Pillow, the disc image, Godot, room on the drive. What only leaves something out (ffmpeg, radiata-decomp, films) is told, and it goes on."""
+Ends with 1 if it cannot go on: Python too old, numpy or Pillow, the disc image, Godot, room on the drive. What only leaves something out (ffmpeg: sound and films) is told, and it goes on."""
 import os, shutil, sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,9 +38,6 @@ def missing():
 def left_out():
     """[what will be missing in the end, and why]: it works without"""
     out = []
-    decomp = os.environ.get('RADIATA_DECOMP') or os.path.join(HERE, '..', 'radiata-decomp')
-    if not os.path.isfile(decomp + '/tools/py/texts.py'):
-        out.append('No radiata-decomp beside this folder (or at RADIATA_DECOMP): fights, menus, maps, music, voices and noises are left out. Rooms, people and their days can be seen.')
     if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
         out.append('ffmpeg and ffprobe are not in the PATH (ffmpeg.org): music, voices, noises and films are left out.')
     return out

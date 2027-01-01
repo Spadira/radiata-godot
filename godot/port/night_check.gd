@@ -73,6 +73,9 @@ func _go() -> void:
 		_days(int(args[0]), int(args[1]))
 	else:
 		_midnight()
+		_clock()
+		_nobody()
+		_skipped()
 		_waits()
 		_talks()
 		_saves()
@@ -103,6 +106,77 @@ func _midnight() -> void:
 		there += int(one.plan != null and one.room != PortPeople.NOWHERE)
 	print("     %d have a plan for the new day, %d of them are somewhere at 0:02" % [plans, there])
 	tell("people have plans", plans > 100, true)
+	f.free()
+
+
+## The clock over the black: it comes in at the upper left, stands there with its hand ticking while the day is made, and goes; at midnight and for a bed, not when a scene only sets the hour (order 0).
+func _clock() -> void:
+	for how in [1, 2, 0]:
+		var f := _field("a3", 22)
+		f.people.days.wake(0x0700, how)
+		var seen := 0
+		var ticks := 0
+		var made := -1
+		var day := f.state.clock / PortState.DAY
+		var turn := 0.0
+		var rounds := 0
+		while f.people.days.night and rounds < 1000:
+			_rounds(f, 1)
+			rounds += 1
+			var face: PortFlat.Piece = f.people.show.layers._all[0][0]
+			if face.bits & PortLayers.SHOWN == 0 and face.at.y >= -224:
+				seen += 1
+				if made < 0 and f.state.clock / PortState.DAY != day:
+					made = seen
+			var hand: PortFlat.Piece = f.people.show.layers._all[0][1]
+			ticks += int(not is_equal_approx(hand.turn, turn))
+			turn = hand.turn
+		print("     night %d: %d rounds, the clock whole for %d of them, the day made at %d, %d ticks" % [how, rounds, seen, made, ticks])
+		tell("night %d: the clock stands in the picture before and after the new day is there" % how, [made > 60, seen - made in range(55, 70), ticks > 5] if how else [seen, ticks], [true, true, true] if how else [0, 0])
+		f.free()
+
+
+## While the clock is over the black nobody lives on, an order for a plan grows no older, and a creature of the old day is gone afterwards.
+func _nobody() -> void:
+	var f := _field("bf", 12)
+	var p := f.people
+	var beast := p._bring(4001, 0)
+	beast.room = p.room
+	var young: PortPeople.One = p.ones[47]
+	f.people.days.wake(0x0c00, 2)
+	while not f._sleeps:
+		_rounds(f, 1)
+	young.loads = 30
+	var ran := 0
+	while not f._made:
+		ran += p.scripts.runs.filter(func(r: PortScripts.Run) -> bool: return r.pc and r.kind not in [1, 3]).size()
+		if f._slept == 90:
+			tell("the order is as young as it was", young.loads, 30)
+		_rounds(f, 1)
+	tell("no script of anybody runs in the night", ran, 0)
+	tell("the creature is gone", p.ones.get(4001) == beast, false)
+	tell("and they live again", p.asleep, false)
+	while p.days.night:
+		_rounds(f, 1)
+	_rounds(f, 60)
+	tell("their scripts run", p.scripts.runs.any(func(r: PortScripts.Run) -> bool: return r.pc and r.kind not in [1, 3]), true)
+	f.free()
+
+
+## Midnight right behind a scene that is skipped: the skip ends there, so the clock is seen.
+func _skipped() -> void:
+	var f := _field("a3", 23.99)
+	f.state.clock = 5 * PortState.DAY + PortState.LATEST - 1
+	f.people.play_scene(502, 28, false)
+	_rounds(f, 5)
+	f.skip.hide_away()
+	for i in 20000:
+		if f.skip.state != PortSkip.RUNS:
+			break
+		if not f.people.days.night:                      # the scene sets the hour itself; it shall be nearly midnight whenever it ends
+			f.state.clock = f.state.clock / PortState.DAY * PortState.DAY + PortState.LATEST - 1
+		f.skip.round_of()
+	tell("the skip ends at the night", [f.skip.why, f.people.days.night > 1, f._sleeps], ["night", true, null])
 	f.free()
 
 

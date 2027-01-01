@@ -845,6 +845,31 @@ func end_goes_on(was_won: bool) -> void:
 	lines.step()
 
 
+## The fight is decided and one of them goes on with what he was doing: he falls to the ground and stays there, ends his blow, or stands (Fight_Over takes only brains and touch away).
+func lives_on(f: Fighter) -> void:
+	var a := f.actor as PortFighter
+	if a.returning:
+		a.return_on()
+		a.live()
+	elif a.hurt and not a.order:                         # no script has given him a movement since, as that of a game that is over does
+		a.suffer()
+	elif a.striking or a.dodging or end.fled.has(f):
+		a.act(_others(f))
+	else:
+		a.live()
+	a.slide(_others(f))                                  # a throw carries him on
+	if a.flight:
+		a.flight.hold(a)
+	a.note()
+
+
+## Does somebody still fly from the volty attack that has decided the fight?
+func thrown_by_blast() -> bool:
+	return fighters.any(func(f: Fighter) -> bool:
+		var a := f.actor as PortFighter
+		return a.shown and a.hurt == PortFighter.FALLS and a.notes != null and a.notes.was_blasted)
+
+
 ## The fight is over: what was only for it goes.
 func close() -> void:
 	missiles.harmless = true

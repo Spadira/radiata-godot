@@ -21,7 +21,7 @@ static func missing(data: String) -> String:
 	if not any_there(data):
 		return PortHome.nowhere(data) if PortHome.packed() else "The game's data is missing. Run SETUP.cmd first (see README.md)."
 	if not fights_there(data):
-		return "The data of fights and menus is missing, so every fight counts as won. " + ("See README.txt." if PortHome.packed() else "SETUP.cmd needs radiata-decomp for it (see README.md).")
+		return "The data of fights and menus is missing, so every fight counts as won. " + ("See README.txt." if PortHome.packed() else "SETUP.cmd has not run to its end (see README.md).")
 	var cut := damaged(data)
 	if cut:
 		return "Part of the game's data is damaged (%s). %s" % [cut[0] if cut.size() == 1 else "%s and %d more" % [cut[0], cut.size() - 1], PortHome.again()]

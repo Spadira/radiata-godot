@@ -1,8 +1,8 @@
 """item_list.py -- data/items.txt and data/shops.txt: all things with prices, and what every shop sells, in the form in which mods change them (docs/modding.md, "Things and shops").
 item_list.py WORDS only shows the things with these words and who sells them.
-Needs RADIATA_ISO and radiata-decomp (RADIATA_DECOMP), whose shops.py reads prices and stocks from the disc."""
+Needs RADIATA_ISO; game_files/shops.py reads prices and stocks from the disc."""
 import os, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.environ.get('RADIATA_DECOMP', os.path.join(HERE, '..', '..', 'radiata-decomp')) + '/tools/py'); import disc, shops
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'game_files')); import disc, shops
 S = shops.Shops(disc.Disc(os.environ['RADIATA_ISO'])); G = S.stages(); K = S.keepers(); words = ' '.join(sys.argv[1:]).lower()
 goods = lambda p, step: shops.goods(G[step][1].get(p, {}))
 if words:

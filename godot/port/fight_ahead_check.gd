@@ -35,8 +35,8 @@ func _go() -> void:
 	_blows()
 	_order()
 	await _drawn_once()
-	PortField.silent = true
-	PortFightZoom.wanted = true
+	PortTitle.as_played(true)
+	PortAuto.on = false
 	_field = PortField.new()
 	_field.fights = true
 	_field.state.clock = 12 * PortState.HOUR

@@ -2,7 +2,7 @@
 For what a SCRIPT orders of them (laid_moves.gd). Number 1, which runs by itself, is also written by export_own.py, for all that holds and wears things as well.
 scripts/laid_moves.json    {figure, as in persons/: {number: {length in 1/60 s, nodes: {number of the node: [track, ..]}}}}
                           a track: [what, axis or -1 for all, form of its keys, before, after, keys], as in motion.json of a room (export_walk.py)
-Needs RADIATA_DISC and RADIATA_ISO, as the other export tools, and radiata-decomp beside this folder. Run after export_people.py, whose scripts/figures.json says which figure is which outfit of a person."""
+Needs RADIATA_DISC and RADIATA_ISO, as the other export tools. Run after export_people.py, whose scripts/figures.json says which figure is which outfit of a person."""
 import json, os
 import export_people as P, export_walk as W, roomfile as R
 

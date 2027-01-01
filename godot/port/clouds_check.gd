@@ -9,6 +9,7 @@ const DEAF := 18                   # rounds in which no button counts
 var _wrong := 0                    # results that are not as they should be
 var _m: PortMessage
 var _field: PortField
+var _of_the_game: Callable          # how the game finds the side of the leader's portrait
 
 
 ## Begins; the rest has to wait for pictures.
@@ -30,12 +31,20 @@ func _go() -> void:
 			break
 		await physics_frame
 	_m = _field.people.message
+	_of_the_game = _m.leader_right
 	var folder := OS.get_cmdline_user_args()
 	if folder:
 		await _pictures(folder[0])
 	else:
 		_places()
+		_shops()
+		var room := _field.people.room
+		_field.state.flags[0] = 1                        # a script has him, as in every talk of the game (Jack_Update). Without it the stick that chooses an answer also walks him, and once through a door, which closes the message
+		await physics_frame
+		var stood := _field.jack.at
 		await _presses()
+		_tell("he stood still meanwhile, in the same room", [_field.people.room, _field.jack.at.distance_to(stood) < 1], [room, true])
+		_field.state.flags[0] = 0
 		_all_fit(data)
 		_paper()
 	print("clouds_check: %d WRONG" % _wrong)
@@ -47,7 +56,7 @@ func _ask(n: int, right := false, more := {}, asked := "") -> void:
 	var each := {}
 	var texts := TEXTS.slice(0, n)
 	each["0"] = texts.map(func(t: String) -> int: return t.count("\n") + 1)
-	_m.leader_right = func() -> bool: return right
+	_m.leader_right = func(_page: int) -> bool: return right
 	_m.ask_with(0, 0, 0)
 	_m.start(1, [[0], [{who = 1, text = "\n".join(([asked] if asked else []) + texts), wait = -1, key = true, choices = n}.merged(more, true)]], func(_n: int) -> String: return "Jack", 1, [], [], each)
 
@@ -70,7 +79,7 @@ func _places() -> void:
 			for i in n:                                      # the letters: in the middle of 256 x 139, before their own cloud and behind the next
 				var p := c._letters[i]
 				var middle := c._at[i] + Vector2(c._wide(p.text), 44 * (p.text.count("\n") + 1) - 20 * p.text.count("\n")) / 2
-				_tell("%s: letters %d in the middle" % [what, i + 1], middle.distance_to(Vector2(128, 69.5)) <= 1, true)
+				_tell("%s: letters %d in the middle, 4 higher, without a shadow" % [what, i + 1], middle.distance_to(Vector2(128, 65.5)) <= 1 and p.shadow == Vector2.ZERO, true)
 				_tell("%s: letters %d before their cloud" % [what, i + 1], p.order, c._clouds[i].part(1).order - 1)
 			_tell(what + ": clouds and bubbles are seen", (c._clouds + c._bubbles).filter(func(t: PortFlat.Thing) -> bool: return not t.part(1).bits & PortFlat.HIDDEN and _m._look._marks._sheet(t.part(1), t.part(1).kind, 0) != null).size(), n + 2)
 			_tell(what + ": order", c._clouds.map(func(t: PortFlat.Thing) -> int: return t.part(1).order), range(0x37, 0x37 + 2 * n, 2))
@@ -93,6 +102,42 @@ func _places() -> void:
 	_tell("the order stays when another comes to the front", c._order, [2, 0, 1, 3])
 	_m.close()
 	_tell("they go with the message", _m._look._marks.things.size(), 0)
+
+
+## The choice of shops and smiths through their own scripts, first with Jack's place at the one side, then at the other: the clouds stand on the side of the portrait that this very page orders,
+## with the original's numbers; so do the four of a smith with our "Forge".
+func _shops() -> void:
+	const PLACES := {3: [Vector2(-146, -199), Vector2(-84, -102), Vector2(-68, 6)], 4: [Vector2(-167, -230), Vector2(-82, -144), Vector2(-96, -44), Vector2(-49, 62)]}
+	var people := _field.people
+	people.message.leader_right = _of_the_game
+	var jack: PortActor = people._walker(1)
+	for x: Array in [[112, 27, 3], [126, 24, 3], [112, 27, 4]]:
+		var said: Array = _text(x[0], x[1])
+		if x[2] == 4:
+			said = said.duplicate(true)
+			said[1][0].text = "Buy\nSell\nForge\nQuit"
+			said[1][0].choices = 4
+		for right in [false, true]:
+			people.busts.away()
+			var look: Vector3 = people.shot.target if people.shot.on else people.rails_eye[1]
+			var from: Vector3 = people.shot.eye if people.shot.on else people.rails_eye[0]
+			var is_right: bool = PortBusts._beside(jack.at, from, look) < 0      # where he stands decides alone, since the line has nobody else who is there
+			people.busts.line("p%d:1" % x[0], x[1])
+			if is_right != right:                        # the other side: ordered by the page itself (14.0 with 2 or 3)
+				people.busts.orders = [[3 if right else 2]]
+			_m.ask_with(0, 0, 0)
+			_m.start(1, said, func(_n: int) -> String: return "Jack", 0)
+			var what := "person %d, %d answers, portrait at the %s" % [x[0], x[2], "right" if right else "left"]
+			_tell(what, _m._look._clouds._clouds.map(func(t: PortFlat.Thing) -> Vector2: return t.place), PLACES[x[2]].map(func(p: Vector2) -> Vector2: return Vector2(-256 - p.x, p.y) if right else p))
+			people.busts.step(_m, people._walker, from, look)
+			_tell(what + ": there it is", people.busts._all[int(right)] != null and people.busts._all[int(right)].who == 1, true)
+			_m.close()
+	people.busts.away()
+
+
+## A line of a person's first script as the game has it.
+func _text(who: int, line: int) -> Array:
+	return JSON.parse_string(FileAccess.get_file_as_string(_field.data.path_join("scripts/people/%d.json" % who)))["1"]["text"][str(line)]
 
 
 ## Chooses the last answer of three and takes it, with everything a player may have in hand; then the same while the clouds have just come.

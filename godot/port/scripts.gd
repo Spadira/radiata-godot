@@ -37,6 +37,9 @@ var shakes := 0  # rounds the controller still shakes by a script's order; with 
 var runs: Array[Run] = []  # all that run now
 var holder: Run                # who last took the player's hands off the pad, or gave them back (flags 0 and 63)
 var _packed := {}                  # number of a script of the room -> [its words as read, the same packed]
+const ASKS_ON := 30                # rounds a question for a button counts: a script that waits for one asks again before
+var asked_buttons := false         # a scene has just asked whether a button is pressed: it waits for the player (skip.gd)
+var _asks_for := 0                 # rounds until that is forgotten
 var unknown := {}                  # commands that are not moved over yet -> how often they came
 
 
@@ -180,6 +183,9 @@ func stop_all_of(who: int) -> void:
 ## One round for all that run, or only for one kind. Those whose actor stands still in a scene wait. A script begun on the way has its first turn in the same round (Script_RunAll, Cmd04_Start).
 func step(only := -1) -> void:
 	shakes = maxi(shakes - 1, 0)
+	if only in [-1, 1]:
+		_asks_for = maxi(_asks_for - 1, 0)
+		asked_buttons = _asks_for > 0
 	var i := 0
 	while i < runs.size():
 		var r := runs[i]
@@ -543,6 +549,9 @@ func _asks(kind: int, a: int, b: int, r: Run) -> bool:
 		1: return _compare(state.flag(a & 0xffff, a >> 16 & 15), a, b, r)
 		2: return _compare(read(a & 0xfff, r), a, b, r)
 		3:
+			if r.kind == 1:
+				asked_buttons = true
+				_asks_for = ASKS_ON
 			var down: int = stage.pressed if a >> 17 & 1 else stage.held_down
 			var mask := a & 0xffff
 			for i in 4:                                  # what it is for, and the button that lies on it

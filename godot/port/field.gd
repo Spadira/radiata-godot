@@ -81,7 +81,8 @@ var _seen := {}                    # node -> opacity scripts have given it
 var _presses := 0                  # buttons since the last round
 var _in_scene := false  # a scene ran in the round before
 var _bars := PortBars.new()        # the black bars
-static var silent := false  # no lines on the console
+static var silent := false  # no lines on the console; says nothing about whether somebody plays
+static var played := false         # somebody plays, no check runs it (PortTitle.as_played)
 var fights := false                # false: a fight counts as won at once, for tests of the stories
 var fight: PortFight  # null = he walks
 var fight_show: PortFightShow  # bars, numbers, sparks
@@ -107,6 +108,7 @@ signal ended                       # the game goes back to the title; tests list
 var _lost := false                 # the game is over
 var _ahead := PortAhead.new()  # has files read before they are needed
 var _tell := PortTell.new()  # short lines for the player
+var skip: PortSkip                 # runs a scene to its end unseen, from the pause
 var _auto := PortAuto.new()        # saves after every change of room
 var _known := {}                   # spells of the companions before the fight
 var _piece_waits := false          # the music of the fight has still to be ordered
@@ -189,6 +191,8 @@ func start(folder: String, with: Mods, id: String, way_in: int) -> bool:
 	PortScreen.begin()
 	PortWarm.begin()
 	add_child(PortAway.over(self))
+	skip = PortSkip.over(self)
+	add_child(skip)
 	return enter(id, way_in) if not saved else _go_on(id)
 
 
@@ -362,6 +366,8 @@ func hand_out() -> void:
 func _between(result := PortFightEnd.WON) -> bool:
 	var days := people.days
 	if days.fighting and fights and not fight and not _home:
+		if skip and skip.busy():                         # the fight takes the picture on the screen with it, and that is black
+			return false
 		if not people.clear_for_fight():
 			return false
 		if _begin_fight():
@@ -390,6 +396,7 @@ func _between(result := PortFightEnd.WON) -> bool:
 		if not then[0] or not days.fight.makes_room:
 			people.start_bits = 1 if then[0] else 3      # script 0 of the room is the business of the scene that follows (Field_AfterFight)
 			_again(to)
+			people.set_up_waits = then[0] != 0
 		_home = []
 		if then[0]:
 			people.play_scene(then[0], then[1], false)
@@ -402,8 +409,25 @@ func _between(result := PortFightEnd.WON) -> bool:
 		if people._dark_to < 1:
 			people.fade(1, 15)
 	elif days.night and _sleeps:                         # the picture of the night, until its script ends (Night_Update, step 11)
+		_slept += 1
+		if not _made:                                    # the clock goes over the black while the original reads its new day
+			if _sleeps.pc and _slept <= NIGHT_LOADS:
+				return false
+			_made = true
+			if _make_day():
+				people.scripts.stop(_sleeps)             # a scene has begun in the room: its file takes the place of that of the night, whose picture ends at once (Script_RunAll, Night_Update, steps 11 and 12)
+				_sleeps = null
+				people.show.layers.clear()
+				people.sound.wakes()
+				if days.night == 3:
+					people.fade(0, 15)
+				days.night = 0
+				return true
+			people.dark = 1
+			people.fade(1, 1)
+			state.flags[NIGHT_OVER] = 1
+			return true
 		if _sleeps.pc and _slept < NIGHT_MOST:
-			_slept += 1
 			if _sleeps.pc > _sleeps.words.find(NIGHT_OVER):  # it has asked whether all is ready, and comes to waking up
 				people.sound.wakes()
 			return false
@@ -415,32 +439,13 @@ func _between(result := PortFightEnd.WON) -> bool:
 		if days.night == 3:
 			people.fade(0, 15)
 		days.night = 0
+	elif days.night == 1:                                # neither dark nor picture
+		_make_day()
+		days.night = 0
+		people.sound.wakes()
+		return true
 	elif days.night:
-		var to := people.led.room
-		to = to if to > 0 and to != 9999 else people.room
 		people.message.close()
-		if to == people.room:                            # he wakes where he lay; into another room he comes by the noted way (Night_Update, step 4)
-			people.note_here()
-			people.end_scripts_of_room()                 # before the clock is set, and while he still stands on its floor: a mushroom cap that is down gives him another place (Room_TakeOut)
-		days.new_day()
-		_auto.room = -1
-		people.led.wears = 0                                 # he gets up in his own clothes (step 8 of the change of day)
-		people.begin_day()
-		for f: int in [0x10e, 0x399]:                    # the room neither gets bright by itself nor shows its name; its script takes the flags back
-			state.flags[f] = 1
-		var before := people.scripts.runs.duplicate()
-		_again(to)
-		told_of("day %d, %s" % [state.clock / PortState.DAY, state.hour_text()])
-		if days.night == 1:
-			days.night = 0
-			people.sound.wakes()
-			return true
-		if people.scripts.runs.any(func(r: PortScripts.Run) -> bool: return r.kind == 1 and r.pc and not r in before):
-			people.sound.wakes()                         # a scene has begun in the room: its file takes the place of that of the night, whose picture ends at once (Script_RunAll, Night_Update, steps 11 and 12)
-			if days.night == 3:
-				people.fade(0, 15)
-			days.night = 0
-			return true
 		people.dark = 1
 		people.fade(1, 1)
 		_show_night()
@@ -448,21 +453,49 @@ func _between(result := PortFightEnd.WON) -> bool:
 	return false
 
 
+## The new day behind the black: clock, plans, the room he wakes in (Night_Update, steps 4 to 9). true = a scene has begun in that room.
+func _make_day() -> bool:
+	var to := people.led.room
+	to = to if to > 0 and to != 9999 else people.room
+	people.message.close()
+	people.asleep = false
+	people.loose_go = true                               # the script of the night runs like that of a scene, but creatures and things do not come along: the room brings its own again (order b3 of Night_Update, step 7)
+	people.led.held.clear()                              # his weapons are put on anew (step 9)
+	people.hang_worn(people.led)
+	if to == people.room:                                # he wakes where he lay; into another room he comes by the noted way (Night_Update, step 4)
+		people.note_here()
+		people.end_scripts_of_room()                     # before the clock is set, and while he still stands on its floor: a mushroom cap that is down gives him another place (Room_TakeOut)
+	people.days.new_day()
+	_auto.room = -1
+	people.led.wears = 0                                 # he gets up in his own clothes (step 8 of the change of day)
+	people.begin_day()
+	for f: int in [0x10e, 0x399]:                        # the room neither gets bright by itself nor shows its name; its script takes the flags back
+		state.flags[f] = 1
+	var before := people.scripts.runs.duplicate()
+	_again(to)
+	told_of("day %d, %s" % [state.clock / PortState.DAY, state.hour_text()])
+	return people.scripts.runs.any(func(r: PortScripts.Run) -> bool: return r.kind == 1 and r.pc and not r in before)
+
+
 const LEAVES_OUT := [0x10a, 0x10b, 0x10c, 0x10d, 0x10e, 0x113, 0x399, 0x1258]  # flags: music, light, setting up, people, brightness, (nothing), name, noises
 const NIGHT_OVER := 0x144          # flag: everything is ready, the picture of the night may go
+const NIGHT_LOADS := 95            # rounds the clock ticks before the new day is there. The original reads from the disc meanwhile, on the console longer; this is the recompiled one, whose disc answers at once. Less than 16 and the clock never comes into the picture: ending its ticking ends its way in, too
 const NIGHT_MOST := 600            # rounds after which it goes in any case
 var _sleeps: PortScripts.Run       # the script that shows the night
 var _slept := 0                    # rounds it has run
+var _made := false                 # the new day is there behind it
 
-## Script 1 of scene 800 shows its picture over the dark while the new day is made. Here all is ready at once, so it is told so from the start (Night_Update, steps 2 to 11).
+## Script 1 of scene 800 shows its picture over the dark while the new day is made: a clock that comes in at the upper left, whose hand ticks until flag 144 tells that all is ready (Night_Update, steps 2 to 11).
 func _show_night() -> void:
 	people.command(6, 0, PackedInt64Array([PortPeople.SLEEP_SCENE]), PortScripts.open([0, 0, 0], 1, 0, 1))
 	_slept = 0
+	_made = false
+	state.flags[NIGHT_OVER] = 0
+	people.fall_asleep()
 	_sleeps = people.scripts.start(1, 1, 0)
 	if not _sleeps:                                      # no such script: straight on to the morning
 		_sleeps = PortScripts.open([0, 0, 0], 1, 1, 0)
 		_sleeps.pc = 0
-	state.flags[NIGHT_OVER] = 1
 
 
 ## The room a fight takes place in; room: as its description names it, ffff = the one of this part of the field, 0 = here.
@@ -478,7 +511,7 @@ func _begin_fight() -> bool:
 	_ahead.foes(self, true)                                # who was named in this very round is read by several threads, not here
 	people.sound.stop(15, 0, 0, 1)                       # every noise of the room ends (Fight_Enter)
 	var plain: bool = days.fight.get("plain", false)
-	zoom = null if plain else PortFightZoom.over(self, data, silent)      # takes the picture that is on the screen now, before the room changes. Not for the six fights without show, all lessons: they come out of the dark by their own script (Fight_Enter, second argument)
+	zoom = null if plain else PortFightZoom.over(self, data, silent and not played)      # takes the picture that is on the screen now, before the room changes. Not for the six fights without show, all lessons: they come out of the dark by their own script (Fight_Enter, second argument)
 	var home := [people.room, people.way_in, people.dark, people.bars, jack.shown]
 	var before := days.back
 	days.back = people.room                              # whatever command 1c had noted before, however long ago; only what is ordered from here on counts (Fight_Enter, step 2)
@@ -904,10 +937,7 @@ func _count_up() -> void:
 func _all_live_on() -> void:
 	for f in fight.fighters:
 		if f.actor.shown:
-			if f.actor.returning:
-				f.actor.return_on()
-			f.actor.live()
-			f.actor.note()
+			fight.lives_on(f)
 	fight.end_goes_on(false)
 	fight.signs.step()
 
@@ -1107,10 +1137,18 @@ func _set_up() -> void:
 		_setting_up = false
 		_leave_out([])
 		state.flags[0x63] = 0
+	if people.set_up_again and not people.scripts.running(3, 0):      # a scene has started it after a fight, and it ended before its own last words
+		people.set_up_again = false
+		state.flags[0x63] = 0
+
+
+const AHEAD := 8                   # rounds of a skipped scene between two looks at what will be needed soon
 
 
 ## One round of walking, in the original's order: camera, message, Jack, floor and doors, people and scripts, room.
 func _physics_process(_delta: float) -> void:
+	if skip and skip.holds():
+		return
 	state.rounds = mini(state.rounds + 1, PortState.LONGEST)      # the time played goes on in pages and between rooms too (VBlank_Work)
 	if _busy and not _goes_in or not room:
 		if room:
@@ -1125,7 +1163,8 @@ func _physics_process(_delta: float) -> void:
 		if not stands:
 			people.slide_bars()                          # those of a talk that has led to the page go meanwhile
 		return
-	_ahead.step(self)
+	if not PortSkip.now or skip.rounds % AHEAD == 0:
+		_ahead.step(self)
 	if _goes_in and (room != _way[2] or fight or people.days.night):      # something else has taken him away meanwhile, and that counts
 		_goes_in = false
 		_busy = false
@@ -1216,18 +1255,18 @@ func _physics_process(_delta: float) -> void:
 		people.scene_over()
 	_in_scene = state.flags[0] != 0
 	_leave_no_dark()
-	motion.step(state.clock)
+	motion.step(state.clock, PortSkip.now and not ground.moves())
 	ground.follow(motion)
-	if particles:
+	if particles and not PortSkip.now:
 		particles.step(camera)
-	if not Room.bare:
+	if not Room.bare and not PortSkip.now:
 		air.step(state.clock)
 		air.show()
 	if people.hint:
 		note = people.hint
 		_tell.say(people.hint)
 		people.hint = ""
-	if not Room.bare:
+	if not Room.bare and not PortSkip.now:               # what has changed about it meanwhile waits until it is seen
 		_look_of_room()
 	_round_done()
 	if not jack.door:
@@ -1432,10 +1471,10 @@ func _round_done() -> void:
 		near = fight.camera.zoom
 	if fight:
 		walls.step(from, to, shot.numbers[PortShot.ROLL] if film != null else 0.0, _jumped or film != null and shot.jumped)
-	else:                                                # after the camera; when it has jumped nothing fades (bit 0 of the room's +1502)
+	elif not PortSkip.now:                               # after the camera; when it has jumped nothing fades (bit 0 of the room's +1502)
 		var scenes := shot.on
 		walls.step(shot.eye if scenes else rails.eye, shot.target if scenes else rails.target, shot.numbers[PortShot.ROLL] if scenes else 0.0, _jumped or shot.jumped)
-	var seen := walls.opacity()
+	var seen := walls.opacity() if not PortSkip.now else {}
 	for n: int in seen:
 		_paint(n, seen[n])
 	var by_shot: bool = film != null or shot.on and not fight
@@ -1451,7 +1490,7 @@ func _round_done() -> void:
 	_eye_was = eye if _jumped or shot.jumped else _eye_is
 	if fight:
 		fight.out_of_sight(people.bodies, from, _jumped)
-	else:
+	elif not PortSkip.now:
 		people.out_of_sight(from, _jumped or shot.jumped)
 	shot.jumped = false
 	_jumped = false
@@ -1762,7 +1801,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if PortExtras.turbo and e is InputEventKey and e.physical_keycode == KEY_F6 and not e.echo:
 		_turbo_key(e)
 		return
-	if page:
+	if page or skip and skip.busy():
 		return
 	if showing and e is InputEventMouseButton and e.pressed:       # the mouse goes on in the result and moves its list of things
 		if e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
@@ -1881,12 +1920,36 @@ func _answer_way() -> int:
 
 ## Start: everything stands until a button is pressed (Pause_Set). Also for the player who is away (away.gd).
 func pause() -> void:
-	if may_pause():
-		_show_page(PortPause.new())
+	if not may_pause():
+		return
+	var p := PortPause.new()
+	p.offers_skip = skip.can()
+	people.show.stand(true)
+	_show_page(p, func(skips: Variant) -> void:
+		people.show.stand(false)
+		if skips:
+			skip.begin())
+
+
+## A skipped scene is seen again: the room and everybody in it as they are now.
+func seen_again() -> void:
+	for one: PortPeople.One in [people.led] + people.ones.values():
+		if one and one.actor:
+			one.actor.seen_again()
+	rails.catch_up()
+	motion.catch_up()
+	if not Room.bare:
+		_look_of_room()
+	_jumped = true
+	_round_done()
+
+
+## Cross for a line, for the rounds a skip runs by itself; never at a question.
+func press_on() -> void:
+	_on = people.message.up
 
 
 ## Not at night, not on the way through a door, not over the pages of the result (ResultPage_Begin 203f7ad0 forbids it until ResultPage_Free) and not while a film runs (Film_Start 002bd780, Pause_IsAllowed 002a8cc0): its picture would go on behind the word, and start is one of the buttons that
-## end the first film.
+## end the first film. Here a film may be paused, an addition of this port: its picture and sound stand still with everything else, and it can be skipped from there.
 func may_pause() -> bool:
-	var films := people.show != null and people.show.film > 0
-	return not _busy and not people.leaving and not people.days.night and not showing and not films
+	return not _busy and not people.leaving and not people.days.night and not showing and not (skip and skip.busy())

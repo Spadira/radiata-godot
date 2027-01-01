@@ -14,6 +14,7 @@ const KEYS := {KEY_UP: "up", KEY_W: "up", KEY_DOWN: "down", KEY_S: "down", KEY_L
 		KEY_ENTER: "yes", KEY_KP_ENTER: "yes", KEY_SPACE: "yes", KEY_E: "yes", KEY_ESCAPE: "no", KEY_BACKSPACE: "no", KEY_V: "square", KEY_C: "L1", KEY_TAB: "R1", KEY_X: "select", KEY_T: "triangle"}
 const BUTTONS := {cross = "yes", circle = "no", L1 = "L1", R1 = "R1", L2 = "page up", R2 = "page down", square = "square", select = "select", triangle = "triangle"}  # button of the controller -> press
 const CLOSING := ["L3", "start"]   # two more that only a sheet or a notice hears, which any button but R3 closes
+const OVER := &"over_the_picture"  # group of all that lies over the game while that stands: pages, and what still slides out of them (ghost.gd asks)
 const MOVE := 0  # noises of the menus: another line
 const CHOOSE := 1  # chosen
 const SORTED := 8  # the lines are in another order
@@ -25,6 +26,7 @@ const GAME_GOES := 30.0            # rounds in which the game grows dark before 
 const COMES := 15.0                # and in which menu, settings and the game itself come out of the dark
 
 static var _speaker: PortSound     # who makes the noises of the menus; the game's own while one runs
+static var _owed := 0.0            # rounds the pages' own speaker has still to do
 var small := false                 # lies over a part of the page below
 var slides := true                 # slides out when it closes (look_goes.gd)
 var above: PortPage                # the page over this one
@@ -254,7 +256,9 @@ func dress(still := false) -> void:
 
 ## The page has put itself together (whatever its own _ready does): now its picture.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_READY:
+	if what == NOTIFICATION_ENTER_TREE:
+		add_to_group(OVER)
+	elif what == NOTIFICATION_READY:
 		dress()
 	elif what == NOTIFICATION_PREDELETE and is_instance_valid(_unseen) and not _unseen.is_inside_tree():
 		_unseen.free()
@@ -494,7 +498,10 @@ func _enter_tree() -> void:
 ## Directions, L2 and R2 that are held come again after a while (Pad_Read).
 func _process(delta: float) -> void:
 	if not above and is_instance_valid(_speaker) and _speaker.has_meta("alone"):
-		_speaker.step(0)
+		_owed = minf(_owed + delta * 60, 6)                # its rounds are 1/60 s, not pictures: counted by them a noise was cut off at 144 Hz
+		while _owed >= 1:
+			_owed -= 1
+			_speaker.step(0)
 	if above:                                            # the topmost page counts for all
 		return
 	var way := PortPad.came_again(delta)

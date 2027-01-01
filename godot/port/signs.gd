@@ -334,17 +334,6 @@ func _new(kind: Variant, file: String, of: PortFighter) -> Sign:
 	return s
 
 
-## Reads figures before they are needed, so that no round waits for them.
-func get_ready(file: String) -> void:
-	if _show and not _spent.has(file):
-		var m := PortMark.open(_data, _mods, file)
-		_spent[file] = []
-		if m:
-			m.visible = false
-			add_child(m)
-			_spent[file].append(m)
-
-
 ## Out of sight; the figure waits for its next use.
 func _away(s: Sign) -> void:
 	all.erase(s)

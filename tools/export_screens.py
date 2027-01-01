@@ -4,7 +4,7 @@ icons.json                   which small picture of paper_24 belongs to a thing,
 common, save, menu, screens .json    moving pictures: what is up everywhere (speech, questions, the hand), the page for saving, the big menu, all other windows
 common_24_3.png ..           the sheets they are cut from, once for each way their colours are read; 'place' in the json says which sheet a piece lies on
 paper_1f_24_3.png ..         sheets that several of them share
-Run it after export_fight_show.py, with the same RADIATA_DISC, RADIATA_ISO and RADIATA_DECOMP. A minute."""
+Run it after export_fight_show.py, with the same RADIATA_DISC and RADIATA_ISO. A minute."""
 import json, os, struct
 import numpy as np
 from PIL import Image

@@ -34,8 +34,8 @@ func _go() -> void:
 			parts = a.split(",")
 	await process_frame
 	_data = ProjectSettings.globalize_path("res://").path_join("../data").simplify_path()
-	PortField.silent = true
-	PortFightZoom.wanted = true                          # the way into the fight as the player sees it; only with a window
+	PortTitle.as_played(true)                            # with the way into the fight; only with a window
+	PortAuto.on = false
 	PortKnown.order_game(_data)                          # as while the title stands
 	PortWarm.begin()
 	while PortWarm.working:

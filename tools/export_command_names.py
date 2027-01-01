@@ -1,8 +1,8 @@
 """export_command_names.py -- what the menu in a fight says of the leader's commands: data/battle/command_names.json
 number of the command -> [name, what is said of it]
-Needs RADIATA_ISO, and radiata-decomp beside this folder (RADIATA_DECOMP)."""
+Needs RADIATA_ISO."""
 import json, os
-import export_menu as M                                                         # finds the tools of radiata-decomp
+import export_menu as M                                                         # finds the tools of game_files
 import texts as T
 
 

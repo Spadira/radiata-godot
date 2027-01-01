@@ -1,6 +1,6 @@
 @echo off
-rem Converts the rooms and figures of your own extracted disc into data\ (862 and 1,411); the first time the disc is unpacked too.
-rem SETUP.cmd a3 b4   converts only those rooms, and the figures if there are none yet.
+rem SETUP.cmd         makes everything the game needs from your own disc, once: unpacks it and converts it into data\. Then PLAY.cmd starts the game.
+rem SETUP.cmd a3 b4   for a test or for work on the port: converts only those rooms, and the figures if there are none yet.
 rem NO_PAUSE=1 in the environment: does not wait for a key at the end or when it stops.
 rem Each step reads what earlier ones wrote: docs\data.md, "In which order", before you move one.
 rem here, in the folder of this file
@@ -14,10 +14,10 @@ rem is there a Python at all
 where python >nul 2>&1 || (echo Python is missing: install Python 3 from python.org, with "Add to PATH".& goto stopped)
 rem is everything there: says what is missing, and what will be left out
 python tools\check_setup.py || goto stopped
-rem fights, menus and sound need radiata-decomp; without it their steps are passed over
-if not defined RADIATA_DECOMP set "RADIATA_DECOMP=%~dp0..\radiata-decomp"
-set FIGHTS=
-if exist "%RADIATA_DECOMP%\tools\py\texts.py" set FIGHTS=1
+if "%~1"=="" echo The whole game is made from your disc now. This takes long and needs nobody: leave this window open.
+if not "%~1"=="" echo Only these rooms are converted: %*. For the whole game start SETUP.cmd without them.
+rem the key of the scrambled files, read from your own disc and kept in data\disc_key.bin
+call :run game_files\disc_key.py || goto stopped
 rem your disc, unpacked: once; what is there already is passed over
 if not exist "%RADIATA_DISC%\kods" call :run unpack_disc.py "%RADIATA_ISO%" "%RADIATA_DISC%" || goto stopped
 rem which rooms: those named, else all
@@ -87,121 +87,121 @@ call :run export_busts.py || goto stopped
 rem marks inside the texts that scripts wait for, and how many lines each answer of a question has
 call :run export_text_marks.py || goto stopped
 rem fights: people, creatures, things, attacks, battle scripts  (data\battle)
-if defined FIGHTS call :run export_battle.py || goto stopped
+call :run export_battle.py || goto stopped
 rem movements that scripts lay over others
-if defined FIGHTS call :run export_laid_moves.py || goto stopped
+call :run export_laid_moves.py || goto stopped
 rem experience, levels, what a fight brings, the page with the results
-if defined FIGHTS call :run export_rewards.py || goto stopped
+call :run export_rewards.py || goto stopped
 rem the leader's commands
-if defined FIGHTS call :run export_commands.py || goto stopped
+call :run export_commands.py || goto stopped
 rem which commands everybody knows
-if defined FIGHTS call :run export_known.py || goto stopped
+call :run export_known.py || goto stopped
 rem and what they are called
-if defined FIGHTS call :run export_command_names.py || goto stopped
+call :run export_command_names.py || goto stopped
 rem and the short line that explains them in a fight
-if defined FIGHTS call :run export_command_notes.py || goto stopped
+call :run export_command_notes.py || goto stopped
 rem when a volty attack strikes
-if defined FIGHTS call :run export_blasts.py || goto stopped
+call :run export_blasts.py || goto stopped
 rem what the films of the volty attacks need; reads what the line above wrote
-if defined FIGHTS call :run export_volty_films.py || goto stopped
+call :run export_volty_films.py || goto stopped
 rem arrows, thrown things, magic: how they fly
-if defined FIGHTS call :run export_missiles.py || goto stopped
+call :run export_missiles.py || goto stopped
 rem and what becomes of them when the movement that has sent them is left; reads what the line above wrote
-if defined FIGHTS call :run export_missile_leaves.py || goto stopped
+call :run export_missile_leaves.py || goto stopped
 rem what fighters start on themselves; reads the scripts of all movements
-if defined FIGHTS call :run export_own_effects.py || goto stopped
+call :run export_own_effects.py || goto stopped
 rem figures somebody has beside him from the beginning and sends later; the bands some figures draw behind them
-if defined FIGHTS call :run export_kept_figures.py || goto stopped
-if defined FIGHTS call :run export_trails.py || goto stopped
-if defined FIGHTS call :run export_own_glides.py || goto stopped
+call :run export_kept_figures.py || goto stopped
+call :run export_trails.py || goto stopped
+call :run export_own_glides.py || goto stopped
 rem feet of fighters that leave no prints for a while
-if defined FIGHTS call :run export_feet_off.py || goto stopped
+call :run export_feet_off.py || goto stopped
 rem figures of the link attacks, made like missiles
-if defined FIGHTS call :run export_link_figures.py || goto stopped
+call :run export_link_figures.py || goto stopped
 rem things used in fights: lights, powders, the flee ball
-if defined FIGHTS call :run export_used_things.py || goto stopped
-if defined FIGHTS call :run export_shape_sizes.py || goto stopped
+call :run export_used_things.py || goto stopped
+call :run export_shape_sizes.py || goto stopped
 rem big spells of mages
-if defined FIGHTS call :run export_spells.py || goto stopped
+call :run export_spells.py || goto stopped
 rem miracles of priests; reads what the spells wrote
-if defined FIGHTS call :run export_miracles.py || goto stopped
+call :run export_miracles.py || goto stopped
 rem the name each miracle shows across the picture  (data\battle\miracle_names.json)
-if defined FIGHTS call :run export_miracle_names.py || goto stopped
+call :run export_miracle_names.py || goto stopped
 rem bars, numbers, sparks, weapons in hands
-if defined FIGHTS call :run export_fight_show.py || goto stopped
+call :run export_fight_show.py || goto stopped
 rem where a staff lets its magic out; reads which weapon is held how
-if defined FIGHTS call :run export_magic_points.py || goto stopped
+call :run export_magic_points.py || goto stopped
 rem letters and pictures of windows and menus  (data\flat)
-if defined FIGHTS call :run export_screens.py || goto stopped
+call :run export_screens.py || goto stopped
 rem what is called out in a fight
-if defined FIGHTS call :run export_calls.py || goto stopped
+call :run export_calls.py || goto stopped
 rem the corner below what is spoken: a button goes on
-if defined FIGHTS call :run export_speech_mark.py || goto stopped
+call :run export_speech_mark.py || goto stopped
 rem their paper in the right colours, and large pictures of friends
-if defined FIGHTS call :run export_sheets.py || goto stopped
+call :run export_sheets.py || goto stopped
 rem the word PAUSE
-if defined FIGHTS call :run export_pause_word.py || goto stopped
+call :run export_pause_word.py || goto stopped
 rem order of things, places in links, large pictures of things
-if defined FIGHTS call :run export_menu_more.py || goto stopped
+call :run export_menu_more.py || goto stopped
 rem the title
-if defined FIGHTS call :run export_title.py || goto stopped
+call :run export_title.py || goto stopped
 rem walls that vanish before the camera of a fight  (data\battle\walls.json)
-if defined FIGHTS call :run export_fight_walls.py || goto stopped
+call :run export_fight_walls.py || goto stopped
 call :run export_order.py || goto stopped
 rem lessons and game over
-if defined FIGHTS call :run export_fight_scenes.py || goto stopped
+call :run export_fight_scenes.py || goto stopped
 rem prints, ripples and splashes of feet, and who tilts on slopes
-if defined FIGHTS call :run export_treads.py || goto stopped
+call :run export_treads.py || goto stopped
 rem rooms whose seen ground is not where one walks: feet make no steps there  (data\seen_ground.json)
 call :run export_seen_ground.py || goto stopped
 rem figures that attacks only show, and their bodies  (data\battle\shown.json); before the sparks, which need the list
-if defined FIGHTS call :run export_shown.py || goto stopped
+call :run export_shown.py || goto stopped
 rem colours that attacks give those figures  (data\battle\looks.json); reads the lists of missiles and of what is shown
-if defined FIGHTS call :run export_looks.py || goto stopped
+call :run export_looks.py || goto stopped
 rem what those figures are heard like, and how they shake the picture  (data\orders)
-if defined FIGHTS call :run export_figure_orders.py || goto stopped
+call :run export_figure_orders.py || goto stopped
 rem poses after a fight, food in hands, fighters that hide now and then
-if defined FIGHTS call :run export_beside_fights.py || goto stopped
+call :run export_beside_fights.py || goto stopped
 rem signs at fighters: ailments, full gauge, healing, links  (data\battle\signs.json)
-if defined FIGHTS call :run export_signs.py || goto stopped
+call :run export_signs.py || goto stopped
 rem which parts of all those figures are seen though no movement names them; behind everything that writes looks of figures
-if defined FIGHTS call :run export_mark_seen.py || goto stopped
+call :run export_mark_seen.py || goto stopped
 rem mask through which the room shows at the start of a fight  (data\battle\zoom_mask.png)
-if defined FIGHTS call :run export_fight_zoom.py || goto stopped
+call :run export_fight_zoom.py || goto stopped
 rem bodies and feet of creatures, for what their steps leave and sound like  (data\battle\feet.json)
-if defined FIGHTS call :run export_fighter_feet.py || goto stopped
+call :run export_fighter_feet.py || goto stopped
 rem particles of marks, missiles and miracles; reads the lists of all of them
-if defined FIGHTS call :run export_marks_more.py || goto stopped
+call :run export_marks_more.py || goto stopped
 rem texts of the menus
-if defined FIGHTS call :run export_menu.py || goto stopped
+call :run export_menu.py || goto stopped
 rem texts and pictures of the lessons
-if defined FIGHTS call :run export_lessons.py || goto stopped
+call :run export_lessons.py || goto stopped
 rem pictures of scenes
-if defined FIGHTS call :run export_scene_pictures.py || goto stopped
+call :run export_scene_pictures.py || goto stopped
 rem the nine films, straight from the disc; need ffmpeg
-if defined FIGHTS call :run export_movies.py || goto stopped
+call :run export_movies.py || goto stopped
 rem texts of small windows
-if defined FIGHTS call :run export_windows.py || goto stopped
+call :run export_windows.py || goto stopped
 rem the maps
-if defined FIGHTS call :run export_maps.py || goto stopped
+call :run export_maps.py || goto stopped
 rem prices, books, abilities
-if defined FIGHTS call :run export_trade.py || goto stopped
+call :run export_trade.py || goto stopped
 rem order of the book of friends
-if defined FIGHTS call :run export_friends.py || goto stopped
+call :run export_friends.py || goto stopped
 rem who of the people is a woman; two friends come only then
-if defined FIGHTS call :run export_women.py || goto stopped
+call :run export_women.py || goto stopped
 rem flights of a camera that lie in a room
-if defined FIGHTS call :run export_camera_ways.py || goto stopped
+call :run export_camera_ways.py || goto stopped
 rem movements that are asked for and still missing; the last step that makes any
 call :run export_more_moves.py || goto stopped
 rem scripts beside the movements of people and figures: noises of their work, sparks  (data\orders); after all steps that make movements
 call :run export_beside_moves.py --out data || goto stopped
 rem parts of figures that are there only for a while; goes through all movements
-if defined FIGHTS call :run export_parts.py || goto stopped
+call :run export_parts.py || goto stopped
 rem the same for the movements in the own file of a figure: wings of beetles
-if defined FIGHTS call :run export_parts_own.py --out data || goto stopped
+call :run export_parts_own.py --out data || goto stopped
 rem the same for effects that scenes and rooms bring as somebody: flashes, smoke, rings of light
-if defined FIGHTS call :run export_parts_story.py --out data || goto stopped
+call :run export_parts_story.py --out data || goto stopped
 rem numbers in movements that scripts ask for
 call :run export_move_numbers.py || goto stopped
 rem how strictly hair and cloth follow a movement
@@ -214,7 +214,7 @@ rem all movements once more in a form that is read fast
 call :run pack_moves.py || goto stopped
 rem music, voices, noises; without ffmpeg everything is silent. Once
 set SOUND=
-if defined FIGHTS where ffmpeg >nul 2>&1 && set SOUND=1
+where ffmpeg >nul 2>&1 && set SOUND=1
 if defined SOUND if not exist data\sound\noises.json call :run export_sound.py || goto stopped
 rem how many noises of one kind sound at once
 if defined SOUND if not exist data\sound\limits.json call :run export_sound_limits.py || goto stopped
@@ -234,7 +234,7 @@ call :run export_room_values.py || goto stopped
 call :run export_room_shapes.py || goto stopped
 call :run export_surface_more.py || goto stopped
 call :run export_blend_moves.py || goto stopped
-if defined FIGHTS call :run export_part_slides.py || goto stopped
+call :run export_part_slides.py || goto stopped
 call :run export_particle_meshes.py || goto stopped
 rem Which lamps of a room fall on particles: particle_lamps.json
 call :run export_particle_lamps.py --out data || goto stopped
@@ -247,13 +247,14 @@ rem how wide the cameras of the rooms see
 call :run export_angles.py || goto stopped
 call :run export_place_tilts.py || goto stopped
 rem which form the data has, for the finished program  (data\form.json); only when everything was made
-if "%ROOMS%"=="all" if defined FIGHTS call :run stamp_data.py --out data || goto stopped
+if "%ROOMS%"=="all" call :run stamp_data.py --out data || goto stopped
 rem an example of a mod, made from your own disc
 if exist data\rooms\a3\room.gltf call :run make_example_mod.py || goto stopped
 rem Godot looks at the project once
 if not exist godot\.godot "%GODOT%" --headless --path godot --import >nul 2>&1
-echo Done. PLAY.cmd starts the test.
-if not defined FIGHTS echo Fights, menus and sound were left out: radiata-decomp is not there.
+if "%ROOMS%"=="all" echo Done. Start the game with PLAY.cmd.
+if not "%ROOMS%"=="all" echo Done with these rooms: %ROOMS%. PLAY.cmd with one of them behind it starts there. For the whole game start SETUP.cmd without rooms.
+if not defined SOUND echo Music, voices, noises and films were left out: ffmpeg is not there.
 if not defined NO_PAUSE pause
 exit /b 0
 

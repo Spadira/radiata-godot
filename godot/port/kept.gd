@@ -183,6 +183,7 @@ func _turn(one: One, most: float) -> void:
 	var n := one.by.moves.numbered(one.part)
 	if n < 0 or n >= one.by._is.size():
 		return
+	one.by.posed()
 	var goal := one.by._is[n].basis.orthonormalized().get_rotation_quaternion()
 	var now := PortMissiles.turned(one.body).get_rotation_quaternion()
 	var off := (now * Vector3.FORWARD).angle_to(goal * Vector3.FORWARD)      # as the original: between the two ways ahead, not of the whole turn

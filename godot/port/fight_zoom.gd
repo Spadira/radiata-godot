@@ -3,7 +3,7 @@ extends CanvasLayer
 ## The way into a fight: the last picture stays, grows out of itself and dissolves, then the room of the fight comes through it (ZoomFade_Step, ZoomFadeDraw_BuildZoom).
 ## Every picture is made of the one shown before it: that one a little brighter, half of it once more in another size, through a cloud the picture it all began with, later the
 ## new room, and a thin tint over all. What the fight needs is set up and loaded behind it; until the room is there nobody acts, only stands.
-## Tests that run without a picture or with PortField.silent have none, unless they set `wanted`.
+## Tests that run without a picture or with PortField.silent have none, unless they set `wanted`. A played game is silent too, but always has it (PortField.played).
 
 
 const HOLDS := 15.0                # rounds: 1/60 s
@@ -75,7 +75,7 @@ void fragment() {
 }
 """
 
-static var wanted := false         # a test wants it although it is silent
+static var wanted := false         # a test that is silent wants it
 static var _cloud: Texture2D       # and its cloud
 static var _shader: Shader         # the same for every fight
 var _look := ShaderMaterial.new()
@@ -107,8 +107,8 @@ static func read_cloud(data: String) -> bool:
 
 
 ## Lays the picture that is on the screen now over everything of `on` but the menus. null = there is none: a test, or the disc was converted before this was known.
-static func over(on: Node, data: String, silent: bool) -> PortFightZoom:
-	if DisplayServer.get_name() == "headless" or silent and not wanted:
+static func over(on: Node, data: String, tested: bool) -> PortFightZoom:
+	if DisplayServer.get_name() == "headless" or tested and not wanted:
 		return null
 	if not read_cloud(data):
 		return null

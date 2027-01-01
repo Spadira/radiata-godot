@@ -42,7 +42,7 @@ func _go() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 60
 	PortVeil.tried = true
-	PortFightZoom.wanted = true
+	PortFightZoom.wanted = true                          # the title it goes through knows it for a test and takes back that somebody plays
 	if "one" in OS.get_cmdline_user_args():
 		part_long = 1 << 40
 	root.add_child(_last_node)

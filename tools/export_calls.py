@@ -1,6 +1,6 @@
 """export_calls.py -> data/flat/calls.json, calls_2c_2.png: the frame round the live picture of somebody who calls out in a fight (MessageMarks_ShowFrame), and
 "eyes": file of a person -> where the camera of that picture stands, x, y, z (TalkPortrait_FigureValues, the second kind; the first is in data/scripts/busts.json).
-Needs RADIATA_DISC and RADIATA_ISO, as the other export tools, and radiata-decomp beside this folder. A few seconds."""
+Needs RADIATA_DISC and RADIATA_ISO, as the other export tools. A few seconds."""
 import json, os
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image

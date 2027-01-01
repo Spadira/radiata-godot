@@ -61,7 +61,6 @@ var _old_step := 0.0  # how much of it goes in a round
 var _there := false  # the menu can be used
 var _pale := {}                    # part -> how solid a line is that cannot be chosen
 var _lines: Array[Held] = []       # how bright each line is
-var _heights: Array[Held] = []  # how high each line stands
 var _pen: Held  # height of the pen
 var _words: Array[Label] = []      # lines the original has no picture of; null = it has
 var _words_on: CanvasLayer  # layer they are written on

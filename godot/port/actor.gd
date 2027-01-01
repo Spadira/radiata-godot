@@ -1087,6 +1087,52 @@ func note(jumped := false) -> void:
 	held_for += int(not rests)
 	if blind and _is:
 		return
+	_tilt_on()
+	if PortSkip.now and _is:                             # nobody sees him, and this is most of the work of a round
+		unposed = true
+		return
+	_pose(jumped)
+
+
+var unposed := false               # a scene is skipped, and where his parts are is not worked out yet
+
+
+## For whoever asks for a part of him while a scene is skipped: it is worked out now.
+func posed() -> void:
+	if unposed:
+		_hang()
+		_pose(false)
+
+
+var hangs := Callable()            # and he hangs on somebody: this looks where, valid until it is done
+
+
+## The place of what he hangs on.
+func _hang() -> void:
+	var where := hangs
+	hangs = Callable()
+	if where.is_valid():
+		where.call()
+
+
+const FACE_SETTLES := 60           # rounds after which a face has the look it was told to have
+
+## A skipped scene is seen again: he stands as he should, his face has finished what it began, and nothing glides from where he was.
+func seen_again() -> void:
+	unposed = false
+	if not _is:
+		return
+	if face and not numb:
+		for i in FACE_SETTLES:
+			face.step()
+	_hang()
+	_pose(true)
+
+
+## Where his parts are, his face, his hair and all he wears. jumped as in note.
+func _pose(jumped: bool) -> void:
+	unposed = false
+	hangs = Callable()
 	moves.pose()
 	if own:
 		if rests:
@@ -1103,7 +1149,6 @@ func note(jumped := false) -> void:
 	var turned := heading                                # how he stands: upright, or as the slope under him has it
 	if _climb != _climb_to:
 		_climb = _climb_to if jumped or absf(_climb_to - _climb) < 0.0001 else lerpf(_climb, _climb_to, 0.2)
-	_tilt_on()
 	var leaning := lean + _tilt + Vector3(_climb, 0, 0)
 	if leans and _up.y > -0.99999 and not hung_on:
 		var lying := PortGround.lying(_up, heading)
@@ -1151,6 +1196,7 @@ func _tie(places: Array[Transform3D], t: Array) -> void:
 	var n := moves.numbered(t[0]) if t[0] else 0
 	if not by or n < 0:
 		return
+	by.posed()
 	var m := by.moves.numbered(t[2]) if t[2] else 0
 	if m < 0 or m >= by._is.size():
 		return
@@ -1168,6 +1214,7 @@ func _tie(places: Array[Transform3D], t: Array) -> void:
 
 ## Where his head is, as the game counts.
 func head_at() -> Vector3:
+	posed()
 	var n := moves.numbered("LOOK")
 	if n < 0 or n >= _is.size():
 		return at

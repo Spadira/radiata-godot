@@ -3,7 +3,7 @@ battle/parts.json    {first: figure -> parts that are not there at first (a list
                       sets: set of movements -> movement -> part -> how solid and coloured it is (as in marks.json)}
 battle/parts_more.json   {first of figures that only colour theirs, turn of all, more: the same for parts that are only coloured or more or less clear; what a movement does not name of them stays; also all parts
                       of the things of the story from file 1997 on, that scripts put into a room as somebody: a lamp, a painted ghost with a pen of light}
-Goes through the sets of movements that are in moves/. Needs RADIATA_DISC and RADIATA_ISO, as the other export tools, and radiata-decomp beside this folder."""
+Goes through the sets of movements that are in moves/. Needs RADIATA_DISC and RADIATA_ISO, as the other export tools."""
 import collections, json, os, re
 import export_fight_show as F
 P, R, disc, DATA = F.P, F.R, F.disc, F.DATA

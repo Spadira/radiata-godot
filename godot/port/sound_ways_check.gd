@@ -53,6 +53,7 @@ func _go() -> void:
 	_places()
 	_hidden()
 	_night()
+	_alone()
 	print("%d WRONG" % wrong)
 	OS.kill(OS.get_process_id())
 
@@ -234,3 +235,21 @@ func _night() -> void:
 	_game(5)
 	_say(loud.call() > 0, "the morning is heard at waking up, %d days" % (_f.state.clock / PortState.DAY))
 	_say(_f.people.days.night > 0, "and then the picture of the night is still there")
+
+
+## A page without a game has a speaker of its own: its rounds are sixtieths of a second at every picture rate, so nothing it plays is cut off early.
+func _alone() -> void:
+	PortPage.speak_by(null)
+	var page := PortPage.new()
+	root.add_child(page)
+	page.noise(PortPage.CHOOSE)
+	var own: PortSound = PortPage._speaker
+	var gone := []
+	for rate: int in [144, 30]:
+		var was: float = own.voices[0].gone
+		for i in rate / 6:
+			page._process(1.0 / rate)
+		gone.append(roundi(own.voices[0].gone - was))
+	_say(gone.all(func(n: int) -> bool: return absi(n - 10) <= 1), "a sixth of a second is ten rounds of its noise at 144 and at 30 pictures: %s" % [gone])
+	PortPage.speak_by(_s)
+	page.free()

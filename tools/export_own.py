@@ -4,7 +4,7 @@ OUT/own_moves.json   {own: figure -> [length, node -> [[what, axis or -1, form, 
                       tints: set of movements -> movement -> node -> the same, only of figures whose movements tint a part of a mesh in another colour than its own,
                       first: figure -> node -> its tint before any movement, rooms: room -> number of the node -> the same (all that have one)}
 what: place, turn, size, colour, colour a, opacity (of the whole object), tint, tint a (of the batches marked own), slide, drift, stream (of its picture)
-Needs RADIATA_DISC and RADIATA_ISO, as the other export tools, and radiata-decomp beside this folder. Particles, face shapes and mixed palettes of these movements are left out."""
+Needs RADIATA_DISC and RADIATA_ISO, as the other export tools. Particles, face shapes and mixed palettes of these movements are left out."""
 import argparse, collections, json, os
 from concurrent.futures import ProcessPoolExecutor
 import disc, glob

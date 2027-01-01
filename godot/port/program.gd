@@ -2,7 +2,7 @@ class_name PortProgram
 extends CanvasLayer
 ## What only the finished program needs (docs/package.md): its version, the folder of settings and saved games, a word after a run that broke off, and one while the graphics are prepared.
 
-const VERSION := "0.51.0"          # also in export_presets.cfg; tools/make_program.py compares them
+const VERSION := "0.52.0"          # also in export_presets.cfg; tools/make_program.py compares them
 const DATA_FORM := 1               # grows when data/ made earlier no longer serves; tools/stamp_data.py writes it into data/form.json
 const NEEDED := "res://port/needed.json"      # tables of data/ the scripts name, by tools/make_program.py: needed, and spared = name -> what is missing without it
 const RUNS := "user://running.json"           # there while the program runs

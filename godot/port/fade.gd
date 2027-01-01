@@ -37,6 +37,13 @@ func follow(people: PortPeople) -> void:
 		queue_redraw()
 
 
+## Shows this darkness, as far as it has come.
+func cover(dark: float, pattern: int) -> void:
+	_corners = corners(dark, 1, pattern)
+	modulate.a = dark if _corners.is_empty() else 1.0
+	queue_redraw()
+
+
 ## Two triangles that share the edge from upper right to lower left, as the graphics chip draws them.
 func _draw() -> void:
 	if _corners.is_empty():

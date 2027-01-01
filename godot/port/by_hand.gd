@@ -310,7 +310,8 @@ func goes_on() -> bool:
 		else:
 			await _fights(f)
 	elif f.people.show and f.people.show.film:
-		await tap("start")
+		if f.people.show.film in PortSceneShow.MAY_STOP:      # start pauses any other (2110): he watches it
+			await tap("start")
 		await round_(20)
 	elif f.people.plate and f.people.plate.up:
 		await tap("circle")

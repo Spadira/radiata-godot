@@ -1,15 +1,15 @@
 """export_movies.py [FOLDER] [--iso FILE] [-n N ...] -- the films inside scenes (command 7c) from your own disc, picture and sound, as the port plays them: FOLDER/N.ogv and FOLDER/long.json (seconds of each,
 to its last picture: with that a film is over, whatever sound is left; Movie_Update).
-Film N, 1 to 9, is file N + 7 of the disc. FOLDER is data/films if it is not named; a film that is there already is left as it is. Needs ffmpeg, the image of the disc (--iso or RADIATA_ISO) and
-radiata-decomp beside this folder (RADIATA_DECOMP), whose music.py opens the packed sound.
+Film N, 1 to 9, is file N + 7 of the disc. FOLDER is data/films if it is not named; a film that is there already is left as it is. Needs ffmpeg and the image of the disc (--iso or RADIATA_ISO);
+game_files/music.py opens the packed sound.
 
 A film on the disc is scrambled (Movie_Unscramble 001aea50). Below that it is a usual MPEG-2 stream. Its sound is a private stream: after ff 90 00 comes the channel, 0 = plain samples (films 1 to 5), 1024 of the
 left side and then 1024 of the right, over and over, not in turns as players expect; 1 = packed in the same way as the music (films 6 to 9; Movie_TakeSoundA and B, Stream_PlayFilm). Both have 48000 samples a second, two sides."""
 import argparse, json, os, shutil, struct, subprocess, sys, tempfile, wave
 import numpy as np
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [os.path.join(os.environ.get('RADIATA_DECOMP') or os.path.join(HERE, '..', 'radiata-decomp'), 'tools', 'py')]
-import disc, music
+sys.path.insert(0, os.path.join(HERE, 'tools', 'game_files'))
+import disc, disc_key, music
 # what the eight words of a block are mixed with, on top of the key of the program files
 WORDS = [0x432f96439f773428, 0x7726fdc15439f654, 0x35f437939fff7ccd, 0x64327fccdf7ef358, 0x5432678932464312, 0xccdefacd32432146, 0x43299f7658321943, 0x7739fd014df73254]
 
@@ -19,7 +19,7 @@ BLOCK = 1024                                                         # samples o
 def clear(b):
     """a film as it is on the disc -> an MPEG stream. Blocks of 64 bytes: mixed with the key, then less 57 and less the number of the block, 0 to 31 over and over"""
     d = np.frombuffer(b, '<u8').reshape(-1, 8)
-    key = np.resize(np.frombuffer(disc.KEY, '<u8'), 8) ^ np.array(WORDS, '<u8')
+    key = np.resize(np.frombuffer(disc_key.key(), '<u8'), 8) ^ np.array(WORDS, '<u8')
     with np.errstate(over='ignore'):
         return ((d ^ key) - np.uint64(57) - (np.arange(len(d), dtype='<u8') % 32)[:, None]).astype('<u8').tobytes()
 

@@ -2,7 +2,7 @@
 A sheet of paper brings 512 colours, 32 in a row: the left half holds palettes 0 to 15, the right half 16 to 31. export_screens.py reads every palette as if there were 16 in a row, which is
 right for the sheets of a fight and of what is up everywhere, but not for these. The files made there stay as they are; the port takes sheet_* where there is one.
 Also friend_1.png and so on, the large pictures of people in the book of friends: number of the person, 1003 the cover, 1004 the cover when all are friends.
-Run it after export_screens.py, with the same RADIATA_DISC, RADIATA_ISO and RADIATA_DECOMP. A minute."""
+Run it after export_screens.py, with the same RADIATA_DISC and RADIATA_ISO. A minute."""
 import glob, os
 import numpy as np
 from PIL import Image

@@ -52,6 +52,7 @@ static func begin(p: PortPage) -> void:
 		return
 	g.add_child(g._flat)
 	g.layer = p.layer
+	g.add_to_group(PortPage.OVER)
 	_all.append(g)
 	var at: Node = p
 	while at is PortPage:

@@ -26,6 +26,7 @@ LETTERS = {
     'I': [[(.5, .02), (.5, .98)]],
     'E': [[(.95, .05), (.12, .04), (.12, .96), (.95, .94)], [(.14, .5), (.78, .48)]],
     'W': [[(.02, .03), (.26, .97), (.5, .3), (.76, .97), (.98, .02)]],
+    'Y': [[(.04, .03), (.5, .52)], [(.96, .02), (.5, .52), (.47, .98)]],
     'X': [[(.06, .02), (.94, .98)], [(.94, .03), (.04, .97)]],
 }
 # the same for handwriting, small letters from the upper edge of the small ones on
@@ -86,6 +87,25 @@ def triangle(way):
     return p, d
 
 
+# the button that skips a scene (port/skip.gd): triangle, Y and the key T, each 64 dots for a sign drawn 32 lines high
+def skip_signs():
+    out = os.path.join(os.path.dirname(OUT), 'skip_signs.png')
+    cell, sheet = 2 * CELL, Image.new('RGBA', (3 * 2 * CELL, 2 * CELL), EDGE + (0,))
+    ink = INKS[1] + (255,)
+    for n in range(3):
+        p, d = clear((cell, cell), EDGE)
+        for r, colour in ((29, EDGE), (25.5, PAPER)):
+            box = [v * FINE for v in (32 - r, 32 - r, 32 + r, 32 + r)]
+            d.rounded_rectangle(box, 8 * FINE, fill=colour + (255,)) if n == 2 else d.ellipse(box, fill=colour + (255,))
+        if n == 0:
+            write(d, [[(.5, .0), (1., .9), (.0, .9), (.5, .0)]], (18, 17, 28, 28), 4, ink)
+        else:
+            write(d, LETTERS['YT'[n - 1]], (21, 19, 22, 26), 5, ink)
+        sheet.paste(small(p, (cell, cell), EDGE), (n * cell, 0))
+    open(out + '.import', 'w', newline='\n').write('[remap]\n\nimporter="keep"\n')
+    sheet.save(out)
+
+
 # where the letters of a word stand: [letter, width]; h = height, middle = where the middle of the word lies
 def word(d, letters, middle, y, h, thick, gap, ink):
     x = middle - (sum(w for _, w in letters) + gap * (len(letters) - 1)) / 2
@@ -126,6 +146,7 @@ def main():
     open(OUT + '.import', 'w', newline='\n').write('[remap]\n\nimporter="keep"\n')      # Godot takes the picture as a file, makes no copy, and packs it as it is
     sheet.save(OUT)
     print('signs of buttons:', sheet.size)
+    skip_signs()
 
 
 if __name__ == '__main__':

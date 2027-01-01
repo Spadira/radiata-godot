@@ -444,6 +444,8 @@ static func _single(loud: float) -> int:
 
 ## One of the three kinds of single files. mark = whose it is. place = where it comes from (a function), or none: from the middle, as nearly all of them do. false = there is none.
 func say(kind: String, key: int, loud: float, mark := 0, place := Callable()) -> bool:
+	if PortSkip.now:
+		return false
 	var known: Array = _files.get(kind, {}).get(str(key), [])
 	if not known:
 		missed[kind] = missed.get(kind, 0) + 1
@@ -580,6 +582,13 @@ func mute(on: bool) -> void:
 	for v in voices:
 		if not on or v.mark >> 28 & 7 != 5:
 			v.muted = on
+
+
+## Everything that has an end is over at once; the endless noises of the room go on (skip.gd).
+func end_single() -> void:
+	for v: Voice in voices.duplicate():
+		if v.rounds != INF:
+			_let_go(v)
 
 
 ## For tests, while noting is on: [set or kind, number, volume, why it was not heard or ""].
@@ -753,6 +762,8 @@ func noise(set_of: int, n: int, loud: float, mark: int, place := Callable(), sid
 		missed[name_of] = missed.get(name_of, 0) + 1
 		_note(name_of, n, loud, "no file")
 		return false
+	if PortSkip.now and _noises["noises"][file][1] < 0:      # a scene that is skipped: only what has no end is still there when it is seen again
+		return true
 	var v := Voice.new()
 	var limit: Array = _limits.get(name_of, {}).get(str(n), [])
 	if folder(file) == "borrowed":

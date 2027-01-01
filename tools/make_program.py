@@ -41,7 +41,8 @@ for f in [*HERE.glob('godot/*.gd'), *PORT.glob('*.gd')]:
     said = f.read_text(encoding='utf8')
     if f.name.endswith('_check.gd') or 'extends SceneTree' in said or f.name == 'catalog.gd': continue      # only for makers
     for name in re.findall(r'"([\w./-]+\.(?:json|png|bin|txt))"', said):
-        if (data / name).is_file(): needed.add(name)
+        for at in ('', 'battle/', 'sound/'):                # some scripts name a table without its folder (fight_data.gd, sound.gd)
+            if (data / at / name).is_file(): needed.add(at + name)
 needed -= SPARED.keys()
 if len(needed) < 50: raise SystemExit(f'only {len(needed)} tables found: is {data} there?')
 (PORT / 'needed.json').write_text(json.dumps({'needed': sorted(needed), 'spared': SPARED}, indent=0) + '\n', encoding='utf8', newline='\n')

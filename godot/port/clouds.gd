@@ -35,6 +35,7 @@ const SEEN := [0x40 / 128.0, 1.0]  # opacity of the clouds, the same
 const SCALE := Vector2(0.7, 1.4)   # of the letters, as those of speech
 const LINE := 44.0                 # height of a line of letters
 const UP := 20.0                   # so much closer lie the lines of one answer (text command 4.1 behind each new line)
+const HIGHER := 4.0                # so much above the middle they stand (Message_SetStyle 002eb620 begins narrow letters at 0, -4)
 const TREMBLES := [10, 19]         # rounds between two movements of the letters of an answer: from, to
 const STEP := [-300, 299]          # how far they may go at once, in hundredths of a dot; only whole dots count, so mostly 2 and hardly ever 3
 const FAR := 5                     # so far from their place they do not come
@@ -81,10 +82,10 @@ func show(answers: PackedStringArray, right: bool) -> void:
 		p.text = answers[i]
 		p.size = Vector2(32, 32)
 		p.scale = SCALE
-		p.shadow = PortSpeech.SHADOW
+		p.shadow = Vector2.ZERO                          # none, unlike what is said (the same function sets its colour to 0)
 		p.gap = LINE - UP
 		var rows := answers[i].count("\n") + 1
-		p.at = Vector2(floorf((SIZE.x - _wide(answers[i])) / 2), floorf((SIZE.y - (LINE * rows - UP * (rows - 1))) / 2))
+		p.at = Vector2(floorf((SIZE.x - _wide(answers[i])) / 2), floorf((SIZE.y - (LINE * rows - UP * (rows - 1))) / 2) - HIGHER)
 		t.pieces.append(p)
 		_clouds.append(t)
 		_letters.append(p)

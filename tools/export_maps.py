@@ -2,7 +2,7 @@
 data/scripts/maps.json    {world: [[number, x, y, radius, degrees, sort, region, floor, arrow, number of the goal or statue] ..], town: .., floors: .., names: {world: [..] ..}}
 data/flat/letters_edge.png the letters with dark edges, as only the maps have them; laid out like letters.png
 data/scripts/areas.json   {room: [[number of the place, shape ..]]}: where in a room which place of the map is; a shape as in walk.json (kind, middle, half size, its node)
-RADIATA_ISO, RADIATA_DISC and RADIATA_DECOMP as for the other tools."""
+RADIATA_ISO and RADIATA_DISC as for the other tools."""
 import glob
 import json
 import os

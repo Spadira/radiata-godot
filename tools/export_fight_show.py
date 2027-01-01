@@ -5,12 +5,12 @@ flat/fight_24_1.png  the sheet they are cut from, once for each way its colours 
 battle/marks.json    figures that only show something, as the mark on the target and the sparks of hits: file -> which nodes turn to the camera (1 round x, 2 y, 4 z), and per movement how solid and coloured each part is and what it sounds like;
 moves/2031_5_1.json  their movements
 flat/faces/N.png     the small portraits, N = person + 2000 for every two outfits from the 3rd on
-Needs RADIATA_DISC and RADIATA_ISO, as the other export tools, and radiata-decomp beside this folder."""
+Needs RADIATA_DISC and RADIATA_ISO, as the other export tools."""
 import glob, json, os, struct, sys
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.environ.get('RADIATA_DECOMP', os.path.join(HERE, '..', '..', 'radiata-decomp')) + '/tools/py')
+sys.path.insert(0, os.path.join(HERE, 'game_files'))
 import disc as game
 del sys.modules['disc'], sys.path[0]                                            # this folder has a disc.py of its own
 sys.path.insert(0, HERE)

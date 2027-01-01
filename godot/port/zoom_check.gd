@@ -26,8 +26,8 @@ func _hold(right: bool, what: String) -> void:
 ## All of it, one after the other.
 func _go() -> void:
 	var data := ProjectSettings.globalize_path("res://").path_join("../data").simplify_path()
-	PortField.silent = true
-	PortFightZoom.wanted = true
+	PortTitle.as_played(true)                            # as the player has it: once only tests saw the zoom, since they asked for it
+	PortAuto.on = false
 	for scene: int in [PortFightScene.USUAL, PortFightScene.LESSONS[0]]:
 		var field := PortField.new()
 		root.add_child(field)
