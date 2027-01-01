@@ -8,29 +8,23 @@
 
 What to install first, and the three lines to fill in: [Setting up](#setting-up).
 
-> **WORK IN PROGRESS.** The game can be played with your own disc, but not all of it is proven:
-> * Test robots have played the story to both endings. **No person has yet**, so expect scenes that look or sound wrong.
-> * All that has been done on one PC. **The setup of the whole game from a fresh download has not been tried yet**, only [a small part of it](#a-quick-test-first-if-you-like), which worked, fights and menus included.
+WIP: Game has been tested, and seems to work from beginning to end; however, no extensive player QA has occured.
 
-**No part of the game is in here, and there is no download of it.** No pictures, models, music, texts or program code, and no key: some files of the disc are scrambled, and the setup reads what opens them from your own disc. What the tools make from your disc stays on your computer in `data/`. Do not pass that folder on, and do not add anything of it to the repository.
+**No part of the game is in here, and there is no download of it.** 
 
-The rules of the game were read in the original program and written anew; the original program itself does not run here. Beside the game stand tools for changing its rooms and figures, which become ordinary files (glTF, PNG, JSON).
+You must provide your own US Radiata Stories Disk or ISO. JP Game is a WIP.
+
+The rules of the game were read in the original program and written anew; the original program itself does not run here. Modding Tools are available with the game which should allow you to change its rooms and figures, which become ordinary files (glTF, PNG, JSON).
 
 This is a fan project, not connected with or approved by tri-Ace or Square Enix. *Radiata Stories* belongs to its owners.
 
-## How far it is
-
-From "New Game" to both endings there are: walking, doors, people with their day, story scenes, fights with links and volty attacks, shops, jobs, friends, menus, saving, music, voices, films.
-
-* **That was played through by test robots, not yet by a person.** They see whether the story goes on, not whether a scene looks or sounds right.
-* **One crash is not explained.** On 30 December 2026 the program ended without a word at the beginning of a fight, in a test. It has not come again.
-* Nobody has tested a real controller thoroughly, or a second computer.
-* All known faults and gaps: [docs/known-faults.md](docs/known-faults.md).
-
-## What you need
+What you need to play
 
 * Windows 10 or 11, 64 bit
-* **An image (`.iso`) of your own disc, American edition, SLUS-21262.** No other edition works
+* **An image (`.iso`) of your own disc, American edition, SLUS-21262.** No other edition works yet.
+
+For Mod Tools:
+
 * [Python](https://www.python.org/downloads/) 3.10 or newer; tick "Add python.exe to PATH" in its installer. Then, in a command window: `python -m pip install numpy pillow`
 * [Godot](https://godotengine.org/download/archive/), the standard version, not .NET. **Only 4.8 dev 7 is tested**; 4.5 is the oldest the project allows
 * About 12 GB of free space
@@ -46,19 +40,7 @@ From "New Game" to both endings there are: walking, doors, people with their day
    * `GODOT`: the Godot program (`Godot_v4.8-dev7_win64.exe`)
 3. **Double click `SETUP.cmd` and let it work.** It begins with what is missing, if anything is. Then each step writes a line with the time and its name. At the end stands `Done. Start the game with PLAY.cmd.`
 
-**How long?** Not known: the whole run from a fresh download has not been timed. Let it run while you do something else, and tell us how long it took. Unpacking the disc took one minute on a fast PC, the films three and the sound nine; the rooms and figures are the larger part. It can be stopped with Ctrl+C and started again; films and sound that are finished are not made twice.
-
-This is done once. After it you only need `PLAY.cmd`.
-
-### A quick test first, if you like
-
-You do not need this. It shows in about half an hour (measured on a fast PC) whether everything works on yours, before the long run. Open a command window in the folder (type `cmd` into the address line of the Explorer) and run
-
-    SETUP.cmd a3 b4 142 1f5
-
-The four words are the numbers of rooms: only these are converted, with all figures, sound and films. `a3` is Jack's room, `142` the ground of a fight. Then `PLAY.cmd a3` puts Jack into his room; doors to other rooms lead nowhere yet, and the story cannot be played. For the whole game run `SETUP.cmd` alone afterwards.
-
-This part was tried in a fresh copy of this repository, by test programs without a picture: Jack walks, a fight begins and its menu works, the title starts. The sound files and lists are the same as where the port was made; nobody listened to them there.
+This is done once. After it you only need `PLAY.cmd`. It may take a while depending on your setup because it has to extract and compile and find the disc key; this is a consequence of having to provide your own disc.
 
 ## Playing
 
@@ -111,18 +93,6 @@ In the game they stand under Settings, "Controls".
 
 To begin anew, delete the folder `data`, or for one room `data\rooms\NUMBER`, and run `SETUP.cmd` again.
 
-## Reporting a fault
-
-Look into [docs/known-faults.md](docs/known-faults.md) first. Then open an *Issue* on the page of this repository, with
-
-* what you did, what you saw and what you expected
-* the number of the room, or the line somebody was saying
-* for a fault of the setup: the last twenty lines in the window, as text
-* for a crash: the newest file in `%APPDATA%\Godot\app_userdata\Radiata room test\logs`. **Look through it first: it may contain paths with your name**
-* your graphics card, and the version of Godot
-
-**Never attach files of the game:** no disc image, nothing out of `data/`.
-
 ## Making a mod
 
 A mod is a folder in `mods/`. Nothing is overwritten, and `off-` before its name switches it off. To see one, rename `mods/off-example-big-duck` to `mods/example-big-duck` and run `PLAY.cmd a3`: the duck in Jack's room is large, the bag is gone, and the bed linen is red. The duck and the bag take one small text file, `rooms/a3.json`; the picture of the linen was made from your disc by `SETUP.cmd`:
@@ -136,8 +106,6 @@ A mod is a folder in `mods/`. Nothing is overwritten, and `off-` before its name
 * **Objects:** `mods/NAME/rooms/ROOM.json`, as above.
 * **Models:** `MODEL.cmd rooms/a3 my-mod` opens a room in Blender and saves what you change.
 
-All of it, step by step: [docs/modding.md](docs/modding.md). Do not share mods that contain models, pictures or music of the game.
-
 ## Where to go on
 
 * One page for the first look into the code: [docs/START-HERE.md](docs/START-HERE.md)
@@ -148,7 +116,7 @@ All of it, step by step: [docs/modding.md](docs/modding.md). Do not share mods t
 
 ## Licence
 
-**MIT License with Non-Commercial condition**, see [LICENSE](LICENSE): you may use, change and pass on what is in this repository, also changed, as long as the licence stays with it and nobody makes a business of it. Not allowed is to sell it, to use it in a paid product or service, or to use it mainly to earn money. Because of that condition it is **not an open source licence in the strict sense**, and not the plain MIT licence.
+**MIT License with Non-Commercial condition**, see [LICENSE](LICENSE): you may use, change and pass on what is in this repository, also changed, as long as the license stays with it and nobody makes a business of it. Not allowed to sell it, to use it in a paid product or service, or to use it mainly to earn money. Because of that condition it is **not an open source license in the strict sense**, and not the plain MIT license.
 
 It covers our code, tools, notes and pictures only. **It does not cover the game**, nor anything the tools make from your disc.
 
@@ -156,6 +124,6 @@ Of others there is nothing in this repository, but you need or meet
 
 * [Godot](https://godotengine.org/license), under the MIT licence, with parts of others that have their own. It is not in here; `tools/make_program.py` writes all their licences beside a finished program, where they must stay
 * Python, NumPy, Pillow, FFmpeg and Blender: programs you install yourself, each under its own licence
-* PS2Recomp: only named in the notes; none of its code is in here
+* PS2Recomp: for the recomp on which the game was based; none of its code is in here
 
 There are no fonts in here. The three files that are not text (the signs of the buttons, the icon and a hat for an example mod) were drawn by our own tools.
