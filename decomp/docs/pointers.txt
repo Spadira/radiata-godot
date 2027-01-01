@@ -1,0 +1,766 @@
+# Which object a field leads to: class | +offset (hex) of the pointer | the object it points to | why.
+# With & in place of +: the object lies at that offset inside the other one. X+c = the pointer goes to place c of an X (a second class table).
+# vNUMBER in place of the offset: what that method gives back. FUNCTION | nNUMBER: what the function at that address gives back when its last argument is NUMBER (hex).
+# @ADDRESS or &ADDRESS as class: what a global pointer leads to, or what lies there.
+# Classes are named as in objects.txt and fields.md: table (6 digits), section of fields.md (8a = fighter) or "Stem word". tools/py/named.py
+# follows these links; most others it finds by itself from the descriptions of the arguments.
+
+8a | +28 | 15ee80 | brain in use, last word of its list of parts
+8a | +40 | Figure figure | figure in use
+8a | +58 | 8c | mind in use
+8a | +70 | 8d | body in use
+8a | +88 | Movement movement | movement in use
+8a | +a0 | Touch touch | touch in use
+4b | +5c | 5a | node that moves and is drawn
+158a3c | +c8 | 159080 | the same, seen from the second table of a widget with calls
+18 | +c8 | 159080 | text side of the page it stands on: +29c of a page, in the pause menu, map and settings the menu itself
+
+14e550 | +64 | 14e7c0 | Movie_Start puts film + 15e77c there, table MovieUnscramble 14e8c8 built on 14e7c0
+14e550 | +9c | 14e510 | told by method 1 when a read is done: disc queue + 34, hard disk thread + 58 (WorkerPart)
+14e6b8 | +1000 | 14e7d0 | job of the DMA ring; jobs are built on DrawJob (no methods of its own in the table)
+14e730 | &15e740 | 14e720 | Movie_Construct: hands that address to the constructor of the sound ring
+14e730 | +15e778 | 14e8b0 | Movie_Construct: thread that reads the film, table at +c
+14e8b0 | +14 | 14e8e0 | player of the film (film + c0), method 2 = Movie_EndStream
+14e950 | +590 | 1551d0 | FocusMeter_SetPoints: DepthProbe_Construct
+14ea50 | +4 | 14e970 | ViewPacket_Construct: new PacketObject, table at +18
+14f2f0 | +8 | 14eca0 | own wall of the point (Hair_SetData), method 31 = push out, missing in the base HairWall
+14f300 | +8 | 14e800 | the same list, first table
+14f338 | +8 | 14e800 | entries of the update list, UpdateList_CallAll calls Update
+1517a0 | +a80 | 1516d0 | store of the particles; every store class is built on ParticleStore, method 46 = has room
+1517a0 | +b20 | 152880 | Particles_SetClip: ClipWindow_Construct
+1517a0 | +b24 | 152880 | Particles_SetClip: ClipWindow_Construct
+14f970 | +208 | 14f970 | node it hangs on, its matrix is worked out first
+150240 | &60 | 1560f8 | curve piece between two keys, table at +4c of the piece (+ac of the curve)
+150540 | +21c | 1504a0 | first element of the flare
+150540 | +240 | 150480 | the test how much is covered
+150840 | +28 | 14f970 | object that is looked at: its matrix (+d0) is brought up to date (v22) and read
+150d50 | +8 | 150d20 | modifiers of the mesh, linked by +8
+150d50 | +54 | 151c00 | ModifierList_SetMesh: the mesh whose corners are changed (v23, v40)
+151030 | +4464 | 14f7b0 | Renderer_Construct: ScreenCopy_Construct
+151030 | +4468 | 14f730 | Renderer_Construct: table RendererMark
+151030 | +446c | 150ba0 | Renderer_Construct: ClearAlpha_Construct
+151030 | +4470 | 150b10 | Renderer_Construct: SoftGlow_Construct
+151030 | +4474 | 150a80 | Renderer_Construct: bright glow
+151030 | +447c | 14f8e0 | Renderer_Construct: lens blur (Dof)
+151620 | +3e4 | 1517a0 | carrier of the emitter (Emitter_SetCarrier); this is the way to the +a80 the list shows under 1516a4
+151620 | +428 | 151620 | follower = another emitter (Emitter_SetFollower); v34 = Emitter_Emit, 1 in the second table 1516a4
+1516a4 | +3e4 | 1517a0 | the same, Emitter_Emit is a method of the second table but gets the whole emitter
+1516a4 | +428 | 151620 | the same for Emitter_Emit
+1516d0 | +1c | 14faa0 | bit map of the used places, table at +10; same field in all stores (*_Allocate)
+1516d0 | +48 | 151620 | emitter asked where a particle ends (method 29 sets it); v34 = Emitter_Emit, 1 in the second table 1516a4
+1516d0 | +50 | 151620 | emitter asked again and again (method 33 sets it); v34 = Emitter_Emit
+1517a0 | +a80 | 1516d0 | the same field seen from the class of the carrier itself (Particles, table at +0)
+151c00 | +634 | 152b30 | model data, table at +4
+151c00 | &79c | 14e420 | list of the moving pictures, List_Methods at +7ac
+151c00 | +818 | 151c00 | Mesh_CopyFrom: the mesh it was copied from; v55 = CornersInUse, 10 in the second table 151cb4
+151c00 | +848 | 152880 | Mesh_SetClip: ClipWindow_Construct (field of 157b70, the functions take any mesh)
+151c00 | +84c | 152880 | Mesh_SetClip: ClipWindow_Construct
+1521c0 | +83c | 1520b0 | FloorShadow_Prepare: FloorShadowPart_Construct, 880 bytes
+152330 | +2b4 | 14f970 | Scene_Build: a node of the scene (Projector_SetFollowed)
+152a20 | +878 | 152910 | Shadow_Draw: ShadowBodyPart_Construct, 910 bytes
+152cb0 | v6 | 12b | Scene_NewCamera
+152cb0 | v8 | 1516d0 | Particles_CreateStore: every store is built on ParticleStore
+152cb0 | v9 | 151620 | Scene_NewEmitter
+1551b0 | +18 | 1551d0 | the depth probe that asked; v31 = DepthProbe_Sent, 2 in the second table 155244
+1553e0 | +4 | 14eba0 | the curve that runs
+155530 | +c4 | 157e30 | ZoomFadeDraw_MakeStripPackets: DrawPacket_Construct
+155530 | +1b8 | 157e30 | ZoomFadeDraw_Setup: DrawPacket_Construct
+155530 | +1c8 | 157e30 | ZoomFadeDraw_MakeMaskPacket: DrawPacket_Construct
+155760 | +0 | 155bf0 | parts of the actor system, table at +4; v13, v15 are those of the second table 155bfc
+155bd8 | +c | 155e60 | Head_ListNeck: new HeadBones, 28 bytes
+155c70 | +300 | 14fe50 | Player_Init: curve from the pool of vector lines
+155cf0 | +0 | 1561e0 | effects in the list of an actor (trail + 840, patch + 280), table at +4
+155d80 | +14 | 14f970 | node whose matrix is worked out
+155da0 | +20 | 155df0 | list of worn things for each actor, table at +c
+155e80 | +1d5c | 155600 | rule for one actor (IsPushedOut and its like); Body_StepFight asks methods 1 and 2
+155e80 | +1d64 | 1555d0 | rule for two actors (MayBump)
+155e80 | +1d6c | 155600 | rule for one actor
+155e80 | +1d74 | 155600 | rule for one actor
+155e80 | +1d7c | 155600 | rule for one actor
+155e80 | +1d84 | 155600 | rule for one actor
+155e80 | +1d8c | 155600 | rule for one actor
+155e80 | +1d94 | 1555c0 | rule for the height of the ground (GroundReach)
+156330 | +e0 | 152620 | Rails_BeginBlend: NumberCurve_New, pool of number curves
+156330 | +e4 | 152620 | Rails_BeginBlend: NumberCurve_New, pool of number curves
+156330 | +e8 | 14fe50 | Rails_BeginBlend: CurveVectorLine_New, pool of vector lines
+156330 | +ec | 14fe50 | Rails_BeginBlend: CurveVectorLine_New, pool of vector lines
+156390 | +14 | 157d80 | Time_DrawStandstill: LayerObject_Construct
+156390 | +30 | 156340 | state of the screen, table at +5c
+1569f0 | +c | 156a40 | effects of the person, table at +4 (4 delete, 5 is over)
+156b80 | +824 | 1582c0 | Trail_Create: Trail_Construct; also NodeTrail and ActorTrail, built on it
+156c80 | +830 | 14f970 | Trail_BeginOnNodes: node of edge a
+156c80 | +834 | 14f970 | Trail_BeginOnNodes: node of edge b
+156e00 | +28 | 14f970 | TalkPortraits_ConstructAll: node the camera hangs on
+156e50 | +c | 14f970 | node BustupBase of the copy or its root node
+156ec0 | +c | 14eba0 | curve of the move in x
+156ec0 | +10 | 14eba0 | curve of the move in y
+156ee0 | +d4 | 158610 | ShopMarker_Update: PageCursor
+157410 | +104 | 157350 | ShopHowMany_Confirm: ShopSure
+15743c | +104 | 157350 | the same, second table
+157530 | +110 | 157410 | ShopList_Button: ShopHowMany
+157530 | +114 | 157260 | ShopList_Button: ShopPicture
+157530 | +118 | 157120 | ShopList_Button: ShopMoney
+157530 | +11c | 15be90 | ShopList_Button: BoxNote
+15755c | +110 | 157410 | the same, second table
+15755c | +114 | 157260 | the same, second table
+15755c | +118 | 157120 | the same, second table
+15755c | +11c | 15be90 | the same, second table
+1577a0 | +44 | 152620 | Question_BeginMove, Question_MoveHand: NumberCurve_New
+1577a0 | +48 | 152620 | Question_BeginMove: NumberCurve_New
+1577d0 | +2c | 12b | window of the bars: BlackBars_Update, new 880, ViewCamera_Construct
+1577d0 | +30 | 14b | BlackBars_Update: View_Construct, 9c bytes
+157960 | +14 | 1551d0 | FadeCopy_Allocate: DepthProbe_Construct
+157a80 | +b20 | 152880 | the same, the class that has the field
+157a80 | +b24 | 152880 | the same, the class that has the field
+157b70 | +848 | 152880 | the same, the class that has the field
+157b70 | +84c | 152880 | the same, the class that has the field
+157cd0 | +0 | 157cb0 | running animations, table at +4
+157e50 | +890 | 152880 | FloorShadowTinted_SetClip: ClipWindow_Construct
+157e50 | +894 | 152880 | FloorShadowTinted_SetClip: ClipWindow_Construct
+157f60 | +920 | 152880 | MeshShadow_SetClip: ClipWindow_Construct
+157f60 | +924 | 152880 | MeshShadow_SetClip: ClipWindow_Construct
+1582c0 | +830 | 14f970 | the same field, class-fields.txt lists it with the trail
+1582c0 | +834 | 14f970 | the same field, class-fields.txt lists it with the trail
+158310 | +8 | 17 | page of the window (Window_EnsurePage makes it)
+1588b0 | +0 | 1583b0 | fades of the parts of a page, table at +4
+1588f0 | +10 | 158fc0 | part whose opacity changes (also 158890, built on it)
+1589c8 | +c8 | 17+29c | the same for the third table of the lists
+158a3c | +c4 | 17 | the same, methods of the second table get the whole widget
+158ad0 | +d4 | 158fc0 | part 2 of the widget, the knob
+158b30 | &d0 | 158b30+d0 | second class table lies in the menu itself, Menu_Update calls its own method through it
+158b30 | +45c | 152620 | Menu_GoTo: NumberCurve_New
+158b30 | +460 | 152620 | Menu_GoTo: NumberCurve_New
+158b30 | +474 | 158910+e4 | third side of a list (list +e4), handed over by Menu_SetScrollList; base of all of them, v00 to v04
+158b30 | +488 | 164020+10 | only PauseMenu_Build writes it: the pause menu + 10; v00 HelpDelay, v01 ShowHelp, v02 HideHelp
+158b30 | +490 | 1585e0 | trail of the hand, made in Menu_Build
+158b5c | +45c | 14eba0 | the same menu, reached through its second table (Menu_GoTo)
+158b5c | +460 | 14eba0 | the same menu, reached through its second table (Menu_GoTo)
+158d80 | +10 | 159080 | text side of the page; pages and the pause menu / map (161f80) have only this base in common; v30
+158e40 | +10 | 159080 | text side of the page, as 158d80; v11 to v18
+159080 | v28 | 19 | the same for all text sides (PauseMenu +f0, Settings +10, MapMenu +c)
+159080 | v29 | 164020+c | the same, seen from the base of all text sides
+1591d0 | +8 | 159360 | page of the save window in the title, v68 = TitleSavePage_SetMode
+159540 | +fc | 1597c0 | made in TitleSaveSlots_Pressed
+15956c | +c4 | 159360 | page of the save window in the title
+15956c | +fc | 1597c0 | made in TitleSaveSlots_Pressed
+159600 | +118 | 1597c0 | made in TitleSaveList_Pressed and _Step
+159600 | +11c | 159700 | made in TitleSaveList_Pressed
+15962c | +c4 | 159360 | page of the save window in the title
+15962c | +118 | 1597c0 | made in TitleSaveList_Pressed and _Step
+15962c | +11c | 159700 | made in TitleSaveList_Pressed
+1599a0 | +30 | 156340 | made in Field_Walk with ScreenState_Construct (002c2d10), table at +5c
+159bb0 | +10 | 17+29c | the same: text side of a page of the field, v00
+159bb0 | +2a4 | 19 | the same, for pages of the field; v00 at +4
+159f60 | +10c | 159e70 | made in JobList_Pressed
+159f60 | +110 | 159db0 | made in JobList_Pressed
+159f8c | +108 | 15a060 | the page with the jobs, v04 = AddWidget
+15a0c8 | +390 | 159f30 | sheet of one job, table stored in ovl_381180 where +390 is written
+15a0c8 | +398 | 159f60 | list of the jobs, class-fields 15a060
+15a5a0 | +c4 | 15a640 | page of the note about a new friend, v23 = its window
+15a8a0 | +dc | 15a800 | made in Reels_Step
+15a8cc | +dc | 15a800 | made in Reels_Step
+15ae58 | +2a8 | 15ad40 | made in ovl_381180 (MoneyBox, then MoneyWindowBox)
+15b200 | +ec | 15bbe0 | made in GotSwap_PressedNew
+15b200 | +f0 | 15b120 | made in GotSwap_PressedNew
+15b22c | +ec | 15bbe0 | made in GotSwap_PressedNew
+15b22c | +f0 | 15b120 | made in GotSwap_PressedNew
+15b22c | +f4 | 15af90 | made in GotSwap_PressedNew
+15b2c0 | +10c | 15bbe0 | made in GotSwap_PressedOwn
+15b2ec | +c4 | 15b3c0 | page of window 24, the only one that makes this list
+15b3c0 | +614 | 15b0a0 | made in GotSwap_MakePage
+15b3c0 | +618 | 15b0e0 | made in GotSwap_MakePage
+15b3c0 | +61c | 15b2c0 | made in GotSwap_MakePage
+15b3c0 | +620 | 15b200 | made in GotSwap_MakePage
+15b3c0 | +624 | 15b160 | made in GotSwap_GiveLine
+15b3c0 | &628 | 1587c0 | pack with text files
+15bc10 | +c4 | 15c000 | only the pages of things ask "Cancel?"; v23 = its window
+15bf00 | +108 | 15c000 | the page, v23 and v85
+15bf00 | +10c | 15bdd0 | made in BoxList_Pressed
+15bf00 | +110 | 15bbe0 | made in BoxList_Pressed
+15bf00 | +114 | 15be90 | made in BoxList_Pressed
+15bf2c | +c4 | 15c000 | the page, made its list in BoxPage_MakeList
+15bf2c | +108 | 15c000 | the page, v85 and v86
+15bf2c | +10c | 15bdd0 | made in BoxList_Pressed
+15bf2c | +110 | 15bbe0 | made in BoxList_Pressed
+15bf2c | +114 | 15be90 | made in BoxList_Pressed
+15bfb8 | +108 | 15c000 | the page, v91
+15c000 | +5e0 | 15bec0 | made in BoxPage_MakeList
+15c000 | &5e8 | 1587c0 | pack with text files
+15c000 | +604 | 15bf00 | made in BoxPage_MakeList
+15c068 | +5e0 | 15bec0 | made in BoxPage_MakeList; holds for 15b948 too
+15c068 | +5e4 | 15bc10 | result of method 62 (whole number 88): BoxPage_MakeCancelAsk, the other version gives 0
+15c1f0 | +c4 | 15c7c0 | made only in PartyList_MakePage
+15c1f0 | +d0 | 158610 | arrow, made in PartyOrder_Step
+15c360 | +100 | 15c7c0 | page of window 13 or 20 (15c580 is built on it), v109 and v111
+15c3c0 | +c4 | 15c7c0 | page of window 13 or 20, v108
+15c3c0 | +110 | 15c2a0 | made in PartyPlaces_Pressed
+15c3ec | +110 | 15c2a0 | made in PartyPlaces_Pressed
+15c3ec | +114 | 15c7c0 | page of window 13 or 20, v04 and v108
+15c5e8 | +11d8 | 15c270 | made in PartyNote_MakePage
+F 17 TitleSavePage | +320 | 159880 | TitleSavePage_ReadCard: TitleSaveBusy, the same sign in the title
+20b | +c | Command words | Script_Run: the words of the command that is on
+1623a0 | +f4 | 1622e0 | MenuLinkCross_Step: MenuLinkList, the list of links
+15da80 | +2cc | 15da20 | FriendBook_MakePage: FriendPortrait
+15da80 | +2d0 | 15d890 | FriendBook_MakePage: FriendBookList
+15fd38 | +c | ShoutList calls | Shout_Insert: the list the call is in
+15dce0 | +320 | 15e200 | SavePage_ReadCard: SaveBusy, the sign that the card works
+15c7c0 | &2d4 | 1587c0 | pack of the page
+15c7c0 | +1180 | 15c360 | made in PartyList_MakePage and PartyNote_MakePage
+15c828 | +117c | 15c390 | made in PartyList_MakePage and PartyNote_MakePage
+15c828 | +1180 | 15c360 | made in PartyList_MakePage and PartyNote_MakePage
+15c828 | +1184 | 15c1f0 | made in PartyList_MakePage
+15cb10 | +2bc | 15ca10 | WeaponBook_MakePage: WeaponBook_Methods
+15d360 | +c4 | 15cd20 | page with the map; the bar is made only in FloorMap_Build
+15d360 | +d8 | 15d390 | made in MapFloors_Build and _Step
+15d3c0 | +12c | 15d360 | made in FloorMap_Build
+15d3c0 | +130 | 158610 | first of two arrows, made in FloorMap_Build
+15d580 | +1fc | 15cf40 | made in TravelMap_Build and _StepCursor
+15d5ac | +c4 | 15cd20 | page with the map
+15d5ac | +1fc | 15cf40 | made in TravelMap_Build and _StepCursor
+15d660 | +18c | 15cf70 | first of 18 (hex) marks, made in TravelMap_MakePlaces
+15d740 | +110 | 15d1d0 | made in FieldMap_Build
+15d740 | +114 | 15d1d0 | made in FieldMap_Build
+15d740 | +118 | 15d100 | made in FieldMap_Build
+15d740 | +11c | 15d030 | made in FieldMap_Build
+15d890 | +114 | 158610 | first of two arrows, made in FriendBook_Step
+15d8bc | +c4 | 15da80 | page of the friend book, v04 and v21
+15d8bc | +110 | 15d820 | made in FriendBook_ShowPicture
+15d990 | +d8 | 158610 | first of two arrows, made in FriendCard_Step
+15dae8 | +2a4 | 19 | menu, made in FriendBook_MakePage with Menu_Construct
+15dae8 | +2c8 | 15da50 | made in FriendBook_MakePage
+15dc30 | +8 | 15dce0 | page of the save window, v68 = SavePage_SetMode
+15dce0 | +310 | 15de90 | SavePage_IsLoading: SaveText_Methods
+15dce0 | +314 | 15dec0 | SavePage_IsLoading, SavePage_BackToSlots: SaveSlots_Methods
+15dce0 | +318 | 15df80 | SavePage_StepRead: SaveList_Methods
+15dce0 | +31c | 158640 | SavePage_ShowMessage: CommonPicture_Construct
+15dec0 | +fc | 15e140 | made in SaveSlots_Pressed
+15deec | +c4 | 15dce0 | page of the save window
+15deec | +fc | 15e140 | made in SaveSlots_Pressed
+15df80 | +118 | 15e140 | made in SaveList_Pressed and _Step
+15df80 | +11c | 15e080 | made in SaveList_Pressed
+15dfac | +c4 | 15dce0 | page of the save window
+15dfac | +118 | 15e140 | made in SaveList_Pressed and _Step
+15dfac | +11c | 15e080 | made in SaveList_Pressed
+15e7f0 | +1c | 5a | node of the figure that is moved; holds for 15e600 too
+15e7f0 | +20 | 5a | node whose place is used
+15e7f0 | +24 | 5a | node whose height is used
+15e7f0 | +28 | 5a | node whose turn is used
+15e7f0 | +2c | 5a | node whose size is used
+15e830 | +10 | 15e7f0 | keeper of the place, result of method 9; v03 = Update
+15e8c8 | +c | 14eba0 | path the held one follows, given back with v21 of the curves
+15e960 | +274 | 15e920 | made in Fighter_CommandWorks (command 29)
+15e960 | +27c | 15e760 | sign of a full gauge, made in Fighter_MindUpdate
+15eef0 | +1c | 160750 | file of the script (BattleScripts_Get), v02 Update, v03 Get
+15f0e0 | +20 | 15f130 | made in Figure_Renew
+15f130 | +14 | 15f0e0 | the figure it renews: Figure_Destruct and Figure_Renew keep it at +20 of the figure, which it clears
+15f4b0 | +1c | 15fd28 | method 106 of the shooter's body, table at +94
+15f4b0 | +20 | 15fd28 | methods 106 and 107 of the shooter's body, table at +94
+15f4b0 | +30 | 15e3b0 | always result of Attack_Clone, which makes an ItemAttack, table at +14
+15f680 | +88 | 15f870 | orders, made in Fighter_BodySetUp, table at +3c
+15f680 | +98 | 15fce0 | base of all ailments made in Fighter_StartAilment
+15f980 | +280 | 14eba0 | curve of the opacity, BlindMosaic_Begin; v01 to v21
+15fa20 | +24 | 5a | bone of the fighter, Ailment_FindBone
+15fb10 | +24 | 5a | node "stonebase01" (Petrify_PlaceFigure, listed under the base 15e830, where +24 is no common field)
+15fbb0 | +24 | 5a | Freeze_Update: Scene_FindByName(model, "snowface01") or the actor's node +5c
+15fc00 | +20 | 5a | FallingPiece_Construct: Scene_FindByName(model, name) or the actor's node +5c
+15fe10 | +4 | 14fb60 | Leap_Update takes it from CurvePool_VectorCurves; v21 gives it back
+15fe20 | +44 | 150b10 | ScreenState_NoteGlow: new(c0), SoftGlow_Construct
+15fe20 | +48 | 150a80 | ScreenState_NoteGlow: new(c0), BrightGlow_Construct
+15ff60 | +90 | 15e6a0 | LinkGuard_Update: new(14), table GuardBarrier_Methods
+15ffc0 | +94 | 15e4e0 | LinkBox_TakeIn: new(18), table BoxFigure_Methods
+160020 | +14 | 156340 | LinkSign_Begin: new(60), ScreenState_Construct puts table 156340 at +5c
+160040 | +14 | 160020 | Link_Update: new(1c), table LinkSign_Methods
+160090 | +6c | 15e730 | LinkMember_Update: new(14), table LinkRunFigure_Methods
+160090 | +70 | 15e700 | LinkMember_ShowLine: new(18), table LineSign_Methods
+160090 | +74 | 15e700 | LinkMember_ShowLine, line 1
+160090 | +80 | 15e640 | LinkMember_ShowSign: new(14), table AttackLinkSign_Methods
+1600e0 | +0 | 160520 | the member a step belongs to; all members are built on LinkMember_Methods (table at +10)
+1605d0 | +0 | 1605e8 | TargetRef_Construct: new(14), last table FigureTie_Methods
+160718 | +4 | 160770 | BattleScript_Answer: new(2c), RoundWay_Construct
+1607b0 | &2bc | 1587c0 | pack with its texts
+1607b0 | +340 | 160a70 | EnemyPage_Fill, EnemyPage_AddMarkWhenAlive: table EnemyPageMark_Methods
+1607b0 | +344 | 160a40 | EnemyPage_Fill: new(d8), table EnemyInfo_Methods
+160818 | +344 | 160a40 | the same field, seen from the second table
+160980 | +8 | 1607b0 | BattleWindow4_Make: EnemyPage_Construct
+160bf0 | +8 | 160aa0 | BattleWindow8_Make: BattlePageA_Construct
+160d20 | v109 | 160910 | 109 - 26 = 83, method 25 of 160e70: StatusPage_TextFile12, text file at +2b0
+160d20 | &370 | 1587c0 | pack with its texts
+160d20 | +4a4 | 1613e0 | StatusPage_ComeIn: new(15c), table PartyBar_Methods
+161120 | +108 | 158640 | BattleItems_Update: CommonPicture_Construct
+161120 | +10c | 158640 | BattleItems_Update: CommonPicture_Construct
+161220 | +104 | 158640 | CommandList_Update: CommonPicture_Construct
+161220 | +108 | 158640 | CommandList_Update: CommonPicture_Construct
+1613e0 | +120 | 161ab0 | PartyBar_Draw: new(e0), table BattleIcon_Methods (three of them)
+1614d0 | +d8 | 160d20 | BattleMenu_StepItemList: the page of the battle menu (+498 list, +4ac this help text); only place that makes one
+161530 | +2a8 | 1616e0 | BattleNotes_Order: 14 places, BattleNote_Construct
+161598 | +2a8 | 1616e0 | BattleNotes_Order: BattleNote_Construct (14 of them)
+161680 | +8 | 161530 | BattleNotes_Make: tables BattleNotes_Methods
+161720 | +2a8 | 1618d0 | DamageTotal_Make: new(d8), table DamageTotal_Methods; the first argument of DamageTotal_Make/Remove is the page, not a 1618d0
+161870 | +8 | 161720 | BattleWindow27_Make: DamageTotalPage_Construct
+161ba0 | +10 | 158570 | the same field, first table
+161ba0 | &14 | 1587c0 | pack with texts and places (MapPlaces)
+161c38 | +10 | 158570 | MapMenu_Begin: new(29c), table PageWidgets_Methods at +c
+162120 | +e0 | 158640 | MenuReader_Write: CommonPicture_Construct
+162120 | +e4 | 158640 | MenuReader_Write: CommonPicture_Construct
+162120 | &e8 | 161e10 | text file object of the reader (ReaderText)
+1621c0 | +ec | 1621f0 | MenuLinkHelp_Update: new(e0), table MenuLinkFormation_Methods
+162220 | +e4 | 1621f0 | MenuLinkShape_Update: new(e0), table MenuLinkFormation_Methods
+1623a0 | +f4 | 1622e0 | MenuLinkCross_Pressed: new(120), table MenuLinkList_Methods
+1623a0 | +f8 | 1621c0 | MenuLinkCross_OpenHelp: new(f4), table MenuLinkHelp_Methods
+162460 | +e4 | 1623a0 | MenuLinks_MakeCross: new(fc), table MenuLinkCross_Methods
+162520 | +104 | 162620 | MenuAbilityList_Note: new(d4), table MenuAbilityNote_Methods
+162660 | +180 | 162760 | MenuStatusCommands_Pressed: new(ec), table MenuCommandHelp_Methods
+162660 | +184 | 158610 | MenuStatusCommands_ShowSigns: table PageCursor_Methods (two of them)
+16268c | +180 | 162760 | the same field, seen from the second table
+162790 | +e8 | 162850 | MenuMovesList_Build: new(d8), table MenuMoveNote_Methods
+162890 | +e8 | 162790 | MenuStatusMoves_Pressed: new(ec), table MenuMovesList_Methods
+1628bc | &d0 | 1628bc+d0 | the second table of the box itself: sounds 0 and 2
+1628bc | +e8 | 162790 | the same field, seen from the second table
+16297c | +9cc | 162a90 | MenuStatusWorn_Pressed puts the equipment box there
+162a90 | +e8 | 162950 | MenuStatusWorn_Pressed: new(9d0), table MenuWornList_Methods
+162a90 | +118 | 162b60 | MenuStatusWorn_OpenBig: new(ec), table MenuItemBig_Methods
+162a90 | +11c | 162a50 | MenuStatusWorn_Pressed: new(d4), table MenuWornNote_Methods
+162abc | +e8 | 162950 | the same field, seen from the second table
+162abc | +118 | 162b60 | the same field, seen from the second table
+162abc | +11c | 162a50 | the same field, seen from the second table
+162b90 | +f0 | 162850 | MenuVolty_Pressed: new(d8), table MenuMoveNote_Methods
+162bbc | +f0 | 162850 | the same field, seen from the second table
+162c50 | +104 | 162520 | MenuStatusValues_Pressed: new(138), table MenuAbilityList_Methods
+162c7c | +104 | 162520 | the same field, seen from the second table
+162d10 | +d0 | 158610 | MenuStatusFigure_ShowSigns: new(dc), table PageCursor_Methods (two of them)
+162d70 | +f0 | 162b90 | MenuStatus_MakeParts, MenuStatus_Redraw: table MenuStatusVolty_Methods
+162d70 | +f4 | 162a90 | MenuStatus_MakeParts, MenuStatus_Redraw: table MenuStatusWorn_Methods
+162d70 | +f8 | 162890 | MenuStatus_MakeParts, MenuStatus_Redraw: table MenuStatusMoves_Methods
+162d70 | +fc | 162660 | MenuStatus_MakeParts, MenuStatus_Redraw: table MenuStatusCommands_Methods
+162d70 | +100 | 162c50 | MenuStatus_MakeParts: table MenuStatusValues_Methods
+162d70 | +108 | 162d40 | MenuStatus_ShowNote: new(d8), table MenuStatusNote_Methods
+162d9c | +f0 | 162b90 | the same field, seen from the second table
+162d9c | +f4 | 162a90 | the same field, seen from the second table
+162d9c | +f8 | 162890 | the same field, seen from the second table
+162d9c | +fc | 162660 | the same field, seen from the second table
+162d9c | +100 | 162c50 | the same field, seen from the second table
+162e30 | +110 | 163ed0 | MenuPartyFirst_Build: new(d0), table MenuMoney_Methods
+162e30 | +114 | 163e70 | MenuPartyFirst_Build: new(d0), table MenuGauge_Methods
+162f00 | +e4 | 162e30 | MenuPartyStrip_Build, _Step: new(118), table MenuPartyFirst_Methods
+162f00 | +e8 | 162d70 | MenuPartyStrip_Step: new(114), table MenuStatus_Methods
+162f2c | +e4 | 162e30 | the same field, seen from the second table
+162f2c | +e8 | 162d70 | the same field, seen from the second table
+163420 | +2c4 | 163530 | MenuItemList_Pressed: table MenuItemUse_Methods
+163420 | +2c8 | 1638d0 | MenuItemList_Pressed: new(ec), MenuItemPicture_Construct
+163420 | +2cc | 158610 | MenuItemList_Step: new(dc), table PageCursor_Methods (two of them)
+16344c | +2c4 | 163530 | the same field, seen from the second table
+16344c | +2c8 | 1638d0 | the same field, seen from the second table
+163530 | +104 | 1635f0 | MenuItemUse_Pressed: new(104), table MenuHowMany_Methods
+163530 | +108 | 163900 | MenuItemUse_Pressed: table MenuItemWhom_Methods
+163530 | +10c | 162120 | MenuItemUse_Step: new(fc), table MenuReader_Methods
+16355c | +104 | 1635f0 | the same field, seen from the second table
+16355c | +108 | 163900 | the same field, seen from the second table
+16355c | +10c | 162120 | the same field, seen from the second table
+16361c | +fc | 1636d0 | MenuDiscard_Ask: new(ec), table MenuItemAsk_Methods
+163790 | +e4 | 163420 | MenuItems_Build: new(d3c), table MenuItemList_Methods
+163790 | +ec | 163340 | MenuItems_Build: four tabs from +ec on (new(e8)), Leave walks over all; common base MenuItemTab_Methods (the first is 163260)
+1637bc | +e4 | 163420 | the same field, seen from the second table
+163900 | +14c | 1636d0 | MenuItemWhom_Build, _Pressed: new(ec), table MenuItemAsk_Methods
+163900 | +150 | 163aa0 | MenuItemWhom_Build, _Moved: new(164), table MenuItemRaise_Methods
+16392c | +154 | 163860 | MenuItemWhom_OpenCaption: new(d4), table MenuItemAll_Methods
+1639d0 | +e8 | 163d60 | MenuPersonStrip_Build, MenuItemWhom_Build: cards, all built on MenuPersonCard_Methods (six of them)
+163acc | +104 | 163900 | only MenuItemWhom_Build and _Moved make this card
+163acc | +118 | 158640 | MenuCard_AddPicture: CommonPicture_Construct (ten of them)
+163c70 | +104 | 163900 | only MenuItemWhom_Build makes this card
+163c9c | +104 | 163900 | the same field, seen from the second table
+163d60 | +104 | 1639d0 | the row that made the card; first and whom page are both built on MenuPersonStrip
+163d8c | +104 | 1639d0 | the same field, seen from the second table
+164020 | &84 | 1587c0 | pack with the files of the people (MenuPersonPack)
+164020 | +e8 | 158570 | PauseMenu_Begin: new 29c, table PageWidgets_Methods at +c (not a full page of section 17)
+164020 | +110 | 161e50 | PauseMenu_ShowPanel: MenuItems 163790, MenuPartyStrip 162f00 or MenuLinks 162460; common base MenuPanel
+1640b8 | +e8 | 158570 | same object as 164020 +e8
+1640b8 | +158 | 1649d0 | PauseMenu_RunSettings: new 40, Settings_Construct
+164128 | +e8 | 158570 | same object as 164020 +e8
+164128 | +110 | 161e50 | same object as 164020 +110
+16414c | +e8 | 158570 | same object as 164020 +e8
+16414c | +114 | 163ff0 | PauseMenu_ShowHelp makes a MenuHelp
+164190 | +14 | 161f80 | pause menu (164020) or map menu (161ba0); common base with destructor, update and "still running" as methods 60 to 62
+1645f0 | +c4 | 158570 | page of the map menu, 29c bytes, PageWidgets_Methods
+1645f0 | +d8 | 164620 | MenuFloorPicture_Build and _Update make a MenuFloorSign
+164650 | +12c | 1645f0 | MenuFloorMap_Build: MenuFloorPicture_Methods
+164650 | +130 | 158610 | MenuFloorMap_Build: two PageCursor_Methods (+130, +134)
+164810 | +18c | 164200 | MenuMap_AddSpots puts up to 24 MenuMapSpot there
+1648f0 | +110 | 164460 | MenuMap_Build: MenuMapMark_Methods
+1648f0 | +114 | 164460 | MenuMap_Build: MenuMapMark_Methods
+1648f0 | +118 | 164390 | MenuMap_Build: MenuMapGoal2_Methods
+1648f0 | +11c | 1642c0 | MenuMap_Build: MenuMapGoal_Methods
+1649d0 | +14 | 158570 | Settings_Begin: new 29c, table PageWidgets_Methods at +c
+1649d0 | +1c | 164bc0 | Settings_Build and Settings_Update: MenuSettingsList_Methods
+1649d0 | +20 | 165090 | Settings_Update: five kinds of setting, common base MenuSetting
+165160 | +10 | 165160+29c | text side of the page: its own +29c, table 1651c8
+165160 | v106 | 165410 | 106 - 26 = 80, method 22 of 1652b0: ResultPage_TextFile12, text file at +2d4
+165160 | &2d8 | 1587c0 | pack with fixed lines and names of links (ResultPack)
+165160 | &2f0 | 1587c0 | pack with the texts of the leader (ResultPersonText)
+165160 | +390 | 165550 | ResultPage_Open: ResultExp_Methods
+165160 | +394 | 165580 | ResultPage_Open: WonItems_Construct
+165160 | +3a0 | 165850 | ResultPage_StepDiscard: WonDiscard_Methods
+165160 | +3a4 | 165990 | ResultPage_StepDiscard: BagDiscard_Methods
+165160 | +3a8 | 165c10 | ResultPage_StepDiscard: DiscardNote_Methods
+165160 | +3ac | 165c40 | ResultPage_StepDiscard: DiscardHelp_Methods
+165160 | +3b0 | 165c70 | ResultPage_StepItems: DiscardNotice_Methods
+1651c8 | +394 | 165580 | same object as 165160 +394 (ResultPage_Update takes the whole page)
+165580 | +c4 | 165160 | only the page after a battle has it (ResultPage_Open)
+165580 | +d0 | 158640 | WonItems_Update: CommonPicture_Construct
+165580 | +d4 | 158640 | WonItems_Update: CommonPicture_Construct
+1655e0 | +c4 | 165160 | only the page after a battle has it (ResultPage_Open)
+1655e0 | +f4 | 165670 | ResultPeople_Open: ResultRow_Methods
+1655e0 | +104 | 1656a0 | ResultPeople_LevelUp: LevelNotice_Methods
+1655e0 | +114 | 1657f0 | ResultPeople_ShowAbilities: AbilityNotice
+165670 | +c4 | 165160 | ResultPeople_Open puts it on its own page
+165670 | +d4 | 161ab0 | ResultRow_Draw: BattleIcon_Methods
+1656a0 | +f8 | 158640 | LevelNotice_DrawValue: CommonPicture_Construct
+165730 | +c4 | 165160 | ResultNotices_ShowMastered puts it on its own page
+165730 | +e8 | 158640 | WeaponNotice_Update: CommonPicture_Construct
+1657f0 | +c4 | 165160 | ResultPeople_ShowAbilities puts it on its own page
+1657f0 | +d8 | 158640 | AbilityNotice_Update: CommonPicture_Construct
+16587c | &d0 | 165850+d0 | list + d0: second class table of the list itself (WonDiscard_ReadPad, method 3 = the sound of moving)
+165ad0 | +c4 | 165160 | both lists are made by ResultPage_StepDiscard
+165ad0 | +104 | 158640 | DiscardList_Update: CommonPicture_Construct
+165ad0 | +108 | 158640 | DiscardList_Update: CommonPicture_Construct
+165afc | +c4 | 165160 | both lists are made by ResultPage_StepDiscard
+165afc | +10c | 165ca0 | DiscardList_ReadPad: DiscardQuestion
+165c10 | +d0 | 165160 | ResultPage_StepDiscard writes the page there
+&D_0037a180 | - | 14f300 | HairList itself, table at +10, second one at +78
+&D_00380fe0 | - | 158090 | Widget_PartSprite stores 158090 at 38100c = +2c
+* source fade | +4 | 14eba0 | curve from one of the pools, kind differs; methods 1, 4, 6, 10 are those of Curve
+* source fade | +18 | 14f970 | object that is changed: mesh for colours (v34, v35), any node for size and turn (v12, v16, v22), common base Object
+* track | +8 | 5a | node that is moved; common base of all kinds of track, v33 and v38 only for meshes (Mesh 151c00)
+12a | +10 | 12b | Camera_Reset: ViewCamera_Construct; Camera_FindPart gives cameras of the room
+12a | +14 | 5a | target node, at first the own one (+104)
+12a | +24 | 1553e0 | curve of zoom with its time, 18 bytes, table at +14
+12a | +28 | 1553e0 | curve of roll with its time, 18 bytes, table at +14
+12a | +f4 | 1553e0 | Camera_SetTargetShare: new RunningCurve
+12a | +104 | 5a | Camera_Reset: new Object of 210 bytes (Object_Construct)
+14a | &40d8 | 14e5f0 | list of occluders lies there (150eb0, built on UpdateList; the table place in classes.txt is counted from the renderer)
+14a | +4464 | 14f7b0 | Renderer_Construct: ScreenCopy_Construct
+14a | +4468 | 14f730 | Renderer_Construct: table RendererMark
+14a | +446c | 150ba0 | Renderer_Construct: ClearAlpha_Construct
+14a | +4470 | 150b10 | Renderer_Construct: SoftGlow_Construct
+14a | +4474 | 150a80 | Renderer_Construct: bright glow
+14a | +447c | 14f8e0 | Renderer_Construct: lens blur (Dof)
+14b | +94 | 12b | camera that is drawn (Camera_Choose, Camera_Reset)
+16 | +0 | 156370 | ring of windows; common base of windows, name plate, question, black bars and hit numbers
+16b | +8 | 17 | page of the window
+17 | +10 | 17+29c | text side = page + 29c (Page_Construct); FieldPage_AddWidget v00
+17 | v23 | 16b | Page_Window returns +2a0
+17 | v74 | 19 | counted from the table at +c: 74 - 26 = 48, Page_Menu
+17 | +2a4 | 19 | menu: Menu, or FieldCursor / MenuFree built on it (FieldPage_MakeCursor, FriendBook_MakePage, MapWindow_MakePage)
+17+29c | v28 | 19 | Page_Menu and its like return the menu, 0 = none
+17+29c | v29 | 164020+c | only PauseMenu_Panels returns something: the pause menu + c (table 164128)
+18 | +c4 | 17 | page of the widget (Page_AddWidget)
+18 | +cc | 1588b0 | Widget_AddFade: PartFades_Construct
+18c | +0 | 1553d0 | RingList_DeleteAll takes any ring list: only the base of its entries is certain, table at +4
+19 | +45c | 152620 | Menu_GoTo: NumberCurve_New from the pool of number curves
+19 | +460 | 152620 | Menu_GoTo: NumberCurve_New from the pool of number curves
+2 | +30 | 156340 | Program_StepChange: new 60, ScreenState_Construct
+22 | +14 | 156110 | Game_Construct puts the pads of the game (37fd74) there; Pads_Start and Pads_Construct write 0
+24a | +10 | 1579a0 | Sound_Update case 4: new Request (20 bytes, table at +0)
+24a | +54 | 156490 | Sound_Construct: SoundTask_Methods
+24a | +6c | 5a | Sound_Construct: new 210, Object_Construct
+4a | +0 | 155bf0 | ring of the parts (ActorPart_Add); all are built on ActorPart, table at +4
+4a | +28 | 155710 | Actors_Init: part that loads (ActorLoads); the parts at +2c to +6c are other classes
+5b | +24 | 14a | the renderer
+5b | &80 | 14e420 | list that lies in the scene, List_Methods at its +10 (Scene_Destroy)
+5b | +88 | 152f20 | first entry of the list at +80; Scene_BuildShared only appends SceneListEntry
+6 | +300 | 14fe50 | Player_Init: CurveVectorLine_New from the pool
+7b | +50 | Mover depth | Mover_StartDepth: the block of 50 bytes it makes
+7b | +34 | 1553e0 | Mover_StartRoute: RunningCurve_Methods at +14
+8d | v106 | 8e | Body_Values
+AttackSet set | +28 | 15e2e0 | the list is the start of the battle data: AttackSet_GetHitOrDefault takes the default hit at its +14
+Disc disc | +9c | 14e510 | object told when a read is over: DiscQueue_ListenToDisc passes the queue's part at +34 (14e5a0); base of all such receivers
+F 17 BattleMenu | +48c | 161010 | BattleMenu_StepClosed: BattleMenuHint_Methods
+F 17 BattleMenu | +490 | 1610e0 | BattleMenu_GiveCommand, _StepCommand: ActionName_Methods
+F 17 BattleMenu | +494 | 161040 | BattleMenu_StepClosed: LinkPage_Methods
+F 17 BattleMenu | +4ac | 1614d0 | BattleMenu_StepItemList: HelpText_Methods
+F 17 BattleMenu | +4b0 | 161500 | BattleMenu_StepCommand: CommandHelp_Methods
+F 17 MapWindow | +2d4 | 15d740 | MapWindow_MakePage: travel map, town map or map with floors, common base FieldMap
+F 17 MenuLinks | +c4 | 158570 | page of the pause menu, 29c bytes, PageWidgets_Methods
+F 17 MenuLinks | +e4 | 1623a0 | MenuLinks_MakeCross: MenuLinkCross_Methods
+F 17 Page | +10 | 159080 | Page_AddWidget also serves the pages of the menus, whose +10 is the menu itself: only the base is certain
+F 17 PartyNote | +117c | 15c390 | PartyNote_MakePage: PartySide_Methods
+F 17 PartyNote | +1180 | 15c360 | PartyNote_MakePage: PartyCard_Methods
+F 17 PartyNote | +11dc | 15c360 | PartyNote_MakePage: PartyCard_Methods
+F 17 Shop | +2fc | 1574f0 | Shop_OpenWidgets, Shop_SwapBox: ShopText_Methods
+F 17 Shop | +300 | 1571b0 | Shop_OpenWidgets: ShopMoneyBox_Methods
+F 17 Shop | +30c | 157180 | Shop_OpenWidgets: ShopPlaces_Methods
+F 17 Shop | +310 | 157290 | Shop_Update: ShopPutOn_Methods
+F 17 TitleSavePage | +310 | 159510 | TitleSavePage_IsLoading: TitleSaveText_Methods
+F 17 TitleSavePage | +31c | 158640 | TitleSavePage_ShowMessage: CommonPicture_Construct
+F 18 Widget | +e0 | 158b00 | Widget_BuildFull: Highlight_Methods
+Fighter list of one part | +14 | 15e480 | Fighter_SetPart: brain, figure, mind, body, movement or touch; common base FighterPart
+Files files | +34 | 155ed8 | PersonModel_Get: PersonModelEntry_Methods
+Files files | +48 | 1579a0 | PlanFiles_Order: Request_Methods, table at +0
+Files files | +4c | 1579a0 | PlanFiles_Order: Request_Methods, table at +0
+FriendNote note | +c4 | 17 | page of window 23 (15a640)
+Grab grab | +c | 14fb60 | Grab_Begin: Path_Take from the pool of vector curves
+MapFloors floor bar | +d8 | 15d390 | MapFloors_Build, MapFloors_Step: MapFloor_Methods
+MenuFloorPicture floor picture | +d8 | 164620 | MenuFloorPicture_Build and _Update make a MenuFloorSign
+Orders list | +8 | 160700 | first order; base of all orders
+PartPicture part | +10 | 159080 | the text side of the widget it belongs to (+c8), page or menu: only the base is certain
+PersonPlan files | +44 | 155f18 | PersonPlan_Get: PlanEntry_Methods
+ResultNotices notices | +c4 | 165160 | only the page after a battle has it (ResultPage_Open)
+ResultNotices notices | +d0 | 165760 | ResultNotices_ShowWeapon: SkillNotice (table 165760)
+ResultNotices notices | +d4 | 165730 | ResultNotices_ShowMastered: WeaponNotice_Methods
+ResultNotices notices | +d8 | 165790 | ResultNotices_ShowLearned: NewAbilityNotice_Methods
+ResultNotices notices | +dc | 1657c0 | ResultNotices_ShowLink: NewLinkNotice_Methods
+RoundWay way | +18 | 14fb60 | RoundWay_Prepare: Path_Take from the pool of vector curves
+Turner turner | +44 | 14eba0 | Turner_SetCurve: straight, curved or smooth turn; common base Curve
+Turner turner | +50 | 152760 | Turner_SetSpeed: NumberLine_New from the pool
+@D_0019e9c0 | - | 14e6d0 | Engine_Init: MemoryReport, program + 11480; method 1 = Show
+@D_0019ea50 | - | 14e460 | set in the constructor of ProgramBase; method 0 = the program's work
+@D_001a1ec0 | - | 14e6a0 | SoundPort_Start stores the port; table 14e6a0 at +0, method 1 = Sound_Message
+@D_00328ce0 | - | 11+1520 | Room_Reset: room + 1520, table 15542c
+@D_0037f010 | - | 11+151c | Room_Reset: room + 151c, table 155420
+@D_0037f150 | - | 11 | Room_Reset: the room itself
+@D_0037f220 | - | 14e6b8 | Engine_Init: ring of jobs for DMA channel 8, table at +1014
+@D_0037f228 | - | 14e6b8 | Engine_Init: ring of jobs for DMA channel 9
+@D_0037f230 | - | 14e6b8 | Engine_Init: ring of jobs for DMA channel 0
+@D_0037f238 | - | 14e6b8 | Engine_Init: ring of jobs for DMA channel 1
+@D_0037f240 | - | 14e5f0 | Engine_Init: UpdateList_Construct
+@D_0037f258 | - | 151010 | Engine_Init stores RendererUpdate_Methods
+@D_0037f268 | - | 14b | view of the room, Engine_Init
+@D_0037f270 | - | 14b | the same object as 37f268, Engine_Init sets both
+@D_0037f278 | - | 14b | flat view, Engine_Init
+@D_0037f280 | - | 14ead0 | Engine_Init: CameraLink_Construct
+@D_0037f2a8 | - | 155390 | Engine_Init stores RenderStep_Methods
+@D_0037f2b0 | - | 14fa00 | Engine_Init stores FrameFlip_Methods
+@D_0037f2c0 | - | 12b | Engine_Init: ViewCamera_Construct, 880 bytes
+@D_0037f2d0 | - | 14f370 | Engine_Init stores SoftFocusDraw_Methods
+@D_0037f2d8 | - | 1522d0 | Engine_Init stores Projectors_Methods
+@D_0037f2e0 | - | 14fab0 | Engine_Init: store of straight number curves
+@D_0037f2e8 | - | 14fa90 | Engine_Init: store of straight vector curves
+@D_0037f2f0 | - | 14fa80 | Engine_Init: store of even turns
+@D_0037f2f8 | - | 14fa70 | Engine_Init: store of number curves with slopes
+@D_0037f300 | - | 14fa60 | Engine_Init: store of vector curves with slopes
+@D_0037f308 | - | 14fa50 | Engine_Init: store of turns with slopes
+@D_0037f310 | - | 14fa40 | Engine_Init: store of smooth turns
+@D_0037f318 | - | 14fa30 | Engine_Init: store of packed turns
+@D_0037f320 | - | 14fa20 | Engine_Init: store of packed turns of the second kind
+@D_0037f7f8 | - | 1555c0 | stands in for the rule at +1d94 of the body part; never set
+@D_0037f800 | - | 1555d0 | stands in for the rule at +1d64; never set
+@D_0037f808 | - | 155600 | stands in for the six rules of one actor; never set
+@D_0037fe78 | - | 11 | the room, Game_Construct; method 0 = height of the ground (1554c0)
+@D_0037fee0 | - | 6 | MotionWish_PickRules (2bb1b0) stores its player; method 4 at +32c
+@D_003f52e8 | - | 15f498 | first body part stores table 15f498 at +58 (5c bytes)
+@D_003f5308 | - | 15e2a8 | constructor of the scripts stores table 15e2a8 at +31c (320 bytes)
+@D_003f57d0 | - | 15ef60 | ScriptBrain_Construct stores table 15ef60 at +10
+14f2f0 | +c | HairLink link | the pieces that begin at this point, 40 bytes (hex) each (Hair_SetData)
+* track | +4 | 14eba0 | curve of the track: method 30 value, 5 rounds
+002831f0 | n1 | 155b40 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n10 | 155c90 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n11 | 155940 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n12 | FightersPart fighters | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n13 | 159950 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n15 | 1564b0 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n16 | 155850 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n18 | 1557a0 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n2 | 159a10 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n3 | 155710 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n5 | 156e00 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n6 | 155d30 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n7 | ActorFades fades | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n8 | 155aa0 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | n9 | 155a50 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | na | 155a00 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | nb | 155e80 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | nc | 155da0 | Actor_FindSystem: number of this part (its method 11)
+002831f0 | nf | 1558f0 | Actor_FindSystem: number of this part (its method 11)
+002b4280 | n2 | 1599a0 | Module_Find: module 2 is the field
+002b4280 | n4 | 10 | Module_Find: module 4 is the fight
+10 | +14 | 15e860 | Fight_Init: FighterTask, second table at +8
+11 | +1518 | 1553e0 | curve of the room colour under way: table at +14, handed to Playing_Value
+11b | +14 | 1554a0 | ground (piece 5), table at +3c
+11b | +8 | 158150 | Room_Load: new model, b4 bytes, Scene_Construct, then table ActorScene_Methods
+11b | +bc | 1579a0 | Room_Change: new Request, 20 bytes, table at +0
+11b | +c | 155480 | Room_Load: Motion_ConstructEmpty, 80 bytes, then table Motion_Methods2
+12a | &280 | 156310+2a0 | swings of the camera (table Swings at +c of a list of 20 bytes hex), method 4 = Swings_Update
+12a | &2a0 | 156310+2a0 | swings of the target, the same class; the table's place is counted from the camera lead (+2ac) in classes.txt
+12a | +18 | 1553e0 | list of the running curves; Camera_PlayMotion makes them (18 bytes, table at +14)
+14a | +40d8 | 150eb0 | built-in list of the occluders (table at +10), read as an array
+14e450 | +40 | 14e450 | list of the heaps that belong to this one, table at +48
+150240 | +60 | 1560f8 | the curve piece lies there (as & says); written as an array in the sources, so its name is its address
+1504a0 | +8 | 1504a0 | elements of a flare are linked by +8 (Flare_AllocatePacket, FlareGroup_Destruct)
+150e10 | +80 | 14b | own view: its +94 is the camera (Renderer_BuildPackets, Object_FaceCamera)
+151c00 | +79c | 14e420 | the list lies there (as & says); written as an array in Mesh_MakePictureMotions
+151d00 | +8 | 151d00 | moving pictures are linked by +8 (Mesh_FreePictureMotions)
+152b30 | +18 | 14e420 | Mesh_OwnData: list of the moving pictures of the mesh (mesh + 79c), entries are 151d00
+152f20 | +10 | 152f40 | SceneListEntry keeps the list of walls or pushers it frees with the scene (Scene_BuildShared: new Ln(q, a, 1))
+155bf0 | +0 | 155bf0 | next part of the actor system in the ring (ActorPart_Add); Actor_Create and Actor_PutMotions walk along it
+1564b0 | &24 | 158070 | list of the persons with effects, 10 bytes with its table at +c
+1569f0 | &c | 158070 | list of the effects of one person, table at +c
+1569f0 | +8 | 1564b0 | EffectOwner_Construct: the list of all effects it hangs in at +24
+156a60 | +84c | ActorTrail effects | list of the actor's effects; the node class it is built on has something else there
+156ec0 | &18 | 158090 | the same
+156ec0 | +18 | 158090 | the bar, a sprite that lies in the text window: table 158090 at +44 = +18 + 2c (TextWindow_Construct)
+1582c0 | +60 | 14fb60 | Trail_MakePoints: CurveVectorCurve_New from the pool of vector curves
+158430 | +10 | 17+29c | text side = page + 29c (Page_Construct); TitlePage_AddWidget v00
+158570 | +0 | 18 | the same for the pages of the menus
+158570 | +10 | 159080 | Page_AddWidget: method 0 of the text side = place of the animations, becomes +c of the widget
+158570 | +3c | 1587c0 | first entry of the files a page needs; read here only for kind 8 = pack
+1587f0 | +4a4 | 158a10 | MenuFree_SetWidget: the widget that gets the buttons, method 43
+158ad0 | +dc | 158910 | list whose bar it is (Widget_BuildFull makes the bar for lists); method 36 = AnswerPart, the part it stands beside
+158b30 | +458 | MenuEntry entry | chosen entry, Menu_GoTo
+158b30 | +478 | MenuEntry entry | top entry, Menu_SetScrollList
+158b30 | +47c | MenuEntry entry | bottom entry, Menu_SetScrollList
+158b30 | +d0 | 158b30+d0 | the second class table lies there; written as an array in Menu_Update
+158bd0 | +0 | 158bd0 | next widget of the page; after the last one comes the page itself
+158bd0 | +c4 | 17 | page of the widget, as under 18 (Page_AddWidget), for classes that are only known by their table
+158bd0 | +c8 | 159080 | text side of the page, as under 18
+159f60 | +108 | 15a060 | the page with the jobs, the same as for 159f8c
+15a060 | +390 | 159f30 | sheet of one job, the same as for 15a0c8
+15a640 | +2a8 | FriendNote note | plate with the note about a new friend
+15ab80 | &2bc | 159d70 | usual text file of the page (GetNotePage_TextFile); method 1 = its place in the message object
+15ab80 | +2a8 | 15aae0 | plate with what was got
+15b200 | +c4 | 15b3c0 | page of window 24
+15b200 | +f8 | 15b3c0 | page of window 24, the same as +108 of the list of own things
+15b22c | +f8 | 15b3c0 | the same, seen from the second table
+15b2c0 | +108 | 15b3c0 | page of window 24 with the things
+15b2c0 | +c4 | 15b3c0 | page of window 24
+15b2ec | +108 | 15b3c0 | the same, seen from the second table
+15bcf0 | +c8 | 159080 | text side of the page it stands on, as for all widgets
+15c000 | +5e4 | 15bc10 | question "Cancel?", the same as for 15c068
+15c360 | +c4 | 15c7c0 | page of window 13 or 20; v110 = AddPicture
+15c7c0 | +1174 | 15c480 | made in PartyList_MakePage
+15c7c0 | +1178 | 15c3c0 | made in PartyList_MakePage and PartyNote_MakePage
+15c7c0 | +117c | 15c390 | made in PartyList_MakePage and PartyNote_MakePage
+15c7c0 | +1184 | 15c1f0 | made in PartyList_MakePage
+15cb10 | +2c0 | 158bd0 | sent away with method 2 together with the list; nobody makes it, only that it is a widget is certain
+15cb10 | v23 | 16b | Window of the page, as for section 17
+15d580 | +c4 | 15cd20 | page with the map, the same as for 15d5ac
+15d890 | +110 | 15d820 | made in FriendBook_ShowPicture, the same as for 15d8bc
+15f070 | +14 | 15e480 | part in use, last word of the list of parts (8a +28 = list +14)
+15f2d0 | v75 | 15e390+c | Fighter_AttackSet gives the set of attacks + c (its combo part, table ComboLinks at +c of the set), the empty set likewise; method 1 = ComboLinks_PlaceAt (n) -> number of the attack, ff = the combo is over
+160040 | +0 | 8a | fighter that leads the link (class-fields)
+160040 | +4 | 8a | member 1, class-fields of Link
+160040 | +8 | 8a | member 2, class-fields of Link
+160040 | +c | 8a | member 3, class-fields of Link
+160090 | +0 | 8a | fighter that this member object leads
+160090 | +14 | 160040 | the link it belongs to
+1601c0 | +80 | 8a | KamikazeLink: helper fighter (person 1028 hex); +80 is a sign only in the Attack Link
+1601c0 | +84 | 8a | KamikazeLink_Explode: explosions are helper fighters
+160700 | +10 | 8a | fighter who has the order
+160700 | +18 | 8a | fighter the order is about
+162890 | +d0 | 162890+d0 | the second table lies in the box itself (an array in the source, so its name is the address)
+162b90 | +ec | 162d70 | the page Status, whose +f0 the box is
+163900 | +100 | 163d60 | card under the hand, one of those at +e8 (MenuItemWhom_Moved)
+165160 | &2d4 | 1653c0+2d4 | text with a file of its own; table ResultText (1653c0) at +2d4 of the page: 1 = place in the texts, 2 = number of the file (ResultPage_Free)
+1656a0 | +110 | ResultPerson row | copy of the row, before
+1656a0 | +138 | ResultPerson row | row of the person in ResultPeople
+165850 | +d0 | 16587c+d0 | not a pointer: the source writes the second table's place (+d0) as an array; the calls of WonDiscard_ReadPad go through it, method 3 = the sound of moving
+17 | +0 | 18 | first of the ring of its widgets (RingList), the page itself at the end
+18 | +0 | 18 | next widget of the page's ring; behind the last one stands the page
+18c | +c8 | 159080 | text side of the page, as for 158a3c; v28 = the menu
+19 | +c4 | 17 | page of the menu: Menu_Build hands it the trail with method 4 (AddWidget)
+23b | +20 | 14e990 | done call of a disc order; DiscQueue_FinishCurrent calls its method 1 = OnDone
+23b | +24 | 14e510 | kind 4: object (music, 14e650) that reads by itself; DiscQueue_StartNext calls its method 1 = Message
+5a | +208 | 5a | node it hangs on, as the row for 14f970 says; keeps the meshes in Models_CullAll from deciding it
+5b | +80 | 14e420 | the list lies in the scene itself (array written without &), List_Methods at its +10; method 4 = Remove
+8d | v75 | 15e390+c | Combo_NextAttack, AiMoves_Build: the combo inside the set of attacks (+c, tables 15e390 / 15e360); method 1 = attack at a place
+BoxList list | +c8 | 159080 | text side of the page, as for all widgets; v28 = Menu
+Disc disc | &ac | 14e580 | ClockThread_Construct(worker + ac), table at +c
+Disc disc | +64 | 14e7c0 | the same as 14e550 +64: unscrambles each piece of a film that was read, method 0
+DmaEntry entry | +c | 14e990 | DmaQueue_Finish calls its method 1 when the transfer is over
+F 17 BattleMenu | &2a8 | 160d20+2a8 | the menu is page 160d20 (StatusPage), third table 160e70 at +2a8 with the sounds
+F 18 Widget | +c4 | 17 | page of the widget, as for all widgets (Page_AddWidget)
+Figure figure | +20 | 15f130 | Figure_Renew makes it, Figure_Destruct removes it
+GameModule entry | +c | 156010 | object of the module, built on ModuleObject; method 2 deletes it (Module_Update does the same)
+HelpText help text | +d8 | 160d20 | BattleMenu_StepItemList: the page of the battle menu
+MeshBase body | +a80 | 1516d0 | only carriers of particles are so large: store (Particles_SetStore), same as 1517a0 +a80
+ModuleEntry place | +8 | 156010 | Module_Update case 6: Title, Field, MenuModule, Fight, all built on ModuleObject
+MusicPlace place | +10 | 1579a0 | Sound_Update case 4: new Request, 20 bytes; method 2 (1) = destructor
+PageCursor page arrows | +c8 | 159080 | widget: text side of its page, method 31 = pictures of the arrows
+PageFile file | +8 | 1587c0 | Page_NeedPack puts the pack there
+TextEntry text | +30 | 156df0 | TextReader, base of the message object at its +0; methods 0 Command and 1 Letter
+002aa320 | n5 | ItemRecord item | basic table 5 = the things, 1c bytes each (docs/shops.md)
+14a | +4080 | 14b | view in use, +94 its camera
+14a | +4088 | 15 | Warp_AddStrip takes +3c60 of it, the sizes of the drawing buffer
+1516d0 | +a0 | MovingPicture head | *_StepPictures: +0 is the number of pictures, +3 the way after the last
+1516d0 | +a4 | MovingPicture entry | *_StepPictures: array of 50 bytes (hex), +c times 1/60 is added to the time left
+1517a0 | +618 | ParticlePicture layout | Particles_SetLight: +c to +f decide +104 of the block
+152570 | +30 | TintFile file | Tint_SetData: data + 10, read there +0, +4 and the four factors
+154a20 | +b8 | 152f10 | Pushers_Sum gets it; +20 says whether each particle is asked
+1554a0 | +30 | FloorFile file | the floor of the room, its file
+155530 | +678 | 15+3c60 | ZoomFadeDraw_Setup: screen + 3c60, +c and +e are the sizes of the drawing buffer
+155760 | +54 | 155940 | the list of all actors is the object of fields.md 4a: its part with the people
+1557f0 | +20 | 5a | node that is moved
+155940 | +20 | 21b | fields.md 21a: People_Init, records of 370 bytes (hex)
+155fa0 | +164 | 3 | Save_Clear clears 870 bytes there
+158570 | &18 | 162110 | bit map of the owner numbers for letters
+159080 | v27 | PersonPack pack | PauseMenu_PersonPack2 returns its +84
+15e830 | +8 | 8a | fighter the figure hangs on
+15f2d0 | v106 | 8e | block of values
+15f2d0 | v14 | 8a | target of the body
+15f2d0 | v42 | 8e | block of values
+15f2d0 | v68 | LastHit note | LastHitGiven
+15f2d0 | v69 | LastHit note | LastHitTaken
+15f2d0 | v76 | * hit | Fighter_FindAttack
+15f2d0 | v83 | 9 | AttackNotes
+15f2d0 | v89 | 160700 | CurrentOrder
+15fce0 | +8 | 8a | fighter who has the ailment
+15fce0 | +c | 4b | actor of the figure that shows it
+15fe20 | +4c | KeptCamera kept | ScreenState_NoteCamera makes it, 50 bytes (hex)
+160718 | +24 | BattleScript tree | BattleScript_Prepare makes it
+160718 | +28 | BattleScript blocks | BattleScript_Prepare makes it
+163530 | +fc | ItemLine entry | entry of the item list it is about
+1648f0 | &fa | MapPlace place | MenuMap_Step copies the 10 bytes of the place there
+20b | &80 | ScriptWait wait | the first of the eight waits lies there
+21b | &c | 21b+c | the saved part of a person begins at +c
+23 | +14 | 23b | current order, DiscQueue_FinishCurrent
+4a | +30 | 155d30 | part 2 of the actors, the running effects and footsteps
+4a | +48 | 155da0 | part 8 of the actors (Actor_FindSystem)
+4a | +54 | 155940 | part of the people, fields.md 21a (People_Init)
+4a | +60 | 1564b0 | part of the effects
+5b | +18 | NodeEntry entry | nodes, 10 bytes each
+5b | +20 | NodeCounts counts | +4 = number of nodes
+5b | +2c | 13b | Scene_DeleteObjects: counts down two_side_count (+3c8), clears two_side_on (+3d7)
+6 | +8 | 6 | Player_ShareSecond: takes the second motion +304 from it
+7c | +c | BodyShape shape | made by Body_ReadShape
+8a | +a4 | 4b | actor of the fighter
+8a | +b0 | Fighter_FightNotes notes | Fighter_FightNotes makes it
+8d | +8c | 8e | block of values
+8d | v14 | 8a | target of the body
+8d | v42 | 8e | block of values
+8d | v68 | LastHit note | LastHitGiven
+8d | v69 | LastHit note | LastHitTaken
+8d | v76 | * hit | Fighter_FindAttack
+8d | v83 | 9 | AttackNotes
+8d | v89 | 160700 | CurrentOrder
+8e | +60 | 21b+c | record of the person from HP (+c) on
+8e | +64 | KeptValues values | Stats_KeepPerson makes it
+@D_0037f250 | - | 14a | Renderer_Object
+@D_0037f9b4 | - | 3 | save block: docs/fields.md section 3 and globals.txt
+@D_0037fe80 | - | 156d80 | messages
+@D_0037fea8 | - | CardTask task | Card_State, Card_Open: two slots at +18
+@D_003f5310 | - | BattleScript events | 8 entries of 1c bytes (globals.txt)
+@D_003f5318 | - | BattleScript results | 16 entries of 12 bytes (globals.txt)
+@D_003f5320 | - | BattleScript events | 8 entries laid out as at 3f5310
+@D_003f5328 | - | BattleScript results | entries of 12 bytes: value, 1 = float
+F 17 BattleMenu | +4a8 | 1614a0 | made by BattleMenu_UpdatePeople with table HitCount_Methods
+Files files | +38 | 155ee8 | Person_Files: PersonFilesEntry_Methods
+Files files | +3c | 155ef8 | PersonFile_Get: PersonFileEntry_Methods
+Files files | +8 | FilesIndex index | PersonFile_Find unpacks +10 + 4 * range of it, PersonPlan_Get asks +24
+Files files | +40 | 155f08 | PersonBrain_Get: BrainEntry_Methods
+Files files | +44 | 155f18 | PersonPlan_Get: PlanEntry_Methods
+Font font | +0 | TextEntry text | the same object under its other name: texts_0 of the writer (Text_Setup)
+MotionFile motion file | +50 | * track | chosen track, set to +40 + 20 x n
+NodeEntry entry | +8 | 5a | object made for the node
+NodeEntry entry | +c | NodeData data | entry in the file
+Ribbon builder | +68 | MeshHead head | Ribbon_Begin sets it to the head it writes
+Save saver | +10 | IconSys description | Save_MakeIconSys
+Save saver | +4 | SaveFile file | Save_Fill, Save_Seal
+Save saver | +8 | CardFiles files | Save_Write
+Save saver | +c | CardOrder order | Save_Write hands it to Card_WriteFiles
+SaveEntry entry | &44 | SaveFile file | Save_List reads the head there
+SaveFile file | &48 | SaveDate date | SavePage_FillLines hands it to SavePage_IsNewer
+SaveFile file | &8f4 | 21b+c | Save_Fill copies the record from +c on
+Shapes holder | +0 | ShapeFile file | Shapes_Connect: the piece RTA
+Text texts | +0 | TextEntry text | text 0 holds the settings for new ones
+TitleSave saver | +10 | IconSys description | TitleSave_MakeIconSys
+TitleSave saver | +4 | SaveFile file | TitleSave_Fill, TitleSave_Seal
+TitleSave saver | +8 | CardFiles files | TitleSave_Write
+TitleSave saver | +c | CardOrder order | TitleSave_Write

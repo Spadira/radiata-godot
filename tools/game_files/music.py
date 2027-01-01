@@ -6,7 +6,7 @@
     python tools/game_files/music.py ISO 9 piece.wav 0 200     only the first 200 frames (a frame is 1024 samples, 48000 a second)
 
 Piece N is file N + 41 of the disc. The sections named here are those of docs/music-format.md of
-radiata-decomp, which is not published. Needs numpy, and RADIATA_ISO for two tables of the start program. The game's own files are not part of this project: give your own disc.
+radiata-decomp (the folder decomp). Needs numpy, and RADIATA_ISO for two tables of the start program. The game's own files are not part of this project: give your own disc.
 """
 import math
 import struct

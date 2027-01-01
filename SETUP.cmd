@@ -224,6 +224,8 @@ rem noises that swell or go on for ever
 if defined SOUND if not exist data\sound\swells.json call :run export_sound_swells.py || goto stopped
 rem noises that play on instruments of the room
 if defined SOUND if not exist data\sound\borrowed.json call :run export_sound_borrowed.py || goto stopped
+rem Japanese voices, only with a Japanese disc as well (RADIATA_ISO_JAPAN); without them the game works all the same. VOICES.cmd does this alone
+if defined RADIATA_ISO_JAPAN if defined SOUND if not exist data\sound\japanese.json call :run export_voices_japan.py || echo The Japanese voices were left out. SETUP.cmd goes on; VOICES.cmd tries them again.
 rem every picture on the disc, for particles; once
 if not exist data\effects.json call :run export_effects.py || goto stopped
 rem fire, smoke, dust

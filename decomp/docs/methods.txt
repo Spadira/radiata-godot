@@ -1,0 +1,1167 @@
+# What the numbered methods of a class family mean. One per line: class table | number | short name | sure, likely or unknown | meaning
+# The table is the one of the base class that brings the number in; every class built on it keeps the meaning. In the sources number 81 is v81.
+# "Asked by" = who calls it. "Base: 0" = what the empty version answers. "Whole number" = the number when the call goes through the first
+# table of the object; functions.txt then says "Method 76 (50 in its own table)": 76 is the number in the sources, 50 the one in classes.txt.
+# Methods with a telling name in functions.txt are not repeated here. python tools/py/classtree.py CLASS shows both.
+#
+# ProgramBase_Methods
+0014e460 | 0 | StartMain | sure | Start of the program: Program_StartMain calls it on the object at 19ea50 once the main image is unpacked. Not a destructor. The version of this class does nothing.
+# Thread_Methods
+0014e4c0 | 2 | Run | sure | The thread's work, usually an endless loop. Thread_Main calls it once and destroys the thread when it returns. Empty = the thread ends at once.
+# WorkerPart_Methods
+0014e510 | 0 | - | sure | Empty in all 6 classes and never called. The disc object calls a method 0 for each piece it has read, but on another class: the film's unscrambler at its +64. Its neighbour, method 1, is the message that a read is done.
+0014e510 | 1 | Message | sure | (receiver, value) Something has happened. Hard disk thread and disc queue: a read is over (Disc_Thread). Music (Voice, 14e650): the drive is yours, read by yourself (DiscQueue_StartNext). Sound port: message 0, 1, 2 or 4 of the sound processor, in the interrupt (Sound_OnMessage0 and its like). Empty = does not want to know.
+# UpdateEntry_Methods
+0014e5b0 | 1 | DefaultGroup | sure | Group 0 to 10 (hex) in the update list, asked by UpdateList_AddLast, AddFirst and InsertAfter when they get -1 as group. 3 is the usual one.
+0014e5b0 | 3 | Update | sure | The object's work in each round, called by UpdateAll for everything in the list. Empty = nothing to do.
+0014e5b0 | 4 | Send | sure | Place of "put your packet into the queue" (14e800, number 4). Only Renderer_BuildPackets and Renderer_SendSecond call it, for things in the draw list; objects that are only updated are never asked, so it is empty.
+# UpdateList_Methods
+0014e5f0 | 10 | SetNextList | sure | Stores at +70 the list that is walked together with this one. Engine_Init links two lists with it, Engine_Shutdown calls it with 0.
+0014e5f0 | 11 | - | sure | Empty in every list class; nobody calls it on an update list.
+# MovieUnscramble_BaseMethods
+0014e7c0 | 0 | Unscramble | sure | (data, bytes, ring, size) Treats each piece of a film just read; Disc_Thread calls it on the hook that Movie_Start hands over. Empty = data stay as they are; the real one is Movie_Unscramble.
+# UpdatedObject_Methods
+0014e800 | 1 | UpdateGroup | sure | Group of the update list it goes into (small = called first). Asked by UpdateList_AddFirst, AddLast and InsertAfter when the caller gives group -1. The usual answer is 3, the group of scene objects.
+0014e800 | 3 | Update | sure | Called once a round by UpdateAll for everything in the update list, group by group. Empty = nothing to do each picture.
+0014e800 | 4 | Queue | sure | Puts the finished drawing packet into the queue of the vector unit or picture chip. Called by Renderer_BuildPackets and Renderer_SendSecond. Empty = draws nothing itself.
+# EmptyBase_Methods
+0014e990 | 0 | - | sure | Empty in the base and in all 9 classes built on it, and never called: the queues that keep such an object (DmaQueue, DiscQueue) only call method 1.
+0014e990 | 1 | OnDone | sure | Told that the transfer or read it was given along with is over. Called by DmaQueue_Finish (packet sent) and DiscQueue_FinishCurrent (file read), also by Pads_Read after each reading of the pads and by Heap_Exhausted (MemoryReport_Show). Empty = does not care.
+# PacketJob_Methods
+0014ea50 | 1 | OnDone | sure | JobQueue_Next calls it when the job's transfer is finished, before the next job starts. Empty: a sent packet needs nothing afterwards; the job object is freed elsewhere.
+# View_Methods2
+0014eaa8 | 5 | UpdateGroup | sure | Answer to method 1 for the whole view: group 8 of the update list, with the lights, after all scene objects. Asked by UpdateList_AddLast and its like when no group is given.
+# Curve_Methods
+0014eba0 | 0 | Destruct | sure | (curve, flag) Destructor. Each kind frees its keys, unless they lie in a file (flag bit 1 of the byte behind the rules); above 0 = the memory too. Called by methods 21 of the curve.
+0014eba0 | 1 | Alloc | sure | (curve, n) Frees the old keys and makes room for n own ones; the number in use stays as it was. First step of every curve made in code: Curve_Start, Turner_SetCurve, Camera_SetCurve, RoundWay_Prepare. Pure in the base.
+0014eba0 | 2 | UseKeys | sure | (curve, n, keys) Uses n keys that lie in a loaded file instead of own ones; they are not freed with the curve. Also sets number and length. Called by Motion_ReadHeader for the tracks of a motion. Pure in the base.
+0014eba0 | 3 | SetBefore | sure | (curve, rule) What holds before the first key: 0 its value stays, 1 repeat, 2 repeat with a last stretch to the first value, 3 back and forth, 4 straight on, 5 repeat added on top, 6 glide from the start key (method 11). docs/motions.md.
+0014eba0 | 4 | SetAfter | sure | (curve, rule) What holds after the last key: 0 its value stays, 1 repeat, 2 repeat with a last stretch to the first value, 3 back and forth, 4 straight on, 5 repeat added on top. Usually 0; RoundWay_Prepare takes 2 to close its ring.
+0014eba0 | 5 | Rounds | sure | How many times the time last asked for lay beyond the keys, negative = before the first one. Motion_SetValues asks it of each track and keeps the highest, so the player knows that a round is over. Pure in the base.
+0014eba0 | 6 | AddKey | sure | (curve, time, value, slope in, slope out) Adds a key at the end; 0 as slope = none. 0 = no room or no keys. The work is in method 24 or, for most kinds with slopes and packed turns, 31. Base: 0. By Curve_Start, Turner_SetCurve.
+0014eba0 | 7 | AddFloats | sure | Adds one key given as a row of floats; only turns with slopes can (CurveTurnCurve_AddFloats: quaternion, time, slope in, slope out). Empty in the base and all other kinds. Nobody calls it.
+0014eba0 | 8 | SetKey | sure | (curve, i, time, value, slopes) Overwrites key i, 1 = done. The real work is in method 25 or 32 (turns with slopes: here). Base: 0. Nobody calls it on a curve.
+0014eba0 | 9 | InsertKey | sure | (curve, i, time, value, slopes) Moves the keys from i on up by one and puts a new one there, 0 = full or no such place. The real work is in method 26 or 33 (turns with slopes: here). Base: 0. Nobody calls it on a curve.
+0014eba0 | 10 | Get | sure | (curve, i, where time, value, slopes go; 0 = not wanted) Reads key i; 1 = done, 0 = i lies beyond the room of method 1 (keys not yet filled are not noticed), always 0 in the base. By Motion_GlideFromHere, Room_PlayPartOne, RoundWay_NearestPoint.
+0014eba0 | 11 | SetStartKey | sure | (curve, time, value, slopes) Key from which it glides to the first one; sets rule 6 by method 3. Motion_GlideFromHere gives the present value of a bone at minus the time of the change. Work in 27 or 34 (turns with slopes: here). Base: empty.
+0014eba0 | 12 | StartFromZero | sure | Start key 0 at time 0. Glides for curved numbers and vectors, smooth and both packed turns; straight numbers, straight vectors and turns with slopes put rule 1 back at once and do not glide. Empty in the base, for even turns and for those that hold an object. By Motion_GlideFromHere, only for numbers and places.
+0014eba0 | 13 | HasKeyAt | sure | (curve, time) 1 when a key has exactly this time, else 0. Pure in the base. Nobody calls it on a curve.
+0014eba0 | 14 | Difference | sure | (curve, out) Last value minus first; even turns and turns with slopes give the real turn from first to last, the other turns only subtract the four numbers. Asked by Motion_NotePose, LinkMember_MeasureStep. Pure in the base.
+0014eba0 | 15 | Forget | sure | Forgets between which two keys it was last (three places = -1), so the next question searches anew. Motion_GlideFromHere calls it on every track before it sets the start key. Pure in the base.
+0014eba0 | 16 | Wrap | sure | (curve, time) Brings a time into the range of the keys by taking off whole rounds, as rule 1 would. The value functions do that with a Fold function of their own; nobody calls this one on a curve.
+0014eba0 | 17 | Speed | sure | (curve, out) How fast the value changed at the last question; asked by Motion_GlideFromHere for the slope of the glide. Even turns and turns with slopes give one number, both packed turns zeros. Pure in the base.
+0014eba0 | 18 | Length | sure | Time from the first to the last key, 0.0 with fewer than two keys. LinkMember_MeasureStep divides the way of a step by it, RoundWay_Update and RoundWay_PickDirection measure the shorter way round. Pure in the base.
+0014eba0 | 19 | ValueTo | sure | (curve, time, where) Works out the value by method 30 and writes it to a place, whatever its type is. The usual question from outside: Camera_StepRoomValues, Player_Advance, Turner_Update, Question_StepMove. Pure in the base.
+0014eba0 | 20 | Count | sure | Number of keys in use. Asked before walking through all keys by Room_PlayPartOne, RoundWay_NearestPoint, RoundWay_Begin. Pure in the base.
+0014eba0 | 21 | Release | sure | Gives the curve up. Base: deletes itself. The finished classes ask the mark that says they come from a pool: then the keys are freed and the place in the pool becomes free, else deleted. By Motion_DropCurves, Turner_Update, Question_Free.
+0014eba0 | 22 | Keys | sure | Address of the keys, 0 = none. Trail_MakePoints asks it right after method 1 to see whether the room was there. Not in the base table, which ends at 21; the lowest class of every kind brings it.
+0014eba0 | 23 | Reset | sure | Start state: no keys, both rules 1 (repeat), no last place, round 0; the finished classes also clear the value the speed is counted from. Called by the constructors and pools of all kinds. Not in the base table itself.
+0014eba0 | 24 | AddKeyWork | sure | Work of method 6 in straight kinds and in those that hold an object; 0 = nothing added in the lowest class. Kinds with slopes and packed turns keep the stub (0): 31 has it, turns with slopes do it at once. Not in the base table itself.
+0014eba0 | 25 | SetKeyWork | sure | Work of method 8 in straight kinds and in those that hold an object; 0 = nothing changed in the lowest class. Kinds with slopes and packed turns keep the stub (0): 32 has it, turns with slopes do it at once. Not in the base table itself.
+0014eba0 | 26 | InsertKeyWork | sure | Work of method 9 in straight kinds and in those that hold an object; 0 = not done in the lowest class. Kinds with slopes and packed turns keep the stub (0): 33 has it, turns with slopes do it at once. Not in the base table itself.
+0014eba0 | 27 | SetStartKeyWork | sure | Work of method 11 in straight kinds, packed turns and those that hold an object: stores the start key and sets rule 6. Empty in the lowest class; other kinds do it in 34 or in 11 itself. Not in the base table itself.
+0014eba0 | 28 | LastValue | sure | Meant as the value of the last key, but only CurveHangsOn_Last gives it; all others answer 0 or four zeros. Nobody calls it on a curve. Not in the base table itself.
+0014eba0 | 29 | KeyAt | sure | (curve, time) Value of the key with exactly this time; none = 0 (vectors and turns: four zeros). Not in the base table itself. Nobody calls it on a curve.
+0014eba0 | 30 | Value | sure | (curve, time) The value at any time, with both rules applied; each kind has its own way between two keys. Method 19 and Motion_SetValues ask it. Straight and curved kinds also note the speed for method 17. Not in the base table itself.
+# HairBody_Methods
+0014ed30 | 32 | HitsPiece | sure | (body, piece, direction, where, depth) Whether a piece of hair is inside the body, with the way out, where along it and how deep. 0 = not touched, always so in the base. Asked by Hair_Update.
+0014ed30 | 33 | HitsPieceScaled | sure | As method 32 (HitsPiece), for a piece given in the space of its bone and with its own size. 0 = not touched, always so in the base. Asked by Hair_Update.
+# HairList_Methods
+0014f300 | 10 | SetNextList | sure | Stores at +70 the list that is walked together with this one, as in the other update lists. Nobody calls it on the list of hair: Engine_Init links only the general list 37f240.
+0014f300 | 11 | - | sure | Empty in every list class; nobody calls it on an update list.
+# PictureSource_BaseMethods
+0014f460 | 0 | Destruct | sure | (object, flag) Destructor of the part that owns pictures. In particles and projected pictures it leads to the destructor of the whole object, 5a4 or 210 (hex) bytes in front of the part.
+0014f460 | 1 | FirstPicture | sure | First picture of this owner, 0 = none. Model data: first block of the file; particles: +620 when they have a picture; projector: +238 when it is on. By DataList_FindPicture and ModelData_ForgetPictures. Pure in the base.
+0014f460 | 2 | NextPicture | sure | (owner, picture) Next picture behind the given one, 0 = no more; the first comes from method 1. Model data follow the distance in the block, particles and projectors always say 0. By DataList_FindPicture, ModelData_ForgetPictures. Pure in the base.
+0014f460 | 3 | FurtherPicture | sure | (owner, n) Entry n of the further pictures (frames of moving ones), 0 = no more, always so in the base. Only model data have any (ModelDataList_Find). ModelData_ForgetPictures counts through them until 0.
+# Object_Methods
+0014f970 | 27 | OffsetPlace | sure | Address of the place (+1d0) of its own offset, from which Object_BuildMatrix makes +110. Object_CopyPlace takes it over from another object.
+0014f970 | 28 | OffsetTurn | sure | Address of the turn (+1e0, quaternion) of its own offset, from which Object_BuildMatrix makes +110. Object_CopyPlace takes it over from another object.
+0014f970 | 29 | OffsetSize | sure | Address of the size (+1f0) of its own offset, from which Object_BuildMatrix makes +110. Object_CopyPlace takes it over from another object.
+# CurveTurnPacked12_Methods
+001503f0 | 17 | Speed | sure | Writes how fast the value changed at the last question; asked by Motion_GlideFromHere. This kind does not know it and writes four zeros.
+# CurveHangsOn_Methods
+00150690 | 14 | Difference | sure | Writes last value minus first; Motion_NotePose and LinkMember_MeasureStep ask it of other curves. Empty here: the object something hangs on has no difference, the place stays unwritten.
+00150690 | 17 | Speed | sure | Writes how fast the value changed at the last question; asked by Motion_GlideFromHere. Empty here: the object something hangs on has no speed, the place stays unwritten.
+# CurveLooksAt_Methods2
+00150840 | 30 | Value | sure | The value at a time; asked by method 19 (CurveLooksAt_ValueTo) and Motion_SetValues. This kind always answers 0 = looks at nothing, although it has keys.
+# CurveLooksAtMiddle_Methods
+001508d0 | 14 | Difference | sure | Writes last value minus first; Motion_NotePose and LinkMember_MeasureStep ask it of other curves. Empty here: the object something looks at has no difference, the place stays unwritten.
+001508d0 | 17 | Speed | sure | Writes how fast the value changed at the last question; asked by Motion_GlideFromHere. Empty here: the object something looks at has no speed, the place stays unwritten.
+# CurveLooksAt_Methods
+00150960 | 24 | AddKey | sure | Work of method 6 (add a key at the end), which passes everything on. Stub in this lowest layer: 0 = nothing added; the class above (1508d0) has the real one, CurveLooksAt_Add.
+00150960 | 25 | SetKey | sure | Work of method 8 (change key i), which passes everything on. Stub in this lowest layer: 0 = nothing changed; the class above (1508d0) has the real one, CurveLooksAt_Set.
+00150960 | 26 | InsertKey | sure | Work of method 9 (put a key in before key i), which passes everything on. Stub in this lowest layer: 0 = not done; the class above (1508d0) has the real one, CurveLooksAt_Insert.
+00150960 | 27 | SetStartKey | sure | Work of method 11 (key that holds before the first one), which passes everything on. Empty in this lowest layer; the class above (1508d0) has the real one, CurveLooksAt_SetStart, which sets rule 6.
+# LightList_Methods2
+00150c68 | 5 | UpdateGroup | sure | Answer to method 1 for the whole list of all lights: group 8 of the update list, after the scene objects (3). Asked by UpdateList_AddLast and its like when no group is given.
+# Modifier_Methods
+00150d20 | 3 | NeededData | sure | Data of the pieces it needs, bits (hex): 1 places, 2 normals, 4 colours, 8 texture coordinates, 20 own data (method 4), 40 tested by nobody (FaceChange, Skin and Trail return it), 10 the lengths of the strips (no class returns it). Asked by Mesh_RunModifiers. 0 = none.
+# ModifierList_Methods3
+00150d88 | 0 | Start_Adapter | sure | Entry for number 5 from the third table (+28 hex): as a drawing job, number 0 would start it. Leads to the empty method 5. No list of modifiers is ever put into a job ring.
+00150d88 | 1 | OnDone_Adapter | sure | Entry for number 6 from the third table (+28 hex): as a drawing job, number 1 would say that it is finished. Leads to the empty method 6. No list of modifiers is ever put into a job ring.
+00150d88 | 5 | Start | sure | Start of the job, reached through number 0 of the drawing job at +28 (hex). Empty and never called: the modifiers work in Mesh_RunModifiers, not from the drawing queue.
+00150d88 | 6 | OnDone | sure | End of the job, reached through number 1 of the drawing job at +28 (hex). Empty and never called.
+# FaceChange_Methods
+00150db0 | 3 | NeededData | sure | Data of the pieces it needs, bits (hex): 1 places, 2 normals, 4 colours, 8 texture coordinates, 20 own data (method 4), 40 tested by nobody (FaceChange, Skin and Trail return it), 10 the lengths of the strips (no class returns it). Asked by Mesh_RunModifiers. Face: 43 (hex).
+# CornerModifier_BaseMethods
+00150dd0 | 0 | Destruct | sure | (modifier, flag) Destructor. The kinds free their own memory first (normals or heights of the water, matrices of the bones, edges of a trail), then the base takes it off its mesh.
+00150dd0 | 1 | SetData | sure | (modifier, data) Takes its data. Base: only notes the address (+14) and that it belongs to somebody else (+c = 1). Face, water, bones and grid read a piece of the scene file here. Brought in by 150d20. Called by Scene_Build for the modifiers of a scene file (kinds 40 to 47 hex).
+00150dd0 | 2 | ChangePiece | sure | (modifier, piece on the scratchpad, j = place of the modifier among those that work; its own data for the piece are at +18 + 4 * j of the piece) The work: changes the corners of one piece of the mesh. Mesh_RunModifiers calls it for every piece the modifier concerns (+19 or its bit list). Pure here; every finished modifier has one. Brought in by 150d20.
+00150dd0 | 4 | PieceData | sure | (modifier, piece, address of a size) Own data of the modifier for this piece, loaded to the scratchpad along with it; also sets the size in bytes, where the number of corners stands before (the waves work with it). 0 = none. ModifierList_BuildLoads asks only those with bit 20 (hex) in method 3. Brought in by 150d20.
+00150dd0 | 5 | Prepare | sure | (modifier, mesh) Once per round before the pieces: moves its own state on (wave step, bone matrices) and answers whether it works this round; 0 = left out. Asked by Mesh_RunModifiers. The base tables stop before it, as it is empty there.
+# Waves_Methods
+00150df0 | 3 | NeededData | sure | Data of the pieces it needs, bits (hex): 1 places, 2 normals, 4 colours, 8 texture coordinates, 20 own data (method 4), 40 tested by nobody (FaceChange, Skin and Trail return it), 10 the lengths of the strips (no class returns it). Asked by Mesh_RunModifiers. Waves: 22 (hex).
+# DrawnThing_Methods
+00150e10 | 18 | Box | sure | (object, out) Writes the box round it in its own space, middle at +0 and half size at +40 (hex), for Renderer_CullByView. 1 = done, 0 = no box: it is not thrown out by the box test.
+00150e10 | 20 | Ball | sure | Address of the ball round the thing, middle and radius (w), in the place Models_CullAll and Lights_MarkInCone test it. Things without a size give one of radius 1000000.
+00150e10 | 21 | Draw | sure | Builds the drawing packet for this picture (object, camera of the view, light list of the renderer); then method 4 queues it. Called by Renderer_BuildPackets. Empty = nothing to draw.
+00150e10 | 23 | Matrix | sure | Address of the world matrix (+90). 0 for things without a place (film, glow, screen effects). Asked by Object_Forward, Camera_UpdateMatrix, Renderer_CullByView.
+00150e10 | 25 | Clone | sure | Makes a second object with the same settings for another sub-picture and hangs it into the chain of the first. 0 = there is none. Called by Renderer_FillSubPictures.
+00150e10 | 26 | LeaveChain | sure | A copy made by method 25 leaves the chain of copies and is freed late (Mesh_LeaveChain). Empty for things that cannot be copied. Nobody calls it by number.
+# Renderer_Methods
+00151030 | 12 | - | sure | Empty, only the renderer has it, and nobody calls it.
+# ParticleStore_Methods
+001516d0 | 0 | Destruct | sure | (store, flag) Destructor: frees particles, bit map of the used places and tails. Above 0 = the memory of the store too.
+001516d0 | 1 | Begin | sure | (store, carrier) Starts a pass over the living particles: cursor +2c = 0, takes over the matrices of the carrier. Particles_Update calls it once a picture; for particles with tails once for each step of 1/60 s (4 at most), only the last is drawn.
+001516d0 | 2 | StepPictures | sure | (store, how many, out, keep tail) Turn, size and picture number of the next living ones for this step; removes those that had their rounds (end kind 4). Particles_Update calls it before 3 and 4, only if drawn with pictures. Base: empty.
+001516d0 | 3 | StepTails | sure | (store, how many, out, lines) Moves the tails of the next living ones up by one piece and writes them out; lines = write the width instead of a turn. Particles_Update calls it when method 12 gives more than 1. Base: empty.
+001516d0 | 4 | Step | sure | (store, how many, out) Moves the next living ones by one step, ends those that are over, writes place and colour, widens the box of all and moves the cursor on. Answers how many pieces were written; 0 = pass finished. By Particles_Update.
+001516d0 | 5 | At | sure | (store, n) Address of particle n. Particles_New asks it for the free place it found and puts the birth place in. The size of a particle differs by class: 30 (hex) bytes when still, up to 170 with a program and pictures.
+001516d0 | 6 | PictureAt | sure | (store, n) Where turn, size and picture number of particle n lie; 0 = this kind has none (points and lines). Particles_New hands it to the emitter. The middle classes answer the address right behind the particle.
+001516d0 | 7 | TailAt | sure | (store, n, piece) Address of a piece of the tail of particle n; there are method 12 less one for each. Emitter_EmitPart3 asks for piece 0 and hands it to method 14 or 15.
+001516d0 | 8 | End | sure | Called by Particles_Update when the pass is over and all packets are written. Empty in every store of the game.
+001516d0 | 9 | IsAlwaysNew | sure | 1 = Particles_Update builds both packets anew every picture. Moving kinds always say 1, still points and lines 0, still pictures and streaks 1 unless there is exactly one frame (+a0). Pure in the base.
+001516d0 | 10 | Used | sure | Bit map of the places in use, one bit each (+1c). Particles_New looks there for a free place and marks it, Model_RemoveParticles empties it.
+001516d0 | 11 | Most | sure | How many particles there is room for (+c). Asked by Particles_New and Particles_AllocatePackets, which makes the packets for the vector unit as large as that.
+001516d0 | 12 | Pieces | sure | Pieces each particle is drawn with: itself and its tail (+10). Particles_Update works in lots of at most 48 (decimal) pieces, fewer for lines and pictures; more than 1 = it calls method 3 and goes in steps of 1/60 s.
+001516d0 | 13 | Abilities | sure | What this class can do, bits (hex): 1 all, 2 moves, 4 changes colour, 8 circles, 10 program, 20 pictures. The base says -1 = not known. Emitter_EmitPart2 and EmitPart3 ask it to know whether a new one gets a speed (2), circling (8), turn and size (20).
+001516d0 | 14 | StartTailMoving | sure | (store, particle, tail from method 7, lines, way per step or 0, turn or 0, radii, change of turn, change of radii) Fills the tail of a new one as if it had been flying before: piece i lies i + 1 steps back; lines not 0 = the width is written in place of a turn. No way given = all at the particle. Called in Emitter_EmitPart3.
+001516d0 | 15 | StartTail | sure | (store, particle, tail from method 7, lines (not used), place or 0) Fills the tail of a new one with one place: the given one, or the particle's own; with its colour unless the pieces have colours of their own. Called in Emitter_EmitPart3.
+001516d0 | 16 | Margin | sure | Room added round the box of all particles (+28). Particles_Update adds it to each half side when it makes the ball round all particles (+a50 of the carrier) for the test whether they are seen. The lowest class of each kind always says 1.0.
+001516d0 | 17 | SetMargin | sure | (store, size) Room round the box of all (+28); for lines and streaks also half their width. Set from +20 of the piece in the file by Particles_Create.
+001516d0 | 18 | SetPictures | sure | (store, head, list) The moving picture its particles run through: how many and what follows the last (+a0), the frames with their times (+a4). Notes in +57 whether it is only one. Called by Particles_SetPicture.
+001516d0 | 19 | SetOnePicture | sure | (store, 1) No list of frames, one picture that stays (+57 = 1). Particles_SetScreenCopy calls it for particles that bend what is behind them; 0 clears the mark.
+001516d0 | 20 | Allocate | sure | (store, most, pieces) Makes room for the particles, the bit map and the tails; if one fails all is given back and method 46 says 0. Called by Particles_Create and when a store is copied (method 43).
+001516d0 | 21 | SetTailColour | sure | (store, 0 to 3) Colours of the tail (+4d): 1 and 3 each piece keeps its own, 0 and 2 the colour moves along from the particle; 2 and 3 get weaker towards the end. From +2d of the piece in the file by Particles_Create.
+001516d0 | 22 | TailColour | sure | How the tail gets its colours (+4d), see method 21. Asked by Emitter_Emit when it fills the points of a new particle's tail from the emitter's list of colours: with 3 they get the opacity of the particle instead of their own.
+001516d0 | 23 | SetTailFade | sure | (store, opacity) How much opacity, of 255, each piece of the tail has less than the one before (+34). Only used when method 21 was given 2 or 3. By Particles_Create.
+001516d0 | 24 | SetTailWay | sure | (store, 0 to 2) How the tail lies (+56): 0 along the way flown, 1 its points stay where they were put at birth, 2 straight outwards at the distance of method 26. By Particles_Create when there is a tail.
+001516d0 | 25 | TailWay | sure | How the tail lies (+56), see method 24. Nobody calls it on a store.
+001516d0 | 26 | SetTailFar | sure | (store, distance) How far from the middle the points of the tail lie (+44), only used with way 2 of method 24. By Particles_Create when there is a tail.
+001516d0 | 27 | TailFar | sure | Distance of the tail points from the middle (+44), see method 26. Nobody calls it on a store.
+001516d0 | 28 | SetStretch | sure | (store, factor) Length of the tail (+38), 1 = as flown: the moving kinds multiply the steps between its drawn points by it, still ones only keep it. By Particles_Create.
+001516d0 | 29 | SetDeathEmitter | sure | (store, emitter or 0) Emitter that is asked for new particles wherever one of this store ends (+48). Particles_Create first puts in the number of the object in the scene file; at the end Scene_BuildPart3 or Scene_BuildShared replaces it by the emitter.
+001516d0 | 30 | DeathEmitter | sure | The emitter of method 29 (+48), 0 = none. Asked by Scene_BuildPart3 while it is still the number of the object in the scene file, to replace it by the emitter.
+001516d0 | 31 | SetDeathCount | sure | (store, n) How many new ones the emitter of method 29 makes at each end (+4f). By Particles_Create.
+001516d0 | 32 | SetDeathGives | sure | (store, bits) What a dying particle passes on to the new ones (+4e): 1 place, 2 speed, 4 acceleration, 8 colour. By Particles_Create.
+001516d0 | 33 | SetTimedEmitter | sure | (store, emitter or 0) Emitter that is asked again and again for new particles from every living one (+50). Particles_Create first puts in the number of the object in the scene file; at the end Scene_BuildPart3 or Scene_BuildShared replaces it by the emitter.
+001516d0 | 34 | TimedEmitter | sure | The emitter of method 33 (+50), 0 = none. Asked by Scene_BuildPart3 while it is still the number of the object in the scene file, to replace it by the emitter.
+001516d0 | 35 | SetTimedCount | sure | (store, n) How many new ones the emitter of method 33 makes each time (+55). By Particles_Create.
+001516d0 | 36 | SetTimedEvery | sure | (store, seconds) Time between two calls of the emitter of method 33 (+3c); every new particle gets it as its own clock. By Particles_Create.
+001516d0 | 37 | SetTimedSpeed | sure | (store, share) Share of the particle's speed that is passed on to those of method 33 (+40). A copied store does not take it over. By Particles_Create.
+001516d0 | 38 | SetTimedGives | sure | (store, bits) What a living particle passes on to those of method 33, bits as in method 32. By Particles_Create.
+001516d0 | 39 | SetPushers | sure | (store, list) Bodies that push the particles: wind, pull, brake. Only kind 4 and kinds with a program keep and use it (kind 4 at +b0, programs at +b8); empty for all others. By Scene_BuildPart3, Scene_BuildShared.
+001516d0 | 40 | Pushers | sure | The list of method 39; 0 = none, always so for kinds that cannot be pushed. Nobody calls it on a store.
+001516d0 | 41 | SetWalls | sure | (store, list) Bodies the particles bounce off (rectangles, balls). Only kind 4 and kinds with a program keep and use it (kind 4 at +b4, programs at +bc); empty for all others. By Scene_BuildPart3, Scene_BuildShared.
+001516d0 | 42 | Walls | sure | The list of method 41; 0 = none, always so for kinds that do not bounce. Nobody calls it on a store.
+001516d0 | 43 | CopyFrom | sure | (store, other) Takes over the numbers and settings of another store and allocates its own room by method 20; not the living particles. Not taken: +40, +44, +56, +57. Scene_BuildShared uses it when a scene is made a second time.
+001516d0 | 44 | SetEnd | sure | (store, number) When a particle is over (+30): seconds, distance squared, rounds of its pictures or depth in the room, by the kind of end (+4c). Particles_CreateStore writes it directly; Motion_SetValues asks this one (kinds 89 and 90 of a motion, through +a80 of the carrier).
+001516d0 | 45 | EndAt | sure | The number of method 44 (+30). Nobody calls it on a store.
+001516d0 | 46 | IsReady | sure | 1 = there is room for particles (method 20 has worked). With 0 nothing is born, moved, lit or packed: asked first by Emitter_Emit, Particles_Update, Particles_SetLight, Particles_AllocatePackets.
+# Particles_Methods4
+00151868 | 5 | NextPicture | sure | Next picture of the data behind the given one; the first comes from method 4 (number 1 of table +5a8), 0 = no more. Particles have at most one, so always 0. Reached by DataList_FindPicture through table +5a8.
+# Skin_Methods
+00151bc0 | 3 | NeededData | sure | Data of the pieces it needs, bits (hex): 1 places, 2 normals, 4 colours, 8 texture coordinates, 20 own data (method 4), 40 tested by nobody (FaceChange, Skin and Trail return it), 10 the lengths of the strips (no class returns it). Asked by Mesh_RunModifiers. Bones: 63 (hex).
+# Mesh_Methods2
+00151cb4 | 2 | SizeBefore | sure | Lines of 16 bytes for an extra packet (+714) sent before the mesh's own (+704). 0 = none; floor shadows 11. Asked by Mesh_AllocatePackets, kept at +788. Number 47 of the whole table.
+00151cb4 | 3 | SizeAfter | sure | Lines of 16 bytes for an extra packet (+718) sent after the mesh's own (+704). 0 = none; floor shadows 1. Asked by Mesh_AllocatePackets, kept at +78a. Number 48 of the whole table.
+00151cb4 | 4 | AddMatrices | sure | (mesh, place, ..) Fills the extra packet before the mesh, answers its new end. Floor shadows put two matrices there; a plain mesh adds nothing. Called by Mesh_BuildPieceList if +788 is not 0.
+00151cb4 | 5 | AddCall | sure | (mesh, place, base) Fills the extra packet after the mesh, answers its new end. Floor shadows call the usual matrices back; a plain mesh adds nothing. Mesh_BuildPieceList, if +78a is not 0.
+00151cb4 | 6 | OwnPalette | sure | (mesh, picture, n, out) Place in drawing memory of the mesh's own colour table for picture n; 0 = none, as in all but the tinted mesh. Asked by Mesh_LoadAllPictures if bit 0 of +798 is set.
+00151cb4 | 7 | OwnPicture | sure | (mesh, picture, n) The mesh's own copy of picture n. 0 = it has none, the picture of the model is used. Asked by Mesh_BuildPieceList if bit 0 of +798 is set.
+00151cb4 | 10 | CornersInUse | sure | Which of its two own copies of the corners (0 or 1, +794) the mesh draws from now. Mesh_Draw and Shadow_Packet ask the mesh they were copied from (+818) and then use the same copy.
+00151cb4 | 14 | ExtraSize | sure | Lines of 16 bytes to add to the mesh's own packet (+704). 0 for a plain mesh, 256 for shadow bodies, which write more into it. Asked by Mesh_AllocatePackets.
+# MovingPicture_Methods
+00151d00 | 1 | Step | sure | Works out the state for this picture: mixes the palette or chooses the frame. Called by Mesh_LoadAllPictures, or Mesh_KeepPicturesMoving when unseen. Empty = nothing to choose.
+00151d00 | 2 | Build | sure | Prepares the copy orders once all textures are in graphics memory. Called by Mesh_LoadAllPictures. Only the shifted texture (PictureScroll_Build) needs it.
+00151d00 | 3 | AddToChain | sure | (picture, end of the chain) Appends its copy orders to the DMA chain and returns the new end. Called by Mesh_BuildPieceList. The usual one adds nothing and gives the end back.
+00151d00 | 4 | Count | sure | How many pictures (frames) it holds. 0 = no pictures of its own, as for palettes and shifted textures. Asked by ModelDataList_Find.
+00151d00 | 5 | At | sure | Address of its picture (frame) n; 0 for kinds without frames. Asked by ModelDataList_Find after method 4 (Count).
+# Projectors_Methods2
+00152308 | 5 | UpdateGroup | sure | Answer to method 1 for the whole list of projected pictures: group 9 of the update list, after the scene objects (3). Asked by UpdateList_AddLast and its like when no group is given.
+# Projector_Methods2
+001523b4 | 6 | NextPictureWhole | sure | The same answer as method 2 (NextPicture), which leads here: next picture behind the given one, always 0 as a lamp throws only one.
+# MeshBase_Methods
+00152440 | 35 | ColourAt | sure | (mesh, which) Address of a colour: 0 = its own (+570), 1 and 2 = the extra tints of classes that have them. Asked by ObjectFade_Colour, ObjectFade_Alpha, ObjectFade_Step.
+# LastTwoTurns_Methods
+00152800 | 3 | TurnAtShare | sure | (out, notes, where the share goes or 0, time) As method 1, and also tells which share of the way between the two noted turns the time is. Asked by CurveTurnLine_Value, which counts its speed from it, and by method 1.
+# ShadowBody_Methods2
+00152ad4 | 15 | - | sure | Gives 128 (80 hex) in all shadow bodies. Nobody asks for it; number 14 beside it (256) is the extra room in the packet, asked by Mesh_AllocatePackets.
+# Mesh_Methods3
+00152b50 | 41 | HasPackets | sure | 1 when the chain of its packets (+704) exists. With 0, always so in the base, Mesh_RunModifiers does not run the modifiers.
+00152b50 | 42 | MovingPictures | sure | Address of the list of its moving pictures (+79c). The base has none and says 0. Asked by Mesh_OwnData, Mesh_FindPictureEffect, Motion_ReadHeader.
+# MeshOrigin_Methods2
+00152e34 | 15 | Origin | sure | Address of the mesh's own origin (vector at +830 hex). Scene_Build hands it to DetailGroup_SetPivot, so that the group of details turns round the same point.
+# VectorPrograms1_Methods
+00155380 | 1 | OnDone | sure | JobQueue_Next calls it when the programs have been sent to VU1. Empty: nothing to do. VectorPrograms1_Reset queues the job.
+# WaveGrid_Methods
+001553b0 | 3 | NeededData | sure | Data of the pieces it needs, bits (hex): 1 places, 2 normals, 4 colours, 8 texture coordinates, 20 own data (method 4), 40 tested by nobody (FaceChange, Skin and Trail return it), 10 the lengths of the strips (no class returns it). Asked by Mesh_RunModifiers. Water grid: 23 (hex).
+# BodyRulePair_Methods
+001555d0 | 2 | Prepare | sure | Lets a rule for two fighters look up the lists it needs before it is asked. Body_StepFight calls it on all rules once a round, before the first body moves. Empty = needs nothing.
+# BodyRulePairBase_Methods
+001555f0 | 1 | Applies | sure | (rule, number of the actor, number of the other) Answer of a rule for two bodies: 1 = they may bump into each other (BodyRule_MayBump), asked by Body_StepFight and its helpers. The base always says 1.
+# BodyRuleSelf_Methods
+00155600 | 2 | Prepare | sure | Lets a rule for one body look up what it needs (the body part of the actors) before it is asked. Body_StepFight calls it on all rules once a round, before the first body moves.
+# BodyRuleSelfBase_Methods
+00155620 | 1 | Applies | sure | (rule, number of the actor) Answer of a rule for one body: 1 = it applies to him, such as pushed out, slides on walls, uses the ground. Asked by Body_StepFight. The base always says 1.
+# ActorPart_Methods2
+00155bfc | 11 | Number | sure | Number of this part of the actor system, 1 to 18 (hex), its own for each. Actor_FindSystem looks for a part by it. Missing in the base.
+00155bfc | 12 | Order | sure | Place in the order of parts (smallest first); top bits: 40, 20, 10 (hex, highest byte) skip hidden, unseen, stopped actors, 80 = never updated. Asked by ActorPart_Add, Actors_UpdateParts.
+00155bfc | 13 | IsInUpdateList | sure | 1 = ActorPart_Add also puts the part into the general list (37f240), so it is called once a round by UpdateAll besides once per actor. 0 = only per actor.
+# Player_Methods
+00155c70 | 1 | WhenEnded | sure | (current, next) A motion has ended: chooses what plays now (MotionPlayer_WhenEnded). Called by Player_Advance. Empty = nothing is chosen.
+00155c70 | 3 | ListPlace | sure | Finds the place in the motion table for a motion that is wanted (MotionWish_ListPlace). Called by Actor_PutMotions for files of kind 1 and 3. Empty = has no such table.
+00155c70 | 5 | SetSpeed | sure | (factor) Sets the speed of the motion, +d4. Called by Cmd23_Motion, Cmd24_MotionSpeed, MotionPlayer_ApplySpeed and Jack_Update.
+# CameraFade_Methods2
+00155c9c | 14 | UpdateGroup | sure | Answer to method 1 for the whole part: group 12 (after the mesh modifiers, 11) of the general update list, used because method 13 says 1. Asked by UpdateList_AddLast from ActorPart_Add.
+# WornPart_Methods2
+00155dac | 14 | UpdateInList | sure | Called once a round by UpdateAll (as method 3 of the whole part), because method 13 says 1. Empty: worn things are only updated per actor, by Worn_Update.
+# Body_Methods2
+00155e8c | 14 | UpdateGroup | sure | Answer to method 1 for the whole part: group 2 (before scene objects, 3) of the general update list, used because method 13 says 1. Asked by UpdateList_AddLast from ActorPart_Add.
+# ModuleObject_BaseMethods
+00156010 | 5 | Begin | sure | Called once by Module_Update when the image is loaded and the object is made (Field_Start, Title_Begin, MenuModule_Begin), before it goes into the update list. Empty = nothing to set up.
+00156010 | 6 | End | sure | Takes the module down. 0 = done, anything else = not yet, ask again next round. Called by Module_Update in state 9. The base has nothing to free and says 0.
+00156010 | 7 | FreeMemory | sure | Lets go of what was loaded ahead; only the field has a real one (Field_FreeMemory, returns 0). -1 = nothing to let go of. Nobody calls it, not even for the field.
+00156010 | 8 | IsDeletedAtEnd | sure | 1 = Module_Update deletes the object (method 2) once method 6 has said that it is down. All modules say 1.
+# LastTwoNumberBase_Methods
+00156060 | 0 | - | sure | Empty in all its classes and never called.
+# LastTwoVectorBase_Methods
+00156070 | 0 | - | sure | Empty in all its classes and never called.
+# LastTwoTurnBase_Methods
+00156080 | 0 | - | sure | Empty in all its classes and never called.
+# LastTwoVector_Methods
+001560b0 | 1 | At | sure | (out, notes, time) Place at a time on the straight line through the two noted ones, also beyond them; nothing noted = zeros. Pure here, 152820 has it (LastTwo_VectorAt). Asked by CurveVectorLine_Value.
+001560b0 | 2 | Add | sure | (notes, time, vector) Notes a vector with its time; only the last two are kept. CurveVectorLine_Value notes the two keys round the time when it comes into another stretch.
+# LastTwoTurn_Methods
+001560d0 | 1 | At | sure | (out, notes, time) Turn at a time, at even speed through the two noted ones. Pure here; 152800 leads it to its method 3. The turn curve asks method 3 at once, nobody calls this number.
+001560d0 | 2 | Add | sure | (notes, time, turn) Notes a turn with its time; only the last two are kept. CurveTurnLine_Value notes the two keys round the time when it comes into another stretch.
+# MotionTable_BaseMethods
+00156220 | 2 | Kind | sure | Kind of this set of motions, 1 or 3. MotionWish_ListPlace makes a new table when the kind differs; also asked by Mover_StandMotion and Motion_Current.
+00156220 | 3 | Fill | sure | (table, place, player) Notes which motions the set in this place of the player holds.
+# MotionRules_BaseMethods
+00156280 | 0 | Destruct | sure | (rules, flag) Destructor of the rules, nothing of their own to free; above 0 = the memory too.
+00156280 | 1 | FindRecord | sure | (rules, address of the pointer to the wish; kind 1 may put another wish there) Puts the record of the running motion at 37fed8; in it stand the ways over to other motions. Kind 3 looks through MotionRules_RecordKind3, kind 1 in its table 34fdc0. By MotionRules_Begin. Pure in the base.
+00156280 | 2 | Next | sure | The motion that follows the running one: number, group and marks out of its record. 0 = leaving a stop, nothing taken (kind 1 always says 1). Kind 1 adds cases for group 5 and a standing wish. Called by MotionRules_GoOn, which then takes the step.
+00156280 | 3 | Split | sure | Takes the number of the running motion (37fed3) apart into number (37fed1) and group (37fed2): 50 (decimal) to a group in kind 3, 30 in kind 1. By MotionRules_Begin. Pure in the base.
+00156280 | 4 | Join | sure | Makes one number (37fec6) of the wanted motion and its group, 50 (decimal) to a group in kind 3, 30 in kind 1. By MotionRules_Step before it starts it. Pure in the base.
+00156280 | 5 | Table | sure | Address of the table with the records of all motions of this kind: 34fc40 for kind 3, 34fdc0 for kind 1. Asked by MotionRules_FindRecordKind1. Pure in the base.
+00156280 | 6 | Record | sure | Record of the motion that is wanted now (37fec0). MotionRules_Step reads +7 of it: ff = nothing follows it, which goes along when it is started. Pure in the base.
+00156280 | 7 | MayStart | sure | Whether the wanted motion may start now; MotionRules_Step starts it only when the answer is not 0. Base and kind 3 always say 1, kind 1 has rules (MotionRules_MayStartKind1).
+# Window_BaseMethods
+00156370 | 0 | Destruct | sure | (window, flag) Destructor. Window_Tell calls it for order 2 (close) and Window_CloseProgram when a program leaves, after taking the window out of the list.
+00156370 | 1 | Step | sure | Once a round, called by World_Update for every open window. Anything but 0 = the window is done: it is taken out of the list and deleted. The base does nothing and answers 1, so every window fills it.
+00156370 | 2 | Number | sure | Number of the window, by which Window_Tell finds it in the list of open ones; docs/windows.md. Pure in the base, every window must have one.
+00156370 | 3 | Program | sure | Program the window belongs to: 0 none, 2 field, 4 battle, 5 results of a battle. Window_CloseProgram closes all windows of a program that leaves. Pure in the base.
+00156370 | 4 | Order | sure | (window, order, value) Carries out an order from Window_Tell: 2 = you will be closed, 3 show, 4 hide, 5 asks for the answer (+14), d (hex) state, others by window, docs/windows.md. The answer goes back to the caller. Base: 0 = knows none.
+# BrainOrderValue_Methods
+00156460 | 1 | Kind | sure | Kind of an order to a fighter's brain: 1 = carries one value at +4. Brain_Message reads the order only when this is 1.
+# BrainOrderActors_Methods
+00156470 | 1 | Kind | sure | Kind of an order to a fighter's brain: 2 = one value and two actors. Made by Cmdd6_BrainOrder; Brain_Message tests the kind before it reads an order.
+# Effects_Methods2
+001564bc | 14 | UpdateGroup | sure | Answer to method 1 for the whole part: group 2 (before scene objects, 3) of the general update list, used because method 13 says 1. Asked by UpdateList_AddLast from ActorPart_Add.
+# EffectBase_Methods
+00156a40 | 1 | Undo | sure | Takes away again what the effect gave. Called by Effect_Delete while the effect still counts (+c not 0). Empty for effects that leave nothing behind.
+00156a40 | 2 | Start | sure | (effect, order) Takes value and time out of the order and begins. Below 0 = failed, Effect_Start then deletes it. The base takes nothing and answers 0 (good).
+00156a40 | 3 | Apply | sure | Puts the effect into the values of the fighter. Called by the end of Effect_Start only while a fight runs. Empty for effects that do not change values.
+00156a40 | 5 | IsOver | sure | Asked again and again by EffectOwner_Update; anything but 0 = over, the effect is deleted. Effects that work bit by bit do it here. The base answers 0: it never ends by itself.
+# Message_Methods3
+00156d9c | 16 | Order | sure | Answer to method 12 for the whole message object: 80000000 (hex) = as part of the actor system it is never updated per actor. Asked by ActorPart_Add and Actors_UpdateParts.
+# TextReader_Methods
+00156df0 | 0 | Command | sure | (code, page, state, text) Text_Draw asks the owner first at each command below 10 (hex). 0 = do the usual, ff (hex) = stop here, bit 400 (hex) = usual work skipped, bit 200 (hex) = the text is not moved past the command. Real one: Message_Command.
+00156df0 | 1 | Letter | sure | (state, letter) Text_Draw tells the owner about every letter it reaches; messages move the mouth or skip text there (Message_Letter). 0 = draw it as usual, else as in method 0: ff (hex) = stop here, bit 400 (hex) = not drawn, bit 200 (hex) = the text is not moved past it.
+# NamePlate_Methods
+00156e60 | 2 | Number | sure | Number of the window: 6 = the name plates. Window_Tell looks for a window by it.
+00156e60 | 3 | Program | sure | Program the window belongs to; 0 = none, so Window_CloseProgram does not close the name plates when field or battle leaves.
+00156e60 | 9 | GoOn | sure | Order 9 of the name plates: clears +3d4, the plates move on after NamePlate_Hold. Called by NamePlate_Order.
+# FileOwner_Methods
+00156ea0 | 1 | Place | sure | Which of the four places 0 to 3 in the message object (37fe80) this text file uses. Asked by those who order the file with Message_OrderText: Page_NeedText, Page_ReloadTexts, Page_FilesPending, HelpText_Open, JobPage_OrderFiles.
+00156ea0 | 2 | FileNumber | sure | Number of the text file to load. Asked together with method 1, Message_OrderText gets it. 0 = no file of its own; a class with a real file answers its number.
+# ShopTexts_Methods
+00157070 | 5 | PackNumber | sure | Which pack of files this is, the entry handed to the file object 37fe40: 3. Asked by PackFile_Order, PackFile_Reset and PackFile_IsLoading.
+# ShopMoneyBox_Methods2
+001571dc | 26 | AnimationBuild | sure | Animation the money box is built with, 82 (hex) in the shop. Asked by MoneyBox_Build (whole number 37).
+001571dc | 27 | AnimationIn | sure | Animation that brings the money box in, 84 (hex) in the shop. MoneyBox_Build starts it right after building (whole number 38).
+001571dc | 28 | AnimationOut | sure | Last animation of the money box, 86 (hex) in the shop. Played by MoneyBox_Leave (whole number 39).
+# ShopHowMany_Methods2
+0015743c | 36 | AnimationIn | sure | Animation played once the box "how many" is built; this class keeps it at +100. Asked by HowMany_Build (whole number 47).
+0015743c | 37 | AnimationOut | sure | Last animation of the box "how many", 74 (hex). Played by HowMany_Leave (whole number 48).
+0015743c | 38 | AnimationUp | sure | Animation when the number goes up, 76 (hex). Played by HowMany_Button (whole number 49).
+0015743c | 39 | AnimationDown | sure | Animation when the number goes down, 78 (hex). Played by HowMany_Button (whole number 50).
+0015743c | 40 | AnimationStepOne | sure | Animation when the step of the number becomes 1, 7c (hex). Played by HowMany_ChooseStep (whole number 51).
+0015743c | 41 | AnimationStepTen | sure | Animation when the step of the number becomes 10, 7a (hex). Played by HowMany_ChooseStep (whole number 52).
+# ShopText_Methods
+001574f0 | 11 | StandAnimation | sure | Animation of the shop's text box while it stands: 84 (54 hex). TextBox_Build plays it after the opening one.
+001574f0 | 12 | CloseAnimation | sure | Animation with which the shop's text box goes: 86 (56 hex). Asked by TextBox_Leave.
+# ShopTrade_Methods2
+00157698 | 52 | IconPlace | sure | Texture place of the icon sheet (picture 24 hex): f (hex). Shop_OrderFiles loads the sheet there; as text side 2 the icon parts ask it (PartPicture_SetTile, SetItem).
+00157698 | 53 | TextFile | sure | The page's usual text file, the object at +db0. As text side 11 PartText_File11 and PartText_ByTable take the shop's lines from it; Shop_OrderFiles orders it.
+# Question_Methods
+001577a0 | 2 | Number | sure | Number of the window: 9 = the question with answers. Window_Tell looks for a window by it.
+001577a0 | 3 | Program | sure | Program the window belongs to; 0 = none, so Window_CloseProgram leaves the question open when field or battle leaves.
+# BlackBars_Methods
+001577d0 | 2 | Number | sure | Number of the window: 25 (19 hex) = the black bars above and below. Window_Tell looks for a window by it.
+001577d0 | 3 | Program | sure | Program the window belongs to; 0 = none, so Window_CloseProgram leaves the black bars when field or battle leaves.
+# Animation_Methods
+00157cb0 | 2 | SetTime | sure | (animation, time) Sets the time +24. Animation_Advance calls it with the rest of time (+30) when it starts anew or turns back; the animation of a file also goes back to its first or last key.
+# Layer_Methods
+00157e20 | 1 | Update | sure | Work of a layer once per picture, called by Draw_Update for each layer. Empty here and also in the layer that is a drawing object (LayerObject_Update), so no layer does anything in it.
+# Sprite_Methods
+00158090 | 15 | GetTurn | sure | Angle by which the sprite is turned (+40, radians). Asked by SpriteMove_Setup as the beginning of a turning movement.
+# SpriteFlat_Methods
+001580f0 | 13 | SetTurn | sure | (sprite, angle) Sets the turn. Empty here: the simple sprite of letters and digits cannot be turned. Called by Animation_Step, SpriteMove_Step and others for any sprite.
+001580f0 | 14 | AddTurn | sure | (sprite, angle) Adds to the turn. Empty here: the simple sprite cannot be turned. Called by Animation_Step.
+001580f0 | 15 | GetTurn | sure | Angle by which the sprite is turned; always 0.0, the simple sprite cannot be turned. Asked by SpriteMove_Setup.
+001580f0 | 16 | SetBlend | sure | (sprite, blending, fixed value) Sets how it is mixed with the picture. Empty here: the simple sprite has no blending of its own. Called by Animation_Step and Cmd62_Sprite.
+001580f0 | 17 | SetFilter | sure | (sprite, when enlarged, when made smaller) Smoothing of the picture. Empty here: the simple sprite has no setting of its own. Called by Animation_Step and the picture parts.
+# Trail_Methods
+001582c0 | 3 | NeededData | sure | Data of the pieces it needs, bits (hex): 1 places, 2 normals, 4 colours, 8 texture coordinates, 20 own data (method 4), 40 tested by nobody (FaceChange, Skin and Trail return it), 10 the lengths of the strips (no class returns it). Asked by Mesh_RunModifiers. Weapon trail: 41 (hex).
+# Window_Methodsb
+00158310 | 5 | Make | sure | Makes the page of the window. Called once by Window_EnsurePage and Window_MakePage (method 6), which keep it at +8. 0 = the window has no page.
+00158310 | 14 | SetContents | sure | (window, block) Order 7: new contents, a block that begins with its kind. Called by Window_Order. Empty: the window takes none.
+00158310 | 19 | HideForMenu | sure | Order a (hex): the big menu opens, put away what would be in its way. Called by Window_Order; filled by battle windows 8, 16 and 21. Empty: the window stays as it is.
+# WidgetFade_Methods
+001583b0 | 1 | Kind | sure | Kind of the fade: 1 one part, 2 parts that take turns, 3 part whose contents change, 0 the base. PartFades_Find looks by it; Fade_BringForward sends all others of kind 2 away.
+001583b0 | 2 | Start | sure | Called once by Fades_Add when the fade has been put into the list of its widget. Empty in all kinds.
+001583b0 | 3 | Step | sure | Every picture, called by PartFades_StepAll for each fade that has a part: moves the opacity on. The base does nothing.
+# PagePack_Methods
+00158400 | 5 | PackNumber | sure | Which pack of files this is, the entry handed to the file object 37fe40: 1. Asked by PackFile_Order, PagePack_Reset and PagePack_IsLoading.
+# Page_Methods2
+00158498 | 36 | OrderFiles | sure | Orders the files the page needs. 0 = done; Window_StepMake asks again every picture while it is not 0. The base orders nothing.
+00158498 | 38 | Step | sure | The page's own step, every picture, asked by Window_StepRun. 0 = the widgets run too (page method 6); anything else = the page closes its window: World_Update deletes it in the same picture. The base has no step: 0.
+00158498 | 39 | FreeFiles | sure | Lets go of the files the page ordered. Called by Window_Destruct just before the page is deleted, as the page's destructor frees none. Empty = nothing of its own to free.
+00158498 | 40 | MakePage | sure | The window comes in: makes the widgets of the page. Called by Window_ComeIn (order b) once the files are there. Before that nothing is seen.
+00158498 | 41 | GoOut | sure | The window goes out: sends the widgets and the cursor away with their last movement. Called by Window_GoOut (order c).
+00158498 | 42 | SetContents | sure | (page, block) New contents for an open page, order 7. The first word of the block says its kind. Empty = the page takes none. Called by EnemyWindow_Message, StatusWindow_SetContents.
+00158498 | 43 | HideForMenu | sure | The big menu opens in a battle (order a): the page sends its bars away. Empty = it stays. Called by PlayerWindow_HideForMenu, StatusWindow_PutAway, BattleNotesWindow_PutAway.
+00158498 | 44 | MayShow | sure | May the window come in now? 1 = yes, 0 = no, it then counts as gone out (+10 = -2). Asked by Window_ComeIn. Only the clock can say no (FieldClock_MayShow).
+00158498 | 45 | AnimationPlace | sure | Texture place of the flat animations of all widgets of the page; becomes +c of each. Real method behind text side 0, asked by Page_AddWidget. All hex: field e, map and friends' book a, clock 1, window 10 (decimal) 23, save 11, battle 18, base 0.
+00158498 | 46 | SecondPicturePlace | sure | Texture place of the second picture, 23 (hex): 12 (hex) on the save page, where SavePage_OrderFiles puts it, 18 in battle, 0 = none told. Behind text side 1, asked only by Page_DigitLook; pages have their own look of digits (method 50), so there nobody asks.
+00158498 | 47 | ItemPicturePlace | sure | Texture place for the big picture of an item: 17 (hex) in field and title, 0 in battle and in the base = no place told. Behind text side 4, asked by ItemPicture_Update and _Destruct.
+00158498 | 48 | Menu | sure | The page's menu with the hand, 0 = none; its place in the page differs (+2a4, +2ac, +2d0, +304). Behind text side 28, by which widgets enter lines and lock the hand (MenuList_ScrollDown).
+00158498 | 49 | ScrollBarAnimation | sure | First animation n of the scroll bar, which also uses n + 2 and n + 4. 154 (hex) in the field, 2f0 friends' book, 3c save, 0 in battle. Behind text side 5, asked by ScrollBar_Build.
+00158498 | 50 | DigitLook | sure | (page, out) Look of the digits, nine half words: texture place, u v of the 0, u v of the stroke, width, height, format, palette. Behind text side 30, asked by PartNumber_Set. The base writes nothing.
+# PageWidgets_Methods
+00158570 | 8 | - | sure | Answers 1 in every page (base, field, battle, title, results). No page changes it and nobody asks.
+00158570 | 9 | - | sure | Answers 1 in every page (base, field, battle, title, results), like number 8. Nobody asks.
+00158570 | 10 | - | sure | Empty in every page (base, field, battle, title, results). Nobody calls it.
+00158570 | 11 | - | sure | Empty in every page (base, field, battle, title, results), like number 10. Nobody calls it.
+00158570 | 23 | Window | sure | The window the page belongs to (+2a0), 0 in the bare list of widgets. Pages and widgets use it to read the order and to leave the choice at window +14 (Shop_FillList, BoxPage_Step).
+# TextBox_Methods
+00158670 | 10 | OpenAnimation | sure | Animation with which the text box comes in; TextBox_Build plays it before the standing one. -1 = none, the box is built standing at once.
+# HowMany_Methods2
+001586dc | 33 | Confirm | sure | (entry, held buttons) Cross: the number is taken; shop and page Items ask back first. Called by HowMany_Button (whole number 44).
+001586dc | 35 | AnimationBuild | sure | Animation the box "how many" is built with, 6e (hex) in the shop. -1 = none, then HowMany_Build builds it with the one of method 47 at once (whole number 46).
+001586dc | 36 | AnimationIn | sure | Animation played once the box "how many" is built. Asked by HowMany_Build (whole number 47).
+001586dc | 37 | AnimationOut | sure | Last animation of the box "how many". Asked by HowMany_Leave (whole number 48).
+001586dc | 38 | AnimationUp | sure | Animation when the number goes up. Asked by HowMany_Button (whole number 49).
+001586dc | 39 | AnimationDown | sure | Animation when the number goes down. Asked by HowMany_Button (whole number 50).
+001586dc | 40 | AnimationStepOne | sure | Animation when the step of the number becomes 1. Asked by HowMany_ChooseStep (whole number 51).
+001586dc | 41 | AnimationStepTen | sure | Animation when the step of the number becomes 10. Asked by HowMany_ChooseStep (whole number 52).
+# PackFile_Methods2
+001587c0 | 0 | OrderText | sure | (pack, address) Makes another piece of the pack the current text: address = what method 3 answers, 0 = none. If it is not the one at +10, Message_TakeFile puts it into message place +8 (the address also serves as its number); then +10 = address. All versions alike.
+001587c0 | 1 | FreeText | sure | Gives the text in message place +8 back when there was one and forgets it (+10 = 0). Called by method 8 and by pages before another piece (ShopTrade_TextEntry2, BoxPage_ItemTexts2, GotSwapPage_ItemTexts).
+001587c0 | 2 | Reset | sure | Lets go of the pack when this object had ordered it (+c = 1), then forgets everything (+4 and +8 = -1). Page packs also give back their further files. Called by method 8.
+001587c0 | 3 | Entry | sure | (pack, n) Address of piece n in the pack of method 5, 0 = not loaded. The same for all. Asked for single pieces by PackFile_Entry2, PackFile_Entry9, TextPack_Entry3, PackText_TakeFile1, MapFile_Places.
+001587c0 | 4 | Destruct | sure | (pack, flag) Destructor; only the page packs and the pause menu's person pack first give back what they ordered (method 8); the packs with a person's text in battle and on the result page drop their own set of files (+1c), the others free no files. Above 0 = the memory too.
+001587c0 | 5 | PackNumber | sure | Number of the pack entry this object stands for, handed to the file object 37fe40. Asked by the pack's own methods 2, 3, 6 and 7 and by Page_NeedPack, Page_ReloadPacks. Pure in the base: the one thing every pack must say.
+001587c0 | 6 | Order | sure | Orders the pack of method 5 unless it is there or on its way, and notes in +c that it did. 1 = good, 0 = could not be ordered. By Page_NeedPack, Page_ReloadPacks and Page_FilesPending, which tries again after 0.
+001587c0 | 7 | IsLoading | sure | 1 while the pack of method 5 is on its way. Page packs and packs with persons also ask for their further files. Page_FilesPending waits for it.
+001587c0 | 8 | GiveBack | sure | Gives all back: method 2 (pack), then method 1 (text); the page packs free their unpacked pictures too. Called by the destructors of page packs and by Page_FreeFiles.
+# MenuList_Methods3
+001589c8 | 12 | ChoiceChanged | sure | (entry) Another entry of the list is chosen now: lists write its explanation or values. Called by MenuList_ScrollUp, MenuList_ScrollDown and MenuList_EntryChosen. Empty = nothing to explain.
+001589c8 | 13 | WriteEntry | sure | (entry) Writes the line that has just come into view. Called by MenuList_ScrollUp and MenuList_ScrollDown. Empty = the list writes nothing itself.
+# WidgetFull_Methods2
+00158a3c | 23 | SetListening | sure | (on) Whether the widget takes part now, +d8; Widget_UpdateFull calls its own step only while it is on (whole number 34).
+00158a3c | 24 | Step | sure | The widget's own step in each picture, called by Widget_UpdateFull while +d8 is on. Empty = it only waits for the buttons (whole number 35).
+00158a3c | 26 | CursorArrived | sure | The hand of the menu has arrived at an entry of this widget. Called from the menu (whole number 37). Empty = shows nothing.
+00158a3c | 27 | EntryAdded | sure | An entry of this widget was put into the menu. Called by Menu_AddEntry (whole number 38). Empty = keeps no note of it.
+00158a3c | 28 | EntryRemoved | sure | An entry of this widget is taken out of the menu. Called by Menu_Clear (whole number 39). Empty = keeps no note of it.
+00158a3c | 29 | CursorLeaves | sure | (widget, new entry) The hand leaves an entry of this widget; new entry = where it goes, 0 = the menu is emptied. Called by Menu_GoTo and Menu_Clear (whole number 40). Empty = nothing to put back.
+00158a3c | 30 | CursorMoved | sure | (from, to) The hand has come to an entry of this widget (to), from another one, perhaps of another widget; from may be 0. Called by Menu_GoTo on the widget of the new entry (whole number 41). Empty = does not care.
+00158a3c | 31 | MayMove | sure | (from, to) Menu_Update asks the widget of the entry the hand is at, before it moves: 1 = it may go, 0 = it stays. The list of settings allows it only while it listens (whole number 42).
+# Menu_Methods2
+00158b5c | 23 | SetWidget | sure | (widget) Free hand only: who gets the buttons, +4a4 (MenuFree_SetWidget). Called by FieldMap_Build. Empty in menus with entries, where the entry says it (whole number 34).
+# Widget_Methods
+00158bd0 | 3 | Kind | sure | Kind of the widget. Not 0: a new one waits unseen until older ones of the same kind on the page are gone (Widget_Build, Widget_NextAnimation). 0 = does not wait. 1 item pictures and sheet, help on links and commands in the menu; 5 list of moves.
+00158bd0 | 4 | Make | sure | Called once by Page_AddWidget: builds the widget from its animation (method 1), writes its texts and starts it. Empty in the base; every real widget fills it (its functions are called .._Build).
+# Part_Methods
+00158fc0 | 5 | Line | sure | (part, text file, owner, line, colour) Shows a line of a text file. Only text parts do it. The other text methods end here, for example PartText_File11.
+00158fc0 | 6 | String | sure | (part, owner, string, colour) Shows a string of the program. Only text parts do it. Called by PartText_NumberAsText and SaveList_WriteLine.
+00158fc0 | 7 | NumberAsText | sure | (part, owner, value, unused, colour, unused) Shows a number in wide letters, as text. Only text parts do it (Number_ToWide, then method 6). Called by WeaponBook_WriteLine.
+00158fc0 | 8 | - | sure | Empty in all six kinds of parts, text included. Nobody calls it on a part.
+00158fc0 | 9 | Item | sure | (part, owner, item, which, colour) Shows the name (which 0) or a description of an item; item 0 clears. Only text parts do it. Called by ShopText_Write, HelpText_Write.
+00158fc0 | 10 | ItemName | sure | (part, owner, item, 0, colour) Shows a name out of basic table 6. Only text parts do it. Called by ActionName_Draw and BattleItems_DrawRow.
+00158fc0 | 11 | ItemWithIcon | sure | (part, icon part, owner, item, colour) Sets the icon and shows the name of an item by method 9. Only text parts do it. Called by ShopList_WriteLine and MenuItemList_WriteLine.
+00158fc0 | 12 | ItemNameWithIcon | sure | (part, icon part, owner, item, colour) As number 11, but the name comes by method 10. Only text parts do it. Called by WonItems_Draw and DiscardList_DrawRow.
+00158fc0 | 13 | ByTable | sure | (part, owner, key, colour) Looks the key up in the pairs at 3732d0 and shows that line of the page's text file 11. Only text parts do it. Called by MenuStatusValues_Write.
+00158fc0 | 14 | Pair13 | sure | (part, owner, n, which, colour) Shows line which + 2 x n of the page's text file 13, n 1 to 99; other n clear the part. Only text parts do it. No caller found, and no page has such a file.
+00158fc0 | 15 | File11 | sure | (part, owner, line, colour) Shows a line of the page's text file 11, the usual way to write a fixed text. Only text parts do it. Called by ShopPutOn_Write and many more.
+00158fc0 | 16 | Person | sure | (part, owner, person, colour, copy) Shows the name of a person. Only text parts do it. Called by FriendNote_Write and PartyCard_Write.
+00158fc0 | 17 | Pair14 | sure | (part, owner, n, which, colour) Shows line which + 2 x n of the page's text file 14, n below 12. Only text parts do it. Called by MenuMoveNote_Write and SkillNotice_Write.
+00158fc0 | 18 | Four17 | sure | (part, owner, n, which, colour) Shows line which + 4 x n of the page's text file 17, about jobs. Only text parts do it. Called by JobDetail_Write and JobList_WriteLine.
+00158fc0 | 19 | Twenty18 | sure | (part, owner, n, which, colour) Shows line 5 + 20 x (n - 1) + which of the page's text file 18, n 1 to 4. Only text parts do it. Called by WeaponBook_WriteLine.
+00158fc0 | 20 | File18 | sure | (part, owner, n, colour) Shows line n (below 5) of the page's text file 18: caption and kinds of weapon. Only text parts do it. Called by WeaponBook_Write.
+00158fc0 | 21 | Line19 | sure | (part, owner, n, colour) Shows line n - 1 of the page's text file 19, names of abilities; n 0 clears. Only text parts do it. Called by MenuAbilityList_WriteLine and NewAbilityNotice_Write.
+00158fc0 | 22 | Line20 | sure | (part, owner, n, colour) Shows line n - 1 of the page's text file 20, notes on abilities; n 0 clears. Only text parts do it. Called by MenuAbilityNote_Write.
+00158fc0 | 23 | Line21 | sure | (part, owner, n, colour) Shows line n - 1 of the page's text file 21, names of links; n 0 clears. Only text parts do it. Called by MenuLinkList_Write and ActionName_Draw.
+00158fc0 | 24 | Line22 | sure | (part, owner, n, colour) Shows line n - 1 of the page's text file 22, help on links; n 0 clears. Only text parts do it. Called by MenuLinkHelp_Write.
+00158fc0 | 25 | File23 | sure | (part, owner, n, colour) Shows line n modulo 1000 of the page's text file 23, names of places. Only text parts do it. Called by FieldMap_Write and MenuMap_WriteName.
+00158fc0 | 26 | Three24 | sure | (part, owner, n, which, colour) Shows line which + 3 x n of the page's text file 24, about friends. Only text parts do it. Called by FriendCard_Write.
+00158fc0 | 27 | Right | sure | Moves the written text to the right side of the part, once for each text. Only text parts do it. Called by SaveText_Write and WonItems_Draw.
+00158fc0 | 28 | Centre | sure | Moves the written text to the middle of the part, once for each text. Only text parts do it. Called by BoxNote_Write and ActionName_Draw.
+00158fc0 | 29 | QuestionMarks | sure | (part, owner) Replaces the text by as many wide question marks, for things not known yet. Only text parts do it. Called by WeaponBook_WriteLine and FriendBook_WriteLine.
+00158fc0 | 30 | LineSpacing | sure | (part, dots) Sets the distance between the lines of the written text. Only text parts do it. Called by ShopPutOn_Write and most boxes with text.
+00158fc0 | 31 | Letter | sure | (part, n) Sprite of letter n (from 0) of the written text; 0 = there is none, the answer of all parts that are no text. No caller found.
+00158fc0 | 32 | Clear | sure | Takes the written text away: letters, shadows, drawn text. Only text parts do it. Called by TextBox_Redraw and before every new text.
+00158fc0 | 33 | Line15 | sure | (part, owner, n, colour) Shows line n of the page's text file 15, names of commands; 0 clears. Only text parts do it. Called by CommandList_WriteName and MenuCommandHelp_Write.
+00158fc0 | 34 | Line16 | sure | (part, owner, n, colour) Shows line n of the page's text file 16, notes on commands; 0 clears. Only text parts do it. Called by MenuCommandHelp_Write.
+00158fc0 | 35 | Line26 | sure | (part, owner, n, colour) Shows line n of the page's text file 26, the line explaining a command in battle; 0 clears. Only text parts do it. Called by CommandHelp_Write.
+00158fc0 | 36 | Shown | sure | What the part shows now (+14): number, item, person... FadeNew_Step asks it, to let the part fade in again when that has changed.
+00158fc0 | 37 | SetNumber | sure | (part, value, digits, colour) Shows a number, one sprite for each digit; the old one is taken away first, and a negative value or 0 digits shows nothing. Only number parts do it. Called by BoxList_Write and HowMany_Write.
+00158fc0 | 38 | SetPair | sure | (part, a, b, digits, colour) Shows "a / b", for example HP and most HP. Only number parts do it. Called by PartyCard_Write and PlayerBar_Draw.
+00158fc0 | 39 | ClearNumber | sure | Takes the digits away. Only number parts do it. Called by PartNumber_Set before a new number and by GotThing_Write.
+00158fc0 | 40 | PutOn | sure | (part, target or 0) Lays the highlight on another part or takes it away; 1 = it lies on something new. Only highlights do it, others answer 0. Called by Highlight_PutOn.
+00158fc0 | 41 | SetStays | sure | (part, on) Whether the highlight stays to be seen while nothing is chosen (+20). Only highlights do it. Called by Widget_KeepHighlight.
+00158fc0 | 42 | Stays | sure | Whether the highlight stays while nothing is chosen (+20). Parts that are no highlight answer 0. Asked by Highlight_Stays.
+00158fc0 | 43 | Allow | sure | (part, on) Whether the highlight may be seen at all (+21). Only highlights do it. Called by Widget_AllowHighlight.
+00158fc0 | 44 | SetBar | sure | (part, value, maximum) Sets the length of a bar; 0 hides it. Only bars do it. Called by PartyCard_Write and ShopValues_Write.
+# PageTextSide_Methods
+00159080 | 0 | AnimationPlace | sure | Texture place of the flat animations of all widgets of this page; becomes +c of each widget. Asked by Page_AddWidget and its copies. Pause menu and map answer a (hex), settings 13.
+00159080 | 1 | SecondPicturePlace | sure | Texture place of picture 23 (hex) with the digits. Page_DigitLook (method 30 of pause menu, map, settings) takes it as the place of the digits. b (hex) in the pause menu, where PauseMenu_Begin puts the picture, 12 save page, 18 battle; 0 = none told.
+00159080 | 2 | IconPlace | sure | Texture place of the icon sheet: c (hex) in the pause menu, f in shop, box and swap pages, 27 in battle, 0 = none. Asked by PartPicture_SetTile, SetItem and SetIconRow.
+00159080 | 3 | - | sure | All seven versions give 0 and nobody asks. An unused place in the table.
+00159080 | 4 | ItemPicturePlace | sure | Texture place for the big picture of an item, 17 (hex) in field and pause menu; 0 = none told. ItemPicture_Update loads and shows it there, ItemPicture_Destruct frees that place.
+00159080 | 5 | ScrollBarAnimation | sure | First animation n of the scroll bar; it also uses n + 2 and n + 4. 154 (hex) in the field, 168 in the pause menu, 0 = none told. Asked by ScrollBar_Build.
+00159080 | 6 | PartyCount | sure | How many people the menu is about: party members, 1 to 4 (+14 of the pause menu). Pages without a party say 0. Asked by MenuPersonStrip_Build and MenuItemWhom_Build to make the cards.
+00159080 | 7 | ChosenMember | sure | Which party member the menu pages show, counted from 0 (+28 of the pause menu); 0 elsewhere. With method 8 it gives the person: MenuStatus_ShowNote, MenuStatus_Build.
+00159080 | 8 | PersonAt | sure | (text side, n) Number of the nth person in the party, 0 = none. Pages without a party say 0. Asked with the answer of method 7 by the status pages, for all in turn by MenuPersonStrip_Build.
+00159080 | 9 | TextPalette | sure | Palette of the letters on this page, less 1: 1 is usual, 0 on both maps. PartText_Line, _String, _ItemName and _Person put the answer + 1 into +e of the text settings, which Text_Draw reads.
+00159080 | 10 | PortraitSheet | sure | The sheet with the small portraits the page has collected (a PictureSheet), 0 = none, then no portrait is drawn. Asked by PartPicture_SetPerson.
+00159080 | 11 | TextFile | sure | The page's usual text file (an object), 0 = none. PartText_File11 (part method 15) and PartText_ByTable take captions and headlines from it.
+00159080 | 12 | ItemTexts | sure | Text file 12, first explanation of items: line n for item n. 0 = none, the part is cleared. Asked by PartText_Item when "which" is 1.
+00159080 | 13 | TextFile13 | sure | Text file 13, two lines for each number 1 to 99. Asked only by PartText_Pair13 (part method 14). No page has such a file: all versions give 0.
+00159080 | 14 | WeaponSkillTexts | sure | Text file 14, two lines for each move with the weapon, from the person's own file. Asked by PartText_Pair14 (combo moves, volty). Only pause menu and result page have it, else 0.
+00159080 | 15 | CommandNames | sure | Text file 15, names of commands, line n for command n. 0 = the page has none. Asked by PartText_Line15. Filled by the pause menu and window 21 of the battle.
+00159080 | 16 | CommandHelp | sure | Text file 16, explanations of commands, line n for command n. 0 = the page has none. Asked by PartText_Line16. Only the pause menu fills it; window 21 has them as file 26.
+00159080 | 17 | JobTexts | sure | Text file 17, jobs of the guild, four lines for each. Asked by PartText_Four17 for the lines of the job list. Only the job page has it (+2a8), else 0.
+00159080 | 18 | WeaponBookTexts | sure | Text file 18 of window 17: five headlines, then 20 lines for each of 4 weapon kinds. Asked by PartText_File18 and _Twenty18. Only the weapon book has it, else 0.
+00159080 | 19 | AbilityNames | sure | Text file 19, names of abilities, line n - 1. 0 = the page has none. Asked by PartText_Line19. Filled by pause menu, result page and list of friends.
+00159080 | 20 | AbilityHelp | sure | Text file 20, explanations of abilities, line n - 1. 0 = the page has none. Asked by PartText_Line20. Only the pause menu fills it.
+00159080 | 21 | LinkNames | sure | Text file 21, names of links, line n - 1, n from 1 to 10. 0 = the page has none. Asked by PartText_Line21. Filled by pause menu, window 21 and result page.
+00159080 | 22 | LinkHelp | sure | Text file 22, explanations of links, line n - 1, n from 1 to 10. 0 = the page has none. Asked by PartText_Line22. Only the pause menu fills it.
+00159080 | 23 | PlaceNames | sure | Text file 23, names of places for the map on show (town, world or floors). 0 = none. Asked by PartText_File23, line n mod 1000. Only the two maps have it.
+00159080 | 24 | FriendTexts | sure | Text file 24, three lines about each person, for the card in the friends' book. Asked by PartText_Three24. Only the friends' book has it (+2ac), else 0.
+00159080 | 25 | ItemTexts2 | sure | Text file 25, second explanation of items, line n for item n. 0 = none, the part is cleared. Asked by PartText_Item when "which" is 2 or more. Filled by shop, box pages, the swap page of window 24 and pause menu.
+00159080 | 26 | CommandHelpFile | sure | Text file 26, explanations of commands in battle, line n for command n. Asked by PartText_Line26. Only window 21 fills it, else 0.
+00159080 | 27 | PersonPack | sure | The pack with the persons' files (+84 of the pause menu): abilities and moves of each member. 0 = the page has none. Asked by MenuStatusMoves_Load, MenuVolty_Moved, MenuStatus_Redraw.
+00159080 | 28 | Menu | sure | The menu with the hand, 0 = none. Widgets with a choice enter their lines there, move the hand or lock it: MenuList_ScrollDown, BoxList_FillEntries, HandTrail_Update.
+00159080 | 29 | Panels | sure | The pause menu under its table at +c, for orders from its pages: reload combat data, choose a person, close, note an item. 0 = no pause menu. Asked by MenuStatus_Pressed, MenuItemList_Step.
+00159080 | 30 | DigitLook | sure | (text side, out) Look of the digits, nine half words: texture place, u v of the 0, u v of the stroke, width, height, format, palette. Asked by PartNumber_Set and PartNumber_SetPair. Usual version Page_DigitLook (pause menu): place from text side 1.
+00159080 | 32 | PackEntry9 | sure | Entry 9 of the pause menu's pack: the table with the rank of every item number, 0 = not there. Asked by MenuItemList_Build and MenuWornList_Build, kept at +2bc of the list; ItemSort_Run sorts by it when SELECT is pressed in the item list, the list of worn things only stores it.
+00159080 | 33 | OrderTable | sure | Table with a half word for each person, the fixed order of a list of people. 0 = none. FriendBook_Sort and PartyList_Sort use it, but by the page's own numbers, not through the text side.
+00159080 | 34 | HighlightAnimation | sure | Animation the highlight starts when it has moved to another line, -1 = none. Asked by Highlight_PutOn. 16a (hex) in the field, 1f4 in pause menu and friends' book, 8 in battle and save.
+# TitleTask_Methods
+00159150 | 5 | Begin | sure | First work of a part of the program (field, title, fight) after its image is there. Called by Module_Update in state 6.
+00159150 | 6 | End | sure | Closes the part of the program. Module_Update asks in state 9 in each round until the answer is 0, then the part is over.
+00159150 | 7 | FreeMemory | sure | Lets go of what was loaded ahead; only the field has a real one (Field_FreeMemory, returns 0). -1 = nothing to let go of. Nobody calls it, not even for the field.
+00159150 | 8 | DeleteAfterEnd | sure | 1 = Module_Update deletes the object through method 2 after its end; 0 = it stays.
+# TitleModule_BaseMethods
+001591a0 | 1 | DefaultGroup | sure | Group in the update list, asked by UpdateList_AddLast and the like when they get -1 as group: 3, the usual one.
+001591a0 | 3 | Update | sure | The object's work in each round, called by UpdateAll. For the title it is Title_Update.
+001591a0 | 4 | Send | sure | Place of "put your packet into the queue" (14e800, number 4), called only by the renderer for things in its draw list. The title is only updated, so nobody calls it.
+# TitleText_BaseMethods
+001592b0 | 1 | Place | sure | Which of the four places 0 to 3 in the message object (37fe80) this text file uses: title 1, titles of the saves 2. Asked by Page_NeedText, Page_ReloadTexts, Page_FilesPending and Page_FreeFiles, which hand it to the Message functions.
+001592b0 | 2 | FileNumber | sure | Number of the text file to load; Page_NeedText and Page_ReloadTexts ask it and hand it to Message_OrderText, Page_FreeFiles compares it with what the place holds. The title's own text is file 4; 0 = no file of its own.
+# TitleWindow_BaseMethods
+00159300 | 3 | Program | sure | Part of the program the window belongs to: 2 = the field. Window_CloseProgram closes all windows with this number when that part leaves.
+00159300 | 5 | MakePage | sure | Makes the window's page of widgets; the real one is TitleSavePage_Make (7f0 bytes hex). Called once by method 6 (TitleSaveWindow_MakePage), which keeps the page at +8. 0 = no page.
+00159300 | 14 | SetContents | sure | (contents) Order 7 of Window_Order: hands the window what it is about. Empty = the window takes nothing.
+00159300 | 19 | HideForMenu | sure | Order a (hex) of Window_Order. Only the windows of a battle do something with it; everywhere else it is empty.
+# TitleSavePage_Methods4
+0015949c | 22 | PortraitSheet | sure | Address of +2b4, the sheet with small portraits. Portrait parts reach it through text side 10.
+0015949c | 23 | HighlightAnimation | sure | Animation to start when the highlight moves: 8. Highlight_PutOn asks for it through text side 34; -1 would mean none.
+# TitleSaveSlots_Methods2
+0015956c | 33 | Answer | sure | What the player answered, +e4. TitleSavePage_StepChoice waits for it: 1 = leave, 2 = the slot at +e8 is chosen, 0 = nothing yet (whole number 44).
+# TitleSaveList_Methods3
+001596b8 | 14 | Answer | sure | What came out of the list, +100, for TitleSavePage_StepChoice: 1 back to the slots, 2 loaded, 3 loaded for a new game with things kept, 4 the card is gone, 5 error; 0 = nothing yet (whole number 60).
+# TitleSaveFinished_Methods2
+0015972c | 33 | Answer | sure | Answer of the question for a save of a finished game, +e4, waited for by TitleSaveList_Step: 3 (first line) = load it, 2 (second) = load it for a new game with things kept, 1 (third line or circle) = back to the list, 0 = nothing yet (whole number 44).
+# TitleSaveAsk_Methods2
+001597ec | 33 | Answer | sure | Answer of the box, +e4: 2 = yes, 1 = no or circle, 0 = nothing yet. Asked by TitleSaveList_Step (yes: format, save or load) and TitleSaveSlots_WatchQuestion (yes: leave without saving) once the box is over (whole number 44).
+# FieldPart_UpdateMethods
+00159930 | 1 | DefaultGroup | sure | Group in the update list, asked by UpdateList_AddLast and the like when they get -1 as group: 3, the usual one.
+00159930 | 3 | Update | sure | The object's work in each round, called by UpdateAll. For the field it is Field_Step.
+00159930 | 4 | Send | sure | Puts packets into the queue in the related class of drawn things (LayerObject_Send). The field is only updated and sends nothing, so it is empty.
+# Field_BaseMethods
+001599d0 | 5 | Begin | sure | First work of a part of the program after its image is there, Field_Start for the field. Called by Module_Update in state 6.
+001599d0 | 6 | End | sure | Closes the part of the program, Field_End for the field. Module_Update asks in state 9 in each round until the answer is 0.
+001599d0 | 7 | FreeMemory | sure | Lets go of what was loaded ahead; only the field has a real one (Field_FreeMemory, returns 0). -1 = nothing to let go of. Nobody calls it, not even for the field.
+001599d0 | 8 | DeleteAfterEnd | sure | 1 = Module_Update deletes the object through method 2 after its end; 0 = it stays.
+# MoneyBox_Methods2
+00159a8c | 23 | IsListening | sure | Whether the money box is running, +d4. MoneyWindow_StepPage steps it only while this is on (whole number 34).
+00159a8c | 24 | SetListening | sure | (on) Switches the money box on or off, +d4. MoneyBox_Build switches it on when the box is ready (whole number 35).
+00159a8c | 25 | State | sure | State of the money box, +dc: 0 = coming in, 3 = there, 2 = counting, 1 = shows the new amount. Shop_Update waits for 1; MoneyWindow_StepPage gives it to the window (whole number 36).
+00159a8c | 26 | AnimationBuild | sure | Animation the money box is built with; asked by MoneyBox_Build (whole number 37). Pure in this base; aa (hex) in the field, 82 in the shop.
+00159a8c | 27 | AnimationIn | sure | Animation that brings the money box in; started by MoneyBox_Build (whole number 38). Pure in this base; ac (hex) in the field, 84 in the shop.
+00159a8c | 28 | AnimationOut | sure | Last animation of the money box, played by MoneyBox_Leave (whole number 39). Pure in this base; ae (hex) in the field, 86 in the shop.
+# FieldPage_Methods2
+00159c18 | 51 | HighlightAnimation | sure | Animation the highlight starts when it has moved: 16a (hex), in the friends' book 1f4. Real method behind text side 34, asked by Highlight_PutOn.
+# FieldText_BaseMethods
+00159d70 | 1 | Place | sure | Which of the four places 0 to 3 in the message object (37fe80) this text file uses; texts out of a pack answer their +4. Asked by Page_NeedText, Page_ReloadTexts, Page_FilesPending, Page_FreeFiles, for the jobs by JobPage_OrderFiles.
+00159d70 | 2 | FileNumber | sure | Number of the text file to load, asked by Page_NeedText, Page_ReloadTexts and Page_FreeFiles, for the jobs by JobPage_OrderFiles, JobPage_IsLoading and JobPage_FreeFiles, which hand it on. 0 = no file of its own, the text comes from elsewhere (pack, save).
+# JobPage_Methods3
+0015a1b4 | 23 | FileNumber | sure | Number of the file with the texts of the jobs: 1. The page is itself that text file object at +2a8 (text side 17), whose method 2 leads here. Asked by JobPage_OrderFiles, JobPage_IsLoading and JobPage_FreeFiles.
+0015a1b4 | 25 | TextFile | sure | Address of +38c, text file 11 of the page. Text parts reach it through text side 11.
+# FieldWindow_BaseMethods
+0015a290 | 2 | Number | sure | Number of the window, by which Window_Tell finds it in the list of open ones. docs/windows.md lists the numbers.
+0015a290 | 5 | MakePage | sure | Makes the window's page of widgets. Called through FieldWindow_MakePage in the window's first step. 0 = no page.
+0015a290 | 14 | SetContents | sure | (contents) Order 7 of Window_Order: hands the window what it is about. Empty = the window takes nothing.
+0015a290 | 19 | HideForMenu | sure | Order a (hex) of Window_Order. Only the windows of a battle do something with it; windows of the field leave it empty.
+# PlaceName_Text_Methods
+0015a310 | 1 | Update | sure | Work once per round; World_Update calls it for every open window and deletes the window when the answer is not 0. For the name of a place: PlaceName_IsLeft.
+0015a310 | 2 | Number | sure | Number of the window, by which Window_Tell finds it in the list of open ones: 5, the name of a place.
+0015a310 | 3 | Program | sure | Part of the program the window belongs to: 2 = the field. Window_CloseProgram closes all windows with this number when that part leaves.
+0015a310 | 4 | Order | sure | (order, value) An order to the window, given by Window_Tell and, for closing, by Window_CloseProgram. 0 = the window does not know this order.
+# FriendNote_Methods2
+0015a5cc | 23 | IsListening | sure | Whether the note still waits for the button, +d8. FriendNote_StepPage plays the last animation as soon as this is 0 (whole number 34).
+0015a5cc | 24 | SetListening | sure | (on) Sets +d8: FriendNote_Build switches it on, FriendNote_WaitButton off when the note was read or 10 seconds are over (whole number 35).
+# FriendNotePage_Methods2
+0015a6a8 | 52 | TextFile | sure | The page's usual text file, the object at +2b4. Behind text side 11; PartText_File11 takes the sentence on the plate from it (line 3e hex).
+# ReelsWin_Methods2
+0015a82c | 23 | SetListening | sure | (on) Sets +d4: ReelsWin_Build switches it on, ReelsWin_Step off when the animation has ended (whole number 34).
+# Reels_Methods2
+0015a8cc | 23 | SetListening | sure | (on) Sets +d4: Reels_Build switches the reels on, Reels_Step off when the game is over (whole number 34).
+# GetNote_Methods2
+0015ab0c | 23 | IsListening | sure | Whether the note still waits for the button, +d8. GetNote_StepPage plays the last animation as soon as this is 0 (whole number 34).
+0015ab0c | 24 | SetListening | sure | (on) Sets +d8: GetNote_Build switches it on, GetNote_WaitButton off when the note was read or its time is over (whole number 35).
+# GetNotePage_Methods2
+0015abe8 | 52 | ItemTexts | sure | Text file 12, explanations of items, the object at +2b8, ordered by GetNote_OrderFiles. Behind text side 12, which PartText_Item asks when "which" is 1. GetNote_Write itself only asks for the name (which 0), so here it is not used.
+0015abe8 | 53 | TextFile | sure | The page's usual text file, the object at +2bc. Behind text side 11; PartText_File11 takes the sentences on the plate from it (GetNote_Write).
+# MoneyWindow_Methods2
+0015ad6c | 26 | AnimationBuild | sure | Animation the money box is built with, aa (hex) in the field. Asked by MoneyBox_Build (whole number 37).
+0015ad6c | 27 | AnimationIn | sure | Animation that brings the money box in, ac (hex) in the field. MoneyBox_Build starts it right after building (whole number 38).
+# TextPack3_Methods
+0015b070 | 5 | PackNumber | sure | Which pack of files this is, the entry handed to the file object 37fe40: 3. Asked by TextPack_Order, TextPack_Drop and TextPack_IsLoading.
+# GotSwapHelp_Methods
+0015b0a0 | 11 | StandAnimation | sure | Animation of the help box of the swap page while it stands: 464 (1d0 hex). TextBox_Build plays it after the opening one.
+0015b0a0 | 12 | CloseAnimation | sure | Animation with which the help box of the swap page goes: 466 (1d2 hex). Asked by TextBox_Leave.
+# GotSwapTitle_Methods
+0015b0e0 | 11 | StandAnimation | sure | Animation of the headline of the swap page while it stands: 458 (1ca hex). TextBox_Build plays it after the opening one.
+0015b0e0 | 12 | CloseAnimation | sure | Animation with which the headline of the swap page goes: 460 (1cc hex). Asked by TextBox_Leave.
+# GotSwapRefusal_Methods
+0015b120 | 11 | StandAnimation | sure | Animation of the refusal on the swap page while it stands: 470 (1d6 hex). TextBox_Build plays it after the opening one.
+0015b120 | 12 | CloseAnimation | sure | Animation with which the refusal on the swap page goes: 472 (1d8 hex). Asked by TextBox_Leave.
+# GotThing_Methods2
+0015b18c | 24 | SetListening | sure | (on) Sets +d8: GotThing_Build switches it on, GotThing_WaitButton off when the note was read or its time is over (whole number 35).
+# GotSwapPage_Methods3
+0015b500 | 23 | TextFile | sure | Address of +610, text file 11 of the page. Text parts reach it through text side 11; GotSwap_Step uses it too.
+# GiveCancelAsk_Methods2
+0015bc3c | 35 | AnswerCount | sure | How many answers the question box has: 2. BoxAsk_FillEntries puts that many entries into the menu (whole number 46).
+0015bc3c | 36 | FirstPart | sure | Number of the part that shows the first answer: 7. BoxAsk_FillEntries counts on from it (whole number 47).
+0015bc3c | 37 | AnimationBuild | sure | Animation the question box is built with, 30 (hex). Asked by BoxAsk_Build (whole number 48).
+0015bc3c | 38 | AnimationIn | sure | Animation that brings the question box in, 32 (hex). Asked by BoxAsk_Build (whole number 49).
+0015bc3c | 39 | AnimationOut | sure | Last animation of the question box, 34 (hex). Played by BoxAsk_Leave (whole number 50).
+# BoxAsk_BaseMethods
+0015bcf0 | 0 | Destruct | sure | (question, flag) Destructor of a question in window 7 (BoxAsk_Destruct); above 0 = the memory too.
+0015bcf0 | 2 | Leave | sure | The question goes: starts its last animation, whose number method 50 of the whole table gives (BoxAsk_Leave).
+0015bcf0 | 3 | Kind | sure | Kind of widget: a new one waits unseen until the older ones of the same kind are gone. 0 = never waits. docs/widgets.md.
+0015bcf0 | 4 | Build | sure | Builds the question from animation 48 with the parts of 45, writes the texts (method 5), brings it in with animation 49, puts the hand on entry +e8 and fills the menu (33). 0 = could not be built. All numbers of the whole table.
+0015bcf0 | 5 | Write | sure | Writes the texts of the question into its parts. Pure in this base, so each question must fill it; the only one is CancelAsk_Write. Called by method 4 (BoxAsk_Build) between building and coming in.
+# BoxAsk_Methods2
+0015bd1c | 33 | Answer | sure | Answer of the question, +e4: number of the entry from 1, but the last entry and circle = 0. BoxPage_Step: 0 = the window answers 2 and is over; else it hands the answer to page method 63 (89 of all; BoxPage_Answer: 1 = back to the list) (whole number 44).
+0015bd1c | 34 | CopyPartList | sure | (question, out, most) Copies the list of the kinds of its parts; the box is built with it (whole number 45). Pure in this base, only "Cancel?" fills it.
+0015bd1c | 35 | AnswerCount | sure | How many answers the question has. BoxAsk_FillEntries puts that many entries into the menu (whole number 46). Pure in this base.
+0015bd1c | 36 | FirstPart | sure | Number of the part with the first answer; the others follow (whole number 47). Pure in this base.
+0015bd1c | 37 | AnimationBuild | sure | Animation the question is built with (whole number 48). Pure in this base.
+0015bd1c | 38 | AnimationIn | sure | Animation that brings the question in (whole number 49). Pure in this base.
+0015bd1c | 39 | AnimationOut | sure | Last animation of the question, played by BoxAsk_Leave (whole number 50). Pure in this base.
+# SureAsk_Methods2
+0015bdfc | 33 | IsSilent | sure | SureAsk_Pressed plays the sounds for chosen and back only when this is 0; anything else = it stays silent (whole number 44).
+# BoxHelp_Methods
+0015bec0 | 11 | StandAnimation | sure | Animation of the text box on the page of a box while it stands: 32 (20 hex). TextBox_Build plays it after the opening one.
+0015bec0 | 12 | CloseAnimation | sure | Animation with which the text box on the page of a box goes: 34 (22 hex). Asked by TextBox_Leave.
+# BoxPage_Methods2b
+0015c068 | 53 | IconPlace | sure | Texture place of the icon sheet (picture 24 hex): f (hex). BoxPage_OrderFiles loads the sheet there; as text side 2 the icon parts ask it (PartPicture_SetTile, SetItem).
+0015c068 | 54 | TextFile | sure | The page's usual text file, the object at +5dc. Behind text side 11; BoxList_Write takes headlines and captions from it through PartText_File11.
+0015c068 | 57 | AsksBeforeLeaving | sure | Circle in the list: 1 = first the question "Cancel?" (method 62), 0 = the page ends at once. Only kind 7, handing over, says 1. Asked by BoxPage_Step as number 83.
+0015c068 | 58 | EndsAfterChoice | sure | One thing was dealt with: 1 = the page ends (answer 1), 0 = the list is filled again and stays open. Only kind 7, handing over, says 1. Asked by BoxPage_Step as number 84.
+0015c068 | 59 | MayTake | sure | (page, thing) May this thing be moved? 0 = its line is grey and cross only shows a note, 1 = yes. Asked by BoxList_Pressed, BoxList_Write and BoxList_WriteExtra as number 85.
+0015c068 | 60 | DoChosen | sure | Does it with the chosen thing after "You sure?" was answered with yes: move, hand over, or play the record. Called by BoxList_WatchAsk as number 86. Empty in the base.
+0015c068 | 61 | ShowsThing | sure | (page, entry, thing) Does the thing belong in this list? 0 = left out. By kind: books, records, or what may be handed over; the base takes all (1). Asked by BoxPage_Collect as number 87.
+0015c068 | 62 | MakeCancelAsk | sure | Makes the question "Cancel?" and gives its widget, 0 = there is none, the page then ends with answer 1. Asked by BoxPage_Step as number 88 when method 57 said 1. Only kind 7 has it.
+0015c068 | 63 | Answered | sure | (page, answer) The page does what was answered: shelf, library and phonograph change to the kind of that tab (BoxPage_SetTabShelf, .._SetTabLibrary, .._SetTabRecord), handing over gives the list the buttons back (BoxPage_Answer). Called by BoxPage_Step as number 89. Pure in this base.
+0015c068 | 64 | SetShape | sure | (page, kind) Sets +600, which of its two coming-in animations the list takes. Called by BoxPage_MakeList and the three SetTab functions as number 90. Pure in this base.
+0015c068 | 65 | ShowsZero | sure | Is the number of a thing shown when it is 0? 1 = yes, 0 = hidden (phonograph, kinds 4 to 6). Asked by BoxList_WriteExtra as number 91.
+# PartyTextPack_Methods
+0015c240 | 5 | PackNumber | sure | Which pack of files this is, the entry handed to the file object 37fe40: 7. Asked by PackFile_Order, PackFile_Reset and PackFile_IsLoading.
+# PartyListPage_Methods3
+0015c900 | 22 | Fill | sure | Fills the lists of friends and members when the page is made: PartyList_Fill, in window 20 PartyNote_ReadParty. Called by both MakePage functions (whole number 102).
+0015c900 | 23 | TextFile | sure | Address of +2d0, text file 11 of the page. Text parts reach it through text side 11 (PartyList_TextFile_Adapter).
+0015c900 | 27 | PortraitSheet | sure | Address of +1188, the sheet with small portraits. Portrait parts reach it through text side 10 (PartyList_PortraitSheet_Adapter).
+0015c900 | 28 | HasNoEnd | sure | 1 (window 20) = no entry for ending, "nobody" is grey and the first place is refused; 0 (window 13) = all of it is there. PartyPlaces_FillEntries, PartyPlaces_Pressed (whole number 108).
+0015c900 | 30 | AddPicture | sure | (page, person) Puts the portrait of this person on the sheet that is being made. PartyCard_Write calls it for the person shown (whole number 110).
+# MapWindow_Methods2
+0015cd88 | 52 | TextPalette | sure | Palette of the letters, less 1: 0 on both maps, this one and the map of the pause menu (MapMenu_TextPalette); all other pages say 1. Behind text side 9; PartText_Line puts the answer + 1 into +e of the text settings.
+# MapTextPack_Methods
+0015ceb0 | 5 | PackNumber | sure | Which pack of files this is, the entry handed to the file object 37fe40: 8. Asked by PackFile_Order, PackFile_Reset and PackFile_IsLoading.
+# MapMarkA_Methods2
+0015d1fc | 35 | AnimationIn | sure | Animation a mark on the map starts with once it is built: 2ba, 2e6 or 2ee (hex) by sort of mark. Asked by MapMark_Build (whole number 46).
+# FieldMap_Methods2
+0015d76c | 33 | AnimationBuild | sure | Animation the map is built with: 19a the world, 1a6 a town, 26e floors (hex). Asked by FieldMap_Build (whole number 44).
+0015d76c | 34 | HowEnded | sure | How the map was left, +120: 1 = travel, 2 = closed, 0 = still open. MapWindow_Step waits for it (whole number 45).
+0015d76c | 35 | ChosenPlace | sure | Place chosen for travel, -1 = none; MapWindow_Step answers it plus 2 for the window. Real one: TravelMap_Chosen; maps without travel say 0 (whole number 46).
+0015d76c | 38 | MakePlaces | sure | Makes the map's own marks at the end of FieldMap_Build. The travel map: TravelMap_Build, that is TravelMap_MakePlaces and then the cursor on the place of +1f4. Empty = the map has no places of its own (whole number 49).
+0015d76c | 40 | MapPart | sure | Number of the part that is the map's own menu entry for the free hand: 30, a or 8 (hex) by map, 0 in the base. Asked by FieldMap_FillEntries and TravelMap_FillEntries (whole number 51).
+0015d76c | 41 | ChoosesPlace | sure | 1 = map for travelling, where a place is picked. 0 = map to look at: FieldMap_Build makes the mark for where one is, FieldMap_StepCursor pulls the cursor to signs of kind 2. Whole number 52.
+# FriendBook_Methods2
+0015dae8 | 52 | FriendTexts | sure | Text file with three lines about each person, the object at +2ac. Behind text side 24, asked by PartText_Three24 for FriendCard_Write.
+0015dae8 | 53 | TextFile | sure | The page's usual text file, the object at +2a8. Behind text side 11; FriendBook_WriteList takes headline and captions from it through PartText_File11.
+# SavePage_Methods5
+0015de1c | 23 | HighlightAnimation | sure | Text side 34 of the save page: animation the highlight starts when it moves, here 8; -1 would be none. Asked by Highlight_PutOn.
+# SaveSlots_Methods2
+0015deec | 33 | Answer | sure | Answer of the question which memory card slot, +e4: 1 = leave, 2 = a slot was chosen. SavePage_StepChoice asks once it no longer listens. Whole number 44.
+# SaveList_Methods3
+0015e038 | 14 | Answer | sure | How the list of saves ended, +100: 1 back, 2 or 3 loaded, 4 card gone, 5 error; for 5 the list is only closed. SavePage_StepChoice asks once it no longer listens. Whole number 60.
+# SaveFinished_Methods2
+0015e0ac | 33 | Answer | sure | Answer to the question when a finished game is loaded, +e4: 3, 2 or 1 for the first, second, third line; circle 1. SaveList_Step asks once it no longer listens. Whole number 44.
+# SaveAsk_Methods2
+0015e16c | 33 | Answer | sure | Answer of the yes-or-no question of the save page, +e4: 2 = first answer, 1 = second or circle. Asked by SaveList_Step and SaveSlots_WatchQuestion. Whole number 44.
+# ComboLinks_BaseMethods
+0015e360 | 2 | BlendTime | sure | (links, place, next place) How long one attack of a combo is blended into the next. The base has no table and says 0.0. Combo_BlendTime asks for Fighter_NextInCombo.
+# Attack_Methods
+0015e3f0 | 2 | IsCommand | sure | 1 for commands of the leader (Command), 0 for plain attacks and attacks with a thing. Nobody asks.
+0015e3f0 | 3 | EffectKind | sure | Number put into bits 12 and up of the ailments of its hits when the disc gives none: 0 attack, 9 thing, 11 command. Asked by Hit_ReadDisc for HitAilment_ReadDisc.
+# FighterMark_Methods
+0015e450 | 0 | Whom | sure | The fighter this mark belongs to, 0 = none.
+0015e450 | 1 | PersonNumber | sure | Number of the person whose figure is used as the mark under a fighter: 1029 (hex) for the order's target, fc3 (hex) for the target. FighterMark_CreateActor makes the actor from it.
+# FighterPart_BaseMethods
+0015e480 | 1 | SetUp | sure | Called once when a new part is put into a fighter: clears or fills its fields. Below 0 = failed, Fighter_SetPart then puts in the empty part. The base has nothing to do and answers 0.
+0015e480 | 2 | Begin | sure | Third step of a new fighter, once all six parts are at step 2: what needs the other parts. Below 0 = failed. Called by Fighter_Setup; the base answers 0.
+0015e480 | 3 | Start | sure | Fourth step of a new fighter: what is done when all parts are there (first ailment, flying height, first picture). Called by Fighter_StartParts. Empty = nothing to do.
+0015e480 | 4 | Update | sure | Work of the part in every picture. Fighter_Update calls it for all six parts, then takes out a part whose +18 is 1. Empty = this part does nothing by itself.
+0015e480 | 5 | FighterGone | sure | (fighter) Another fighter leaves the fight: forget every pointer to it. Fighter_Forget calls it for all six parts. Empty = the part keeps no pointers to others.
+0015e480 | 6 | NewFigure | sure | The fighter's model is about to be exchanged: let go of what hangs on it (the body pauses the ailment's figure). Called for all six parts by Fighter_PartsNewFigure. Empty = nothing hangs on it.
+0015e480 | 7 | PutIn | sure | The part takes over its place in the fighter, also when a kept one comes back; method 1 only runs for a new one. Called by Fighter_SetPart. Empty = nothing to do.
+0015e480 | 8 | TakenOut | sure | Another part takes this one's place: tidy up. 1 = it can be freed, 0 = the fighter keeps it for later (script brain, bodies). Asked by Fighter_SetPart; the base says 1.
+0015e480 | 9 | SetSecondKind | sure | (number) Second number of the part, +14, beside its kind +10; for a missile body 1 or 2 changes whose attacks count. Called by Fighter_SetPart when the number differs.
+0015e480 | 10 | ReadyStep | sure | How far the set-up of the part is, 4 = ready. Fighter_ReadyStep takes the smallest of the six parts. Parts without a set-up of their own always answer 4.
+0015e480 | 11 | Message | sure | (message, data) A message for this part; the lower 16 bits are its number. -1 = not understood, the answer of parts that know none. Sent by Fighter_Send through PartList_Send.
+0015e480 | 12 | - | sure | Not a method of this base: its table ends at 11. By family: brain = what it may not do now, mind = what it is doing, body = use another's gauge, movement = set flying height, touch = set size, figure = its set of animations.
+0015e480 | 13 | - | sure | Not a method of this base: its table ends at 11. By family: brain = how much the pad is shaken, mind = free to turn, body = set target, movement = flying height, touch = angle within which it hits, figure = put it at a place.
+0015e480 | 14 | - | sure | Not a method of this base: its table ends at 11. By family: brain = shake the figure, mind = may attack now, body = target, movement = hold still or not, figure = look again which files it needs.
+0015e480 | 15 | - | sure | Not a method of this base: its table ends at 11. By family: brain = fighter the script remembers, mind = next blow may follow, body = can be a target, movement = is held still.
+0015e480 | 16 | - | sure | Not a method of this base (16 is already the next table, 15e4c0). By family: brain = own blow met, mind = can guard, body = hide from aiming, movement = set how near is near enough.
+0015e480 | 18 | - | sure | Not a method of this base (18 lies in the next table, 15e4c0). By family: brain = try the next attack, mind = a hit does not count, body = gain HP, movement = set how far it looks ahead.
+# WatchingTask_BaseMethods
+0015e5e0 | 1 | UpdateGroup | sure | Group of the update list it goes into (small = called first). 3 as scene objects, 4 for figures that follow bones, c (hex) for the end of blindness. Asked by UpdateList_AddLast when no group is given.
+0015e5e0 | 3 | Update | sure | Called once a round by UpdateAll. Empty = nothing to do each picture. Filled by the attached figures and by Fight_Update.
+0015e5e0 | 4 | Queue | sure | Sends the drawing packet, as method 4 of all things in lists (Renderer_BuildPackets). Empty in all 12 battle classes: they draw nothing themselves, their figures do.
+# FightMotionTable_BaseMethods
+0015e8b0 | 2 | SetKind | sure | Kind of motion set this table of motions is for, +7: 1 or 3 (set number >> 10). Asked by MotionWish_ListPlace, Mover_StandMotion and Motion_Current.
+# FighterMind_BaseMethods
+0015eb40 | 12 | State | sure | What it is doing: 1 stands, 2 walks, 3 about to attack, 5 guards, 6 dodges, 9 falls, 10 lies, 13 attacks, 18 uses an item (decimal; all of them at Fighter_State). The brains, links and scripts ask all the time. The empty mind answers 1.
+0015eb40 | 13 | IsFree | sure | 1 = the motion at hand lets it turn and be placed, and it is not in a spell or attack (states 13-16). Asked by Fighter_FaceFighter, Fighter_FaceAngle, Fighter_WalkBy and PadBrain_Update. Base: 0.
+0015eb40 | 14 | CanAttack | sure | 1 = it may begin an attack now: the motion allows it, it is not attacking and none is planned (+283 = 0). Asked by Fighter_Act, PadBrain_Update, LinkWide_Update. Base: 0.
+0015eb40 | 15 | CanChain | sure | (1 = do not look at the combo, for the volty blow) 1 = during an attack the next blow may be asked for. Asked by Fighter_Act and Script_PickMove. Base: 0.
+0015eb40 | 16 | CanGuard | sure | 1 = it has a motion for guarding, no link forbids it (method 26) and its ailment lets it. Asked by Fighter_Guard and BattleScript_Answer (question 22). Base: 0.
+0015eb40 | 17 | CanBreakOff | sure | 1 = the animation at hand may be broken off for a volty blast (its mark is set and the time +2b0 is over). Asked by Fight_CanBlast, Fighter_Order and BattleScript_Answer (question 3). Base: 0.
+0015eb40 | 18 | IgnoresHit | sure | (attacker, 1 = hits the untouchable too) 1 = the hit does not count: this attacker stands in its list (method 19), it holds somebody, or, only with 0, it cannot be touched now. Fighter_TakeHit then answers -1. Base: 0.
+0015eb40 | 19 | ForgetHits | sure | (attacker) Takes this one attacker out of the list of those whose blow has already hit it (+9c), so that his next blow can hit it again. The others stay. Cmda0_ActorOrder calls it for everybody when a blow of his ends. Base: nothing.
+0015eb40 | 20 | SetUntouchable | sure | (1 or 0) Bit 0 of +2c0: ordinary hits pass through while it lies, stands up or makes certain attacks. From Cmda0_ActorOrder, order 0c (hex) of a motion's script. Base: nothing.
+0015eb40 | 21 | SetFleeing | sure | (1 or 0) Bit 1 of +2c0: hits pass through because it is running away. FleeBrain_Update sets it when the flight begins. Base: nothing.
+0015eb40 | 22 | SetLeaping | sure | (1 or 0) Bit 3 of +2c0: hits pass through during the leap to its place in a link. Leap_Update sets and clears it. Base: nothing.
+0015eb40 | 23 | SetApproach | sure | (0 to 2, +2c8) How it goes to an attack: 0 walks up, 1 only turns to the target, 2 strikes where it stands. Links set it (LinkLine_TakeIn 2); used by Fighter_Act and Fighter_BigSpell.
+0015eb40 | 24 | SetAttacksOff | sure | (1 or 0, +2c9) A link forbids attacks and big spells; Fighter_Act and Fighter_BigSpell then only note the wish, see 34. Set by LinkCircle_TakeIn, LinkWide_TakeIn and others.
+0015eb40 | 25 | SetCombosOff | sure | (1 or 0, +2ca) No further blow may be asked for during an attack; Fighter_Act refuses and only notes the wish (+2ce). LinkLine_TakeIn sets it, LinkLine_Leave clears it.
+0015eb40 | 26 | SetGuardOff | sure | (1 or 0, +2cb) Guarding is forbidden: Fighter_CanGuard says no. LinkAttack_TakeIn sets it, LinkAttack_Leave clears it.
+0015eb40 | 27 | SetSilence | sure | (0 to 2, +2cf) 1 forbids all shouts, 2 all but a few. Set by message 2 of Fighter_MindMessage, which scripts send with brain_order (d6). Read by method 28.
+0015eb40 | 28 | Silence | sure | 0 = may shout, 1 = no shouts at all, 2 = only lines 0-30, 300-330 and a few signs. Shout_Start asks. The empty mind answers 1, so it never shouts.
+0015eb40 | 29 | SetThrownDown | sure | (1 or 0, +2c2) Marks that it lies because a script threw it down. BattleScript_ThrowDown sets it; hits, defeat and standing up clear it.
+0015eb40 | 30 | IsThrownDown | sure | 1 = it lies because a script threw it down (+2c2). Shout_IsOver then leaves out cry e0 (hex); ActorValue_ThrownDown gives it to scripts. Base: 0.
+0015eb40 | 31 | NoteCritical | sure | (+2c3 = 1) The attack at hand made its critical hit. Fighter_TakeHit calls it for the attacker; the next change of motion clears it. Base: nothing.
+0015eb40 | 32 | HadCritical | sure | 1 = this attack already made a critical hit, so Fighter_TakeHit gives no second one (x 1.4). The empty mind answers 1 and never makes one.
+0015eb40 | 33 | OnlyFalls | sure | 1 = weight class 0: a hit neither throws it nor knocks it down, it falls only when defeated (+2c1, set by Fighter_MindStart). Fighter_TakeHit reads the byte itself; Touch_Update asks in every picture while a touch hits and copies the answer into bit 4 of +68 of the body. Base: 0.
+0015eb40 | 34 | TriedAttack | sure | 1 for one round after an attack or big spell was asked for that a link has switched off (+2ce = 2). LinkSquare_Update, LinkArrow_Update and LinkWide_Update take it as the sign to act. Base: 0.
+0015eb40 | 35 | IsInLink | sure | 1 = taken into a link that has begun its work (+2cc). Fight_CanBlast says no then, Grab_Begin holds nobody, Fighter_SetSide ends the link. Base: 0.
+0015eb40 | 36 | SetInLink | sure | (1 or 0, +2cc) Marks it as in a link: Link_TakeIn sets 1, Link_LeaveMember 0. Read by method 35. Base: nothing.
+0015eb40 | 37 | IsLinked | sure | 1 = belongs to a link, from Link_Begin on, before method 35 says so (+2cd). Effect_Start then does not start effects 26-29, 31, 32, 57, 61, 88, 89 (decimal) of source 0 or 11 (61: 9 or 11). Base: 0.
+0015eb40 | 38 | SetLinked | sure | (1 or 0, +2cd) Marks a member of a link: Link_Begin sets 1, Link_End, Link_LetOut and Link_LeaveMember set 0. Read by method 37. Base: nothing.
+0015eb40 | 39 | OpenCombo | sure | (+6e = 1) From now on the next blow of the combo may be asked for. Cmda0_ActorOrder calls it when a blow begins. Base: nothing.
+0015eb40 | 40 | IsNextAttack | sure | (n, ff hex = any) 1 = attack n is the one that comes next. Cmda0_ActorOrder asks at order 03 before it lets the next one begin with method 41. Base: 0.
+0015eb40 | 41 | NextInCombo | sure | Begins the next blow if one was asked for (+6d); after that none can be asked for. Cmda0_ActorOrder, order 03 of a motion's script. Base: nothing.
+0015eb40 | 42 | ForgetNextAttack | sure | Takes back the wish for a next blow (+6d) and for a volty blow (+6f). PadBrain_Update calls it when cross is pressed during a combo. Base: nothing.
+0015eb40 | 43 | StopCombo | sure | No blow follows the one at hand. Fighter_TakeHit calls it for the attacker when the hit was guarded, EndByRule_Test when a rule is met. Base: nothing.
+0015eb40 | 44 | HasAskedNext | sure | 1 = the next blow of the combo is asked for (+6d). AttackLink_MayAttackOn then counts one attack more for the leader. Base: 0.
+0015eb40 | 45 | AttackCount | sure | How many blows of the combo were begun (+6c), 0 = no attack. Asked by Fighter_TakeHit, BattleCamera_Chain and LinkMember_TryAttack. Base: 0.
+0015eb40 | 46 | SetHitPlace | sure | (place) Where the blow meets it, +320. Touch_HitAll and MissileTouch_HitAll set it just before the hit; Fighter_TakeHit makes sparks and figures there. Base: nothing.
+0015eb40 | 47 | SetLinkHitSign | sure | (0 to 2, +310) What its hits show besides the usual sparks while in a link: LinkBox_TakeIn sets 1, LinkAttack_TakeIn 2, leaving sets 0. Read by method 48.
+0015eb40 | 48 | LinkHitSign | sure | What Fighter_TakeHit shows besides when this attacker hits: 0 nothing, 1 figure fae (hex) at the one hit, 2 a second spark 100 beside the place of the hit. Base: 0.
+0015eb40 | 49 | IsJustGuard | sure | 1 = its attack began right after a guarded hit (time +2a8 still runs, 60/60 s). Fighter_TakeHit asks the attacker and counts the hit for the lessons. Base: 0.
+0015eb40 | 50 | EndJustGuard | sure | (+2a8 = 0) The hit after a guard is counted, so further hits of this attack are not. Fighter_TakeHit calls it right after method 49 said 1. Base: nothing.
+0015eb40 | 51 | LyingTime | sure | How long it has been lying, in 1/60 s (+2b4, counted in state 10). BattleScript_Update gives it to the script block for lying, BattleScript_Answer to question 17. Base: 0.0.
+0015eb40 | 52 | FrozenBustMark | sure | Value of the curve of node BustupBase, plus 0.01, when the motion was frozen (+40). From 1.0 on Shout_IsOver gives the talk portrait bit 20 (hex). Base: 0.0.
+0015eb40 | 53 | ChainCount | sure | How many hits it has just taken in a row, forgotten after 75/60 s. Fight_WorkOutHit adds 1 % for each, BattleMenu_UpdatePeople shows it. Base: 0.
+0015eb40 | 54 | GuardCount | sure | How many hits it has just guarded in a row, forgotten after 75/60 s. In a guard Fight_WorkOutHit lets 10 % of the damage through at 0, 5 % at 1, nothing from 2 on. Base: 0.
+0015eb40 | 55 | AirHitCount | sure | How many hits it took in a row while flying (+1a0); each makes the next throw weaker (0.9 0.7 0.6 0.5 0.4, then none). Fighter_TakeHit reads the field itself; nobody calls the method. Base: 0.
+0015eb40 | 56 | Kill | sure | Takes all HP without a number on the screen and freezes its motion where it is; it does not fall but fades away at once (the one the player leads stays). -1 = it did not die. Fighter_DeathHits calls it for death at once (effect 20). The empty mind answers -1.
+0015eb40 | 57 | IsGone | sure | 1 = its defeat has come to the last step (+94 = 4). EndIfGone_Test ends the fight when all of a side say so. Base: 0.
+0015eb40 | 58 | Grab | sure | (fighter) Takes hold of the other one, 30/60 s when that one is led by the pad, else 120/60 s. Effect_Start calls it when an effect of the blow succeeds. Base: nothing.
+0015eb40 | 59 | LetGo | sure | (1 = and is thrown back) Lets go of the one it holds. Leap_Update calls it with 0, Fight_Over with 1. Base: nothing.
+0015eb40 | 60 | IsHolding | sure | 1 = it holds somebody (+78). It then cannot be hit or aimed at: Fighter_IsFair, Target_IsHolding and Fighters_KeepHolding ask. Base: 0.
+0015eb40 | 61 | MotionSet | sure | Which of its two sets of motions is in use, 0 or 1 (+2d0); it changes with every rest. BattleScript_Update runs a script block when it changes. Base: 0.
+0015eb40 | 62 | SpellTime | sure | How long the big spell must be prepared in all, in 1/60 s (+2dc); it does not count down. ActorValue_SpellTime gives it to scripts. Base: 0.0.
+0015eb40 | 63 | StartSpellTime | sure | (+2d2 from 3 to 4) From now on the time of preparing the big spell counts. Cmda0_ActorOrder, order 0d (hex) of a motion's script. Base: nothing.
+0015eb40 | 64 | SpellLevel | sure | Level of the big spell being prepared, 0 = none. ActorValue_SpellLevel gives it to scripts. Base: 0.
+0015eb40 | 65 | MiraclePauses | sure | 1 = the time until the next miracle still runs (+2e4, 210/60 s after one); big spells do not wait for it. Script_PickMove and BattleScript_Answer ask. Base: 0.
+0015eb40 | 66 | NoteDeathHit | sure | (fighter, attack value) Notes one it hit with death at once (effect 20) in the table +1a8; Fighter_DeathHits rolls when the combo is over. Called by Effect_Start. Base: nothing.
+0015eb40 | 67 | FaceFighter | sure | (fighter, angle) Goes on turning towards another fighter; if it cannot now, as soon as it can. 0 = noted, -1 = nobody given. BattleScript_TurnTo, LinkMember_TurnTo. Base: 0.
+0015eb40 | 68 | FaceAngle | sure | (1 = in any state, angle) Turns once to an angle in radians. 0 = turns, -1 = cannot now, then LinkWave_Update stops the member and LinkWide_Update waits. Base: 0.
+0015eb40 | 69 | StopFacing | sure | Stops turning and forgets whom or what it was to face (+294, +29c). BattleScript_Rest, Leap_Update, Fight_Over. Base: nothing.
+0015eb40 | 70 | Freeze | sure | (reason bits) Stops its motion until every reason was taken away. Ailment_HoldStill uses 2, Fighter_Kill 4. Base: nothing.
+0015eb40 | 71 | Unfreeze | sure | (reason bits) Takes reasons of method 70 away; without any left the motion may go on. Ailment_HoldStill calls it with 2 when the ailment ends. Base: nothing.
+0015eb40 | 72 | ResetMotion | sure | Drops attack, spell, item and motion and stands as at the start. Fighter_ChangeWeapon calls it when the figure has to change. Base: nothing.
+0015eb40 | 73 | SetMotionWay | sure | (1 or 0) 1 = the way its motion covers moves the actor (player +91 bit 0), 0 = the motion plays in place. LinkSquare_Update uses 0 for the whirl, 1 after it; LinkStep_StandBegin 0. Base: nothing.
+0015eb40 | 74 | SetSlowStand | sure | (1 or 0, +44) With 1 Motion_BlendTime takes 8 pictures instead of 0 for changes without a time of their own. Only Fighter_MindMessage calls it (message 3). Base: nothing.
+0015eb40 | 75 | SetMotionSpeed | sure | (factor, 1.0 = normal, +3c) Speed of its attack and spell motions (Motion_Attack, Motion_BigSpell). LinkWide_TakeIn sets 2.0, LinkWide_Leave 1.0. Base: nothing.
+0015eb40 | 76 | StartCommand | sure | (command, on whom, about whom) The leader gives a command to a companion or to all. -1 = not allowed or too little in the gauge. BattleScript_GiveCommand, Fighter_MindMessage. Base: 0.
+0015eb40 | 77 | IsCommanding | sure | 1 = it is giving a command just now (+2e8 is not -1). Asked by Shout_IsOver, BattleScript_ChooseCommand and Fighters_KeepCommanding. Base: 0.
+0015eb40 | 78 | CanCommand | sure | 1 = it may give a command now: nobody is giving one, and state, ailment and link allow it. BattleMenu_MayCommand asks. Base: 0.
+0015eb40 | 79 | EndCommand | sure | Ends the command being given: +2e8 = -1, targets forgotten. Fighter_MindUpdate calls it when the command is carried out, Fight_Over for all leaders. Base: nothing.
+0015eb40 | 80 | SetLink | sure | (link 1 to 10; 0 = end it with burst and sound, below 0 = end it quietly) Begins or ends a link as its leader. -1 = not possible. BattleMenu_StartLink; Fighter_SetSide ends with 0, Fight_Over with -1. Base: 0.
+0015eb40 | 81 | Link | sure | Number of the link it leads, 0 = none. Fighter_SetLeader ends a running one; PadBrain_Update and BattleMenu_LinkRunning ask. Base: 0.
+0015eb40 | 83 | LinkPlace | sure | (n) Address of the place where member n of its link has to stand, 0 = there is none. BattleScript_Answer works out distances from it. Base: 0.
+0015eb40 | 84 | CanLink | sure | (link, list to fill or 0) 1 = this leader may begin or end the link: ailments, gauge 10, state, three members. BattleMenu_MayLink and Fighter_SetLink ask. Base: 0.
+0015eb40 | 85 | ItemInUse | sure | Number of the item it is using, 0 = none. ActorValue_ItemInUse gives it to scripts, Cmdd0_FighterAct hands it to the fighter it makes. Base: 0.
+0015eb40 | 86 | ItemWay | sure | On whom the item works: 0 no item, 1 own side, 2 the other sides, 3 one fighter (method 87), 4 a thing in the world (method 88). Cmdd2_FighterList asks. Base: 0.
+0015eb40 | 87 | ItemTarget | sure | The fighter on whom it uses the item, 0 = none. Cmdd2_FighterList takes it for way 3, Cmdd0_FighterAct hands it on. Base: 0.
+0015eb40 | 88 | ItemNumbers | sure | Person and copy of the thing in the world the item is used on (+304, +306) as one word, 0 = none. Cmdd2_FighterList takes it for way 4. Base: 0.
+0015eb40 | 89 | Glow | sure | (0 fade out, 1 flash, 2 fade in) Asks for a change of its look (Glow_Start). Defeat_Update fades the defeated out, Fighter_JustGuard flashes. Base: nothing.
+0015eb40 | 90 | GlowByte | sure | (0 fade out, 1 flash, 2 fade in) State of that change of look: 0 = not running, 1 = asked for, 2 = running. Defeat_Update waits until number 0 is over. Base: 0.
+0015eb40 | 91 | BeginReturn | sure | Begins to come back to life: step +2d1 = 1, hits pass through it, its figure fades in. Effect_Start calls it when somebody is revived. Base: nothing.
+0015eb40 | 92 | IsReviving | sure | 1 = it is coming back to life (+2d1). FightEnd_CountUp does not go on meanwhile, Fighter_BodyStart begins without any ailment then. Base: 0.
+0015eb40 | 93 | NoteTargetHit | sure | Notes the time of the fight at +30c. Fighter_TakeHit calls it for the attacker when the one hit is his target. Read by method 94. Base: nothing.
+0015eb40 | 94 | HitTargetNow | sure | 1 = it hit its own target in this very picture. BattleMenu_UpdatePeople asks the player's fighter for the display of hits in a row. Base: 0.
+0015eb40 | 95 | StopMotion | sure | (1 = at once) Ends its motion and what it was doing and stands. Leap_Update, LinkSquare_Update; Fight_AfterScene uses 1 when it cannot flinch. Base: nothing.
+0015eb40 | 96 | Walk | sure | (kind, -1 = by ailment; 1 = drop what it was doing; speed) Plays the walk. PadBrain_Update, LinkSquare_Update (speed 2), BoxStep_Attack. Base: nothing.
+0015eb40 | 97 | Guard | sure | (1 = only note the wish) Begins to guard or goes on with it; has to be asked for in every picture. PadBrain_Update and BattleScript_Update. Base: nothing.
+0015eb40 | 98 | TakeHitNow | sure | (attacker) It is hit by the attack the attacker is making: Fighter_TakeHit. Touch_HitAll and MissileTouch_HitAll call it for everybody touched. The empty mind answers -1.
+0015eb40 | 99 | TakeHitOf | sure | (attacker, n) It is hit by blow n of the attacker's attack 12 (decimal), without numbers. Cmda0_ActorOrder puts the answer into a script variable. The empty mind answers -1.
+0015eb40 | 100 | Fly | sure | (side: 0 back, 1 front, ff hex = by the direction; 1 = in any case; speed, angle up, direction) Is knocked through the air. -1 = not. Grab_End, Link_End, KamikazeStep_Jump, BattleScript_ThrowDown. The empty mind answers -1.
+0015eb40 | 101 | LoseHpAndFall | sure | (points) Loses HP outside of a hit and falls when that defeats it. 1 = defeated, then Poison_Update and Blaze_Update stop. Base: 0.
+0015eb40 | 102 | FlyAndDrop | sure | (side, glide into the motion, how far into it before it is started again, glide into the next; 1/60 s) Plays the flying motion 24 and drops what it was about to do; moves nobody by itself. LinkArrow_Update when the charge ends. Base: nothing.
+0015eb40 | 103 | StandUp | sure | Stands up again if it is lying and alive. The brains call it each picture in state 10: PadBrain_Update, ScriptBrain_Update, FleeBrain_Update, LinkBrain_Update. Base: nothing.
+0015eb40 | 104 | Flinch | sure | (motion, 1 = in any state) Flinches and drops what it was about to do. -1 = cannot, then Fight_AfterScene stops its motion instead. The empty mind answers -1.
+0015eb40 | 105 | FlinchGuarding | sure | Is thrown out of its guard, motion 23. -1 = not while an item or dodge is at hand. BattleScript_Attack calls it for order -5. The empty mind answers -1.
+0015eb40 | 106 | HurtByBlaze | sure | Shows that the blaze hurts, motion 21, and drops what it was about to do. 0 or more = begun; Blaze_Update then waits 180/60 s before the next time. The empty mind answers -1.
+0015eb40 | 107 | SetSpellLevel | sure | (level, 0 = 1) Lets a big spell that is being prepared go off now at this level, if the time so far is enough for it. Nobody calls it. Base: nothing.
+0015eb40 | 108 | Rest | sure | Begins the resting motion, number 20, if the motion at hand allows it; its set of motions changes with that. BattleScript_Rest calls it. Base: nothing.
+0015eb40 | 109 | WalkBy | sure | (vector) Turns to where the vector points and walks as fast as it is long, at least 0.7. All steps of Movement and Flight and PadBrain_Walk end here. Base: nothing.
+0015eb40 | 110 | Act | sure | (attack; -1 next of the combo, -2 on the one it holds, -3 volty blow; target) Begins or plans an attack or help. -1 = refused. PadBrain_Update, LinkStep_AttackBegin. Base: -1.
+0015eb40 | 111 | BigSpell | sure | (level, 0 = any it can; on whom) Begins the big spell. -1 = busy, or a link or an ailment forbids it (a link: only the wish is noted, see 34). LinkStep_AttackBegin, LinkWide_Update. The empty mind answers -1.
+0015eb40 | 112 | Miracle | sure | (n) Prepares attack n of its set in the place of the big spell. -1 = busy or forbidden. BattleScript_Attack calls it for order -3. The empty mind answers -1.
+0015eb40 | 113 | UseItem | sure | (item, way as in 86, target) Begins to use an item; with way 4 the target is a person and copy in the world. BattleMenu_UseItem and PauseMenu_UseInFight. Base: nothing.
+0015eb40 | 114 | BeginDodge | sure | Begins to dodge, motion 10, during which hits pass through, if no attack or item is at hand. PadBrain_Update, BattleScript_Dodge, LinkStep_DodgeBegin. Base: nothing.
+0015eb40 | 115 | MotionChanged | sure | (old wish, new wish; 4 = attack) Told by Motion_UpdateFight that another motion has begun: counts the blows of a combo, clears up after it, sets the state. Base: nothing.
+# Touch_BaseMethods
+0015edc0 | 1 | SetUp | sure | First step after the part is made: aims at its own fighter, no place before, step 2. Below 0 = failed, then Fighter_SetPart puts the empty part in. The empty touch answers 0 and does nothing.
+0015edc0 | 2 | Begin | sure | Next step, when all six parts are made: from now on it can hit (step 4). Below 0 = failed. Fighter_Setup calls it for all parts. The empty touch answers 0.
+0015edc0 | 3 | Start | sure | Last step of a new fighter, once all parts are ready: Fighter_StartParts calls it for all six. No touch has anything to do here (the body begins its ailment).
+0015edc0 | 4 | Update | sure | Every picture, from Fighter_Update: notes the place now and before and hits whom the striking parts touch. The empty touch hits nobody.
+0015edc0 | 5 | ForgetFighter | sure | (fighter) That one leaves the fight; Fighter_Forget calls it for all six parts. A touch keeps no pointer to others, so all versions are empty.
+0015edc0 | 6 | OnNewFigure | sure | The model of the fighter changes: Touch_EndLater, the striking parts are switched off in the next picture. Fighter_PartsNewFigure calls it for all parts. Missiles and the empty touch: nothing.
+0015edc0 | 7 | OnPutIn | sure | Fighter_SetPart calls it when the part, new or kept, takes its place in the fighter. No touch has anything to do here.
+0015edc0 | 8 | FreeWhenReplaced | sure | 1 = Fighter_SetPart deletes the part when another kind takes its place, 0 = it is kept for later. All touches answer 1 (bodies 0).
+0015edc0 | 9 | SetNumber | sure | (number) Keeps the number given with the kind of the part, +14. Fighter_SetPart calls it when the number is another one than before. A touch makes no use of it.
+0015edc0 | 10 | Step | sure | How far the set-up is (+38): 2 made, 4 ready. Fighter_ReadyStep takes the smallest of the six parts. The empty touch answers 4, so nobody has to wait for it.
+0015edc0 | 11 | Message | sure | (number, data) A message to the part, from PartList_Send (Fighter_Send, script command d6). -1 = not understood; touches know none.
+0015edc0 | 12 | SetSize | sure | (radius, angle) Gives the striking parts this radius and keeps the angle within which it hits. Cmda0_ActorOrder at the beginning of a blow, Movement_BeginToAttack. The empty touch: nothing.
+0015edc0 | 13 | Angle | sure | Angle within which it hits, in radians (+60, 2.094 at first). Fighters_KeepTouchedBySwingFilter keeps those within half of it to either side. The empty touch answers 0.0.
+# FighterBrain_BaseMethods
+0015ee80 | 12 | OrderChanged | sure | (bits, who forbids: 0 its own mind, 1 a link) What it may not do now, 0 = all allowed. Pad, hex: 1 attack, 2 volty blow, 4 blast, 8 walk, 10 guard, 20 dodge, 1000 shaking. Script and link brains: any of the lower six = they pause.
+0015ee80 | 13 | ShakeAmount | sure | How much the stick and buttons were worked in this picture; only the pad brain, others 0.0. EffectOf_Ailment_IsOver shortens the ailment by it, Grab_Update the hold on somebody led by the pad.
+0015ee80 | 14 | Shake | sure | Begins to shake the figure once; only the pad brain. Called by EffectOf_Ailment_IsOver when method 13 said more than 0.5.
+0015ee80 | 15 | RememberedFighter | sure | The fighter its script remembers, others 0. Asked by BattleScript_GetRemembered.
+0015ee80 | 16 | NoteBlowMet | sure | An own blow met somebody unguarded. Called by Fighter_TakeHit.
+0015ee80 | 17 | OrderIsNew | sure | (order, about whom; 0, 0 = none any more) The order it carries out is another one: the script runs its block for that in the next round. Called by Fighter_Order and Fighter_OrderDone. Only script brains, others nothing.
+0015ee80 | 18 | TryNextAttack | sure | May begin the attack that follows. Called by Cmda0_ActorOrder.
+0015ee80 | 20 | IsDone | sure | 1 = it has run away for good (step +24 of FleeBrain is 2 or more). EndIfGone_Test ends the fight when all of the side say so. All other brains answer 0.
+0015ee80 | 21 | HoldsPlaces | sure | 1 = the player holds cross: LinkMember_Update keeps the places of the members fixed as long, Fighter_MindUpdate notes that the leader walks. All brains but the pad answer 0.
+0015ee80 | 22 | LinkPlace | sure | Place of the fighter in its link, 0 = leader to 3. BattleScript_Update and BattleScript_Answer use it as the number for method 83 of the mind. Brains outside a link answer 0.
+0015ee80 | 23 | SetOldBrain | sure | (kind) Fighter_SetLink gives the new link brain the kind of brain that led the fighter before (+2c), for the way back. Other brains: nothing.
+0015ee80 | 24 | OldBrain | sure | Kind of the brain that led the fighter before the link (+2c). Link_LetOut puts that one in again, unless it is -1. Other brains answer 0; they are not asked.
+0015ee80 | 25 | JoinLink | sure | (link, place) Joins a link and makes the member object for its number and the leap to its place. Below 0 = failed, then Fighter_SetLink puts the old brain back. Other brains answer 0.
+# Figure_BaseMethods
+0015f090 | 1 | SetUp | sure | Called once when a new figure part is put in: stage of the loading (+1c) and set of motions (+1d) are 0. Below 0 = failed. The empty figure answers 0. Called by Fighter_SetPart.
+0015f090 | 2 | Begin | sure | Third step of a new fighter: shows the figure and asks for its effects. -1 = failed. The empty figure answers 0. Called by Fighter_Setup.
+0015f090 | 3 | Start | sure | Fourth step of a new fighter: puts the figure at its place and starts its effects; in a surprise attack some look in a random direction. Empty figure: nothing. Called by Fighter_StartParts.
+0015f090 | 4 | Update | sure | Every picture: goes on with loading and showing the figure, stage +1c. Empty figure: nothing. Called by Fighter_Update, while a new figure loads also by FigureLoader_Update.
+0015f090 | 5 | FighterGone | sure | (fighter) Another fighter leaves the fight. Empty in both classes: a figure keeps no pointers to others. Called by Fighter_Forget.
+0015f090 | 6 | NewFigure | sure | The fighter's model is about to be exchanged. Empty in both classes: the figure part does the exchange itself. Called for all parts by Fighter_PartsNewFigure.
+0015f090 | 7 | PutIn | sure | The figure part takes its place: looks which files the fighter needs and orders them (Figure_ChooseFiles). Empty figure: nothing. Called by Fighter_SetPart.
+0015f090 | 8 | TakenOut | sure | Another part takes this one's place. 1 = it can be freed; both classes say 1, a figure is never kept for later. Asked by Fighter_SetPart.
+0015f090 | 9 | SetSecondKind | sure | (number) Second number of the part, +14, beside its kind +10. Both classes only store it. Called by Fighter_SetPart when the number differs.
+0015f090 | 10 | ReadyStep | sure | How far the figure is, 4 = shown and its effects are there; 1 while it looks again what it needs. The empty figure is always ready, 4. Asked by Fighter_ReadyStep and FigureLoader_Update.
+0015f090 | 11 | Message | sure | (message, data) A message for this part. -1 = not understood; both classes know none. Sent by Fighter_Send through PartList_Send.
+0015f090 | 12 | MotionSet | sure | Its set of animations (+1d), 0 for the empty figure. With 3 or 5 Fight_MakeFighters and Fight_LoadEnemies give the fighter the movement of those who fly (502 hex).
+0015f090 | 13 | PlaceAt | sure | (place of the room, -1 = its own, ffff hex = the first there is) Puts the figure there. Empty figure: nothing. Called by Figure_FirstPicture and Fight_AfterScene.
+0015f090 | 14 | Renew | sure | Looks again which files it needs after a change of clothes or weapon. 1 = the figure must be loaded again; the empty figure says 0. Asked by Fighter_ChangeWeapon.
+# Movement_BaseMethods
+0015f250 | 12 | SetHeight | sure | (height, climb) Only for those who fly. Called by BattleScript_FlyHeight.
+0015f250 | 13 | Height | sure | Flying height; those who walk 0. Asked by BattleScript_Answer.
+0015f250 | 14 | SetHeldStill | sure | (1 or 0, +1c) Stopped by an ailment. Called by Ailment_HoldStill; Flight_Begin sets 0. Flight_Update asks it with method 15: while it is 1 the ground holds one who flies again. What stops the motion is method 70 of the mind.
+0015f250 | 15 | IsHeldStill | sure | What method 14 stored. Flight_Update asks: while it is 1 one who flies is not held in the air, the ground holds him.
+0015f250 | 16 | SetNearEnough | sure | (distance) How close counts as arrived. Called by BattleScript_NearEnough, LinkMember_Begin.
+0015f250 | 17 | NearEnough | sure | How close counts as arrived; the empty movement 0.0. LinkMember_Begin keeps it to put it back.
+0015f250 | 18 | SetLookAhead | sure | (length, +78) How far ahead the steering looks for walls and others. Nobody calls it, so the value of the constructor stays.
+0015f250 | 19 | SetUnusedValue | sure | (value) Stores a float at +7c that nothing reads. Empty in the empty movement. Called by BattleScript_Move19.
+0015f250 | 22 | ToPoint | sure | (point, way, speed, angle, bits) Begins to move to a point until it is near enough (+74). The empty movement does nothing and answers 0. Called by BattleScript_WalkToPoint.
+0015f250 | 23 | Ahead | sure | (way, speed, angle, bits) Begins to move in a fixed direction of the room, without an end. The empty movement does nothing, 0. Called by BattleScript_WalkAhead and LinkArrow_Update.
+0015f250 | 24 | Stop | sure | Ends the way of moving that is at work. The empty movement has none and answers 0. Called by Fighter_DropAction, Brain_StopAll and many script orders.
+0015f250 | 25 | IsMoving | sure | 1 while a way of moving other than "stop" is at work. The empty movement always says 1. Asked by Fighter_MindUpdate and PadBrain_Walk.
+0015f250 | 26 | Result | sure | How the last way ended: -1 still on the way, 0 arrived, 1 target gone, 2 target holds somebody. The empty movement says -1. Fighter_MindUpdate attacks when it is 0.
+0015f250 | 27 | Avoiding | sure | What it had to go around in this picture: bit 0 somebody, bit 1 a wall. The empty movement says 0. Fighter_MindUpdate gives up an attack after 180/60 s behind somebody.
+# FighterBody_BaseMethods
+0015f2d0 | 12 | JoinGauge | sure | (fighter) From now on fills and spends the gauge of that fighter. Called by Fighter_SetLeader.
+0015f2d0 | 13 | SetTarget | sure | (fighter or 0) Whom it is fighting.
+0015f2d0 | 14 | Target | sure | Whom it is fighting, 0 = nobody.
+0015f2d0 | 15 | CanBeTarget | sure | Whether one can aim at it; missiles and empty bodies say 0. Asked by Fighter_IsFair.
+0015f2d0 | 16 | SetHidden | sure | (1 or 0) Nobody can aim at it. LinkGuard_TakeIn does it for the leader until LinkGuard_Leave, Fighter_MindUpdate for one who comes back to life until he has faded in.
+0015f2d0 | 17 | LoseHp | sure | (points, 1 = to kill) Takes HP and shows the number. 1 = defeated by it. Called by Fighter_TakeHit, Fighter_LoseHpAndFall and Fighter_Kill. Missiles and empty bodies: 0.
+0015f2d0 | 18 | GainHp | sure | (points, 1 = the defeated too) Returns what was really gained; missiles and empty bodies 0. Called by Effect_Start, BattleScript_Heal.
+0015f2d0 | 19 | SetAilment | sure | (ailment, strength for Ailment_Works or -1 = always takes hold; Fighter_TakeHit gives 3.0) Gives an ailment, 0 = heals it. 0 = done, -1 = it did not take. Missiles and empty bodies cannot have one: -1. Called by Fighter_TakeHit, Fight_Over, BattleScript_Cure.
+0015f2d0 | 20 | StoreAilment | sure | (ailment) Only writes the number of the ailment down, without starting it. Empty for missiles and empty bodies. Called by EffectOf_Ailment_Start and EffectOf_Ailment_Undo.
+0015f2d0 | 21 | Ailment | sure | Number of the ailment, 0 = none; also when it is hidden or not yet at work. Empty bodies say 0; a missile says 2 when the one who shot was confused. Asked by Fighter_TakeHit, Link_Update.
+0015f2d0 | 22 | ActiveAilment | sure | Number of the ailment that is at work now, else 0. Empty bodies say 0; a missile as in method 21. Asked by Motion_Walk, Motion_Stand and PadBrain_Update.
+0015f2d0 | 23 | HideAilment | sure | (1 or 0) Hides or shows again what can be seen of the ailment, without ending it. Empty for bodies without ailments. Called by Fight_AfterScene.
+0015f2d0 | 24 | StartAilment | sure | (ailment, 1 = quietly) Ends the old ailment and makes the object that does the work of the new one. Empty for bodies without ailments. Called by EffectOf_Ailment_Apply.
+0015f2d0 | 25 | EndAilment | sure | Ends the ailment that is at work and removes its object. Empty for bodies without ailments. Called by Fighter_SetAilment, Fighter_StartAilment and EffectOf_Ailment_Undo.
+0015f2d0 | 27 | IsAlive | sure | 1 while it has HP. Missiles and empty bodies have no HP of their own and always say 1. Asked by Fighter_TakeHit, Fighter_MindUpdate and Fight_AfterScene.
+0015f2d0 | 28 | Hp | sure | HP it has now. Missiles and empty bodies say 1. Asked by ActorValue_Hp, PlayerPage_Update and BattleMenu_UpdatePeople.
+0015f2d0 | 29 | MaxHp | sure | Most HP it can have, bonus included. Missiles and empty bodies say 1. Asked by Fighter_TakeHit (a hit under 5 percent does not make it flinch), Blaze_Update and the pages.
+0015f2d0 | 31 | SetHp | sure | (points) Sets the HP of one who is alive; 0 is ignored. Empty for missiles and empty bodies. Called by ActorValue_Hp, Link_Update and LevelNotice_Heal.
+0015f2d0 | 32 | Level | sure | Level; a missile gives that of the one who shot, an empty body 1. Asked by Fighter_LevelRoll, Poison_Damage and EnemyInfo_Fill.
+0015f2d0 | 33 | Strength | sure | ATK with bonus, 0 to 999, without the weapon; a missile gives that of the one who shot, an empty body 1. Nobody asks: damage uses method 37.
+0015f2d0 | 34 | Toughness | sure | DEF with bonus, 0 to 999, without the armour; a missile gives that of the one who shot, an empty body 1. Nobody asks: damage uses method 38.
+0015f2d0 | 35 | Evasion | sure | EVA with bonus, 0 to 999; a missile gives that of the one who shot, an empty body 1. Fight_WorkOutHit works out the hit chance with it.
+0015f2d0 | 36 | Luck | sure | LUK with bonus, 0 to 999; a missile gives that of the one who shot, an empty body 1. Fight_WorkOutHit works out the chance of a critical hit with it, Fighter_BigSpell the highest level.
+0015f2d0 | 37 | Attack | sure | Attack value worked out from ATK and weapon; a missile gives that of the one who shot, an empty body 1. Fight_WorkOutHit starts the damage with it.
+0015f2d0 | 38 | Defence | sure | Defence value worked out from DEF and armour; a missile gives that of the one who shot, an empty body 1. Taken off the damage in Fight_WorkOutHit; Fighter_TakeHit fills the gauge by it.
+0015f2d0 | 39 | Resistance | sure | General resistance against ailments; a missile gives that of the one who shot, an empty body 1. Taken off the roll in Ailment_Works and DeathHit_Works.
+0015f2d0 | 40 | ExtraDamage | sure | Extra damage (for a real fighter EVA / 10 + LUK / 20), added before chain, power of the hit and element are multiplied in; only for damage kinds 1 and 5, not for 3 and 4. A missile gives that of the one who shot, an empty body 1. Asked by Fight_WorkOutHit.
+0015f2d0 | 41 | AilmentLuck | sure | Helps its own ailments to take hold (from LUK); a missile gives that of the one who shot, an empty body 1. Added to the roll in Ailment_Works; also handed on by Reward_FighterDefeated.
+0015f2d0 | 43 | ComputeValues | sure | Works attack, defence and the other values out again after a bonus has changed. Empty for missiles and empty bodies. Called by EffectOrder_Recompute and Effect_RecomputeFighter.
+0015f2d0 | 44 | ReadEquipment | sure | Reads weapon, armour and both accessories again and works the values out. Empty for missiles and empty bodies. Called by Fighter_ChangeWeapon.
+0015f2d0 | 45 | AttackElement | sure | Element of the weapon, 0 = none; a missile gives that of the one who shot. Fight_WorkOutHit takes it when the attack says "as the weapon" (element 5).
+0015f2d0 | 46 | DefenceElement | sure | Element of the armour, else that of the person; missiles and empty bodies 0 = none. Asked by Fight_WorkOutHit (Element_Factor) and EnemyInfo_Fill.
+0015f2d0 | 47 | WeaponExtra | sure | Reach the weapon class adds or takes: -20, 0 or 20. Missiles and empty bodies say 0. Asked by Movement_BeginToAttack, LinkMember_TryAttack and Cmda0_ActorOrder for the size of the blow.
+0015f2d0 | 48 | AilmentResistance | sure | (ailment) Resistance by equipment against this ailment in percent; 100 = cannot get it. Missiles and empty bodies say 0. Asked by Ailment_Possible.
+0015f2d0 | 49 | AddGauge | sure | (points, may be below 0) Fills or empties the gauge for volty blows; a missile fills that of the one who shot. Empty bodies do nothing. Called by Fighter_TakeHit and Link_Update.
+0015f2d0 | 50 | SetGauge | sure | (0 to 100) Sets the volty gauge. Empty for missiles and empty bodies. Called by ActorValue_VoltyPercent for scripts.
+0015f2d0 | 51 | GaugeShare | sure | Volty gauge from 0.0 to 1.0. Missiles and empty bodies say 0. Fight_CanBlast and Fighter_Order ask for 1.0, full, before the volty blast.
+0015f2d0 | 52 | Gauge | sure | Volty gauge from 0 to 100. Missiles and empty bodies say 0. Asked by Fighter_CanLink (at least 10), Fighter_StartCommand and PlayerPage_Update.
+0015f2d0 | 53 | Ability | sure | Number of the person's ability, 0 = none. Missiles and empty bodies say 0. Link_Update gives every member the abilities of all.
+0015f2d0 | 54 | AbilityLevel | sure | Level of the ability of method 53, 0 = none. Missiles and empty bodies say 0. Link_Update keeps the highest level of each ability for the whole link.
+0015f2d0 | 55 | - | sure | All three classes answer 0 and nobody asks.
+0015f2d0 | 56 | NameLength | sure | How many letters the name of the fighter has: short words at +2c (hex) of its record before the first 0, at most 16. Missiles and empty bodies say 0. Nobody calls it.
+0015f2d0 | 57 | AddFriendship | sure | (points) Adds to the person's affection for the leader. Empty for missiles and empty bodies. Fight_CountUp gives 1 to each without ailment, Effect_Start 10 to one who comes in, Fighter_LoseHp takes 25 away (-25) from one who is defeated.
+0015f2d0 | 58 | SetHitsGiven | sure | (number) Sets the count of method 59. Fighter_TakeHit counts it up for the attacker, Fighter_MotionChanged sets it to 0 when the attack ends. Empty in the empty body.
+0015f2d0 | 59 | HitsGiven | sure | How many hits of its present attack landed without being guarded. The empty body says 0. With method 61: LinkWave_Update and LinkArrow_Update ask whether an attack met anybody.
+0015f2d0 | 60 | SetGuardedHitsGiven | sure | (number) Sets the count of method 61. Fighter_TakeHit counts it up for the attacker, Fighter_MotionChanged sets it to 0 when the attack ends. Empty in the empty body.
+0015f2d0 | 61 | GuardedHitsGiven | sure | How many hits of its present attack were guarded. The empty body says 0. KamikazeLink_Update adds it to method 59 and explodes when the sum grows.
+0015f2d0 | 62 | SetHitRule | sure | (rule) Which hits it takes are counted by method 64; for the values see method 63. Empty for missiles and empty bodies. Called by Fighter_BodyMessage for message 5.
+0015f2d0 | 63 | HitRule | sure | Which hits taken count: 2 = only when the attacker struck right after a just guard, 3 = only volty blows, else all. Bodies without the count say 0. Asked by Fighter_TakeHit.
+0015f2d0 | 64 | SetHitsTaken | sure | (number) Sets the count of method 65. Fighter_TakeHit counts it up for the one hit, scripts set it with ActorValue_Body64. Empty for missiles and empty bodies.
+0015f2d0 | 65 | HitsTaken | sure | How many unguarded hits it has taken that the rule of method 63 counts. Missiles and empty bodies say 0. Read by Fighter_TakeHit and for scripts by ActorValue_Body64.
+0015f2d0 | 66 | SetGuardedHitsTaken | sure | (number) Sets the count of method 67. Fighter_TakeHit counts it up when it guarded a hit, scripts set it with ActorValue_Body66. Empty for missiles and empty bodies.
+0015f2d0 | 67 | GuardedHitsTaken | sure | How many hits it has guarded. Missiles and empty bodies say 0. Read by Fighter_TakeHit and for scripts by ActorValue_Body66.
+0015f2d0 | 68 | LastHitGiven | sure | Address of the note on the last hit it gave (whom, damage, kind, time, how many), 0 = keeps none, as missiles do. Used by Fighter_TakeHit, Fighter_MotionChanged, BattleScript_LastHitDone.
+0015f2d0 | 69 | LastHitTaken | sure | Address of the note on the last hit it took (by whom, damage, kind, time, how many), 0 = keeps none, as missiles do. Used by Fighter_TakeHit, LinkGuard_Update, BattleScript_LastHitTaken.
+0015f2d0 | 70 | SetLastDamage | sure | (damage, -1 = none) A missile keeps the damage of its last hit; empty for others, a fighter has it in its note of method 68. Set by Fighter_TakeHit, taken back by KamikazeLink_Update.
+0015f2d0 | 71 | LastDamage | sure | Damage of the last hit it gave, -1 = none; the empty body says -1. KamikazeLink_Update takes 40 percent of what its explosions did, rounded up, from the HP of the member who made them; effect 90 (decimal) in Effect_Start gives as many HP to its target.
+0015f2d0 | 72 | SetHitPlace | sure | (place) A missile keeps where its blow met somebody; empty for fighters and empty bodies. Called by Fighter_TakeHit for the attacker.
+0015f2d0 | 73 | HitPlace | sure | Address of the place where its last blow met somebody; 0 = keeps none, as fighters and empty bodies do. KamikazeLink_Update puts the explosion there.
+0015f2d0 | 74 | LoadAttacks | sure | Gets the fighter's set of attacks and lists its moves for the computer. Empty for missiles and empty bodies. Called by Fight_Begin, Figure_Update after a change of weapon and Cmdd0_FighterAct.
+0015f2d0 | 77 | SetBlowInUse | sure | (n, -1 = none) Which blow of its attack is striking now. Empty in the empty body. Called by Cmda0_ActorOrder when a motion switches a blow on; Fighter_MotionChanged sets -1.
+0015f2d0 | 78 | BlowInUse | sure | Which blow of its attack is striking now, -1 = none; the empty body says -1. LinkWide_Update and LinkLine_TryWave send their wave when it is no longer -1.
+0015f2d0 | 79 | CountOrNthAttack | sure | (-1 or n) With -1 how many attacks its set has, else the number of the nth. 0 = has no set. AiMoves_Build goes through all attacks with it.
+0015f2d0 | 80 | SetAttackNumber | sure | (number) Gives a missile or helper the attack it makes, which method 110 reads. Empty for fighters: theirs is the motion that plays. Called by Fighter_CreateHelper.
+0015f2d0 | 81 | SetItem | sure | (thing, on whom) Makes a missile a thrown thing: a copy of that thing's attack, aimed at the side of the one it is for. Empty for all others. Called by Cmdd0_FighterAct.
+0015f2d0 | 82 | ReadJackCombo | sure | Reads the combo the player put together again from the story flags. Empty for missiles and empty bodies. Called by MenuStatusMoves_Step and MenuStatus_CheckMoves.
+0015f2d0 | 83 | AttackNotes | sure | Address of the list of its moves for the computer (heals, cures, ailments), 0 = has none. Asked by Script_PickMove, BattleScript_Search, LinkWide_Update and EnemyInfo_Fill.
+0015f2d0 | 84 | FileHasWord4c | sure | 1 when it takes orders and the word at +4c (hex) came from its file of attacks (+50 = 1). Missiles and empty bodies say 0. The word holds the commands he knows; Fighter_Order reads it.
+0015f2d0 | 85 | Order | sure | (command, who gives it, about whom) Gives a companion a command. Below 0 = refused; missiles and empty bodies refuse everything with -1. Called by Fighter_CommandWorks.
+0015f2d0 | 86 | OrderDone | sure | (order, -1 = all) Takes this order, or all, out of its lists; if the one at hand changed the brain is told (method 17). Link_Begin, Fight_Over, Fighter_SetSide, Leader_StopFollowers with -1; BattleScript_OrderDone with a number.
+0015f2d0 | 87 | LastingOrder | sure | The first of its orders without an end, 0 = none. Missiles and empty bodies have no orders, 0. Asked by ActorValue_Order and Fighters_KeepOrderFilter.
+0015f2d0 | 88 | TimedOrder | sure | The first of its orders with a time, 0 = none. Missiles and empty bodies have no orders, 0. Asked by Fighters_KeepOrderFilter.
+0015f2d0 | 89 | CurrentOrder | sure | The order it is carrying out, 0 = none: number at +14, about whom at +18. Missiles and empty bodies say 0. Asked by Fighter_TakeHit, BattleScript_Update and BattleScript_OrderOf.
+0015f2d0 | 90 | GuardedPercent | sure | (n) Percent from its file of attacks for n + 1 hits guarded in a row. Missiles and empty bodies say 0. BattleScript_Answer gives it to the script (question 24).
+0015f2d0 | 91 | HitPercent | sure | (n) Percent from its file of attacks for n + 1 hits taken in a row. Missiles and empty bodies say 0. BattleScript_Answer gives it to the script (question 23).
+0015f2d0 | 92 | HitPercentCanGuard | sure | (n) As method 91, for one who can guard at the moment. Missiles and empty bodies say 0. BattleScript_Answer gives it to the fighter's script (question 22).
+0015f2d0 | 93 | ExchangeAttack | sure | (motion, attack) While this motion plays, the data of another attack count. Empty for missiles and empty bodies. Fighter_Miracle sets it for motion 14.
+0015f2d0 | 94 | Dagols | sure | Money one gets for defeating it. Missiles and empty bodies give 0. Asked by Reward_FighterDefeated.
+0015f2d0 | 95 | Experience | sure | Experience one gets for defeating it. Missiles and empty bodies give 0. Asked by Reward_FighterDefeated.
+0015f2d0 | 96 | LeftItem | sure | Thing it may leave behind or have stolen, 0 = none; for creatures only the theft. Missiles and empty bodies say 0. Asked by Reward_FighterDefeated and by the theft in Effect_Start.
+0015f2d0 | 97 | ItemChance | sure | How often it leaves its thing, percent. Missiles and empty bodies say 0. Asked by Reward_MaybeItem and Reward_MaybeOneItem, which double it with effect 65.
+0015f2d0 | 98 | VisitLeftItems | sure | (visitor) Calls the visitor for each thing it may leave behind. Empty for missiles and empty bodies. Reward_FighterDefeated picks what it leaves behind that way.
+0015f2d0 | 99 | SetRobbed | sure | (1 or 0) Notes that its thing was stolen. Empty for missiles and empty bodies. Called by Effect_Start when a theft succeeds.
+0015f2d0 | 100 | WasRobbed | sure | 1 when its thing was stolen already: it cannot be stolen again and is not left behind. Missiles and empty bodies say 0. Asked by Effect_Start and Reward_MaybeOneItem.
+0015f2d0 | 101 | AddItem | sure | (thing) Notes a stolen thing: at the thief, or at the player when an enemy robs him. -1 = has five already; missiles and empty bodies say 0. Called by Effect_Start.
+0015f2d0 | 102 | FirstItem | sure | The first of the stolen things noted by method 101, 0 = none; missiles and empty bodies say 0. Read for scripts by ActorValue_FirstItem.
+0015f2d0 | 103 | TakeFirstItem | sure | Removes the first of the stolen things noted by method 101. Empty for missiles and empty bodies. Shout_Destruct 203bd530 calls it after the calls e1 and e2 (hex); the other callers of 103 mean the mind.
+0015f2d0 | 104 | NoteLinked | sure | Notes that it was in a link during this fight. Empty for missiles and empty bodies. Called by Link_TakeIn.
+0015f2d0 | 105 | WasLinked | sure | 1 when it was in a link during this fight. Missiles and empty bodies say 0. Fight_CountUp counts such fights; after 15 the person's ability can be learned.
+0015f2d0 | 106 | Values | sure | Its block of values; a missile gives that of the one who shot, 0 = has none. Taken by MissileBody_SetUp, Fighter_ShareGauge and Fighter_JoinGauge.
+0015f2d0 | 107 | GaugeValues | sure | The block of values whose volty gauge it fills, perhaps that of its leader; 0 = has none. A missile takes it over in MissileBody_SetUp.
+0015f2d0 | 108 | AttackSet | sure | Its set of attacks as it is, 0 = has none. A missile takes over that of the one who shot in MissileBody_SetUp.
+0015f2d0 | 109 | ItemAttack | sure | Own copy of the attack of a thrown thing. Only a missile can have one; fighters and empty bodies say 0. MissileBody_SetUp copies it when a missile sends another one.
+0015f2d0 | 110 | PlayedAttack | sure | Number of the attack it is making, 0 = none; for a fighter the motion that plays, for a missile the number it was given. MissileBody_SetUp takes it as the missile's attack.
+0015f2d0 | 111 | Record | sure | The record of the person (HP at +0, level at +25 hex). Missiles and empty bodies say 0 = none. Asked by Effect_RecordOf.
+# LinkStep_BaseMethods
+001600e0 | 1 | Begin | sure | Called once by LinkMember_ChangeStep when this step of the member becomes the running one. Empty = nothing to prepare.
+001600e0 | 2 | Update | sure | Called each picture by LinkMember_Update for the running step; it asks for the next step when it is through. Empty in the base.
+001600e0 | 3 | End | sure | Called once by LinkMember_ChangeStep when the member leaves this step: stops walking, removes signs. Empty = nothing to undo.
+001600e0 | 4 | FollowBits | sure | What of the leader's the member may answer during this step: 1 guard, 2 dodge, 4 attack. 0 = nothing until the step is over. Asked by LinkMember_FollowBits for LinkMember_Update.
+# LinkStepAttack_Methods
+00160460 | 5 | NextStep | sure | Number of the step that follows when the attack is over: 0 stand, in the Attack Link 7 (walk back). Asked by LinkStep_AttackUpdate.
+# LinkMember_Methods
+00160520 | 1 | FighterGone | sure | (member, fighter) Told by LinkBrain_FighterGone that a fighter leaves the fight. Empty in all links but the Kamikaze Link, which forgets its helper and explosions.
+00160520 | 3 | MakeSteps | sure | Makes the step objects at +34 and up. Below 0 = failed, LinkMember_Init gives up. The base makes none and says 0.
+00160520 | 4 | ShowLines | sure | Draws the lines to its neighbours in the link. Called by LinkMember_Begin after the leap to its place. Empty in the base.
+00160520 | 5 | FirstStep | sure | Number of the step the member begins with. All links say 0, stand. Asked by LinkMember_Init.
+00160520 | 8 | MayAttackOn | sure | 1 = it may add the next attack of its combo. 0 = no, so LinkMember_TryAttack ends at once; only the Attack Link ever says 1 (AttackLink_MayAttackOn).
+# FightBase_Methods
+00160590 | 5 | Init | sure | Called once by Module_Update when the battle image is loaded: Fight_Init. Empty in the base.
+00160590 | 6 | Free | sure | Takes the fight down, called each round by Module_Update until it says 0 = done (Fight_Free: 1 = not yet). The base has nothing to free and says 0.
+00160590 | 7 | FreeMemory | sure | Lets go of what was loaded ahead; only the field has a real one (Field_FreeMemory, returns 0). -1 = nothing to let go of. Nobody calls it, not even for the field.
+00160590 | 8 | IsDeletedAtEnd | sure | 1 = Module_Update deletes the fight object (method 2) once method 6 has said that it is down.
+# TargetRef_Methods
+001605d0 | 1 | ActorGone | sure | (object, index, actor) An actor goes: forget it, or end with it. FighterTask_ActorGone tells all who signed up at +340 of the fighters. Empty = keeps no actor.
+001605d0 | 2 | ModelGone | sure | (object, index, actor, bits) Model (bit 0) or motions of an actor are let go. FighterTask_LetGo tells all who signed up at +340. Empty = does not mind.
+# Order_Methods
+001606e0 | 4 | Doubt | sure | 1 = the player does not do as ordered (friend still hurt, enemy still near ...): Order_Update has the leader call c9 (hex), at most every 1200/60 = 20 seconds. The orders to back up and to cure also say 1, and end (+1c), when the one they are about is gone. 0 = never, for orders without a class.
+001606e0 | 5 | CountAnew | sure | Called by Order_Update right after method 4 has said yes: forgets what was noted so far, so the watching starts from the beginning. Empty = nothing is counted.
+# RoundWay_BaseMethods
+00160790 | 5 | End | sure | Walking along the way ends: RoundWay forgets the fighter it was going to (+1c). Called by Way_Stop when the way is running (+14). Empty in the base.
+# BattleText_BaseMethods
+00160910 | 1 | Place | sure | Place 0 to 3 in the message object 37fe80 where this text file lies: a fixed 1, or +4 when it was put there from a pack. Asked by Page_NeedText.
+00160910 | 2 | FileNumber | sure | Number of the text file, to be ordered and compared with what lies in the place (Page_NeedText). 0 = no file of its own, the text comes out of a pack.
+# BattlePack2_Methods
+00160950 | 5 | PackNumber | sure | Number of the pack entry this object stands for: 2. BattlePack_Order, BattlePack_IsLoading and PackFile_Entry ask for it.
+# BattleWindow_BaseMethods
+001609e0 | 2 | Number | sure | Number of the window (docs/windows.md): 4 enemy, 8 player, 16 notes, 21 status, 27 sum of damage (these decimal). The base has none (0 in the table), every window must fill it.
+001609e0 | 3 | Program | sure | Program the window belongs to: 4 = battle. Window_CloseProgram closes all windows with the number of the program that leaves.
+001609e0 | 5 | Make | sure | Makes the page of the window and returns it. Called once by method 6, BattleWindow_MakePage. The base makes none and returns 0.
+001609e0 | 14 | SetContents | sure | (window, block) Order 7: new contents, the first word of the block says its kind. Called by Window_Order. Empty = this window takes none.
+001609e0 | 19 | PutAway | sure | Order a (hex): the big menu opens, the window goes out of the way. Called by Window_Order. Empty = it stays.
+# BattleWindowNoPage_Methods
+00160d00 | 1 | Update | sure | Once a round from World_Update, for every open window. 0 = goes on; anything else = the window is done, it is taken out of the list and deleted. The hit numbers always say 0, the figure in the scene says 1 when it is through or could not be loaded. The base does nothing and answers 1.
+00160d00 | 2 | Number | sure | Number of the window (docs/windows.md): 14 hit numbers, 15 figure in the scene. The base has none (0 in the table).
+00160d00 | 3 | Program | sure | Program the window belongs to: 4 = battle. Window_CloseProgram closes it when the battle program leaves. The base has none (0 in the table).
+00160d00 | 4 | Order | sure | (window, order, value) An order comes in through Window_Tell: show, hide, new contents and so on (docs/windows.md). The base knows none and returns 0.
+# StatusPage_Methods3
+00160e70 | 25 | TextFile12 | sure | Text side 12 of window 21, reached through an adapter: text file object +2b0 (place 1, file 3) with the explanations of items. PartText_Item asks.
+00160e70 | 27 | PortraitSheet | sure | Text side 10 of window 21, reached through an adapter: the sheet with the small portraits, +2b4. PartPicture_SetPerson asks; 0 would mean there is none.
+# LinkPage_Methods2
+0016106c | 23 | Listen | sure | (page, on) The page of the links takes the buttons (1) or not (0): +1a0. With 0 BattleMenu_StepLinks deletes it. Whole number 34.
+0016106c | 24 | IsListening | sure | Whether the page of the links still takes the buttons, +1a0. BattleMenu_StepLinks deletes the page when it says 0. Whole number 35.
+# ActionName_Methods
+001610e0 | 9 | SetShown | sure | (widget, on) Notes whether the name of the action is to be seen (+d8). ActionName_Open sets 1, ActionName_Update sets 0 when its time is over.
+001610e0 | 10 | IsShown | sure | Whether the name of the action is still to be seen (+d8). 0 = its time is over: StatusPage_Update lets it leave and forgets it.
+# BattleNote_Methods
+001616e0 | 9 | SetValid | sure | (note, on) Notes whether the note still counts (+101). BattleNote_Open sets 1, BattleNote_Update sets 0 when its fighter is gone.
+001616e0 | 10 | IsValid | sure | Whether the note still counts (+101). 0 = its fighter is gone: BattleNotes_Step removes it.
+# BattlePageB_Methods2
+00161968 | 51 | IconPlace | sure | Texture place of the icon sheet in battle: 27 (hex). Behind text side 2, asked by PartPicture_SetTile, SetItem and SetIconRow.
+00161968 | 52 | - | sure | Always 4, on every battle page. Nobody asks it (number 78 of the whole page).
+00161968 | 53 | - | sure | Always 0, on every battle page. Nobody asks it (number 79 of the whole page).
+00161968 | 54 | HighlightAnimation | sure | Animation the highlight starts when it has moved to another line: 8 on every battle page. Behind text side 34, asked by Highlight_PutOn.
+# BattlePersonText_Methods
+00161a80 | 5 | PackNumber | sure | Number of the pack entry this object stands for: 4, the texts of persons. Asked by the pack's order and loading methods 6 and 7.
+# MenuTask_BaseMethods
+00161cd0 | 1 | UpdateGroup | sure | Group in the list of what the main loop calls, 0 is called first: 3. UpdateList_AddFirst, _AddLast and _InsertAfter ask when they are given group -1.
+00161cd0 | 3 | Update | sure | Once a round from the main loop (UpdateAll). The bases do nothing; MenuModule_Update runs the pause menu or the map.
+00161cd0 | 4 | Send | sure | Same place as method 4 of every entry of the main loop's list (UpdateEntry_Send): the drawn things put their packets into the queue there. Entries that are only updated have nothing to send, so it is empty. Nobody calls it on them.
+# MenuProgramModule_BaseMethods
+00161cf0 | 5 | Begin | sure | First step of a program's module, called once by Module_Update in state 6, right after the object was made. MenuModule_Begin makes the pause menu or the map. Empty = nothing to prepare.
+00161cf0 | 6 | End | sure | Module_Update calls it in state 9 until it returns 0 = ended; anything else would mean not yet. MenuModule_End deletes the menu. The base answers 0 at once.
+00161cf0 | 7 | FreeMemory | sure | Same place as method 7 of the other modules: lets go of what was loaded ahead; only the field does it (Field_FreeMemory, returns 0). -1 = the menu has nothing for that. Module_Update calls 2, 5, 6 and 8, nobody calls this one.
+00161cf0 | 8 | DeleteAtEnd | sure | 1 = Module_Update deletes the module's object (method 2) once method 6 has said that it ended. All modules seen answer 1.
+# MenuPersonPack_Methods
+00161dd0 | 5 | PackNumber | sure | Number of the pack entry this object stands for: 1. Asked when the persons' pack of the pause menu is ordered, waited for or dropped (methods 2, 6, 7).
+# MenuPanel_Methods2
+00161e7c | 33 | Answer | sure | How a panel beside the pause menu ended. Always 0 = nothing special, back to the list of entries. PauseMenu_WaitPanel would go on to PauseMenu_RunLoad at entry 6 with 2 or 3 and to PauseMenu_RunSettings at entry 5 with 2, but these two entries have no panel: PauseMenu_Update sends them to steps of their own. Whole number 44.
+# MenuTextSide_BaseMethods2
+00162018 | 23 | Update | sure | Once a round from MenuModule_Update: files, pad, the present step, the page. The base does nothing; PauseMenu_Frame and MapMenu_Update fill it. Whole number 61 of the pause menu.
+00162018 | 24 | IsRunning | sure | Whether the pause menu or the map is still at work, +8. When it says 0 MenuModule_Update deletes it and ends the module. Whole number 62 of the pause menu.
+00162018 | 25 | SetRunning | sure | (menu, 1 or 0) Sets +8: 1 in the constructor, 0 in the last step (PauseMenu_End, MapMenu_Close), after which the menu is deleted. Whole number 63 of the pause menu.
+# MenuTextFile_BaseMethods
+00162090 | 1 | Place | sure | Place 0 to 3 in the message object 37fe80 where this text file lies: 1 for most, 2 for file 3, 3 for the reader, or +4 when it comes from a pack. Asked by Page_NeedText.
+00162090 | 2 | FileNumber | sure | Number of the text file to be ordered: 3, 5, 9, or number of the letter or book + 10 for the reader. 0 = no file of its own, the text comes out of a pack. Asked by Page_NeedText.
+# MapPlaces_Methods
+001620d0 | 5 | PackNumber | sure | Number of the pack entry this object stands for: 8. MenuPack_Order, MenuPack_IsLoading and MenuPack_Clear ask for it.
+# MenuReader_Methods2
+0016214c | 23 | Listen | sure | (reader, on) The reader takes the buttons (1) or not (0): +d4. MenuReader_Make sets 1, MenuReader_Read 0 when Circle closes it. Whole number 34.
+0016214c | 24 | IsListening | sure | Whether the reader still takes the buttons, +d4. MenuReader_Read asks before it reads the pad; MenuItemUse_Step takes 0 as closed. Whole number 35.
+# MenuAbilityNote_Methods
+00162620 | 11 | StandAnimation | sure | Animation of the menu's note about an ability while it stands: 100 (64 hex). TextBox_Build plays it after the opening one.
+00162620 | 12 | CloseAnimation | sure | Animation with which the menu's note about an ability goes: 102 (66 hex). Asked by TextBox_Leave.
+# MenuMoveNote_Methods
+00162850 | 11 | StandAnimation | sure | Animation of the menu's note about a move while it stands: 202 (ca hex). TextBox_Build plays it after the opening one.
+00162850 | 12 | CloseAnimation | sure | Animation with which the menu's note about a move goes: 204 (cc hex). Asked by TextBox_Leave.
+# MenuWornNote_Methods
+00162a50 | 11 | StandAnimation | sure | Animation of the menu's note about worn things while it stands: 100 (64 hex). TextBox_Build plays it after the opening one.
+00162a50 | 12 | CloseAnimation | sure | Animation with which the menu's note about worn things goes: 102 (66 hex). Asked by TextBox_Leave.
+# MenuItemTabOther_Methods2
+00162fec | 38 | FirstAnimation | sure | Animation from which MenuItemTab_Build builds this tab: 6e (hex), the tab for everything else. Whole number 49.
+00162fec | 39 | WhichThings | sure | Which things the list shows under this tab: 4 = all that is neither used up nor worn. MenuItems_TabMoved hands it to MenuItemList_Collect. Whole number 50.
+# MenuItemTabWorn_Methods2
+001630cc | 38 | FirstAnimation | sure | Animation from which MenuItemTab_Build builds this tab: 6c (hex), weapons, armour, ornaments. Whole number 49.
+001630cc | 39 | WhichThings | sure | Which things the list shows under this tab: 3 = what can be worn. MenuItems_TabMoved hands it to MenuItemList_Collect. Whole number 50.
+# MenuItemTabUsedUp_Methods2
+001631ac | 38 | FirstAnimation | sure | Animation from which MenuItemTab_Build builds this tab: 6a (hex), things that are used up. Whole number 49.
+001631ac | 39 | WhichThings | sure | Which things the list shows under this tab: 2 = what is used up. MenuItems_TabMoved hands it to MenuItemList_Collect. Whole number 50.
+# MenuItemTabAll_Methods2
+0016328c | 38 | FirstAnimation | sure | Animation from which MenuItemTab_Build builds this tab: 68 (hex), all things. Whole number 49.
+0016328c | 39 | WhichThings | sure | Which things the list shows under this tab: 1 = all. MenuItems_TabMoved hands it to MenuItemList_Collect, MenuItemList_Build begins with it. Whole number 50.
+# MenuItemList_Methods3
+001634d8 | 14 | LineCount | sure | How many lines of the list are seen at once: 8. No caller found; MenuItemList_FillMenu makes up to eight entries. Whole number 60.
+001634d8 | 17 | EntryCount | sure | How many entries the list has, +ec, as in all lists. No caller found. Whole number 63.
+# MenuHowMany_Methods2
+0016361c | 36 | ComeInAnimation | sure | Animation 172 (hex) that HowMany_Build starts after building. If method 35 gives -1, as here, the widget is built from this one as well. Whole number 47.
+0016361c | 37 | LeaveAnimation | sure | Last animation of the question how many: 174 (hex). HowMany_Leave plays it, then the widget goes. Whole number 48.
+0016361c | 38 | MoreAnimation | sure | Animation when the number is counted up: 176 (hex). HowMany_Button starts it on the up button. Whole number 49.
+0016361c | 39 | LessAnimation | sure | Animation when the number is counted down: 178 (hex). HowMany_Button starts it on the down button. Whole number 50.
+0016361c | 40 | StepOneAnimation | sure | Animation when the cursor comes to entry 1, steps of one: 17a (hex). Started by HowMany_ChooseStep. Whole number 51.
+0016361c | 41 | StepTenAnimation | sure | Animation when the cursor comes to entry 2, steps of ten: 17c (hex). Started by HowMany_ChooseStep. Whole number 52.
+# MenuItemNote_Methods
+00163890 | 11 | StandAnimation | sure | Animation of the menu's note about an item while it stands: 100 (64 hex). TextBox_Build plays it after the opening one.
+00163890 | 12 | CloseAnimation | sure | Animation with which the menu's note about an item goes: 102 (66 hex). Asked by TextBox_Leave.
+# MenuPersonStrip_Methods2
+001639fc | 33 | Answer | sure | How the choice of a person ended, +104: 1 = left with Circle, 2 = chosen or used. Asked by MenuPartyStrip_Step and MenuItemUse_Step once it no longer listens. Whole number 44.
+001639fc | 34 | EffectMarks | sure | Address of the bits that say what the item has changed (+158), for small pictures on the cards. 0 = no item in use here. Asked by MenuItemRaise_Arrows and MenuItemHeal_ShowEffect. Whole number 45.
+001639fc | 35 | ItemSort | sure | Sort of the item in use, +118: 1 = raises a value for good, 2 = helps one of the party, 3 = one enemy, 4 = the whole party, 5 = all enemies. 0 = no item. MenuItemHeal_Write and MenuItemHeal_WhichPicture ask whether it is 1. Whole number 46.
+001639fc | 36 | HasCaption | sure | Whether the caption that says why an item is of no use is open. Then MenuCard_Pressed lets X and Circle only close it. 0 = there is none. Whole number 47.
+001639fc | 37 | OpenCaption | sure | Opens the caption that says why the item cannot be used on this person. MenuCard_Pressed calls it on X when the card is not to be chosen (+114 is 0). Empty = no captions here. Whole number 48.
+001639fc | 38 | CloseCaption | sure | Takes that caption away again. Called by MenuCard_Pressed on X or Circle and by MenuItemWhom_Leave. Empty = no captions here. Whole number 49.
+# MenuPersonCard_Methods2
+00163d8c | 33 | ShowEffect | sure | Shows on the card what the item has just changed, with small pictures at the values. MenuItemWhom_Step calls it after the item worked. Empty = this card shows nothing. Whole number 44.
+00163d8c | 34 | IsBusy | sure | 1 while one of the small pictures over the card still moves; finished ones are deleted. Cards without such pictures answer 0. No caller found. Whole number 45.
+00163d8c | 35 | Remember | sure | Notes the person's values before the item works, so that the change can be shown. Called by MenuItemWhom_Step and when the card is built. Empty = nothing to compare. Whole number 46.
+00163d8c | 36 | WhichPicture | sure | First animation of the small pictures at the values: 1c8 or 1ca (hex). MenuCard_AddPicture makes them from it. 0 = this card has none. Whole number 47.
+00163d8c | 37 | SetBook | sure | (card, item) If the item is a book, notes the command it teaches and returns 1; MenuItemWhom_Step calls it instead of 46 for books. 0 = no book, or a card that cannot show it. Whole number 48.
+00163d8c | 38 | DropPictures | sure | Takes the small pictures at the values away. Called by MenuItemWhom_Step only for a book (on X, or by itself 600/60 second after it worked) and by MenuItemRaise_Leave. Empty = the card has none. Whole number 49.
+00163d8c | 39 | StartsWithFe | sure | Which animation MenuPersonCard_Build starts with: 1 = fe, 0 = 100 (hex), the latter only for the item card with the HP. Whole number 50.
+00163d8c | 40 | Light | sure | The hand has come to the card of the enemy (the last one, only in a fight): MenuItemWhom_Moved calls it on every card. The enemy's card lights up (1f0 hex), the cards with HP play 10c. Not for the hand on a person's card: that one gets animation 104, and 106 when the hand leaves, from MenuItemWhom_Moved itself. Empty = the card does not change. Whole number 51.
+00163d8c | 41 | Unlight | sure | The hand has left the card of the enemy: MenuItemWhom_Moved calls it on every card. The enemy's card goes dark (1f2 hex), the cards with HP play 10e. Empty = the card does not change. Whole number 52.
+00163d8c | 42 | HandOnPart6 | sure | At which part of the card the hand stands: 1 = part 6, the card of a target or enemy, 0 = part 7. Asked by MenuPersonStrip_FillMenu and MenuItemWhom_FillMenu. Whole number 53.
+# PauseMenu_Methods3
+00164128 | 1 | PersonFiles | sure | The pack with the persons' files, +84; also text side 27 of the pause menu. MenuStatusMoves_Load and MenuStatus_CheckMoves take the person's set of moves out of it.
+# MenuMapMark_Methods2
+0016448c | 35 | StandingAnimation | sure | Animation that MenuMapMark_Build starts for the mark: 2ba, 2ee and 2e6 (hex) for the three kinds of goals. Method 45 only says from which one it is built. Whole number 46.
+# MenuMap_Methods2
+0016491c | 33 | FirstAnimation | sure | Animation from which MenuMap_Build builds the map: 19a world, 1a6 town, 26e floors (hex). The base has none (0 in the table). Whole number 44.
+0016491c | 34 | Answer | sure | How the map was left, +120: 2 = closed with Circle or R1 (MenuMap_Pressed). Nobody asks in the menu; in the field its twin is asked by MapWindow_Step. Whole number 45.
+0016491c | 35 | ChosenPlace | sure | Number of the place chosen for travelling; in the menu one only looks, so always 0. Nobody asks here; its twin of the field, TravelMap_Chosen, answers MapWindow_Step. Whole number 46.
+0016491c | 38 | AddSpots | sure | Adds the marks of the places one knows, at the end of MenuMap_Build. Only the map of the world has them; empty for town and floors. Whole number 49.
+0016491c | 40 | CursorPart | sure | Part of the map that is the free cursor: 48 world, 8 town, 10 floors. MenuMap_Step moves it, MenuMap_FillMenu makes it an entry. 0 in the base. Whole number 51.
+0016491c | 41 | ChoosesPlace | sure | 1 would mean a map for travelling: no mark for where one is, no pull to signs of sort 2. In the menu always 0. Asked by MenuMap_Build and MenuMap_Step. Whole number 52.
+# MenuSetting_BaseMethods
+00165090 | 0 | Destruct | sure | (page, flag) Destructor of a page of the settings (MenuSetting_Destruct); above 0 = the memory too.
+00165090 | 2 | Leave | sure | The page goes: drops its fading parts and starts the last animation, 1bc (hex) (MenuSetting_Leave).
+00165090 | 4 | Build | sure | Builds the page: reads which answer is set (46), animation 1b8 (hex), five switches for the answers, comes in with 1ba, writes the texts (method 5), puts the hand on the set answer and fills the menu (33). 0 = not built.
+00165090 | 5 | Write | sure | Writes the caption and the answers of this setting into the parts. Pure in this base; each of the five pages has its own (MenuSettingSound_Write and so on). Called by method 4 (MenuSetting_Build).
+# MenuSetting_Methods2
+001650bc | 33 | AnswerCount | sure | How many answers the setting has: 2 or 3. MenuSetting_FillMenu makes that many entries, five at most. The base has none, 0. Whole number 44.
+001650bc | 34 | Store | sure | Puts the answer under the cursor (+e4) into force and into the settings of the saved part. MenuSetting_Pressed calls it on X. The base stores nothing. Whole number 45.
+001650bc | 35 | Read | sure | Which answer is set at present, from 1 on, read from the settings. MenuSetting_Build puts the cursor there, MenuSetting_MarkSet colours it. 0 in the base = none. Whole number 46.
+001650bc | 36 | IsLocked | sure | 1 = the page takes no button now: MenuSetting_Pressed asks first and ends at once. All five settings answer 0, so they never lock. Whole number 47.
+# ResultPage_Methods3
+001652b0 | 22 | TextFile12 | sure | Text side 12 of the page after a battle, reached through an adapter: text file object +2d4 (place 2, file 3) with the explanations of items. PartText_Item asks.
+001652b0 | 27 | PortraitSheet | sure | Text side 10 of the page after a battle, reached through an adapter: the sheet with the small portraits, +33c. PartPicture_SetPerson asks; 0 would mean there is none.
+# ResultPack_Methods
+001653e0 | 5 | PackNumber | sure | Number of the pack entry this object stands for: 2. ResultPack_Order and ResultPack_IsLoading ask for it.
+# ResultTextBase_Methods
+00165410 | 1 | Place | sure | Place 0 to 3 in the message object 37fe80 where this text file lies: 1, 2 for file 3, or +4 when it comes from a pack. Asked by Page_NeedText.
+00165410 | 2 | FileNumber | sure | Number of the text file to be ordered: 3 or 5. 0 = no file of its own, the text comes out of a pack. Asked by Page_NeedText.
+# ResultPersonText_Methods
+00165460 | 5 | PackNumber | sure | Number of the pack entry this object stands for: 4, the texts of persons. ResultPersonText_IsLoading and ResultPersonText_Reset ask for it.
+# ResultWindow_BaseMethods
+001654f0 | 2 | Number | sure | Number of the window (docs/windows.md): 3, what a battle brought. The base has none (0 in the table), every window must fill it.
+001654f0 | 3 | Program | sure | Program the window belongs to: 5 = results of a battle; the base says 4 = battle. Window_CloseProgram closes the windows of the program that leaves.
+001654f0 | 5 | Make | sure | Makes the page of the window and returns it. Called once by method 6 at first use. The base makes none and returns 0.
+001654f0 | 14 | SetContents | sure | (window, block) Order 7: new contents. Called by Window_Order. Empty here: the page after a battle fetches what it shows by itself.
+001654f0 | 19 | PutAway | sure | Order a (hex): the big menu opens, the window goes out of the way. Called by Window_Order. Empty here: it stays.
+# WonDiscard_Methods3
+00165908 | 15 | LineCount | sure | How many lines of the list are seen at once: 5. DiscardList_MakeEntries, WonDiscard_Build and WonDiscard_Draw ask. Whole number 61.
+00165908 | 16 | FirstAnimation | sure | Animation from which WonDiscard_Build builds the list: aa (hex). Whole number 62.
+00165908 | 17 | LeaveAnimation | sure | Last animation of the list: ae (hex). DiscardList_Close plays it, then the list goes. Whole number 63.
+00165908 | 18 | ComeInAnimation | sure | Animation that WonDiscard_Build starts after building: ac (hex). Whole number 64.
+00165908 | 19 | MovedAnimation | sure | Animation after every movement of the list: b0 (hex). WonDiscard_Build keeps it at +fc, MenuList_AfterMove plays it. Whole number 65.
+00165908 | 20 | DownAnimation | sure | Animation when the list goes one line down: b2 (hex). WonDiscard_Build keeps it at +f4, WonDiscard_LineDown plays it. Whole number 66.
+00165908 | 21 | UpAnimation | sure | Animation when the list goes one line up: b4 (hex). WonDiscard_Build keeps it at +f8, WonDiscard_LineUp plays it. Whole number 67.
+00165908 | 22 | ActiveAnimation | sure | Animation when the list gets the cursor: b6 (hex). Started by DiscardList_SetActive. Whole number 68.
+00165908 | 23 | ChosenAnimation | sure | Animation when a thing was picked with X: b8 (hex). Started by DiscardList_ReadPad just before the list stops listening. Not when the list is left: here Circle only leads to the entry to finish, or asks the question. Whole number 69.
+00165908 | 24 | UpArrowPart | sure | Part at whose place DiscardList_Update puts the arrow for more lines above: 1c (hex). Whole number 70.
+00165908 | 25 | DownArrowPart | sure | Part at whose place DiscardList_Update puts the arrow for more lines below: 1d (hex). Whole number 71.
+00165908 | 26 | FirstLinePart | sure | Part of the first line at which the hand stands: 14 (hex), the next lines follow. DiscardList_MakeEntries asks. Whole number 72.
+00165908 | 27 | HasEndEntry | sure | 1 = below the lines stands one more entry (part 1f hex) to finish, with a question. DiscardList_MakeEntries, _ReadPad and _StepQuestion ask. Whole number 73.
+# BagDiscard_Methods3
+00165a48 | 15 | LineCount | sure | How many lines of the list are seen at once: 8. DiscardList_MakeEntries, DiscardList_Open and BagDiscard_Draw ask. Whole number 61.
+00165a48 | 16 | FirstAnimation | sure | Animation from which DiscardList_Open builds the list: 90 (hex). Whole number 62.
+00165a48 | 17 | LeaveAnimation | sure | Last animation of the list: 94 (hex). DiscardList_Close plays it, then the list goes. Whole number 63.
+00165a48 | 18 | ComeInAnimation | sure | Animation that DiscardList_Open starts after building: 92 (hex). Whole number 64.
+00165a48 | 19 | MovedAnimation | sure | Animation after every movement of the list: 96 (hex). DiscardList_Open keeps it at +fc, MenuList_AfterMove plays it. Whole number 65.
+00165a48 | 20 | DownAnimation | sure | Animation when the list goes one line down: 98 (hex). DiscardList_Open keeps it at +f4, MenuList_ScrollDown plays it. Whole number 66.
+00165a48 | 21 | UpAnimation | sure | Animation when the list goes one line up: 9a (hex). DiscardList_Open keeps it at +f8, MenuList_ScrollUp plays it. Whole number 67.
+00165a48 | 22 | ActiveAnimation | sure | Animation when the list gets the cursor: ba (hex). Started by DiscardList_SetActive. Whole number 68.
+00165a48 | 23 | ChosenAnimation | sure | Animation when a thing was picked or the list was left: bc (hex). Started by DiscardList_ReadPad just before the list stops listening. Whole number 69.
+00165a48 | 24 | UpArrowPart | sure | Part at whose place DiscardList_Update puts the arrow for more lines above: 28 (hex). Whole number 70.
+00165a48 | 25 | DownArrowPart | sure | Part at whose place DiscardList_Update puts the arrow for more lines below: 29 (hex). Whole number 71.
+00165a48 | 26 | FirstLinePart | sure | Part of the first line at which the hand stands: 1d (hex), the next lines follow. DiscardList_MakeEntries asks. Whole number 72.
+00165a48 | 27 | HasEndEntry | sure | 0 = no entry to finish below the lines; the lines form a ring, and Circle leaves the list at once. DiscardList_MakeEntries and DiscardList_ReadPad ask. Whole number 73.
+# DiscardList_Methods3
+00165b88 | 14 | Fill | sure | Collects the things of the list and marks those that cannot be picked. Called by DiscardList_Open, WonDiscard_Build and after an exchange. Empty in the base. Whole number 60.
+00165b88 | 16 | FirstAnimation | sure | Animation from which the list is built. Whole number 62.
+00165b88 | 17 | LeaveAnimation | sure | Last animation of the list; DiscardList_Close plays it. Whole number 63.
+00165b88 | 18 | ComeInAnimation | sure | Animation after building. Whole number 64.
+00165b88 | 19 | MovedAnimation | sure | Animation after every movement of the list, kept at +fc. Whole number 65.
+00165b88 | 20 | DownAnimation | sure | Animation when the list goes one line down, kept at +f4. Whole number 66.
+00165b88 | 21 | UpAnimation | sure | Animation when the list goes one line up, kept at +f8. Whole number 67.
+00165b88 | 22 | ActiveAnimation | sure | Animation when the list gets the cursor; started by DiscardList_SetActive. Whole number 68.
+00165b88 | 23 | ChosenAnimation | sure | Animation when a thing was picked (own bag: or the list was left); started by DiscardList_ReadPad. Whole number 69.
+00165b88 | 24 | UpArrowPart | sure | Part at whose place DiscardList_Update puts the arrow for more lines above. Whole number 70.
+00165b88 | 25 | DownArrowPart | sure | Part at whose place DiscardList_Update puts the arrow for more lines below. Whole number 71.
+00165b88 | 26 | FirstLinePart | sure | Part of the first line at which the hand stands; DiscardList_MakeEntries asks. Whole number 72.
+# LastTwoNumber_Methods and LastTwoNumbers_Methods
+00156090 | 1 | At | sure | (notes, time) Number at a time on the straight line through the two noted ones, also beyond them; nothing noted = 0. Pure here, 152840 has it (LastTwo_NumberAt). Asked by CurveNumberLine_Value.
+00156090 | 2 | Add | sure | (notes, time, address of the number) Notes a number with its time; only the last two are kept. The curve of numbers uses method 3 of 152840, which leads here.
+00152840 | 3 | AddValue | sure | (notes, time, number) As method 2 with the number itself in place of its address. CurveNumberLine_Value notes the two keys round the time when it comes into another stretch.
+# LinkLeapBase_Methods
+0015fe10 | 1 | PlaceInLink | sure | (state, out place) Where the fighter shall stand: his place in the link (LinkLeap_Place) or where the wave carries him (WaveLeap_Target). Leap_Update asks before the leap. Only named in the base, which has no version of its own.
+# FriendBookPage_Methods
+0015da80 | 80 | OrderTable | sure | Text file or table with a half word for each person, the fixed order of the friends; asked by FriendBook_Sort. The whole number of method 54 of the second table 15dae8.
+# BrainOrder_BaseMethods
+00156480 | 1 | Kind | sure | Kind of an order or message to a part of a fighter: 1 = one value at +4, 2 = a value and two actors.
+# SpriteBase_BaseMethods
+001563b0 | 3 | Write | sure | Writes what changed (+2) into the drawing packet; the finished kinds are Sprite_Write and SpriteFlat_Write.
+001563b0 | 5 | SetColour | sure | (sprite, corner, colour) Colour of one corner.
+001563b0 | 8 | GetColour | sure | (sprite, corner) Colour of one corner.
+001563b0 | 9 | GetRed | sure | (sprite, corner) Red of a corner, 0 to ff.
+001563b0 | 10 | GetGreen | sure | (sprite, corner) Green of a corner, 0 to ff.
+001563b0 | 11 | GetBlue | sure | (sprite, corner) Blue of a corner, 0 to ff.
+001563b0 | 12 | GetOpacity | sure | (sprite, corner) Opacity of a corner, 80 = solid.
+001563b0 | 13 | SetTurn | sure | (sprite, angle) Turn of the sprite.
+001563b0 | 15 | GetTurn | sure | (sprite) Turn of the sprite.
+# WarpGrid_Methods2
+0014f5a4 | 4 | SetGrid | sure | (warp, points around, rings) How fine the net is that bends the picture: 2 to 256 points around, at least 2 rings.

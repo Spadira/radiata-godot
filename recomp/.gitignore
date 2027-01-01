@@ -1,0 +1,7 @@
+# made from your own disc: stays on your computer
+/input/
+/ps2recomp/banks/
+/engine/vunative/gen/*
+!/engine/vunative/gen/README.txt
+!/engine/vunative/gen/*.inc
+/engine/CMakeUserPresets.json

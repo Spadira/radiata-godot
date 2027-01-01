@@ -222,6 +222,8 @@ These need `data/` only (a few take saved games of the original as well). All of
 | fight_look | [FOLDER for pictures: needs a window] | 25 s |  | every page of the menu in a fight as it is drawn |
 | ailments |  | 10 s |  | ailments, death at once, Last Resort, critical hits, what a volty attack leaves out |
 | auto_combo |  | 2 min |  | Jack led by auto battle strikes his combo to its end: each kind of weapon, seven combos, blows that meet and blows that miss; and not at somebody without HP |
+| japan | `[FOLDER]`, what tools/export_voices_japan.py has written | 10 s; with the folder 1 min |  | Japanese voices: wave, length, mouth, places and limit of their own, cries in the sets of noises, the change in the game, the line in the settings only when the voices are there |
+| auto_stand |  | 1 min |  | Jack led by auto battle never stands three seconds: each kind of weapon, combos of one to five, a companion who is well or ill and nearly down, a script that stands for ever |
 | menu_in_link |  | 10 s |  | values of all before a link and after it with the big menu closed in between, Jack's style after a change of weapon, a chosen ability on the other side and away from the party, poison of opponents |
 | few_threads |  | 15 s | window | with four threads (override.cfg, see its head): figures with fur and files read ahead do not wait for each other for ever |
 | ill_walk |  | 50 s |  | how the ill walk, halt and stand; orders of a leader who is out; burning while a thing is used; the number of a healing |
@@ -283,7 +285,7 @@ These need `data/` only (a few take saved games of the original as well). All of
 
 ## Against recordings of the original
 
-A recording holds what the original (the unpublished PC version) did with the same buttons, round by round. **Recordings are the game's data and not in the repository**, so these run only for somebody who has made them. The names (w1, h2 ..) are those used in the documents. They set `PortFight.recorded_rate`, because the recordings ran 60 pictures a second and the console 30. "A stage only": the room and places of the recording are used, the test is against the rule as it was read.
+A recording holds what the original (the PC version in `recomp`) did with the same buttons, round by round. **Recordings are the game's data and not in the repository**, so these run only for somebody who has made them. The names (w1, h2 ..) are those used in the documents. They set `PortFight.recorded_rate`, because the recordings ran 60 pictures a second and the console 30. "A stage only": the room and places of the recording are used, the test is against the rule as it was read.
 
 | Check | Arguments | About | Needs | What it proves |
 |---|---|---|---|---|

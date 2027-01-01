@@ -129,7 +129,7 @@ func _restless(f: PortField) -> String:
 
 ## Is the hand at the line for full screen? Then nothing may be pressed that changes it.
 static func shows_screen(on: PortPage) -> bool:
-	return on is PortSettings and on.list and on.list.at < PortSettings.LINES.size() and PortSettings.LINES[on.list.at][0] == "full_screen"
+	return on is PortSettings and on.list and on.list.at < PortSettings.lines().size() and PortSettings.lines()[on.list.at][0] == "full_screen"
 
 
 ## The wanderer's own presses in the settings stay away from full screen, too.

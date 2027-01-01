@@ -1,0 +1,762 @@
+thing,name,kind,price,given,shops,finds,left_by,carried_by,stolen_from,worn_by
+1,Handmade Tunic,story,0,scene 500.5,,,,,,
+2,Blue Orb,story,0,scene 800.2,,,,,,
+3,緑のオーブ,story,0,,,,,,,
+4,Red Orb,story,0,scene 654.10,,,,,,
+5,Purple Orb,story,0,scene 651.3,,,,,,
+6,Orb,story,0,scene 408.4 / scene 654.5,,,,,,
+7,Arbitrator,story,0,scene 800.2,,,,,,
+8,Royal Knight Charter,story,0,scene 500.5,,,,,,
+9,Recruitment Flyer,story,0,scene 505.1,,,,,,
+10,Bundle of Dagol,story,0,,,,,,,
+11,Funny Money,story,0,scene 561.4,,,,,,
+12,Really Funny Money,story,0,scene 653.5,,,,,,
+13,Ganz's Letter,story,0,scene 656.3,,,,,,
+14,Ridley's Invitation,story,0,scene 512.1,,,,,,
+15,Parsec's Match,story,0,scene 654.10,,,,,,
+16,Written Request,story,0,Thanos (with guild job 7),,,,,,
+17,依頼書,story,0,,,,,,,
+18,Written Request,story,0,Thanos (with guild job 16),,,,,,
+19,Written Request,story,0,Thanos (with guild job 17),,,,,,
+20,Written Request,story,0,Thanos (with guild job 13),,,,,,
+21,Written Request,story,0,Thanos (with guild job 14),,,,,,
+22,Written Request,story,0,Thanos (with guild job 18),,,,,,
+23,Written Request,story,0,Thanos (with guild job 15),,,,,,
+24,Written Request,story,0,Thanos (with guild job 1),,,,,,
+25,Written Request,story,0,Thanos (with guild job 2),,,,,,
+26,Written Request,story,0,Thanos (with guild job 3),,,,,,
+27,Written Request,story,0,Thanos (with guild job 4),,,,,,
+28,Written Request,story,0,Thanos (with guild job 6),,,,,,
+29,Written Request,story,0,Thanos (with guild job 12),,,,,,
+30,Written Request,story,0,Thanos (with guild job 8),,,,,,
+31,Written Request,story,0,Thanos (with guild job 10),,,,,,
+32,Written Request,story,0,Thanos (with guild job 11),,,,,,
+81,Iron Edge,weapon,400,scene 800.2,Warc (until scene 516) / Vladimir (until scene 516),,,,,Jack
+82,Steel Blade,weapon,4800,,"Warc (from scene 516 on, human side) / Lunbar (until scene 516)",,,,,
+83,Knight Edge,weapon,800,,,Storeroom (room d1) / Fort Helencia Entrance (room 13a),,,,
+84,Glory Edge,weapon,6200,,,,,Natalie,,
+85,アヴクール,weapon,100,,,,,,,
+86,Jinn,weapon,100,,,Wind Valley (room 11c),,,,
+87,村雨,weapon,25200,,,,,,,
+88,Kotetsu,weapon,51000,,"Lunbar (from scene 516 on, human side) / Goo (from scene 516 on, nonhuman side, only to a friend)",,,,,
+89,Basilisktos,weapon,18000,,"Lunbar (from scene 516 on, human side) / Goo (from scene 516 on, nonhuman side, only to a friend)",,,,,
+90,Evil Blade,weapon,8000,scene 800.7,"Warc (from scene 516 on, human side) / Vladimir (from scene 516 on, nonhuman side)",,,,,
+91,Hatred Edge,weapon,100,,,,"Archdemon, level 36",,,
+92,Phantom Edge,weapon,2500,,Lunbar (until scene 516) / Goo (only to a friend),,,,,
+93,スパークエッジ,weapon,1200,,,,,,,
+94,Flame Blade,weapon,11600,,"Lunbar (from scene 516 on, human side)",,,,,
+95,Aqua Blade,weapon,1000,,Vladimir (until scene 516),,,,,
+96,アイシクルエッジ,weapon,12400,,,,,,,
+97,Air Blade,weapon,1000,,Warc (until scene 516) / Lunbar (until scene 516) / Vladimir (until scene 516),,,,,
+98,ブリーズエッジ,weapon,18800,,,,,,,
+99,ライトニングエッジ,weapon,70000,,,,,,,
+100,Storm Bringer,weapon,56000,,"Vladimir (from scene 516 on, nonhuman side)",,,,,
+101,Iron Sword,weapon,500,,Warc (until scene 516),,,,,
+102,Steel Saber,weapon,5600,,"Warc (from scene 516 on, human side) / Camuse (until scene 516) / Goo (only to a friend)",,,,,
+103,Knight Saber,weapon,800,,,Path of the Spider (room 19e),"Female Knight, level 35, 3% / Male Knight, level 36, 3%",,,
+104,Glory Sword,weapon,8200,,,,,,,
+105,ホーリーソード,weapon,70000,,,,,,,
+106,Falvern,weapon,100,,,City of White Nights (room 18a),,,,
+107,Efreet,weapon,100,,,Fire Mountain (room dd),,,,
+108,Muramasa,weapon,100,,,,"Holy Quetzal, level 62, 2%",,,
+109,Bizenosafune,weapon,25400,,"Camuse (from scene 516 on, human side)",,,,,
+110,Rune Saber,weapon,11800,,"Warc (from scene 516 on, human side) / Vladimir (from scene 516 on, nonhuman side) / Goo (from scene 516 on, nonhuman side, only to a friend)",,"Mud Ponbabar, level 31",,,
+111,カースソード,weapon,96000,,,,,,,
+112,ブレインブレイカー,weapon,115000,,,,,,,
+113,Bind Saber,weapon,100,,,,"Shrine Knight, level 50, 2%",,,
+114,Heat Saber,weapon,1800,,Warc (until scene 516) / Camuse (until scene 516),,,,,
+115,フレイムソード,weapon,6800,,,,,,,
+116,レヴァンティン,weapon,147000,,,,,,,
+117,Blaze Saber,weapon,46000,,"Vladimir (from scene 516 on, nonhuman side)",,,,,
+118,Grand Saber,weapon,17200,scene 800.7,"Camuse (from scene 516 on, human side)",,,,,
+119,Venom Sword,weapon,3200,,Camuse (until scene 516),,,,,
+120,サイクロンソード,weapon,2400,,,,,,,
+121,Fake Gram,weapon,33000,,"Camuse (from scene 516 on, human side)",,,,,
+122,Iron Axe,weapon,600,,Warc (until scene 516),,,,,
+123,Steel Axe,weapon,6800,,"Warc (from scene 516 on, human side) / Camuse (until scene 516)",,,,,
+124,Knight Axe,weapon,1000,,,,"Round Knight, level 34, 3% / Round Knight, level 35, 3%",,,
+125,Glory Axe,weapon,10000,,,Fort Helencia Anteroom (room 130),,,,
+126,Ancient Axe,weapon,100,,,Dragon Lair Cave (room 2a7),,,,
+127,Behemoth,weapon,100,,,,"Earth Cell, level 29",,,
+128,デスサイズ,weapon,25200,,,,,,,
+129,ハードチョッパー,weapon,31600,,,,,,,
+130,バインドスマッシャー,weapon,83000,,,,,,,
+131,コンフュアックス,weapon,96000,,,,,,,
+132,Fall Smasher,weapon,100,,,,"Ogre, level 58, 3%",,,
+133,ミストアックス,weapon,115000,,,,,,,
+134,Spark Chopper,weapon,21000,,"Camuse (from scene 516 on, human side) / Goo (from scene 516 on, nonhuman side, only to a friend)",,,,,
+135,フレイムアックス,weapon,12400,,,,,,,
+136,Aqua Chopper,weapon,4400,,Camuse (until scene 516) / Goo (only to a friend),,,,,
+137,Icicle Axe,weapon,14000,scene 800.7,"Warc (from scene 516 on, human side) / Vladimir (from scene 516 on, nonhuman side)",,,,,
+138,マッドアックス,weapon,3600,,,,,,,
+139,Rock Axe,weapon,25000,,"Camuse (from scene 516 on, human side)",Borgandiazo (room 72),,,,
+140,Grand Smasher,weapon,68000,,"Vladimir (from scene 516 on, nonhuman side)",,,,,
+141,Earth Chopper,weapon,2600,,Warc (until scene 516) / Camuse (until scene 516),,,,,
+142,Iron Spear,weapon,300,,Warc (until scene 516),,,,,
+143,Steel Pike,weapon,7200,,"Warc (from scene 516 on, human side) / Goo (only to a friend)",,,,,
+144,Knight Spear,weapon,500,,Goo (only to a friend),,,,,
+145,Paradigm,weapon,100,,,Shrine of Fray (room 289),,,,
+146,Leviathan,weapon,100,,,,"Trap Octopus, level 32",,,
+147,グングニル,weapon,15600,,,,,,,
+148,Medusa Spear,weapon,9200,scene 800.7,"Lunbar (from scene 516 on, human side)",,,,,
+149,Curse Lance,weapon,19800,,"Lunbar (from scene 516 on, human side)",,,,,
+150,ブレインシューター,weapon,76000,,,,,,,
+151,Binding Spear,weapon,100,,,,"Therosaurus, level 39, 3%",,,
+152,ダスターパイク,weapon,96000,,,,,,,
+153,マッドスピア,weapon,600,,,,,,,
+154,Grand Pike,weapon,12800,,"Lunbar (from scene 516 on, human side) / Goo (from scene 516 on, nonhuman side, only to a friend)",,,,,
+155,Water Pike,weapon,2000,,Warc (until scene 516) / Lunbar (until scene 516),,,,,
+156,Aqua Spear,weapon,3800,,Lunbar (until scene 516),Elf Region (room fa),,,,
+157,アイシクルスピア,weapon,108000,,,,,,,
+158,Deep Lance,weapon,32000,scene 429.4,"Vladimir (from scene 516 on, nonhuman side)",,,,,
+159,ウィンドスピア,weapon,1600,,,,,,,
+160,Brionac,weapon,7000,,"Warc (from scene 516 on, human side) / Lunbar (until scene 516) / Vladimir (from scene 516 on, nonhuman side)",,,,,
+161,Empty Bottle,weapon,50,,,"Adien Region (room 8) / Dorse Region (room 78) / Shed (room 7f) / Fort Helencia Jack's Room (room 148) / Dwarf Tunnel (room 1cf) / Dwarf Tunnel (room 1cf) / Path of Insanity and Fanaticism (room 26c), the rest (about 95 %), every day / Path to the Beast Pit (room 280), 4 of 5, every day / Path of Swords and Wisdom (room 2e4), 4 of 5, every day / Black Town of Night and Lust (room 333), 4 of 5, every day",,Grigory,,
+162,Toadstool Lance,weapon,1000,Goo,,,,Doppio / Bosso / Polpo,,
+163,Garden Fork,weapon,100,,Goo (only to a friend),Tria Region (room 136),,,,
+164,Umbrella,weapon,100,,,Goblin Cemetery (room 15c),,,,
+165,Arbitrator,weapon,0,scene 417.2,,,,,,
+166,Holy Sword Gram,weapon,100,scene 416.17,,,,,,
+181,Oratorio,weapon,0,,,,,,,Gerald
+182,Requiem,weapon,0,,,,,,,Gerald
+183,Sylph Edge,weapon,0,,,,,,,Alicia
+184,Psycho Edge,weapon,0,,,,,,,Dennis
+185,Floating Sword,weapon,0,,,,,,,Nyx
+186,Vettea,weapon,0,,,,,,,Herz
+187,Dunvera,weapon,0,,,,,,,Alba
+188,Vaise,weapon,0,,,,,,,Lily
+189,Arabum,weapon,0,,,,,,,Lily
+190,President Blade,weapon,0,,,,,,,Lyle
+191,Toadstool Blade,weapon,0,,,,,,,Drew / Pietro / Niko
+192,折れた剣,weapon,0,,,,,,,
+193,Iron Edge,weapon,0,,,,,,,Thanos / Patrick
+194,Steel Blade,weapon,0,,,,,,,Rolec
+195,Knight Edge,weapon,0,,,,,,,
+196,Glory Edge,weapon,0,,,,,,,Natalie
+197,Avcoor,weapon,0,,,,,,,Elwen
+198,Spark Edge,weapon,0,,,,,,,Warc / Camuse
+199,Flame Blade,weapon,0,,,,,,,David
+200,Air Blade,weapon,0,,,,,,,David
+201,Knight Saber,weapon,0,,,,,,,Nina / Charlie / Paul
+202,Glory Sword,weapon,0,,,,,,,Ganz
+203,Holy Sword,weapon,0,,,,,,,Cross
+204,Ganz Sword,weapon,0,,,,,,,
+205,Bloody Grip,weapon,0,,,,,,,Caesar
+206,Fathmil,weapon,0,,,,,,,Jarvis
+207,Damascus Blade,weapon,0,,,,,,,Gene
+208,E. Toadstool Sword,weapon,0,,,,,,,Georgio
+209,Love Me True,weapon,0,,,,,,,Star
+210,Iron Axe,weapon,0,,,,,,,Ridley / Daniel / Lunbar
+211,Steel Axe,weapon,0,,,,,,,Bruce
+212,Knight Axe,weapon,0,,,,,,,Leonard
+213,Glory Axe,weapon,0,,,,,,,
+214,Blaze Axe,weapon,0,,,,,,,
+215,Heavy Rain,weapon,0,,,,,,,Walter
+216,Bear Smasher,weapon,0,,,,,,,Gordon
+217,Toadstool Axe,weapon,0,,,,,,,Jan / Danny / Dominic
+218,Bloody Axe,weapon,0,,,,,,,
+219,Iron Spear,weapon,0,,,,,,,Conrad / Carlos
+220,Steel Pike,weapon,0,,,,,,,Reynos
+221,Aqua Spear,weapon,0,,,,,,,Gareth
+222,Titan Pike,weapon,0,,,,,,,Gregory
+223,Storm Spear,weapon,0,,,,,,,Aldo
+224,Cracked Spear,weapon,0,,,,,,,Den
+225,Toadstool Lance,weapon,0,,,,,,,Ricky / Doppio / Bosso / Polpo
+226,Abyss,weapon,0,,,,,,,Genius
+227,Ares Salute,weapon,0,,,,,,,Curtis
+228,Adventia,weapon,0,,,,,,,Morgan
+229,Entier,weapon,0,,,,,,,Ursula
+230,Aldore,weapon,0,,,,,,,Derek
+231,Curozide,weapon,0,,,,,,,Claudia
+232,Windmill,weapon,0,,,,,,,Dimitri
+233,Arshaja,weapon,0,,,,,,,Aidan
+234,Wellness,weapon,0,,,,,,,Cornelia
+235,Atmis,weapon,0,,,,,,,Faraus
+236,Vipole,weapon,0,,,,,,,Ernest
+237,Naruth,weapon,0,,,,,,,Franklin
+238,Vatirork,weapon,0,,,,,,,Johan
+239,Neredoe,weapon,0,,,,,,,
+240,Dark Candle,weapon,0,,,,,,,
+241,Asteka,weapon,0,,,,,,,Cecil
+242,Vathao,weapon,0,,,,,,,Felix
+243,Agroth,weapon,0,,,,,,,Jill
+244,Villhe,weapon,0,,,,,,,Christoph
+245,Anviteo,weapon,0,,,,,,,Ardoph
+246,Suolo,weapon,0,,,,,,,Marietta
+247,Wanchu,weapon,0,,,,,,,Sebastian
+248,Gigantic Hammer,weapon,0,,,,,,,Joaquel
+249,Flying Foot,weapon,0,,,,,,,Dan / Hip
+250,Mythril Hammer,weapon,0,,,,,,,Gonovitch
+251,Ore Hammer,weapon,0,,,,,,,Albert / Vladimir / Yevgeni / Oleg / Brockle / Dyvad / Gehrmann / Donovitch / Stein
+252,Bloody Hammer,weapon,0,,,,,,,Galvados
+253,Iron Hammer,weapon,0,,,,,,,Putt
+254,Aron,weapon,0,,,,,,,Rynka
+255,Esthia,weapon,0,,,,,,,Rynka
+256,Raven Claw,weapon,0,,,,,,,Flau
+257,Answerer,weapon,0,,,,,,,Ortoroz
+258,Steel Dagger,weapon,0,,,,,,,Jared
+259,Butterfly Knife,weapon,0,,,,,,,Pinky
+260,Iron Knife,weapon,0,,,,,,,Solo / Gabe / Garcia
+261,Kogitsunemaru,weapon,0,,,,,,,Eon
+262,Heat Dagger,weapon,0,,,,,,,Elmo
+263,Morningstar,weapon,0,,,,,,,Gawain
+264,Head Basher,weapon,0,,,,,,,Brie
+265,Earth Crusher,weapon,0,,,,,,,Dynas
+266,Bronze Crusher,weapon,0,,,,,,,Gonn
+267,Symphonia,weapon,0,,,,,,,Iris
+268,Whip,weapon,0,,,,,,,Sarval
+269,Predator Claw,weapon,0,,,,,,,Sonata
+270,Shovel Claw,weapon,0,,,,,,,Sergei / Naom / Aegenhart / Marke
+271,Chupa Claw,weapon,0,,,,,,,Luka / Sonny / Giovanni
+272,Farmer's Hoe,weapon,0,,,,,,,Bligh / Tarkin / Gonber / Leban / Wal / Howard / Bran
+273,Spade,weapon,0,,,,,,,Keaton / Mook / Wyze / Stefan
+274,Crossbow,weapon,0,,,,,,,
+275,Truncheon,weapon,0,,,,,,,Light Guardsman / Light Guardsman / Light Guardsman / Light Guardsman / Light Guardsman / Light Guardsman / Light Guardsman / Light Guardsman
+276,Halberd,weapon,0,,,,,,,Heavy Guardsman / Heavy Guardsman / Heavy Guardsman / Heavy Guardsman / Heavy Guardsman / Heavy Guardsman / Heavy Guardsman / Heavy Guardsman / Heavy Guardsman / Heavy Guardsman
+277,Tamtam Club,weapon,0,,,,,,,
+278,Oak Club,weapon,0,,,,,,,Lin
+279,Ladle,weapon,0,,,,,,,Aesop
+280,Spatula,weapon,0,,,,,,,Monki
+281,Justice Ruling,weapon,0,,,,,,,Sakurazaki
+282,Winner Ruling,weapon,0,,,,,,,Junzaburo
+283,Tobacco Pipe,weapon,0,,,,,,,Elef
+284,Bottle,weapon,0,,,,,,,Giske / Grigory
+285,Guiron Tree,weapon,0,,,,,,,JJ
+286,King Chain,weapon,0,,,,,,,
+287,Walking Stick,weapon,0,,,,,,,Louis
+288,Metal Pipe,weapon,0,,,,,,,Zeranium / Tony
+289,Fly Swatter,weapon,0,,,,,,,Gob / Gobrey
+290,Toadstool Bazooka,weapon,0,,,,,,,Gruel
+291,Slingshot,weapon,0,,,,,,,Nick / Yack
+292,Tamtam Slingshot,weapon,0,,,,,,,Golly / Mason / Goo
+293,Frying Pan,weapon,0,,,,,,,Astor
+294,Bokken,weapon,0,,,,,,,Sunset
+295,Zengen,weapon,0,,,,,,,Nocturne
+296,Ancient Magic Book,weapon,0,,,,,,,Leona
+297,Iron Gauntlet,weapon,0,,,,,,,Ben
+298,Vagabond's Guitar,weapon,0,,,,,,,Donkey
+299,Knight Axe,weapon,0,,,,,,,
+300,Iron Knife,weapon,0,,,,,,,Warc / Camuse
+301,Predator Claw,weapon,0,,,,,,,Sonata
+302,Shovel Claw,weapon,0,,,,,,,Sergei / Naom / Aegenhart / Marke
+303,Chupa Claw,weapon,0,,,,,,,Luka / Sonny / Giovanni
+304,Bottle,weapon,0,,,,,,,Giske / Dan / Grigory
+305,鉄槌,weapon,0,,,,,,,
+306,Holy Sword Gram,weapon,0,,,,,,,Valkyrie
+319,Leather Armor,armour,1500,,Warc (until scene 516),,,,,
+320,Sharkskin,armour,2500,,Warc (until scene 516) / Camuse (until scene 516),,,,,
+321,Iron Breastplate,armour,4600,,Camuse (until scene 516) / Lunbar (until scene 516),,,,,
+322,Wind Garb,armour,7800,,Lunbar (until scene 516) / Goo (only to a friend),,,,,
+323,Wooden Breastplate,armour,9000,,"Warc (from scene 516 on, human side) / Goo (only to a friend)",,,,,
+324,Iron Plate,armour,12000,,"Warc (from scene 516 on, human side) / Vladimir (from scene 516 on, nonhuman side)",,,,,
+325,Scale Armor,armour,100,,,Dichett Region (room dc),,,,
+326,Divine Coat,armour,16800,,"Camuse (from scene 516 on, human side)",,,,,
+327,Plate Armor,armour,28000,,"Camuse (from scene 516 on, human side) / Lunbar (from scene 516 on, human side) / Goo (from scene 516 on, nonhuman side, only to a friend)",,,,,
+328,Dragon Scale,armour,100,,,,,Cepheid,,
+329,Demon Mail,armour,100,,,Algandars Castle (room 7e),,,,
+330,Ore Armor,armour,100,,,,"Crystaria, level 55, 2%",,,
+331,Alefstrain,armour,85000,,"Vladimir (from scene 516 on, nonhuman side)",,,,,
+332,Samurai Armor,armour,60000,,"Lunbar (from scene 516 on, human side) / Goo (from scene 516 on, nonhuman side, only to a friend)",,,,,
+333,Absolute Guard,armour,100,,,Storeroom (room 295),,,,
+334,Valiant Mail,armour,100,,,Distortion Corridor (room 279),,,,
+335,Fayt Armor,armour,100,"Ridley's Room (room ab), human side, from scene 650.1 to 658.1",,,,,,
+336,Robot Suit,armour,100,,,,"RoboStar, level 35",,,
+337,Recruitment Suit,armour,0,,,Goblin Cemetery (room 15c),,,,
+338,Handmade Tunic,armour,300,scene 506.2 / scene 800.2,,,,,,Jack
+339,Trainee's Wear,armour,700,scene 500.5,,,,,,
+340,Glory Armor,armour,10,,,,,,,Ganz
+341,Ganz's Armor,armour,10,,,,,,,
+342,Ridley's Clothes,armour,10,,,,,,,Ridley
+343,Trainee's Wear,armour,10,,,,,,,
+344,Valiant Mail,armour,10,,,,,,,
+345,Steel Guard,armour,10,,,,,,,Rynka
+346,Leather Tunic,armour,10,,,,,,,Flau
+347,Legendary Armor,armour,10,,,,,,,Star
+348,Metal Body,armour,10,,,,,,,Sebastian
+349,Enchanted Robe,armour,10,,,,,,,Genius
+350,Bushin Armor,armour,10,,,,,,,Rocky
+351,Red Lion Armor,armour,10,,,,,,,Gawain
+352,Ancient Mail,armour,10,,,,,,,Elwen
+353,Resist Coat,armour,10,,,,,,,Gerald
+354,Samurai Armor,armour,10,,,,,,,Caesar
+355,Wing Garb,armour,10,,,,,,,Alicia
+356,Crocogator Skin,armour,10,,,,,,,Dennis
+357,Plate Armor,armour,10,,,,,,,Gareth
+358,Plate Armor,armour,0,,,,,,,Gregory
+359,Plate Armor,armour,0,,,,,,,Walter
+360,Axe Head,armour,0,,,,,,,Jarvis
+361,Plate Armor,armour,0,,,,,,,Aldo
+362,Plate Armor,armour,0,,,,,,,Gordon
+363,Plate Armor,armour,0,,,,,,,Bruce
+364,Crocogator Skin,armour,0,,,,,,,David
+365,Crocogator Skin,armour,0,,,,,,,Conrad
+366,Resist Coat,armour,0,,,,,,,Rolec
+367,Plate Armor,armour,0,,,,,,,Daniel
+368,Plate Armor,armour,0,,,,,,,Carlos
+369,Crocogator Skin,armour,0,,,,,,,Gene
+370,Normal Clothes,armour,0,,,,,,,Light Guardsman / Thanos
+371,Great Mage Robe,armour,0,,,,,,,Curtis
+372,Great Mage Robe,armour,0,,,,,,,Cecil
+373,Witch Cloak,armour,0,,,,,,,Morgan
+374,Mage's Robe,armour,0,,,,,,,Felix
+375,Mage Armor,armour,0,,,,,,,Jill
+376,Blue Robe,armour,0,,,,,,,Ursula
+377,Mage's Robe,armour,0,,,,,,,Derek
+378,Mage's Robe,armour,0,,,,,,,Christoph
+379,Witch Cloak,armour,0,,,,,,,Claudia
+380,Mage's Robe,armour,0,,,,,,,Ardoph
+381,Mage's Robe,armour,0,,,,,,,Dimitri
+382,Vareth Uniform,armour,0,,,,,,,Aidan
+383,Magical Dress,armour,0,,,,,,,Cornelia
+384,Vareth Uniform,armour,0,,,,,,,Faraus
+385,Vareth Uniform,armour,0,,,,,,,Marietta
+386,Vareth Uniform,armour,0,,,,,,,Ernest
+387,Vareth Uniform,armour,0,,,,,,,Franklin
+388,Vareth Uniform,armour,0,,,,,,,Johan
+389,High Priest's Gown,armour,0,,,,,,,Kain
+390,Dual Cloak,armour,0,,,,,,,Fernando
+391,Peacock Garb,armour,0,,,,,,,Anastasia
+392,Dry Cloak,armour,0,,,,,,,Dwight
+393,Master's Garment,armour,0,,,,,,,Godwin
+394,Monk's Robe,armour,0,,,,,,,Achilles
+395,Robe of Order,armour,0,,,,,,,Flora
+396,Robe of Order,armour,0,,,,,,,Elena
+397,Monk's Robe,armour,0,,,,,,,Alvin
+398,Nun's Robe,armour,0,,,,,,,Vitas
+399,Monk's Robe,armour,0,,,,,,,Cosmo
+400,Robe of Order,armour,0,,,,,,,Grant
+401,Robe of Order,armour,0,,,,,,,Adina / Lulu
+402,Nun's Robe,armour,0,,,,,,,Miranda
+403,Robe of Order,armour,0,,,,,,,Edgar
+404,Robe of Order,armour,0,,,,,,,Clive
+405,Monk's Robe,armour,0,,,,,,,
+406,Robe of Order,armour,0,,,,,,,Eugene
+407,Monster Cloak,armour,0,,,,,,,Nyx
+408,Scouts Suit,armour,0,,,,,,,Ortoroz
+409,Hades Robe,armour,0,,,,,,,Sonata
+410,Black Dress,armour,0,,,,,,,Iris
+411,Leather Clothes,armour,0,,,,,,,Nocturne
+412,Disguise,armour,0,,,,,,,Herz
+413,Hoodlum's Clothes,armour,0,,,,,,,Alba
+414,Assassin Suit,armour,0,,,,,,,Lily
+415,Scouts Suit,armour,0,,,,,,,Jared
+416,Chrome Clothes,armour,0,,,,,,,Pinky
+417,Chrome Clothes,armour,0,,,,,,,Interlude
+418,Scouts Suit,armour,0,,,,,,,Solo
+420,Chrome Clothes,armour,0,,,,,,,Eon
+421,Chrome Clothes,armour,0,,,,,,,Elmo
+425,Glory Armor,armour,0,,,,,,,Natalie
+426,Knight Armor,armour,0,,,,,,,Nina
+427,Knight Armor,armour,0,,,,,,,Charlie
+428,Linen Cuirass,armour,0,,,,,,,Leonard
+429,Normal Clothes,armour,0,,,,,,,Paul
+430,Work Clothes,armour,0,,,,,,,Giske
+431,Normal Clothes,armour,0,,,,,,,Warc
+432,Normal Clothes,armour,0,,,,,,,Lyle
+433,Sacred Blue Gown,armour,0,,,,,,,Morfinn
+434,Farming Clothes,armour,0,,,,,,,Bligh
+435,Cook's Apron,armour,0,,,,,,,Dan
+438,Work Clothes,armour,0,,,,,,,Elef
+439,Work Clothes,armour,0,,,,,,,Ryan
+440,Work Clothes,armour,0,,,,,,,Hip
+441,Children's Clothes,armour,0,,,,,,,Nick
+442,Work Clothes,armour,0,,,,,,,Golye
+443,Work Clothes,armour,0,,,,,,,Butch
+444,Herdsman's Clothes,armour,0,,,,,,,Sarval
+445,Children's Clothes,armour,0,,,,,,,Sunset
+446,Farming Clothes,armour,0,,,,,,,Keaton
+447,Farming Clothes,armour,0,,,,,,,Tarkin
+448,Farming Clothes,armour,0,,,,,,,Gonber
+449,Farming Clothes,armour,0,,,,,,,Leban
+450,Farming Clothes,armour,0,,,,,,,Mook
+451,Farming Clothes,armour,0,,,,,,,Wal
+452,Farming Clothes,armour,0,,,,,,,Wyze
+453,Farming Clothes,armour,0,,,,,,,Zeranium
+454,Cloth Apron,armour,0,,,,,,,Gonovitch
+455,Cloth Apron,armour,0,,,,,,,Albert
+456,Cloth Apron,armour,0,,,,,,,Vladimir
+457,Cloth Apron,armour,0,,,,,,,Yevgeni
+458,Cloth Apron,armour,0,,,,,,,Oleg
+459,Cloth Apron,armour,0,,,,,,,Grigory
+460,Cloth Apron,armour,0,,,,,,,Brockle
+461,Cloth Apron,armour,0,,,,,,,Dyvad
+462,Cloth Apron,armour,0,,,,,,,Gehrmann
+463,Cloth Apron,armour,0,,,,,,,Sergei
+464,Cloth Apron,armour,0,,,,,,,Naom
+465,Cloth Apron,armour,0,,,,,,,Aegenhart
+466,Cloth Apron,armour,0,,,,,,,Marke
+467,Cloth Apron,armour,0,,,,,,,Donovitch
+468,Cloth Apron,armour,0,,,,,,,Stein
+469,Green Robe,armour,0,,,,,,,Zane
+470,Grass Clothes,armour,0,,,,,,,Hap
+471,Grass Clothes,armour,0,,,,,,,Gil
+472,Grass Clothes,armour,0,,,,,,,Shin
+473,Grass Clothes,armour,0,,,,,,,Fan
+474,Grass Clothes,armour,0,,,,,,,Row
+475,Grass Clothes,armour,0,,,,,,,Pitt
+476,Grass Clothes,armour,0,,,,,,,Few
+477,Grass Clothes,armour,0,,,,,,,Alan
+478,Grass Clothes,armour,0,,,,,,,Keane
+479,Autumn Leaf Cloak,armour,0,,,,,,,Nogueira
+480,Leaf Clothes,armour,0,,,,,,,Clarence
+481,Leaf Clothes,armour,0,,,,,,,Serva
+482,Leaf Clothes,armour,0,,,,,,,Hyann
+483,Leaf Clothes,armour,0,,,,,,,Chatt
+484,Leaf Clothes,armour,0,,,,,,,Zida
+485,Leaf Clothes,armour,0,,,,,,,Franz
+486,Leaf Clothes,armour,0,,,,,,,Romaria
+487,Leaf Clothes,armour,0,,,,,,,Marsha
+488,Leaf Clothes,armour,0,,,,,,,Lufa
+489,Leaf Clothes,armour,0,,,,,,,Coco
+490,Leaf Clothes,armour,0,,,,,,,Martinez
+491,Leaf Clothes,armour,0,,,,,,,Santos
+492,Leaf Clothes,armour,0,,,,,,,Rika
+493,Leaf Clothes,armour,0,,,,,,,Mikey
+494,Goblin Suit,armour,0,,,,,,,Gob
+495,Goblin Suit,armour,0,,,,,,,Lin
+496,Goblin Suit,armour,0,,,,,,,Brie
+497,Goblin Suit,armour,0,,,,,,,Gonn
+498,Goblin Suit,armour,0,,,,,,,Golly
+499,Goblin Suit,armour,0,,,,,,,Gobrey
+500,Goblin Suit,armour,0,,,,,,,Den
+501,Goblin Suit,armour,0,,,,,,,Ben
+502,Goblin Suit,armour,0,,,,,,,Aesop
+503,Goblin Suit,armour,0,,,,,,,Monki
+504,Goblin Suit,armour,0,,,,,,,Gabe
+505,Goblin Suit,armour,0,,,,,,,Mason
+506,Goblin Suit,armour,0,,,,,,,Goo
+507,Goblin Suit,armour,0,,,,,,,Donkey
+508,Toadstool Suit,armour,0,,,,,,,Ricky
+509,Toadstool Suit,armour,0,,,,,,,Drew
+510,Big Toadstool Suit,armour,0,,,,,,,Gruel
+511,Toadstool Suit,armour,0,,,,,,,Doppio
+512,Toadstool Suit,armour,0,,,,,,,Pietro
+513,Toadstool Suit,armour,0,,,,,,,Jan
+514,Toadstool Suit,armour,0,,,,,,,Marco
+515,Toadstool Suit,armour,0,,,,,,,Niko
+516,Toadstool Suit,armour,0,,,,,,,Danny
+517,Toadstool Suit,armour,0,,,,,,,Dominic
+518,Toadstool Suit,armour,0,,,,,,,Bosso
+519,Toadstool Suit,armour,0,,,,,,,Georgio
+520,Toadstool Suit,armour,0,,,,,,,Luka
+521,Toadstool Suit,armour,0,,,,,,,Sonny
+522,Toadstool Suit,armour,0,,,,,,,Giovanni
+523,Toadstool Suit,armour,0,,,,,,,Polpo
+524,Shoulder Pads,armour,0,,,,,,,JJ
+525,Vareth Uniform,armour,0,,,,,,,Leona
+526,Shabby Mail,armour,0,,,,,,,Galvados
+527,Shabby Mail,armour,0,,,,,,,Drago
+528,Shabby Mail,armour,0,,,,,,,Bull
+529,Glory Armor,armour,0,,,,,,,Cross
+530,Normal Clothes,armour,0,,,,,,,Adele
+531,Farming Clothes,armour,0,,,,,,,Howard
+532,Cook's Apron,armour,0,,,,,,,Astor
+533,Nurse Uniform,armour,0,,,,,,,Synelia
+534,Smelly Old Clothes,armour,0,,,,,,,Tony
+535,Guard's Uniform,armour,0,,,,,,,Patrick
+536,Guard's Uniform,armour,0,,,,,,,Putt
+537,Guard's Uniform,armour,0,,,,,,,Reynos
+538,Farming Clothes,armour,0,,,,,,,Bran
+539,Farming Clothes,armour,0,,,,,,,Stefan
+540,Children's Clothes,armour,0,,,,,,,Yack
+541,Farming Clothes,armour,0,,,,,,,Garcia
+542,Valiant Mail,armour,0,,,,,,,Dynas
+543,Normal Clothes,armour,0,,,,,,,Louis
+544,Valiant Mail,armour,0,,,,,,,
+545,Seraphic Garb,armour,0,,,,,,,Valkyrie
+546,Glory Armor,armour,10,,,,,,,
+547,Magical Dress,armour,0,,,,,,,
+578,Power Bangle,ornament,500,,Josef,,,Gareth / Jarvis,,Ridley / Jarvis / Vitas / Eugene / Interlude / Joaquel / Golye / Lin / Pietro
+579,Warrior Bangle,ornament,2400,,,Dragon Lair Cave (room 2e0),,Kelvin,,Alvin / Nocturne / Mook / Franz / Georgio / Cross
+580,さくじょアイテム,ornament,400,,,,,,,
+581,さくじょアイテム,ornament,1900,,,,,,,
+582,Protect Shell,ornament,500,,Josef,,,,,Ernest / Cosmo / Adina / Tarkin / Ricky / Marco
+583,Monk Bangle,ornament,2400,,,City of White Nights (room 18a),,,,Rocky / Miranda
+584,Skill Upper,ornament,400,scene 800.2,Josef / Gabe (until scene 516),,,,,Jack / Flau / Morgan / Grant / Dan / Fan / Golly / Goo / Donkey
+585,Thief Bangle,ornament,1900,,,Septem Cave (room 53),,,,Rynka / Eon / Gob
+586,Luck Bracelet,ornament,400,scene 800.2,Josef / Gabe (until scene 516),Dwarf Tunnel (room 1cd),,Anastasia,,Jack / Daniel / Lulu / Charlie / Albert / Vladimir / Yevgeni / Oleg / Brockle / Dyvad / Gehrmann / Donovitch / Coco / Ben / Stein / Adele / Bran
+587,Lucky Charm,ornament,1900,,,Algandars Castle (room e7),,Lezard,,Franklin / Pinky / Wyze / Hyann / Leona
+588,Toughness Bangle,ornament,1500,,Josef,,,,,Gareth / David / Ortoroz / Solo / Giske / Wal / Rika / Brie / Drago / Bull / Patrick
+589,Life Bangle,ornament,7400,,,,,Gabriel Celesta,,Gerald / Achilles / Brood
+590,さくじょアイテム,ornament,300,,,,,,,
+591,さくじょアイテム,ornament,300,,,,,,,
+592,さくじょアイテム,ornament,200,,,,,,,
+593,さくじょアイテム,ornament,200,,,,,,,
+594,さくじょアイテム,ornament,300,,,,,,,
+595,さくじょアイテム,ornament,300,,,,,,,
+596,さくじょアイテム,ornament,300,,,,,,,
+597,さくじょアイテム,ornament,500,,,,,,,
+598,さくじょアイテム,ornament,300,,,,,,,
+599,さくじょアイテム,ornament,400,,,,,,,
+600,さくじょアイテム,ornament,3300,,,,,,,
+601,さくじょアイテム,ornament,1600,,,,,,,
+602,さくじょアイテム,ornament,1600,,,,,,,
+603,さくじょアイテム,ornament,1100,,,,,,,
+604,さくじょアイテム,ornament,1100,,,,,,,
+605,さくじょアイテム,ornament,1600,,,,,,,
+606,さくじょアイテム,ornament,1600,,,,,,,
+607,さくじょアイテム,ornament,1600,,,,,,,
+608,さくじょアイテム,ornament,2600,,,,,,,
+609,さくじょアイテム,ornament,1600,,,,,,,
+610,さくじょアイテム,ornament,2100,,,,,,,
+611,さくじょアイテム,ornament,2000,,,,,,,
+612,さくじょアイテム,ornament,2000,,,,,,,
+613,さくじょアイテム,ornament,2000,,,,,,,
+614,さくじょアイテム,ornament,2000,,,,,,,
+615,さくじょアイテム,ornament,30000,,,,,,,
+616,さくじょアイテム,ornament,30000,,,,,,,
+617,Eagle Crest,ornament,800,,Jasmine / Yevgeni,Treasury (room 203),,,,Mason
+618,Lion Crest,ornament,800,,Jasmine / Thyme,,,,,Ganz / Georgio
+619,Elephant Crest,ornament,800,,Jasmine,,,,,Clive
+620,Serpent Crest,ornament,800,,Jasmine,,,,,
+621,さくじょアイテム,ornament,600,,,,,,,
+622,Feather Earring,ornament,2600,,,"Path of the Spider (room 19a), if Jack has none",,,,Den / Valkyrie
+623,さくじょアイテム,ornament,29000,,,,,,,
+624,さくじょアイテム,ornament,28000,,,,,,,
+625,Divine Earring,ornament,6000,,Jasmine / Keane,,,,,Carlos / Nyx / Iris
+626,隠者の像,ornament,1800,,,,,,,
+627,Saint's Trophy,ornament,2400,scene 430.6,Keane,,,,,Gawain / Alicia / Jill / Morfinn / Gonber
+628,Pluto's Trophy,ornament,20000,,"Jasmine (from scene 516 on, human side) / Keane",,,,,Gordon / Thanos / Elena / Lufa / Yack
+629,Beckoning Cat,ornament,20000,,Garbella / Keane,,,,,Star / Anastasia / Dwight / Herz / Pitt
+630,さくじょアイテム,ornament,18000,,,,,,,
+631,さくじょアイテム,ornament,24000,,,,,,,
+632,さくじょアイテム,ornament,3200,,,,,,,
+633,さくじょアイテム,ornament,19800,,,,,,,
+634,Power Stone,ornament,3000,scene 424.7,,,,,,Sebastian / Elwen / Claudia / Cornelia / Few
+635,さくじょアイテム,ornament,16000,,,,,,,
+636,さくじょアイテム,ornament,700,,,,,,,
+637,さくじょアイテム,ornament,9000,,,,,,,
+638,さくじょアイテム,ornament,10000,,,,,,,
+639,さくじょアイテム,ornament,10000,,,,,,,
+640,さくじょアイテム,ornament,28000,,,,,,,
+641,さくじょアイテム,ornament,14800,,,,,,,
+642,さくじょアイテム,ornament,1200,,,,,,,
+643,Training Device,ornament,50000,,Nask / Keane,,,Cairn,,Aidan
+644,VIP Badge,ornament,300,,,,"Dagol Tortoise, level 28, 5%",Radian,,
+645,さくじょアイテム,ornament,12000,,,,,,,
+646,さくじょアイテム,ornament,12000,,,,,,,
+647,さくじょアイテム,ornament,12000,,,,,,,
+648,Leprechaun,ornament,9000,,,Path of the Spider (room 1a5),,,,
+649,Magic Mirror,ornament,9000,,,,,Gruel,,Curtis / Dimitri / Ryan
+650,さくじょアイテム,ornament,30000,,,,,,,
+651,Magic Boost,ornament,100,,,,,,,Genius / Ursula
+652,Miracle Amulet,ornament,100,,,,,,,Kain / Flora / Edgar
+653,(ボス用状態耐性),ornament,0,,,,,,,Cepheid / Baade / Quasar / Aphelion / Lezard / Radian / Ethereal Queen / Cairn / Kelvin / Gabriel Celesta / Parsec / Gobblehope IX
+673,戦闘の心得1,book to read,0,,,,,,,
+674,戦闘の心得2,book to read,0,,,,,,,
+675,戦闘の心得3,book to read,0,,,,,,,
+676,人に好かれるコツ,book to read,0,,,,,,,
+677,ショッピングガイド1,book to read,0,,,,,,,
+678,ショッピングガイド2,book to read,0,,,,,,,
+679,ショッピングガイド3,book to read,0,,,,,,,
+680,ショッピングガイド4,book to read,0,,,,,,,
+681,武器工房,book to read,0,,,,,,,
+682,戦士ギルド,book to read,0,,,,,,,
+683,魔術師ギルド,book to read,0,,,,,,,
+684,僧侶ギルド,book to read,0,,,,,,,
+685,盗賊ギルド,book to read,0,,,,,,,
+686,ラジアータ生物図鑑1,book to read,0,,,,,,,
+687,ラジアータ生物図鑑2,book to read,0,,,,,,,
+688,ラジアータ生物図鑑3,book to read,0,,,,,,,
+689,ラジアータ生物図鑑4,book to read,0,,,,,,,
+690,ラジアータ生物図鑑5,book to read,0,,,,,,,
+691,ラジアータ人物伝1,book to read,0,,,,,,,
+692,ラジアータ人物伝2,book to read,0,,,,,,,
+693,ラジアータ人物伝3,book to read,0,,,,,,,
+694,ラジアータ人物伝4,book to read,0,,,,,,,
+695,ラジアータ人物伝5,book to read,0,,,,,,,
+696,エルフの本,book to read,0,,,,,,,
+697,ゴブリンの本,book to read,0,,,,,,,
+698,オークの本,book to read,0,,,,,,,
+699,ラジアータの歴史(上),book to read,0,,,,,,,
+700,ラジアータの歴史(下),book to read,0,,,,,,,
+723,Opening Theme,record,1000,,Sonia,,,,Sonia,
+724,Ending Theme,record,1000,,,,,,,
+725,Radiata Castle 1,record,1000,,Sonia,,,,Sonia,
+726,Audience Chamber,record,1000,,Sonia,,,,Sonia,
+727,Conference,record,1000,,Sonia,,,,Sonia,
+728,Coliseum,record,1000,,Sonia,,,,Sonia,
+729,The Night Halls,record,1000,,Sonia,,,,Sonia,
+730,Radiata Castle 2,record,1000,,Sonia,,,,Sonia,
+731,Warrior's Theme,record,1000,,Sonia,,,,Sonia,
+732,Mage's Theme,record,1000,,Sonia,,,,Sonia,
+733,Priest's Theme,record,1000,,Sonia,,,,Sonia,
+734,Bandit's Theme,record,1000,,Sonia,,,,Sonia,
+735,Jack's Theme,record,200,,,Jack's Place (room 2f2),,,,
+736,Ridley's Theme,record,200,,,Ridley's Room (room ab),,,,
+737,Ridley's Sorrow,record,1000,,"Sonia (from scene 516 on, human side)",,,,,
+738,Ganz's Theme,record,200,,,Ganz's Room (room b5),,,,
+739,Dragon Lair Cave,record,1000,,,,"Black Tiger, level 52, 5%",,,
+740,Dragon Radian,record,1000,,,,,Radian,Radian,
+741,Payapaya Dance,record,1000,,,,,Pinky,Pinky,
+742,Fort Helencia,record,1000,,Sonia,,,,Sonia,
+743,Elf Region,record,1000,,Pitt,Room (room 10b),,,Pitt,
+744,Distortion Corridor,record,1000,,,,"Shrine Knight, level 50, 2%",,,
+745,Shrine of Fray,record,1000,,,,"Crystaria, level 55, 2%",,,
+746,Shangri La,record,1000,,Pitt,,,,Pitt,
+747,Goblin Haven,record,1000,,Pitt,,,,Pitt,
+748,Earth Valley,record,200,,Pitt,Dormitory Room 102 (room 27),,,Pitt,
+749,Algandars Castle,record,1000,,,,"Archdemon, level 36",,,
+750,Solieu Village,record,1000,,,,,Adele,Adele,
+751,Adien Region,record,1000,,Pitt,,,,Pitt,
+752,Dichett Region,record,1000,,Pitt,,,,Pitt,
+753,Sediche Region,record,1000,,Pitt,,,,Pitt,
+754,Dysett Region,record,1000,,Pitt,,,,Pitt,
+755,Borgandiazo,record,1000,,Pitt,,,,Pitt,
+756,Ocho Region,record,1000,,Pitt,,,,Pitt,
+757,Gabriel Celesta,record,1000,,,,,Gabriel Celesta,Gabriel Celesta,
+758,Ethereal Queen,record,1000,,,,,Ethereal Queen,Ethereal Queen,
+759,Invasion,record,1000,,Donkey,,,,Donkey,
+760,Earth Dragon Attack,record,1000,,Donkey,,,,Donkey,
+761,Dwarf Tunnel,record,1000,,Donkey,,,,Donkey,
+762,Tension,record,1000,,Donkey,,,,Donkey,
+763,Conspiracy,record,1000,,Donkey,,,,Donkey,
+764,War,record,1000,,Donkey,,,,Donkey,
+765,Battle 1,record,1000,,Donkey,,,,Donkey,
+766,Battle 2,record,1000,,Donkey,,,,Donkey,
+767,Battle 3,record,1000,,Donkey,,,,Donkey,
+768,Uber-enemy 1,record,1000,,Donkey,,,,Donkey,
+769,Uber-enemy 2,record,1000,,Donkey,,,,Donkey,
+770,Final Battle,record,1000,,,,,Quasar,Quasar,
+771,Defeat,record,1000,,Donkey,,,,Donkey,
+772,Gold Dragon Castle,record,1000,,,,"Wind Cell, level 35, 5%",,,
+773,Book of Desertion,book,1800,,Cherie / Marco,,,,Cherie / Marco,
+774,Book of Mimicry,book,800,,Marco,,,,Marco,
+775,Book of Power,book,500,,Cherie / Marco,,,,Cherie / Marco,
+776,激戦の書,book,4000,,,,,,,
+777,大蛇の書,book,888,,,,,,,
+778,Book of Spirit,book,2400,,Cherie / Marco,,,,Cherie / Marco,
+779,鉄壁の書,book,6000,,,,,,,
+780,開放の書,book,10000,,,,,,,
+781,Book of Health,book,8000,,"Keane / Louis (from scene 516 on, human side)",,,,Keane,
+782,Book of Restoration,book,12000,,Cherie / Marco,,,,Cherie / Marco,
+783,Book of Magic,book,1200,,Marco,,"Apprentice, level 20, 1% / Apprentice, level 30, 3%",,Marco,
+784,Book of Remedy,book,2000,,Marco,,,,Marco,
+785,Book of Awakening,book,1600,,Cherie / Marco,,,,Cherie / Marco,
+786,Book of Schisms,book,2000,,Marco,,,,Marco,
+787,Book of Fairies,book,400,,Marco,Septem Region (room 50),,,Marco,
+788,奮起の書,book,2000,,,,,,,
+789,Book of Earth,book,800,,Marco,,,,Marco,
+790,Book of Infinity,book,1200,,Cherie,,,,Cherie,
+791,Book of Temptation,book,1200,,Cherie / Marco,,,,Cherie / Marco,
+792,燃焼の書,book,6000,,,,,,,
+793,Book of Pegasus,book,2800,,Cherie / Keane,,,Alicia,Alicia / Cherie / Keane,
+794,Book of Training,book,2400,,Cherie / Marco,,,Walter,Walter / Cherie / Marco,
+795,Book of Danger,book,2000,,Cherie,,,,Cherie,
+796,Book of Energy,book,400,,Cherie / Marco,,"Heavy Guardsman, level 6, 1% / Heavy Guardsman, level 27, 3% / Heavy Guardsman, level 32, 3%",,Cherie / Marco,
+797,Book of Support,book,400,,Cherie / Marco,,"Light Guardsman, level 5, 1% / Light Guardsman, level 26, 3%",,Cherie / Marco,
+798,Book of Freedom,book,200,,Marco,,,,Marco,
+799,Book of Bravery,book,200,,Cherie / Marco,,,,Cherie / Marco,
+800,Book of Recovery,book,4600,,Cherie / Marco,,"Tawny Rat, level 26",,Cherie / Marco,
+823,Herb Extract,used up,50,scene 800.2 x2,Robin / Lantana / Rose / Freija / Garbella / Yevgeni / Marsha / Gabe (until scene 516) / Mint / Theresa / Louis (until scene 516),Nuevo Village (room 1) / Blacksmith Gehrmann (room 23) / Dova Region (room 31) / Tria Village (room 40) / Guards' Room (room 8a) / Study (room b1) / Jasne's Room (room bb) / Storeroom (room db) / City of Flowers Meeting Area (room f4) / Elf Region (room f8) / Tria Region (room 136) / Infirmary (room 17f) / Dwarf Tunnel (room 1cd) / Dwarf Tunnel (room 1cd) / Interview Room (room 1f9) / Theater Vancoor 4th Floor (room 201) / The Hecton Squad Locker Room (room 206) / Eisenhower Pharmacy (room 235) / Universal Tree Hallway (room 25d) / Library (room 29c) / Blade Pharmacy (room 2e6) / Beast Pit (room 340) / Levante General Store (room 365),"Giga Ant, level 4, 3% / Militarat, level 7, 1% / Female Knight, level 7, 3% / Female Knight, level 28, 3% / Male Knight, level 8, 3% / Male Knight, level 29, 3% / Round Knight, level 7, 3% / Round Knight, level 28, 3% / Round Knight, level 8, 3% / Round Knight, level 29, 3% / Grim Reaper, level 26, 5% / Trent, level 12, 5%",Ridley / Flau / Dennis / Gregory / Aldo / Gordon / Rolec / Gene / Felix / Jill / Ursula / Derek / Christoph / Claudia / Dimitri / Cornelia / Marietta / Franklin / Flora / Alvin / Cosmo / Edgar / Clive / Jared / Elmo / Junzaburo / Nina / Charlie / Leonard / Giske / Lyle / Bligh / Lunbar / Elef / Hip / Golye / Sarval / Keaton / Gonber / Mook / Wal / Wyze / Albert / Vladimir / Oleg / Brockle / Dyvad / Gehrmann / Sergei / Naom / Aegenhart / Marke / Donovitch / Hyann / Franz / Lufa / Santos / Mikey / Golly / Mason / Goo / Stein / Adele / Howard / Bran / Stefan,Ridley / Flau / Dennis / Gregory / Aldo / Gordon / Rolec / Gene / Felix / Jill / Ursula / Derek / Christoph / Claudia / Dimitri / Cornelia / Marietta / Franklin / Flora / Alvin / Cosmo / Edgar / Clive / Jared / Elmo / Junzaburo / Nina / Charlie / Leonard / Giske / Robin / Lantana / Lyle / Rose / Bligh / Freija / Lunbar / Garbella / Elef / Hip / Golye / Sarval / Keaton / Gonber / Mook / Wal / Wyze / Albert / Vladimir / Yevgeni / Oleg / Brockle / Dyvad / Gehrmann / Sergei / Naom / Aegenhart / Marke / Donovitch / Hyann / Franz / Marsha / Lufa / Santos / Mikey / Golly / Gabe / Mason / Goo / Stein / Adele / Howard / Bran / Stefan / Mint / Theresa / Louis,
+824,Herb Extract S,used up,150,,Robin / Freija / Thyme / Marsha / Gabe (until scene 516) / Mint,"Dorse Region (room 78) / Ocho Region (room ed) / Nowem Region (room 113) / Nowem Region (room 116) / Tria Region (room 137) / Dwarf Tunnel (room 1ba) / Treasury (room 203) / Swords and Silver Coins Inn (room 20d) / Confessional (room 25b) / Star Tower Research Lab (room 28c) / Black Town of Night and Lust (room 333), 1 of 5, every day","Smilodon(m), level 23, 5% / Green Orc, level 26, 3% / Green Orc, level 29, 3% / Green Orc, level 25, 3% / Green Orc, level 41, 3% / Green Orc, level 27, 3% / Green Orc, level 31, 3% / Dwarf, level 29, 3%",Rocky / David / Interlude / Clarence / Serva / Martinez / Gob / Drago,Rocky / David / Interlude / Robin / Freija / Thyme / Clarence / Serva / Marsha / Martinez / Gob / Gabe / Drago / Mint,
+825,Herb Extract DX,used up,600,Oleg,"Freija / Marsha (from scene 516 on, nonhuman side)","Desneuf Region (room 71) / Dichett Region (room dc) / Sediche Region (room 126) / Path of Insanity and Fanaticism (room 26c), (luck of Jack + 100) * 3 of 10000: 3 to 6 %, every day","Crocogator, level 19, 5%",Nyx / Nocturne / Zeranium / JJ / Cross,Nyx / Nocturne / Freija / Zeranium / JJ / Cross,
+826,Herb Extract MAX,used up,1000,,"Freija / Marsha (from scene 516 on, nonhuman side) / Louis (from scene 516 on, human side)","Goblin Cemetery (room 158) / Dysett Region (room 187) / Path of the Spider (room 19a), if Jack already has a Feather Earring / Path to the Beast Pit (room 280), 1 of 5, every day","Mount Tortoise, level 39, 5%",Galvados,Freija / Galvados,
+827,Moon Stone Chip,used up,160,,"Robin / Freija / Marsha (from scene 516 on, nonhuman side) / Gabe",Septem Region (room 60) / Dichett Region (room dc),"Hunterwolf, level 8, 5% / Hunterwolf, level 19, 5% / Black Goblin, level 26, 1%",Sebastian / Miranda / Gonovitch / Donkey,Sebastian / Miranda / Robin / Freija / Gonovitch / Gabe / Donkey,
+828,Moon Stone,used up,580,,"Robin / Freija / Thyme / Marsha (from scene 516 on, nonhuman side) / Mint",Desneuf Region (room 71),"Light Elf, level 30, 3% / Light Elf, level 39, 3%",Morgan / Natalie / Nogueira,Morgan / Natalie / Robin / Freija / Thyme / Nogueira / Mint,
+829,Revival Stone Chip,used up,1200,,"Freija (from scene 516 on, human side) / Nask / Gabe",Dwarf Tunnel (room 1ba),"Metal Tortoise, level 77, 3%",Gawain / Gerald / Godwin,Gawain / Gerald / Godwin / Nask / Gabe,
+830,Revival Stone,used up,2000,,"Freija (from scene 516 on, human side) / Marsha (from scene 516 on, nonhuman side) / Louis (from scene 516 on, human side)","Borgandiazo (room 72) / Parsec's Chamber (room de) / Dysett Region (room 187) / Dragon Lair Cave (room 2d2), once in every round of the dungeon after the end",,Elwen / Kain / Zane,Elwen / Kain / Zane,
+831,さくじょアイテム,used up,500,,,,,,,
+832,Cure Drop,used up,70,scene 800.2,Lantana / Marsha (until scene 516) / Gabe / Theresa / Louis (until scene 516),Adien Region (room a) / Banquet Hall (room 9a) / Banquet Hall (room 9a) / Trainee's Room (room a3) / Trainee's Room (room a4) / Ocho Region (room ef) / Nowem Region (room 120) / Natalie's Room (room 17e) / Dwight's Room (room 256) / Infirmary (room 294),"Big Jaws, level 8, 5% / Deathclover, level 9, 5% / Poisonous Lizard, level 23, 5% / Speckled Bug, level 8, 5% / Shemud, level 19, 5%",Conrad / Lulu / Nick / Tarkin / Yevgeni / Alan,Conrad / Lulu / Lantana / Nick / Tarkin / Yevgeni / Alan / Marsha / Gabe / Theresa / Louis,
+833,Cure Needle,used up,60,,"Lantana / Thyme / Yevgeni / Marsha (until scene 516) / Gabe (from scene 516 on, nonhuman side) / Theresa / Louis (until scene 516)",Adien Region (room 8) / Dova Region (room 2e) / Storeroom (room db) / Private House (room f5) / Dysett Region (room 186) / Dysett Region (room 186) / Dysett Region (room 187) / Infirmary (room 205) / Path of Swords and Wisdom (room 2e4),"Ripple Bat, level 4, 3% / Pararat, level 6, 3% / Giga Hopper, level 9, 1% / Mud Pawn, level 16, 3% / Bubu, level 5, 5% / Burglar, level 4, 5% / Burglar, level 28, 5% / Skypulsar, level 27, 5% / Hollywoody, level 35, 5%",Eon / Brood / Butch / Few / Chatt,Eon / Lantana / Brood / Thyme / Butch / Yevgeni / Few / Chatt / Marsha / Theresa / Louis,
+834,Eye Drops,used up,60,,"Lantana / Yevgeni / Marsha (until scene 516) / Gabe (from scene 516 on, nonhuman side) / Theresa / Louis (until scene 516)",Earth Valley (room 14) / Dova Region (room 31) / Storeroom (room 20a) / Infirmary (room 294),"Spray Snake, level 5, 5% / Mud Mage, level 20, 5% / Flash Monkey, level 5, 5%",Solo / Pitt / Zida,Solo / Lantana / Yevgeni / Pitt / Zida / Marsha / Theresa / Louis,
+835,Bell Amulet,used up,40,,"Lantana / Thyme / Gabe (from scene 516 on, nonhuman side)",Adele's Residence (room 6) / Room (room 10e) / Nowem Region (room 115) / Dwarf Tunnel (room 1cd) / Heliforde Gate Guard Post (room 242) / Vitas's Room (room 258) / Path of the Sun (room 2c6),"Birdcage Insect, level 2, 1% / Mist Frogger, level 24, 5% / Thunderwolf, level 26, 5%",Star / Ernest / Warc / Row / Romaria,Star / Ernest / Warc / Lantana / Thyme / Row / Romaria,
+836,Heating Tablet,used up,50,,"Lantana / Gabe (from scene 516 on, nonhuman side)",Boulder Frog Inn Room 102 (room 1d) / Elder's Residence Bedroom (room 49) / Ocho Region (room ed) / Room (room 10e) / Theater Vancoor 3rd Floor (room 1ff) / Cafeteria (room 293),"Ice Lizard, level 26, 5% / Aqua Cell, level 35, 3% / Iceburg, level 25, 5%",Achilles / Ryan / Leban / Fan / Marsha,Achilles / Lantana / Ryan / Leban / Fan / Marsha,
+837,Cooling Spray,used up,60,,"Lantana / Gabe (from scene 516 on, nonhuman side) / Mint",Tria Village (room 3e) / Desneuf Region (room 71) / Cross's Room (room b2) / Dichett Region (room dc) / Dichett Region-Dorse Region (room fe) / Dwarf Tunnel (room 1cf) / Theater Vancoor 4th Floor (room 201) / Moon Tower Research Lab (room 28f) / The Vampire Casino (room 30a),"Flame Ant, level 31, 5% / Flame Lizard, level 32, 5% / Blood Orc, level 30, 5% / Fire Cell, level 36, 3% / Skullhead, level 23, 5%",Daniel / Lily / Joaquel / Shin / Coco / Garcia,Daniel / Lily / Joaquel / Lantana / Shin / Coco / Mint / Garcia,
+838,Mint Drop,used up,50,,Lantana / Yevgeni / Gabe / Theresa / Louis (until scene 516),Adien Region (room 8) / Radiata Castle 2nd Floor Hall (room 9d) / Study (room b1) / Cellar (room 104) / Nowem Region (room 120) / The Triton Squad Locker Room (room 1fd) / Yellow Town of the Sun and Glory (room 20c) / Godwin's Room (room 257) / Vancoor Square (room 2a8),"Carnivorat, level 2, 3% / Bubble Frogger, level 13, 5% / Zerotone, level 27, 5%",Thanos / Paul / Gil / Rika,Thanos / Paul / Lantana / Yevgeni / Gil / Rika / Gabe / Theresa / Louis,
+839,Holy Water,used up,80,,"Lantana / Gabe (from scene 516 on, nonhuman side) / Mint",Men's Toilet (room 92) / Ridley's Room (room ab) / Kitchen (room 108) / Olacion Order Chapel (room 24f) / Confessional (room 25b),"Oily Bug, level 16, 1% / Bone Goblin, level 17, 1% / Hellraiser, level 30, 5% / Subordinate Mage, level 22, 5% / Subordinate Mage, level 32, 5% / Black Tiger, level 52, 5% / Phantom, level 19, 5%",Caesar / Iris / Hap / Keane,Caesar / Iris / Lantana / Hap / Keane / Mint,
+840,Flexibility Lotion,used up,100,,"Lantana / Gabe (from scene 516 on, nonhuman side)",Shangri La (room 7c) / Nowem Region (room 115) / Dwarf Tunnel (room 1ba) / Star Tower Research Lab (room 28b) / Red Lotus Metropolis (room 328),"Mud Dile, level 29, 10%",Sakurazaki,Sakurazaki / Lantana,
+841,Sage,used up,300,,"Lantana / Nask / Marsha (from scene 516 on, nonhuman side) / Louis (from scene 516 on, human side)",Septem Region (room 50) / Septem Region (room 60) / Elder's Residence (room f6) / Elf Region (room f9) / Nowem Region (room 114) / Tria Region (room 137) / Dysett Region (room 187) / Dwarf Tunnel (room 1c4),"Shell Lizard, level 24, 5% / Tall Beast, level 11, 3% / Dark Elf, level 28, 3%",Rynka / Genius / Cecil / Fernando / Bull / Synelia,Rynka / Genius / Cecil / Fernando / Lantana / Nask / Bull / Synelia,
+842,Cleansing Stone,used up,800,,"Nask / Marsha (from scene 516 on, nonhuman side) / Louis (from scene 516 on, human side)",Dwarf Tunnel (room 1bf),"Whirlwind, level 56, 3%",Curtis,Curtis / Nask,
+843,Strength Berry,used up,15000,,Brood,"Borgandiazo (room 77) / Path of the Spider (room 1b1) / Infirmary (room 205) / Distortion Corridor (room 22e), once in every round of the dungeon after the end","King Serpent, level 31, 5% / Killer Queen, level 40 / Trap Octopus, level 32 / Holy Quetzal, level 62, 2%",Gerald / Natalie / Cairn / Cross,Gerald / Natalie / Brood / Cairn / Cross,
+844,さくじょアイテム,used up,10000,,,,,,,
+845,Defense Berry,used up,15000,,Brood,"Dova Region (room 2e) / Private House (room f2) / Solieu Village (room 138) / Shrine of Fray (room 27d), once in every round of the dungeon after the end","Killer Queen, level 40",Ganz / Sebastian / Baade / Gonovitch / Zane,Ganz / Sebastian / Brood / Baade / Gonovitch / Zane,
+846,Evasion Berry,used up,10000,,Brood,Nuevo Village (room 1) / Private House (room f3) / Room (room 10f) / Void Community Vault Room (room 30c),"Killer Queen, level 40 / Tawny Rat, level 26 / Melissa, level 27",Ridley / Kain / Fernando / Cepheid,Ridley / Kain / Fernando / Brood / Cepheid,
+847,Luck Berry,used up,10000,,Brood,Desneuf Region (room 71) / Shangri La (room 7c) / Elf Region (room fa) / Goblin Haven (room 122) / Theater Vancoor 1st Floor (room 1f8) / Void Community Vault Room (room 30c),"Killer Queen, level 40 / RoboStar, level 35 / Mud Ponbabar, level 31",Star / Curtis / Gobrey / Kelvin,Star / Curtis / Brood / Gobrey / Kelvin,
+848,Life Berry,used up,30000,,Brood / Danny,Elder's Residence 2nd Floor (room 16) / Septem Cave (room 54) / Borgandiazo (room 72) / Shangri La (room 7a) / Dichett Region (room dc) / Ocho Region (room ee) / City of Flowers Meeting Area (room f4) / Forest Metropolis 1st Floor (room 106) / Forest Metropolis 1st Floor (room 107) / Sediche Region (room 125) / Dorse Region (room 14b) / Goblin Cemetery (room 156) / Dysett Region (room 186) / San Patty Accessories (room 215),"Tusky Mammoth, level 40, 3% / Killer Queen, level 40 / Rockdigger, level 31 / Melissa II, level 32",Rocky / Anastasia / JJ / Galvados / Parsec / Dynas,Rocky / Anastasia / Brood / Danny / JJ / Galvados / Parsec / Dynas,
+849,Tria Milk,used up,10,Tarkin,,Elder's Residence Kitchen (room 47) / Library (room 29c),,,,
+850,Mystery Berry,used up,13000,,Danny,Treasury (room 20) / Dorse Region (room 78) / Jiorus's Closet (room c3) / Goblin Haven (room 122),"Ogre, level 58, 3%",Gawain / Nyx / Gruel / Lezard / Radian / Gobblehope IX,Gawain / Nyx / Gruel / Danny / Lezard / Radian / Gobblehope IX,
+851,Growth Stone,used up,80000,,,"Borgandiazo (room 76) / Wind Valley (room 11c) / Shrine of Fray (room 287), once in every round of the dungeon after the end","Archdemon, level 36",Elwen / Quasar / Valkyrie / Gabriel Celesta,Elwen / Quasar / Valkyrie / Gabriel Celesta,
+852,Recovery Pills,used up,200,,Robin / Freija / Nask / Gabe (until scene 516) / Mint,Ocho Region (room ee) / Nowem Region (room 114),"Twin Horn, level 28, 3% / Crunchy Shell, level 16, 5% / Living Totem, level 32, 3%",Sonata / Ricky,Sonata / Robin / Freija / Nask / Gabe / Ricky / Mint,
+853,Invincibility Med,used up,100,,"Lantana / Thyme / Louis (from scene 516 on, human side)",Dorse Region (room 78),"Whip Turtle, level 14, 3%",Bruce / Morfinn / Leona,Bruce / Lantana / Morfinn / Thyme / Leona,
+854,Polpo's Soup,used up,10,Polpo,,,,,,
+855,さくじょアイテム,used up,800,,,,,,,
+856,Toadstool Powder,used up,80,,Rose / Garbella / Yevgeni / Gabe,"Desneuf Region (room 71) / Dorse Region (room 79) / Shangri La (room 7b) / Sediche Region (room 123) / Sediche Region (room 124) / Sediche Region (room 125) / Sediche Region (room 125), every day / Dwarf Tunnel (room 1ca) / Star Tower Research Lab (room 28c) / Moon Tower Research Lab (room 28e) / The Vampire Casino (room 30a)","Colossalizard, level 11, 5% / Earth Cell, level 36, 3%",Faraus / Grant / Pinky / Drew / Pietro / Jan / Marco / Niko / Danny / Dominic / Georgio / Luka / Sonny / Giovanni / Patrick,Faraus / Grant / Pinky / Rose / Garbella / Yevgeni / Gabe / Drew / Pietro / Jan / Marco / Niko / Danny / Dominic / Georgio / Luka / Sonny / Giovanni / Patrick,
+857,Mud Powder,used up,80,,Rose / Garbella,"Dawnbay Diner (room 1f) / Tria Village (room 3d) / Lockup (room e2) / Belmont General Store (room 2aa) / Path of Swords and Wisdom (room 2e4), 1 of 5, every day / Club Vampire (room 307)","Mud Fighter, level 21, 5% / Hemud, level 18, 5% / Mud Bone, level 21, 5%",Elena / Lin / Gabe / Tony,Elena / Rose / Garbella / Lin / Gabe / Tony,
+858,Mustard Powder,used up,80,,Rose / Garbella,Septem Region (room 50) / Kitchen (room 108) / Solieu Village (room 138) / Solieu Village (room 138) / Theater Vancoor 1st Floor (room 1f8) / Star Tower Research Lab (room 28b) / Black Town of Night and Lust (room 333),"Ivory Goat, level 13, 5% / Willow, level 29, 5%",Eugene / Dan / Brie / Astor,Eugene / Rose / Dan / Garbella / Brie / Astor,
+859,Startle Powder,used up,100,,Rose / Garbella / Yevgeni / Marsha (until scene 516),Elder's Residence 2nd Floor (room 16) / Shangri La (room 7d) / Dwarf Tunnel (room 1ca) / The Zweit Squad Locker Room (room 200) / The Last Word Book Store (room 237) / Black Rose General Store (room 3ae),"Blauniebel, level 13, 5%",Aidan / Sunset / Gonn / Yack,Aidan / Rose / Garbella / Sunset / Yevgeni / Marsha / Gonn / Yack,
+860,Snow Powder,used up,100,,Rose / Garbella / Mint,Tria Village (room 40) / Ocho Region (room ef) / Dwarf Tunnel (room 1b8) / Anastasia's Room (room 254),,Adina / Monki / Putt,Adina / Rose / Garbella / Monki / Putt / Mint,
+861,Magma Powder,used up,100,,Rose / Garbella / Thyme / Marsha (until scene 516),Dichett Region (room dc) / Dichett Region (room dc) / Dichett Region (room dc) / Dichett Region-Dorse Region (room fe) / Brewery (room 109) / Dwarf Tunnel (room 1ba),,Alba / Gobrey / Reynos,Alba / Rose / Garbella / Thyme / Marsha / Gobrey / Reynos,
+862,Panic Powder,used up,80,,"Rose / Marsha (from scene 516 on, nonhuman side) / Gabe (once Jack has given him the fifty)",Earth Valley (room 14) / Goblin Haven (room 122) / Yellow Town of the Sun and Glory (room 20c) / Morfinn's Clinic Med Storeroom (room 231) / Star Tower Research Lab (room 28d) / Carl's Pub (room 2b1),"Green Goblin, level 25, 5%",Herz / Den,Herz / Rose / Den,
+863,Mass of Enmity,used up,80,,Rose,Borgandiazo (room 72) / Dorse Region (room 79) / Ocho Region (room ed) / Nowem Region (room 116) / President's Office (room 291) / Void Community Torture Room (room 310) / Beast Pit (room 35c),"Darksoul, level 21, 3% / Dark Cell, level 38, 3%",Ardoph / Johan / Ben,Ardoph / Johan / Rose / Ben,
+864,Cement Powder,used up,100,,Rose,Dormitory (room 26) / Borgandiazo (room 75) / Shed (room 7f) / Dwarf Tunnel (room 1b8) / Dwarf Tunnel (room 1ba) / Dwarf Tunnel (room 1ca) / Dwarf Tunnel (room 1cf) / Verontier Armory Storeroom (room 2ae) / The Vampire Casino (room 30a),"Smilodon(f), level 22, 5%",Vitas / Ortoroz / Aesop,Vitas / Ortoroz / Rose / Aesop,
+865,Tsuchinoko Dumpling,used up,100,Tsuchinoko (creature 1005) when it has no ailment left,,"City of White Nights (room 18a) / Distortion Corridor (room 22d), once in every round of the dungeon after the end / Dragon Lair Cave (room 2c0), once in every round of the dungeon after the end / Dragon Lair Cave (room 2cc), once in every round of the dungeon after the end",,,,
+866,Flee Ball,used up,60,scene 800.2,Robin / Nask / Thyme / Yevgeni / Gabe / Theresa / Louis,Adien Region (room 8) / Marke's Place (room 28) / Dova Region (room 31) / Tarkin's Residence Livingroom (room 4a) / Desneuf Region (room 71) / Dorse Region (room 78) / Shed (room 7f) / Lounge (room 8d) / Dichett Region (room dc) / Nowem Region (room 113) / Nowem Region (room 120) / Tria Region (room 139) / Dysett Region (room 186) / Club Vampire 2nd Floor (room 309) / Void Community Office (room 30d),,Carlos / Dwight / Gobblehope IX,Carlos / Dwight / Robin / Nask / Thyme / Yevgeni / Gabe / Gobblehope IX / Theresa / Louis,
+867,Analysis Ball,used up,40,scene 800.2,Robin / Nask / Marsha / Mint / Louis,Adien Region (room a) / Dormitory Room 101 (room 25) / Septem Region (room 50) / Septem Region (room 60) / Borgandiazo (room 72) / Borgandiazo (room 75) / Guards' Room (room 89) / Trainee's Room (room a3) / Dichett Region (room dc) / Elf Region (room f9) / Nowem Region (room 113) / Sediche Region (room 124) / Tria Region (room 136) / Tria Region (room 139) / Void Community Vault Room (room 30c) / Void Community Office (room 30d) / Vareth Magic Institute (room 3db),,Ganz / Dynas,Ganz / Robin / Nask / Marsha / Mint / Dynas / Louis,
+868,Celestial Nectar,used up,1600,,"Freija / Nask / Marsha (from scene 516 on, nonhuman side) / Louis (from scene 516 on, human side)",Cuatour Region (room 3f) / Sediche Region (room 123) / Goblin Cemetery (room 15c),"Flash Cell, level 38, 1%",,Freija / Nask,
+892,Evening Bloom,found,0,basket (figure 2070) in room f9,,,,,,
+893,David's Letter,found,0,David,,,,,,
+894,Carlos's Contact Lens,found,0,figure 2223 in room 198,,,,,,
+895,Key to Repository,found,0,Thyme,,,,,,
+896,Man's Picture,found,0,Synelia,,,,,,
+897,Church Bulletin,found,0,Grant x5,,,,,,
+898,Worn Belt,found,0,,,"Fernando's Room (room 255), as long as Edgar (67) waits for it",,,,
+899,Lulu's Cat,found,0,cats (creatures 1028 and 1029) in rooms 26c / 280 / 2e4 / 333,,,,,,
+900,Matango Larva,found,500,,,,"Matango, level 28, 20%",,,
+901,Gobpakken Seed,found,100,,,,"Gobpakken, level 7, 20%",,,
+902,Pointura's Thread,found,150,,,Septem Region (room 50),"Pointura, level 9, 20%",,,
+903,Blood Orc's Horn,found,1000,,,,"Blood Orc, level 29, 15% / Blood Orc, level 30, 10% / Blood Orc, level 32, 10%",,,
+904,さくじょアイテム,found,1000,,,,,,,
+905,さくじょアイテム,found,5000,,,,,,,
+906,さくじょアイテム,found,10000,,,,,,,
+907,Smilodon's Fang,found,200,scene 509.3 x2,,,"Smilodon(m), level 25, 60% / Smilodon(m), level 25, 5%",,,
+908,Faraus's Med Text,found,0,Kain,,,,,,
+909,Voynich Manuscript,found,0,Aldo / Leann,,,,,,
+910,さくじょアイテム,found,1000,,,,,,,
+911,さくじょアイテム,found,5000,,,,,,,
+912,さくじょアイテム,found,10000,,,,,,,
+913,Book of Angels,found,0,,,Septem Cave (room 58),,,,
+914,Cody's Necklace,found,0,figure 2223 in room 280,,,,,,
+915,Nightstone,found,0,figure 2236 (blue stone) in rooms 8 / 2e / 3d / 56,,,,,,
+916,さくじょアイテム,found,1000,,,,,,,
+917,さくじょアイテム,found,5000,,,,,,,
+918,さくじょアイテム,found,10000,,,,,,,
+919,Mouse Med,found,0,Nask,,,,,,
+920,Collection Bag,found,0,Giske,,,,,,
+921,Soup Recipe,found,0,Saron,,,,,,
+922,さくじょアイテム,found,1000,,,,,,,
+923,さくじょアイテム,found,5000,,,,,,,
+924,さくじょアイテム,found,10000,,,,,,,
+925,Bridge Blueprints,found,0,Virginia,,,,,,
+926,Piglet,found,0,creature 1056,,,,,,
+927,Mootamin,found,0,Nask,,,,,,
+928,さくじょアイテム,found,1000,,,,,,,
+929,King's Toadstool,found,400,mushroom (figure 2234) in room 76,,,,,,
+930,さくじょアイテム,found,10000,,,,,,,
+931,さくじょアイテム,found,0,,,,,,,
+932,Bligh's Pipe,found,0,figure 2223 in room 7a,,,,,,
+933,Deathclover Larva,found,0,creature 1012 in rooms 123 / 125 / 127,,,,,,
+934,さくじょアイテム,found,1000,,,,,,,
+935,さくじょアイテム,found,5000,,,,,,,
+936,さくじょアイテム,found,10000,,,,,,,
+937,さくじょアイテム,,5000,,,,,,,
+938,Rainbow Crystal,found,20000,,,Dorse Region (room 14d),,,,
+939,Boundary Crest,found,0,,,"Shrine of Fray (room 283), once in every round of the dungeon after the end",,,,
+940,さくじょアイテム,found,1000,,,,,,,
+941,さくじょアイテム,found,5000,,,,,,,
+942,さくじょアイテム,found,10000,,,,,,,
+943,Goblin History Book,found,0,scene 420.4,,,,,,
+944,Stone of Miracles,found,0,scene 408.2,,,,,,
+945,Shiny Ore,found,0,scene 429.3,,,,,,
+946,Dwarf's Parcel,found,0,scene 423.2 / scene 423.3 / scene 423.4,,,,,,
+947,Crocogator's Skin,found,0,scene 508.4,,,,,,
+948,Nocturne's Letter,found,0,scene 432.1,,,,,,
+952,さくじょアイテム,found,5000,,,,,,,
+964,さくじょアイテム,found,100,,,,,,,
+965,さくじょアイテム,found,2500,,,,,,,
+966,Dwarf Beer,found,0,scene 421.4,,,,,,
+967,Dwarf Liquor,found,0,Oleg,,"Vashtel Liquor Store (room 1e), as long as Gregory (18) needs it",,,,
+970,さくじょアイテム,found,100,,,,,,,
+971,さくじょアイテム,found,2500,,,,,,,
+972,さくじょアイテム,found,5000,,,,,,,
+973,Elven Wine,found,10000,scene 431.3,,,,,,

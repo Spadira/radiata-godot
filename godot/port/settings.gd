@@ -2,18 +2,21 @@ class_name PortSettings
 extends PortPage
 ## The settings, reached from the title and the menu. What is chosen here is kept beside the saved games. A new setting needs its usual value, its values and a line in LINES.
 
-const USUAL := {full_screen = false, vsync = true, scale = 100, volume = 10, music = 10, noises = 10, voices = 10, vibration = true, camera = 0, stick = 0, battle = 0, turbo = 3, away = true, speech = 0, output = 0}  # value of each setting when nothing was chosen
-const VALUES := {scale = [50, 75, 100, 125, 150, 200], camera = [0, 2], stick = [0, 1, 2], battle = [0, 1], turbo = [2, 3, 4, 6, 8, 16], speech = [2, 0, 1], output = [1, 0, 3]}      # all other numbers go from 0 to 10
+const USUAL := {full_screen = false, vsync = true, scale = 100, volume = 10, music = 10, noises = 10, voices = 10, vibration = true, camera = 0, stick = 0, battle = 0, turbo = 3, away = true, speech = 0, language = 0, output = 0}  # value of each setting when nothing was chosen
+const VALUES := {scale = [50, 75, 100, 125, 150, 200], camera = [0, 2], stick = [0, 1, 2], battle = [0, 1], turbo = [2, 3, 4, 6, 8, 16], speech = [2, 0, 1], language = [0, JAPANESE], output = [1, 0, 3]}      # all other numbers go from 0 to 10
 const LINES := [["full_screen", "Display mode"], ["vsync", "V-Sync"], ["scale", "Render scale"], ["volume", "Master volume"], ["music", "Music"], ["noises", "Sound effects"], ["voices", "Voice volume"], ["speech", "Voices"], ["output", "Sound"], ["vibration", "Vibration"], ["camera", "Battle camera"], ["stick", "Camera control"], ["battle", "Battle control"], ["turbo", "Turbo speed"], ["away", "Auto pause"]]  # [setting, what the page calls it]
 ## what stands below the list
 const ABOUT := {full_screen = "F11 or Alt+Enter also switches this.", vsync = "Prevents tearing.", scale = "Higher is sharper, lower is faster.", volume = "", music = "", noises = "Steps, doors, hits.",
-		voices = "", vibration = "Only with a controller.", camera = "", stick = "What turns the camera in fights.", battle = "Auto: the computer fights for you.", turbo = "How fast turbo runs. Music keeps its speed.", away = "Pauses when the window loses focus or the controller disconnects.", speech = "", output = "", controls = "What each button does.", usual = "Resets all settings."}
+		voices = "", vibration = "Only with a controller.", camera = "", stick = "What turns the camera in fights.", battle = "Auto: the computer fights for you.", turbo = "How fast turbo runs. Music keeps its speed.", away = "Pauses when the window loses focus or the controller disconnects.", speech = "", language = "Spoken voices only. Text stays English.", output = "", controls = "What each button does.", usual = "Resets all settings."}
+const LANGUAGE := ["language", "Voice language"]      # its line stands below "Voices", and only when the Japanese voices are there (lines)
+const JAPANESE := 1
 const SPEECH := [[26, "Voice + Text", 27, "Every voice, and every line as text."], [28, "Text Only", 29, "No voices, only text."],
 		[24, "Voice Only", 25, "Text only where nobody speaks aloud."]]      # the original's setting of the voices, by its value: its line in the words of the settings, and that of what it means
 const OUTPUT := {1: [16, "Mono", -1, "For one speaker."], 0: [18, "Stereo", -1, "For two speakers or a stereo system."],
 		3: [20, "Headphones", 21, "For headphones."]}      # the same for its sound (SettingSound_Values); -1 = our own words: lines 17 and 19 there speak of a mono and a stereo television, and this is a PC
 const BUSES := {music = "Music", noises = "Noises", voices = "Voices"}  # setting -> bus of the sound
 
+static var _has_japan := {}        # folder of the data -> are there Japanese voices
 static var kept_in := "user://settings.json"  # one for all saved games; tests that change settings take a file of their own
 static var now := USUAL.duplicate()  # the values in force
 static var _known := false  # the file has been read
@@ -24,6 +27,17 @@ var begins := false                # stands before a new game: its last line beg
 var _about: Label  # explains the line
 var _by_pad := false               # buttons are named after a controller
 var _hand := ""                    # after which one (PortControls.in_hand)
+
+
+## The lines of the page, without "Controls" and what follows.
+static func lines() -> Array:
+	if not _has_japan.has(PortLook.data):
+		_has_japan[PortLook.data] = PortSound.has_japanese(PortLook.data.path_join("sound"))
+	if not _has_japan[PortLook.data]:
+		return LINES
+	var all := LINES.duplicate()
+	all.insert(LINES.find_custom(func(l: Array) -> bool: return l[0] == "speech") + 1, LANGUAGE)
+	return all
 
 
 ## Reads the file once; what is missing or damaged keeps its usual value, numbers are brought into range. A file that was written whole but not yet put in its place counts when the other one is gone.
@@ -133,7 +147,7 @@ func _ready() -> void:
 	_by_pad = PortPad.by_pad
 	_hand = PortControls.in_hand()
 	_read()
-	list = Rows.new(LINES.size() + 3, 520, 20)
+	list = Rows.new(lines().size() + 3, 520, 20)
 	_about = words(" ", 16, GREY)
 	_fill()
 	_moved()
@@ -151,6 +165,7 @@ func _shown(k: String, x: Variant) -> String:
 		"battle": text = "Auto" if x else "Manual"
 		"output": text = said(PortLook.data, "settings", OUTPUT[x][0], OUTPUT[x][1])
 		"speech": text = said(PortLook.data, "settings", SPEECH[x][0], SPEECH[x][1])
+		"language": text = "Japanese" if x == JAPANESE else "English"
 		"turbo": text = "Unlimited" if x == 16 else "x%d" % x
 		_: text = ("On" if x else "Off") if x is bool else "%d" % x
 	return text
@@ -158,7 +173,7 @@ func _shown(k: String, x: Variant) -> String:
 
 ## Writes all lines with their values.
 func _fill() -> void:
-	var rows := LINES.map(func(l: Array) -> Array: return [l[1], "< %s >" % _shown(l[0], now[l[0]]), true])
+	var rows := lines().map(func(l: Array) -> Array: return [l[1], "< %s >" % _shown(l[0], now[l[0]]), true])
 	list.fill(rows + [["Controls", "", true], ["Restore defaults", "", now != USUAL], ["Start game" if begins else "Back", "", true]])
 
 
@@ -175,15 +190,15 @@ func _process(delta: float) -> void:
 ## Explains the line under the cursor, with its usual value; instead of that, what went wrong if the settings could not be saved.
 func _moved() -> void:
 	var n := list.at
-	_about.text = ABOUT[LINES[n][0]] if n < LINES.size() else ABOUT.controls if n == LINES.size() else ABOUT.usual if n == LINES.size() + 1 else ""
-	if n < LINES.size() and LINES[n][0] == "camera":     # the two the original offers
+	_about.text = ABOUT[lines()[n][0]] if n < lines().size() else ABOUT.controls if n == lines().size() else ABOUT.usual if n == lines().size() + 1 else ""
+	if n < lines().size() and lines()[n][0] == "camera":     # the two the original offers
 		_about.text = _line_of(33, "Automatic camera that generally follows your target.") if now.camera == 2 else _line_of(31, "Control the camera yourself.")
-	if n < LINES.size() and LINES[n][0] == "output":
+	if n < lines().size() and lines()[n][0] == "output":
 		_about.text = _line_of(OUTPUT[now.output][2], OUTPUT[now.output][3])
-	if n < LINES.size() and LINES[n][0] == "speech":
+	if n < lines().size() and lines()[n][0] == "speech":
 		_about.text = _line_of(SPEECH[now.speech][2], SPEECH[now.speech][3])
-	if n < LINES.size():
-		_about.text = (_about.text + "\n" if _about.text else "") + "Default: " + _shown(LINES[n][0], USUAL[LINES[n][0]])
+	if n < lines().size():
+		_about.text = (_about.text + "\n" if _about.text else "") + "Default: " + _shown(lines()[n][0], USUAL[lines()[n][0]])
 	elif not _about.text:
 		_about.text = " "
 	if _unsaved:
@@ -197,7 +212,7 @@ static func _line_of(n: int, plain: String) -> String:
 
 ## Left and right: the next value of this line, with the noise of a choice when one was stored (MenuSetting_Pressed 00419d80).
 func _sideways(by: int) -> void:
-	if list.at < LINES.size() and _step(LINES[list.at][0], by):
+	if list.at < lines().size() and _step(lines()[list.at][0], by):
 		noise(CHOOSE)
 
 
@@ -220,7 +235,7 @@ func _step(k: String, by: int) -> bool:
 
 ## Opens the page of the buttons, sets everything back, leaves, or switches a line with few values.
 func _chosen(n: int) -> void:
-	match n - LINES.size():
+	match n - lines().size():
 		0: over(PortControls.new())
 		1:
 			for k: String in USUAL:
@@ -234,5 +249,5 @@ func _chosen(n: int) -> void:
 			else:
 				_left()
 		_:
-			if now[LINES[n][0]] is bool or VALUES.has(LINES[n][0]):
-				_step(LINES[n][0], 1)
+			if now[lines()[n][0]] is bool or VALUES.has(lines()[n][0]):
+				_step(lines()[n][0], 1)

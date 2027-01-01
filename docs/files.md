@@ -9,11 +9,11 @@ What the checks (`*_check.gd` and the picture makers) do stands in [checks.md](c
                                           \-> godot/      (rooms, figures, and the bridge: draws what the running original sends)
 
 * **`godot/port/`** plays the game by itself. `main.gd` makes a `PortField` (`field.gd`); everything else hangs on that.
-* **`godot/*.gd`** loads rooms, figures and mods for both, and draws along with the original ([bridge.md](bridge.md)). The bridge needs the PC version of the original, which is not published.
+* **`godot/*.gd`** loads rooms, figures and mods for both, and draws along with the original ([bridge.md](bridge.md)). The bridge needs the PC version of the original ([recomp](../recomp/README.md)).
 * **`tools/`** makes `data/` from the disc, and the lists and models for mods.
 
 A file of `godot/port/` holds the class with its name and `Port` before it (`link_choice.gd`: `PortLinkChoice`). Files called `..._page` are a page of the menus with its rules, `look_...` the drawing of that page as the original does it.
-Where a comment names something like `Fighter_TakeHit`, that is the function of the original the rule was read from (radiata-decomp, not published).
+Where a comment names something like `Fighter_TakeHit`, that is the function of the original the rule was read from (radiata-decomp, here in [decomp](../decomp/README.md)).
 
 ## One round while walking
 
@@ -161,6 +161,7 @@ Where a comment names something like `Fighter_TakeHit`, that is the function of 
 | fight_values | The numbers of one fighter: those he brings along and those worked out from them (Stats_FromEquipment, Stats_Compute) | fight, fighter, harm, look_status, menu, shop_page and 1 more |
 | fighter | Somebody in a fight who goes where a stick or his battle script (brain.gd) says: one round of 1/60 s at a time | `godot/main`, ahead, blast, blows, brain, calls and 44 more |
 | brain | Somebody in a fight who acts by a battle script from the disc: what he does stands in data/battle/scripts, this only follows it, one round of 1/60 s at a time | fight, fighter, links, orders, played |
+| auto_mind | Auto battle: keeps Jack at it, so that he does not wait and guard as long as the script he borrows, never stands while he could strike, and never loses that script | brain, played |
 | blows | What somebody can strike with: attacks, combo, the scripts of the movements (when a blow begins and ends, when the next may follow) and the shapes on the figure that strike and are struck | blast, brain, companion, field, fight, fight_show and 8 more |
 | harm | What a blow does to somebody: miss, damage, critical hit, and how he takes it | brain, effects, fight, fight_show, fighter, joins and 10 more |
 | throw | Being pushed or thrown: sliding on the ground, flying, landing, bouncing once. y grows downwards, one step is 1/60 s | actor, fighter, film, jack |
@@ -515,6 +516,7 @@ Each says at its top what it writes and what it needs; what the files of `data/`
 | `export_used_things.py` | Things used in a fight as data: data/battle/used_things.json attacks number of the thing -> the attack its helper or the thrown thing makes |
 | `export_usual_moves.py` | The usual movements of other clothes |
 | `export_voice_places.py` | How much of the sound processor's memory a voice takes: it keeps single voices in four places of 64 KB, a longer one takes two or three beside each other (DiscVoice_ChooseSlot, DiscVoice_SlotsNeeded) |
+| `export_voices_japan.py` | The Japanese voices from a Japanese disc, in a folder beside the English ones; lines, shouts, volty attacks and the cries in the sets of noises. `VOICES.cmd` starts it alone |
 | `export_volty_films.py` | What the films of the volty attacks need beside the scripts export_people.py and export_blasts.py have written: data/battle/films.json with films "PERSON_NUMBER" -> {figure |
 | `export_walk.py` | What walking needs beside the pictures, out of the unpacked disc |
 | `export_warps.py` | What bends the picture behind it, and what the movement of its room changes in it |
@@ -754,6 +756,8 @@ Nothing here is part of the game. How to run them, and what each proves: [checks
 | menu_details_check | Small things of the menus as the original has them: noises of the maps, who leaves a full party, the paper of a link, the line of help, empty lists, question marks, the sign for no HP |
 | menu_fight_check | In a fight the menu counts what commands have added; a gain of 0 HP is shown; each thing that heals every second shows its own number; a fight without consequences |
 | auto_combo_check | The computer leads Jack: he strikes the combo the player has built to its end |
+| japan_check | The Japanese voices and their line in the settings, with a small list of its own |
+| auto_stand_check | The computer leads Jack: he never stands about for three seconds while he could strike |
 | menu_in_link_check | The big menu in the middle of a link: every fighter is afterwards as he was |
 | midnight_floor_check | A room made anew while he stands on a floor that rises or sinks: he stands on one afterwards and gets away |
 | minds_check | How fighters make up their minds, as far as it differs for those the computer leads |

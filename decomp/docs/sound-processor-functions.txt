@@ -1,0 +1,173 @@
+# Functions of the game's own programs on the sound processor: module:address | name | sure or likely | what it does
+# 05 = mixer, 06 = driver, 07 = commands (disc file 1). Addresses from 0 in each module. Explained in sound-processor.md
+05:0 | Csm_Start | sure | module start: registers the library, enables interrupts 24h, 28h (DMA of the sound chip) and 9 (sound chip), clears the thread to wake
+05:58 | VBlank_Handler | sure | interrupt at each vertical blank: wakes the driver loop (thread noted by Csm_4)
+05:8c | Csm_4 SetThread | sure | notes the thread that is woken at each blank
+05:9c | Csm_5 | sure | CancelWakeupThread
+05:bc | Csm_6 BeginTick | sure | start of a tick: returns 1 when halted (6a40 bit 0); counts down the echo-level delay (50 blanks), clears key masks and dirty bits, takes over the saved read places of the two message rings
+05:1b4 | Csm_7 EndTick | sure | the whole work of a tick: controls, echo, gates, note-offs + KEY OFF, note-ons, voices, echo switches, KEY ON
+05:2a0 | Messages_Done | sure | keeps the read places of both message rings for the next tick
+05:2d8 | Echo_Apply | sure | sets up the echo of core 0 / 1 again when a message of the F group asked for it
+05:338 | Voices_CountGate | sure | counts the own length of each voice (region +6) down; at 0 sends itself a note-off
+05:48c | Voices_Update | sure | for all 48 voices: envelopes, pitch, volume, ADSR and start address if marked, vibrato, echo bit
+05:754 | Voice_StepGlide | sure | one step of the glide from the last note (portamento)
+05:838 | Voice_StepEnvelopes | sure | one step of the three curves of a tone: volume, pan, pitch; -1 in the list = go to the loop place
+05:e64 | Voice_SetPitch | sure | bends, fine tuning, transposition, table 59cc -> pitch register (tested)
+05:126c | Voice_SetVolume | sure | all volume factors, pan or direct left/right, output kind -> volume pair (tested)
+05:1950 | Voice_StepVibrato | sure | delay, fade-in, sine or random -> pitch register (tested)
+05:1bf8 | Messages_Run | sure | (pass 0 controls, 1 note-offs, 2 note-ons) takes messages out of the rings and carries them out; jump tables 5800, 5820, 5998
+05:2e30 | Instrument_Find | sure | (channel, number) opens the ADSR masks, then looks through the instrument lists: from the 5th slot to the end, then the first four (single voices)
+05:2fa8 | Region_Next | sure | (region, note, velocity, one-shot) next region whose key and velocity range fits and whose flag 80 equals the kind of note
+05:3064 | Voice_Start | sure | (message, region) takes a voice and fills it: velocity, random parts, tone, pan, addresses; marks the key bit
+05:3424 | Voices_NoteOff | sure | (channel, note, velocity) releases the oldest matching voices; with a velocity it sends a note of kind 91 behind (release sample)
+05:3608 | Voices_StopGroup | sure | ends other voices of the same sound with the same exclusive group (region +5)
+05:36f4 | Voice_Release | sure | start and loop address to the silent block 5000h, key-off bit, back to the ring of free voices
+05:37f8 | Send91 | sure | sends note message 91
+05:382c | Voice_IsNoteOn | sure | whether channel and note already sound (then a new note is dropped)
+05:38d0 | Voice_Take | sure | free voice from the ring; if none, takes the last one with the highest priority number of table 5aa4; -1 when the new channel is less important
+05:39e0 | Echo_Setup | sure | (core) type changed: off, end address, work memory cleared, attributes, on; starts the wait of 50 blanks
+05:3b80 | Csm_8 Echo_Set | sure | (type, strength, delay, feedback) both cores: off, values, starts clearing the work memory over DMA channel 1
+05:3d00 | Echo_Core0Cleared | sure | DMA done: clears the memory of core 1
+05:3d38 | Echo_Core1Cleared | sure | DMA done: sets the attributes with the real strength, gives the lock back, busy = 0
+05:3d80 | Csm_9 Echo_IsBusy | sure | 1 = still clearing
+05:3d94 | Echo_SetLevel | sure | (core) EVOLL = L * (127 - p) / 64, EVOLR = R * p / 64, signs by kind (tested)
+05:3ed0 | Csm_10 Start | sure | sound chip on, SPDIF 800h, one silent block of 1000h bytes to 5000h, timer, volume thread, lock
+05:409c | Mixer_Reset | sure | clears channels and voices, all start registers, ring of messages (two halves), free ring 0-47, tables
+05:4398 | Csm_11 InstrumentHeap_Init | sure | (memory, size) empty list; samples from 5040h to 1c0000h of the sound chip
+05:4400 | Csm_12 | sure | sets the pitch table (59cc)
+05:4414 | Csm_13 | sure | sets the priority table (5aa4)
+05:4428 | Csm_14 Channel_Init | sure | (channel, sound, volume/pan/pitch word, left/right word, echo) start values of one of 128 channels
+05:459c | Csm_15 Send | sure | puts a message into ring 0 (sequences); 1 = full
+05:45ec | Csm_16 SendGlobal | sure | puts a message into ring 1 (commands of the main program); 1 = full
+05:4640 | Messages_Next | sure | (pass) next message of the wanted kind out of both rings, 0 = none
+05:48fc | Csm_17 Halt | sure | 1 = the sequencer stands still, 0 = goes on
+05:493c | Csm_18 | sure | state bits without the halt bit (not used)
+05:494c | Csm_19 | sure | sets 6d38[n] = 1; nobody reads it (command 22)
+05:4964 | Csm_20 | sure | reads 6d38[n] (not used)
+05:4978 | Timer_Start | sure | hardware timer on scan lines, handler every 33 lines; handler of the vertical blank
+05:4a40 | Dma_Done | sure | interrupt of the transfer: busy = 0, calls the one-time or the lasting callback
+05:4aec | Csm_21 | sure | one-time callback for the end of a transfer
+05:4b24 | Csm_22 | sure | lasting callback for the end of a transfer (music ring: 06:1770)
+05:4b48 | Csm_23 | sure | handler of the sound chip's own interrupt (not used)
+05:4b68 | Csm_24 | sure | interrupt address (not used)
+05:4b8c | Csm_25 | sure | interrupt on/off (not used)
+05:4bb4 | Csm_26 | sure | whether a transfer of this channel runs
+05:4bcc | Csm_27 BlockTransfer | sure | (channel, mode, address, bytes, first address, in interrupt) mode 2 = stop and BVOL 0, else start the ring and BVOL 7fff
+05:4d14 | Csm_28 | sure | state of the block transfer (top byte = half that plays)
+05:4d3c | Csm_29 Instruments_Copy | sure | (source, slot, bytes, append) copies an instrument list into its slot; 0 = does not fit
+05:4dc0 | Csm_30 Instruments_Relocate | sure | adds the slot's place in the sound chip to each sample address
+05:4e50 | Csm_31 Samples_Send | sure | (source, slot, bytes, channel, callback) one piece of samples to the sound chip, moves the write place
+05:4f18 | Csm_32 InstrumentSlot_New | sure | (from the end, bytes, sample bytes) new slot in the list; first argument 0 = first gap from the start, else from the end, that is large enough in both memories
+05:50c4 | Csm_33 InstrumentSlot_Free | sure | takes a slot out of the list
+05:50e8 | Csm_34 | sure | does nothing
+05:50f0 | Csm_35 Random | sure | s = a + b + 3711h; a = b; b = s; returns (short)s % n, so also negative (tested)
+05:515c | Sine | sure | (phase) 512 steps, +-4096, quarter table 5b24 (tested)
+05:5208 | Csm_36 | sure | does nothing (command 25)
+05:5210 | Csm_37 | sure | returns 0
+05:5218 | Csm_38 | sure | does nothing
+05:5228 | Timer_Handler | sure | wakes the volume thread; next interrupt after 33 lines again
+05:5258 | VolumeThread | sure | every 33 lines: brings the two volume registers of each voice at most 180h nearer to the target (tested)
+05:53ec | Voice_WriteVolume | sure | new note: writes at once; otherwise sets the target for the volume thread
+05:5504 | Csm_39 | sure | does nothing
+06:0 | Csd_Start | sure | module start: registers the library, starts the driver loop (priority 1e)
+06:90 | DriverLoop | sure | at each vertical blank: echo, film sound, music, then all sounds; 05:1b4 at the end
+06:194 | Echo_Step | sure | order of command 1b: waits for the transfer lock, starts the change, ends when 05:3d80 says so
+06:224 | Sound_SendChanges | sure | sends left/right (D1, D2), echo share (control 5c) and the seven ramps of a sound to its channels
+06:4ac | Ramp_Step | sure | one step of a value that changes over a time: 1 moves, 0 has arrived, 2 idle (tested)
+06:5bc | Sound_Find | sure | (handle) object of a running sound or 0
+06:604 | Sound_CheckLimit | sure | counts sounds of the same group; over the limit the new one is refused (-1) or the least important one ends
+06:70c | Sound_Free | sure | object and channels free again, slot given with the play command is freed
+06:7b4 | Csd_25 | sure | does nothing
+06:7bc | Sequencer_Tick | sure | one tick of a sound: reads the events of all channels that are due (section 4)
+06:ed0 | Sequencer_Jitter | sure | control 7b: moves length and wait of notes by 1 tick now and then, and back
+06:1064 | Sound_HasTracks | sure | whether a channel of the sound still has events
+06:10d8 | Channels_Find | sure | (n) first place with n free channels side by side, of 128; -1 none
+06:117c | Gates_Tick | sure | counts the lengths of notes down; at 0, or when the sound is over, sends the note-off (with the old velocity)
+06:1268 | Gate_Add | sure | notes a length (64 places); 1 = the same note already runs (only longer now) or no place
+06:1364 | Stream_Init | sure | (blocks, without the ring for packed music) one memory block for all stream buffers, CRC table, callback, SIF messages 0-3
+06:1608 | OutRing_Init | sure | begin, middle and end of the output ring
+06:1644 | OutRing_Reset | sure | empty again
+06:1668 | PlainRing_Init | sure | ring for plain film sound: blocks x 2000h
+06:1698 | PlainRing_Reset | sure | empty again
+06:16d8 | DiscRing_Init | sure | ring for packed data, 9c000h in two halves
+06:1714 | DiscRing_Reset | sure | empty again, under lock
+06:1770 | OutRing_HalfDone | sure | interrupt: a half has been played: marks it empty; the other one not full = stop; wakes the block taker
+06:1824 | DiscRead_Done | sure | a piece has arrived: moves write place and place in the file (at the end back to the loop), marks the halves full
+06:1980 | OnBlock | sure | message 0: wakes the block taker
+06:19ac | OnPlain | sure | message 2: two more plain blocks of 1000h bytes are there; wakes nobody but the caller of the plain stream
+06:1a14 | OnPacked | sure | message 3: notes the bytes (packet word 3), wakes the disc ring reader
+06:1a58 | PackedThread | sure | adds data that the main program sent to the disc ring
+06:1ae0 | Film_Tick | sure | plain film sound, or its end
+06:1b64 | Music_Tick | sure | counts the blanks since the start, disc, fade, unpacks frames, end of the music
+06:1d14 | DiscRead_Tick | sure | waits for the drive; after 1800 blanks CdBreak; error 31 is reported in +30 of the state block and the read is tried again
+06:1e74 | Music_FadeTick | sure | step of the fade; at 0 waits bytes of ring / 7200 + 1 = 14 blanks, then ends music and film sound
+06:1f4c | OutRing_WriteFrame | sure | adds film sound, writes 1024 samples left/right in turns of 200h bytes, mono if wanted, starts the ring when half is full
+06:21d0 | Film_Move | sure | plain film sound without music: moves blocks of 1000h bytes into the output ring
+06:22c8 | Music_UnpackFrame | sure | one frame: head at the start, checksum, range decoder, gain, loop (docs/music-format.md)
+06:2f74 | Frame_Check | sure | CRC-16 of a frame; 0 = good
+06:3068 | Music_EndOfData | sure | no more frames
+06:3080 | Table_Read | sure | frequency table of the range decoder
+06:31e0 | BlockTaker | sure | thread: takes a finished block out of the mailbox when the next half is free, then sends message 4
+06:3358 | Block_Take | sure | first, last, sum/difference samples (docs/music-format.md)
+06:3678 | Csd_26 Music_Status | sure | command 9: open / read / close, then state block and unpacked frames to the main memory
+06:3ebc | Csd_27 Film_Status | sure | command a: where the next 2000h bytes may go, 0 = nowhere
+06:400c | Csd_28 | sure | command 19: vertical blanks since the output ring started
+06:401c | DiscRead_Close | sure | closes the file (only when files with names are used)
+06:4080 | Csd_4 Start | sure | command 1: clears everything, three threads, four locks, 05:3ed0, 06:1364
+06:42b8 | Csd_5 | sure | command 2: notes the two addresses for receipts (messages 1 and 4), gives the buffer for sets (1000h)
+06:431c | Csd_6 | sure | command 6: output kind of the streams (1 = mono)
+06:432c | StartHook | sure | returns 0
+06:4334 | Csd_7 | sure | heap for the note parts of the sets
+06:437c | SetLoader | sure | thread: one step for each piece of a set, answers message 1; ENDS ITSELF after an error
+06:44b0 | SetLoader_Step | sure | states 1 head, 2 notes, 3 instruments, 4 samples
+06:4930 | Samples_Sent | sure | interrupt: lock back, wakes the loader
+06:497c | OnSetPiece | sure | message 1: wakes the loader
+06:49a8 | Csd_8 | sure | command b: a set begins (source, note slot, append, instruments slot)
+06:49e0 | Csd_9 | sure | command c: 0 = still being taken, else the slot
+06:4a04 | Csd_10 Play | sure | command 10
+06:4eb0 | Csd_11 End | sure | command 12
+06:4fdc | Csd_12 EndAll | sure | ends all, with a fade (no command leads here)
+06:50ac | Csd_13 IsPlaying | sure | commands 13, 14
+06:512c | Csd_14 Change | sure | command 15
+06:51e8 | Csd_15 Places | sure | command 16
+06:5298 | Csd_16 Keep | sure | command 18: copies the decoder (4498h bytes) and the place in the file
+06:53d0 | Csd_17 LeaveLoop | sure | command 1a: the next loop end is passed (never sent)
+06:5470 | Csd_18 | sure | command 1b: notes four values of the echo
+06:54ac | Csd_19 | sure | command 1c: 1 = echo change still runs
+06:54d8 | Csd_20 | sure | command 17: volume of the music, its absolute value
+06:54f4 | Csd_21 | sure | command 21: sets a byte nobody reads
+06:5508 | Csd_29 | sure | command 20: returns 0
+06:5510 | Csd_22 NoteSlot_New | sure | command 7: (from the end, note bytes, instrument bytes, sample bytes) -> slot; 0 = no room, 1 = busy
+06:56ec | Csd_23 NoteSlot_Free | sure | command 8: 0 = done, 1 = busy
+06:576c | Csd_24 | sure | does nothing
+06:5774 | Csd_30 | sure | does nothing
+07:0 | Csi_Start | sure | module start: starts the server (priority 20h, stack 800h)
+07:78 | ServerThread | sure | registers service 1234h with a buffer of 40h bytes, waits for calls
+07:e4 | Cmd01_Start | sure | three memories, then Csd_4, Csd_7, Csm_11
+07:1c0 | Cmd02 | sure | Csd_5
+07:1e0 | Cmd03 | sure | Csm_16: one message for the mixer
+07:204 | Cmd04 | sure | Csm_17(1): halt
+07:224 | Cmd05 | sure | Csm_17(0): go on
+07:244 | Cmd06 | sure | Csd_6, and message F0000000 | kind
+07:280 | Cmd07 | sure | Csd_22
+07:2b4 | Cmd08 | sure | Csd_23
+07:2d8 | Cmd09 | sure | Csd_26
+07:2f8 | Cmd0a | sure | Csd_27
+07:318 | Cmd0b | sure | Csd_8
+07:338 | Cmd0c | sure | Csd_9
+07:358 | Cmd0d | sure | Csm_26: is a transfer of the sound chip running
+07:37c | Cmd0e | sure | 1 and four fixed words (the 16 bytes at d28, inverted)
+07:3c4 | Cmd10 | sure | Csd_10; every negative result becomes -1
+07:3f4 | Cmd11 | sure | plays several sounds, 12 bytes each
+07:490 | Cmd12 | sure | Csd_11
+07:4c0 | Cmd13 | sure | Csd_13
+07:4e4 | Cmd14 | sure | Csd_13 for a list
+07:574 | Cmd15 | sure | Csd_14
+07:594 | Cmd16 | sure | Csd_15
+07:5b4 | Cmd17 | sure | Csd_20
+07:5d8 | Cmd18 | sure | Csd_16
+07:5f8 | Cmd1a | sure | Csd_17
+07:61c | Cmd23 | sure | free memory, largest free block, memory size
+07:684 | Cmd24 | sure | loads a file by name into new memory (development)
+07:73c | Cmd26 | sure | returns 0
+07:744 | Dispatch | sure | (number, data) priority 1b while it works, jump table c78, answer block d80

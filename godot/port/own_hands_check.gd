@@ -170,7 +170,7 @@ func _reset() -> void:
 		var page := PortSettings.new()
 		root.add_child(page)
 		await process_frame
-		page._chosen(PortSettings.LINES.size() + 1)
+		page._chosen(PortSettings.lines().size() + 1)
 		fast = int(PortSettings.USUAL.turbo) if on else 1
 		tell("after Restore defaults: rounds in a second", Engine.physics_ticks_per_second, 60 * fast)
 		tell("and at most in one picture", Engine.max_physics_steps_per_frame, PortTurbo.most(fast) if on else 3)
@@ -361,7 +361,7 @@ func _clicks(how: String) -> void:
 	for i in 40:
 		await process_frame
 	var before: Array = [PortSettings.now.vsync, PortSettings.now.voices]
-	page.list.at = PortSettings.LINES.map(func(l: Array) -> String: return l[0]).find("voices")
+	page.list.at = PortSettings.lines().map(func(l: Array) -> String: return l[0]).find("voices")
 	page.list.draw_up()                                  # seven lines are seen at once, V-Sync among them
 	page._moved()
 	await process_frame

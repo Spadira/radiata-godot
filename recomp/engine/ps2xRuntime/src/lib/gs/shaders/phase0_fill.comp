@@ -1,0 +1,21 @@
+// Phase 0b: the smallest kernel that can prove a compute dispatch reaches GS local memory.
+//
+// It writes `index ^ 0x5A5A5A5A` rather than a constant, deliberately: a constant fill passes
+// even if every invocation writes the same address, which is exactly the addressing bug that
+// matters. Every word differs from its neighbours, so a wrong index is visible.
+//
+// #version 450 (Vulkan GLSL). The GS kernels ported from gs_gl_backend.cpp are #version 430 and
+// need only the version bump plus explicit set= on their bindings; std430 layout is unchanged.
+#version 450
+
+layout(local_size_x = 256) in;
+
+layout(std430, set = 0, binding = 0) buffer Vram { uint word[]; };
+
+void main()
+{
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= word.length()) return;   // 4 MB / 4 is exact, but the guard is free and the next
+                                      // kernel's size will not be
+    word[i] = i ^ 0x5A5A5A5Au;
+}

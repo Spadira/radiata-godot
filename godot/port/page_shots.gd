@@ -155,7 +155,7 @@ func _told_fits(name_of: String, what: String, look: PortLookLines) -> void:
 
 ## Every line of the settings with each of its values, and what is told when they cannot be saved, for the longest reasons.
 func _all_told(p: PortSettings) -> void:
-	var lines := PortSettings.LINES
+	var lines := PortSettings.lines()
 	var n := 0
 	for by_pad: bool in [false, true]:
 		p._by_pad = by_pad
@@ -420,7 +420,7 @@ func _menu() -> void:
 	if _wanted("settings") and field.page.picture:
 		await _all_told(field.page)
 		for k: String in ["output", "away", "speech"]:      # the longest of the original's texts, the longest of ours, and one of two lines
-			field.page.list.at = PortSettings.LINES.map(func(l: Array) -> String: return l[0]).find(k)
+			field.page.list.at = PortSettings.lines().map(func(l: Array) -> String: return l[0]).find(k)
 			field.page.list.draw_up()
 			field.page._moved()
 			await _snap("settings_" + k)

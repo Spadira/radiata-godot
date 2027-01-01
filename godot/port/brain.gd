@@ -51,6 +51,7 @@ var fault := false                 # an impossible argument: from now on he only
 var remembered: PortFighter  # fighter the script has noted
 var guards := false  # he wants to guard
 var style: Array = []              # of Jack while the computer leads him: [% that he ends his combo with a volty blow, points for it] (played.gd)
+var eager: PortAutoMind           # keeps him at it then, null = led by the script alone
 var struck_at: PortFighter         # of Jack: whom his combo is meant for
 var _rolled_at := -1               # the blow behind which that was decided
 var _unmet := false                # the script has let a next blow follow, and since then none of his has met anybody unguarded
@@ -209,6 +210,8 @@ func prepare() -> void:
 
 ## One picture of the script (BattleScript_Update). by: the rounds of 1/60 s it stands for; its times go by that, the guard time and the marked time count pictures.
 func think(by := 1.0) -> void:
+	if eager and eager.step(by):
+		return
 	if fault:
 		return
 	prepare()
@@ -417,6 +420,12 @@ func _set_guard(on: bool) -> void:
 	else:
 		_guard_wait = 3
 		_guard_then = false
+
+
+## No guard, and no wish for one that is on its way.
+func _drop_guard() -> void:
+	guards = false
+	_guard_wait = 0
 
 
 ## After each blow another may follow: Script_MayGoOn.
@@ -923,7 +932,7 @@ func _help_for(sort: int) -> int:
 	for m: Array in _moves:
 		if m[3] & 1 << _ill and not (m[0] == MIRACLE and me.spell.pause > 0):
 			return 102 if m[1] == 2 else 105
-	fault = true
+	fault = not style
 	return NONE_FITS
 
 
@@ -1023,9 +1032,9 @@ func _answer(question: int, f: PortFighter) -> Array:
 		11:
 			return [int(f.may_guard()), 0]
 		12, 14:                                          # can he give HP; 14: to others
-			return [mends_of(f, question == 14) & 1, 0]
+			return [_mends_for(f, question == 14) & 1, 0]
 		13, 15:                                          # the ailments he can cure, bits as in question 2; 15: of others
-			var cures := mends_of(f, question == 15) >> 1
+			var cures := _mends_for(f, question == 15) >> 1
 			return [cures, 0]
 		16 when f.id == ARCHDEMON:                       # each creature means something else by it; he: does he show the look he has below half of his HP?
 			return [int(f.look_now == PortLasting.LAST_LOOK), 0]
@@ -1067,6 +1076,14 @@ func _answer(question: int, f: PortFighter) -> Array:
 		28:
 			return [int(f.links.time_of(f)) if f.links else -1, 0]
 	return [0, 0]
+
+
+## What f can mend, as the script is told. Jack counts as one who heals everybody, and no script leads him in the original; the one he borrows hears what he really can,
+## else it asks him for a healing he does not have, and that is a fault for which a script is thrown away (Script_PickMove).
+func _mends_for(f: PortFighter, others: bool) -> int:
+	if not (style and f == me and others):
+		return mends_of(f, others)
+	return _moves.reduce(func(bits: int, m: Array) -> int: return bits if m[4] or m[0] == MIRACLE and me.spell.pause > 0 else bits | m[3], 0)
 
 
 ## Does he have attacks at all? One without keeps his place in the lists of helpers, as in the original.

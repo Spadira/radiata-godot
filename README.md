@@ -42,6 +42,9 @@ For Mod Tools:
 
 This is done once. After it you only need `PLAY.cmd`. It may take a while depending on your setup because it has to extract and compile and find the disc key; this is a consequence of having to provide your own disc.
 
+**Japanese voices**, if you like: with your own Japanese disc as well (SLPM-65800), set `RADIATA_ISO_JAPAN` in `local.cmd` to its image before `SETUP.cmd`, or run `VOICES.cmd` afterwards.
+Then choose them under Settings, "Voice language". Text stays English, and the American disc is needed in any case.
+
 ## Playing
 
 `PLAY.cmd` starts the game at its title. For trying things out, `PLAY.cmd a3` puts Jack straight into a room; rooms have hexadecimal numbers. `CATALOG.cmd` makes a page with a picture and the number of every figure and room you have.
@@ -112,18 +115,28 @@ A mod is a folder in `mods/`. Nothing is overwritten, and `off-` before its name
 * Changing something in the port: [docs/files.md](docs/files.md), then [docs/checks.md](docs/checks.md)
 * All documents in order: [docs/README.md](docs/README.md)
 
-`TEXTS.cmd`, `MUSIC.cmd` and `ITEMS.cmd` write lists of all texts, pieces of music, things and shops, for mods. `BRIDGE.cmd` and `tests/check_engine*` belong to a PC version of the original, `radiata-recomp`, made with [PS2Recomp](https://github.com/ran-j/PS2Recomp), which is not published. Where a comment names a page of `radiata-decomp`, that is our work on the original program, which is not published either; nothing here needs it, except some of the checks.
+## Decompilation and recompilation
+
+The work on the original program that this game was made from is in here too, with its notes and comments. You do not need it to play.
+
+* **[decomp](decomp/README.md):** the tools for reading the original program, and how it was done. The program itself, also as C code rebuilt from it, is not in here.
+* **[decomp/docs](decomp/docs/README.md):** the notes: how fights, story scripts, people, sound and pictures work, all file formats, lists of functions, flags, quests and friends, and the bugs of the original.
+* **[recomp](recomp/README.md):** the original program translated to run on a PC, built on [PS2Recomp](https://github.com/ran-j/PS2Recomp). It is for programmers: you have to build it yourself.
+
+Both need your own disc as well. The machine code of the game and the key of its scrambled files are left out.
+
+`TEXTS.cmd`, `MUSIC.cmd` and `ITEMS.cmd` write lists of all texts, pieces of music, things and shops, for mods. `BRIDGE.cmd` and `tests/check_engine*` belong to the recompilation. Where a comment or a page says `radiata-recomp` it means the folder [recomp](recomp/README.md), and `radiata-decomp` means [decomp](decomp/README.md); the game needs neither, only some of the checks do.
 
 ## Licence
 
 **MIT License with Non-Commercial condition**, see [LICENSE](LICENSE): you may use, change and pass on what is in this repository, also changed, as long as the license stays with it and nobody makes a business of it. Not allowed to sell it, to use it in a paid product or service, or to use it mainly to earn money. Because of that condition it is **not an open source license in the strict sense**, and not the plain MIT license.
 
-It covers our code, tools, notes and pictures only. **It does not cover the game**, nor anything the tools make from your disc.
+It covers our code, tools, notes and pictures only, **not the folder `recomp/engine`**: that is built on PS2Recomp and stands under the [GNU GPL version 3](recomp/engine/LICENSE). **It does not cover the game**, nor anything the tools make from your disc.
 
-Of others there is nothing in this repository, but you need or meet
+Of others only PS2Recomp is in this repository, but you need or meet
 
 * [Godot](https://godotengine.org/license), under the MIT licence, with parts of others that have their own. It is not in here; `tools/make_program.py` writes all their licences beside a finished program, where they must stay
 * Python, NumPy, Pillow, FFmpeg and Blender: programs you install yourself, each under its own licence
-* PS2Recomp: for the recomp on which the game was based; none of its code is in here
+* PS2Recomp: for the recomp on which the game was based; its code is in `recomp/engine`, under the GNU GPL version 3
 
 There are no fonts in here. The three files that are not text (the signs of the buttons, the icon and a hat for an example mod) were drawn by our own tools.

@@ -1,0 +1,188 @@
+mage,person_hex,join_level,learn_level,spell,rank,element,power_or_heal,behaviour,effect,power_x_atk_when_learned,disc_source_person:motion
+Aidan,2c,5,1,Stone Javelin,1,Earth,1.6,"1 hit, knocks down",,,2f:14
+Aidan,2c,5,15,Stone Javelin,2,Earth,1.8,"1 hit, knocks down",,124,2f:14
+Aidan,2c,5,30,Earth Glaive,1,Earth,1.6,launches,,171,25:14
+Aidan,2c,5,46,Earth Glaive,2,Earth,1.6,launches,,236,25:14
+Aidan,2c,5,65,Megaton Quake,1,Earth,1.0,"huge area, launches",,196,22:14
+Ardoph,2a,15,1,Demon Spirit,1,None,1.8,"1 hit, knocks down",Curse 1.3,,2a:14
+Ardoph,2a,15,24,Dark Meteor,1,None,1.6,"almost never misses, knocks down",,160,2b:14
+Ardoph,2a,15,40,Demon Spirit,2,None,2.0*,"1 hit, knocks down",Curse 1.3,296,2a:14
+Ardoph,2a,15,56,Energy Drain,1,None,1.0,"homing, ignores guard, heals the caster",,196,29:14
+Ardoph,2a,15,72,Demon Spirit,3,None,2.2*,"1 hit, knocks down",Curse 1.3,537,2a:14
+Cecil,22,40,1,Stone Javelin,1,Earth,1.7,"1 hit, knocks down",,,2f:14
+Cecil,22,40,20,Earth Glaive,1,Earth,1.6,launches,,,25:14
+Cecil,22,40,38,Megaton Quake,1,Earth,1.0,"huge area, launches",,,22:14
+Cecil,22,40,55,Earth Glaive,3,Earth,1.6,launches,,350,25:14
+Cecil,22,40,70,Megaton Quake,2,Earth,1.4*,"huge area, launches",,359,22:14
+Christoph,28,21,1,Thunderstorm,1,Wind,1.4,"area, knocks away",,,28:14
+Christoph,28,21,18,Thunderstorm,2,Wind,1.5,"area, knocks away",,,28:14
+Christoph,28,21,30,Barrier Tornado,1,Wind,1.4,"shield around self, knocks away",,174,2d:14
+Christoph,28,21,46,Thunderstorm,3,Wind,1.6,"area, knocks away",,261,28:14
+Christoph,28,21,62,Lightning Bolt,1,Wind,1.6,no knockdown,Bind,324,c3:26
+Claudia,29,23,1,Energy Drain,1,None,1.0,"homing, ignores guard, heals the caster",,,29:14
+Claudia,29,23,22,Demon Spirit,1,None,1.8,"1 hit, knocks down",Curse 1.3,,2a:14
+Claudia,29,23,38,Energy Drain,2,None,1.3*,"homing, ignores guard, heals the caster",,213,29:14
+Claudia,29,23,54,Energy Drain,3,None,1.6*,"homing, ignores guard, heals the caster",,339,29:14
+Claudia,29,23,72,Dark Meteor,1,None,1.7,"almost never misses, knocks down",,454,2b:14
+Cornelia / Rachel,2d,10,1,Barrier Tornado,1,Wind,1.4,"shield around self, knocks away",,,2d:14
+Cornelia / Rachel,2d,10,18,Barrier Tornado,2,Wind,1.6*,"shield around self, knocks away",,146,2d:14
+Cornelia / Rachel,2d,10,32,Wind Cutter,1,Wind,0.8,"3 blades, no knockdown",,105,8:25
+Cornelia / Rachel,2d,10,48,Barrier Tornado,3,Wind,1.8*,"shield around self, knocks away",,317,2d:14
+Cornelia / Rachel,2d,10,66,Thunderstorm,3,Wind,1.6,"area, knocks away",,364,28:14
+Curtis,21,49,1,Fireball,1,Fire,1.7,no knockdown,Blaze,,27:14
+Curtis,21,49,20,Explosion,1,Fire,1.9,"large area, knocks down",Blaze,,21:14
+Curtis,21,49,42,Explosion,2,Fire,2.1*,"large area, knocks down",Blaze,,21:14
+Curtis,21,49,60,Explosion,3,Fire,2.3*,"large area, knocks down",Blaze,578,21:14
+Curtis,21,49,75,Fireball,3,Fire,1.9,no knockdown,Blaze,576,27:14
+Derek,27,32,1,Fireball,1,Fire,1.7,no knockdown,Blaze,,27:14
+Derek,27,32,22,Fireball,2,Fire,1.7,no knockdown,Blaze,,27:14
+Derek,27,32,38,Snake Fire,2,Fire,1.7,"close cone, knocks down",Blaze,296,31:14
+Derek,27,32,50,Fireball,3,Fire,1.9,no knockdown,Blaze,391,27:14
+Derek,27,32,68,Explosion,1,Fire,1.9,"large area, knocks down",Blaze,482,21:14
+Dimitri,2b,14,1,Dark Meteor,1,None,1.7,"almost never misses, knocks down",,,2b:14
+Dimitri,2b,14,24,Demon Spirit,1,None,1.8,"1 hit, knocks down",Curse 1.3,195,2a:14
+Dimitri,2b,14,38,Dark Meteor,2,None,1.9*,"almost never misses, knocks down",,280,2b:14
+Dimitri,2b,14,54,Dark Meteor,3,None,2.1*,"almost never misses, knocks down",,404,2b:14
+Dimitri,2b,14,70,Energy Drain,1,None,1.0,"homing, ignores guard, heals the caster",,237,29:14
+Ernest,30,14,1,Dark Meteor,1,None,1.6,"almost never misses, knocks down",,,2b:14
+Ernest,30,14,20,Dark Meteor,2,None,1.8*,"almost never misses, knocks down",,162,2b:14
+Ernest,30,14,34,Energy Drain,1,None,1.0,"homing, ignores guard, heals the caster",,124,29:14
+Ernest,30,14,50,Dark Meteor,3,None,2.0*,"almost never misses, knocks down",,326,2b:14
+Ernest,30,14,66,Demon Spirit,1,None,1.8,"1 hit, knocks down",Curse 1.3,364,2a:14
+Faraus,2e,9,1,Frozen Sword,1,Water,1.7,no knockdown,Freeze,,2e:14
+Faraus,2e,9,15,Frozen Sword,2,Water,1.7,no knockdown,Freeze,120,2e:14
+Faraus,2e,9,28,Healing,1,Curative,20%,one ally,,,c4:26
+Faraus,2e,9,42,Frozen Sword,3,Water,1.7,no knockdown,Freeze,219,2e:14
+Faraus,2e,9,62,Cold Arrow,1,Water,1.7,"homing, no knockdown",Freeze,292,24:14
+Felix,24,27,1,Frozen Sword,1,Water,1.7,no knockdown,Freeze,,2e:14
+Felix,24,27,18,Cold Arrow,1,Water,1.7,"homing, no knockdown",Freeze,,24:14
+Felix,24,27,30,Frozen Sword,2,Water,1.7,no knockdown,Freeze,235,2e:14
+Felix,24,27,44,Cold Arrow,2,Water,1.9,"homing, no knockdown",Freeze,335,24:14
+Felix,24,27,64,Cold Arrow,3,Water,1.9,"homing, no knockdown",Freeze,440,24:14
+Franklin,31,13,1,Snake Fire,1,Fire,1.7,"close cone, knocks down",Blaze,,31:14
+Franklin,31,13,18,Snake Fire,2,Fire,1.7,"close cone, knocks down",Blaze,154,31:14
+Franklin,31,13,34,Fireball,1,Fire,1.7,no knockdown,Blaze,228,27:14
+Franklin,31,13,48,Snake Fire,3,Fire,1.9,"close cone, knocks down",Blaze,328,31:14
+Franklin,31,13,66,Explosion,1,Fire,1.9,"large area, knocks down",Blaze,422,21:14
+Genius,8,17,1,Wind Cutter,1,Wind,0.8,"3 blades, no knockdown",,,8:25
+Genius,8,17,10,Healing,1,Curative,30%,self,,,8:26
+Genius,8,17,17,Ice Missile,1,Water,1.4,"1 hit, no knockdown",,126,8:27
+Genius,8,17,36,Frozen Sword,3,Water,1.7,no knockdown,Freeze,254,2e:14
+Genius,8,17,52,Wind Cutter,2,Wind,1.2*,"3 blades, no knockdown",,239,8:25
+Genius,8,17,70,Cold Arrow,1,Water,1.7,"homing, no knockdown",Freeze,436,24:14
+Jill,25,25,1,Bomb Blast,1,Fire,1.0,"1 hit, knocks down",Blaze 1.5,,25:25
+Jill,25,25,15,Earth Glaive,1,Earth,1.6,launches,,,25:14
+Jill,25,25,32,Earth Glaive,2,Earth,1.6,launches,,222,25:14
+Jill,25,25,48,Earth Glaive,3,Earth,1.6,launches,,282,25:14
+Jill,25,25,65,Explosion,1,Fire,1.9,"large area, knocks down",Blaze,412,21:14
+Johan,32,6,1,Thunderstorm,1,Wind,1.4,"area, knocks away",,,28:14
+Johan,32,6,14,Wind Cutter,1,Wind,0.8,"3 blades, no knockdown",,58,8:25
+Johan,32,6,30,Thunderstorm,2,Wind,1.5,"area, knocks away",,174,28:14
+Johan,32,6,46,Thunderstorm,3,Wind,1.6,"area, knocks away",,257,28:14
+Johan,32,6,64,Lightning Bolt,1,Wind,1.6,no knockdown,,338,c5:26
+Leona,e9,3,1,Na Rhubi,1,None,0.8,ignores DEF and guard,,,e9:26
+Leona,e9,3,12,Khar-fu,1,None,1.3,ignores DEF and guard,,106,e9:25
+Leona,e9,3,34,Na Rhubi,2,None,1.1*,ignores DEF and guard,,178,e9:26
+Leona,e9,3,52,Khar-fu,2,None,1.5*,ignores DEF and guard,,341,e9:25
+Leona,e9,3,72,Khar-fu,3,None,1.7*,ignores DEF and guard,,510,e9:25
+Marietta,2f,12,1,Stone Javelin,1,Earth,1.7,"1 hit, knocks down",,,2f:14
+Marietta,2f,12,12,Stone Javelin,2,Earth,1.8,"1 hit, knocks down",,135,2f:14
+Marietta,2f,12,28,Water Blast,1,Water,1.6,"close line, knocks down",,195,26:14
+Marietta,2f,12,45,Earth Glaive,2,Earth,1.6,launches,,274,25:14
+Marietta,2f,12,64,Water Blast,3,Water,1.9,"close line, knocks down",,432,26:14
+Morgan,23,37,1,Energy Drain,1,None,1.0,"homing, ignores guard, heals the caster",,,29:14
+Morgan,23,37,18,Dark Meteor,1,None,1.6,"almost never misses, knocks down",,,2b:14
+Morgan,23,37,36,Demon Spirit,1,None,1.8,"1 hit, knocks down",Curse 1.3,,2a:14
+Morgan,23,37,52,Energy Drain,2,None,1.3*,"homing, ignores guard, heals the caster",,275,29:14
+Morgan,23,37,70,Energy Drain,3,None,1.6*,"homing, ignores guard, heals the caster",,419,29:14
+Ursula,26,34,1,Water Blast,1,Water,1.6,"close line, knocks down",,,26:14
+Ursula,26,34,20,Water Blast,2,Water,1.8,"close line, knocks down",,,26:14
+Ursula,26,34,36,Earth Glaive,1,Earth,1.6,launches,,257,25:14
+Ursula,26,34,50,Water Blast,3,Water,1.9,"close line, knocks down",,378,26:14
+Ursula,26,34,68,Earth Glaive,3,Earth,1.6,launches,,398,25:14
+Alan,b9,12,1,Leaf Barrier,1,Wind,0.9,"shield around self, knocks away",,,b9:26
+Alan,b9,12,6,Light Bow,1,None,1.4,"1 hit, no knockdown",,,b9:27
+Alan,b9,12,12,Earth Needles,1,Earth,1.3,"breaks guard, launches",,94,b9:25
+Alan,b9,12,40,Earth Needles,2,Earth,1.6*,"breaks guard, launches",,241,b9:25
+Alan,b9,12,58,Light Bow,2,None,1.7*,"1 hit, no knockdown",,342,b9:27
+Alan,b9,12,76,Earth Needles,3,Earth,1.9*,"breaks guard, launches",,483,b9:25
+Coco,c5,26,1,Fireball,1,Fire,1.3,no knockdown,Blaze,,c2:25
+Coco,c5,26,14,Lightning Bolt,1,Wind,1.6,no knockdown,,,c5:26
+Coco,c5,26,34,Fireball,2,Fire,1.5*,no knockdown,Blaze,212,c2:25
+Coco,c5,26,50,Lightning Bolt,2,Wind,1.8*,no knockdown,,328,c5:26
+Coco,c5,26,68,Wave of Thunder,1,Wind,1.5,longest reach of the elf spells,Bind,343,bb:26
+Fan,b5,30,1,Leaf Barrier,1,Wind,0.9,"shield around self, knocks away",,,b9:26
+Fan,b5,30,12,Light Bow,1,None,1.4,"1 hit, no knockdown",Paralyze 1.5,,b5:27
+Fan,b5,30,26,Forest Blessing,1,Curative,20%,"one ally, cures all ailments",,,b5:25
+Fan,b5,30,44,Light Bow,2,None,1.6*,"1 hit, no knockdown",Paralyze 1.5,303,b5:27
+Fan,b5,30,60,Leaf Barrier,2,Wind,1.2*,"shield around self, knocks away",,281,b9:26
+Fan,b5,30,74,Forest Blessing,2,Curative,30%*,"one ally, cures all ailments",,,b5:25
+Few,b8,20,1,Projection Bash,1,Wind,1.0,no knockdown,,,b8:26
+Few,b8,20,14,Sword of Ice,1,Water,1.4,close slash,Freeze,,b8:25
+Few,b8,20,34,Projection Bash,2,Wind,1.2*,no knockdown,,172,b8:26
+Few,b8,20,50,Sword of Ice,2,Water,1.7*,close slash,Freeze,328,b8:25
+Few,b8,20,68,Freezer,1,Water,0.6*,area around self,Freeze 1.5,149,b1:29
+Gil,b3,34,1,Projection Bash,1,Wind,1.0,no knockdown,,,b8:26
+Gil,b3,34,18,Sword of Ice,1,Water,0.8,"close slash, up to 3 hits",Freeze,,b3:25
+Gil,b3,34,48,Sword of Ice,2,Water,1.0*,"close slash, up to 3 hits",Freeze,244,b3:25
+Gil,b3,34,62,Projection Bash,2,Wind,1.2*,no knockdown,,340,b8:26
+Gil,b3,34,76,Light Javelin,1,None,2.0,"1 hit, knocks down",,645,b1:25
+Hyann,be,16,1,Fireball,1,Fire,1.3,no knockdown,Blaze,,c2:25
+Hyann,be,16,14,Lightning Bolt,1,Wind,1.6,no knockdown,,,c5:26
+Hyann,be,16,34,Fireball,2,Fire,1.5*,no knockdown,Blaze,210,c2:25
+Hyann,be,16,52,Lightning Bolt,2,Wind,1.8*,no knockdown,,353,c5:26
+Hyann,be,16,70,Inferno,1,Fire,1.2*,close range,Blaze,303,bb:25
+Keane,ba,18,1,Forest Drop,1,Curative,20%,"one ally, fastest cast in the game",,,ba:25
+Keane,ba,18,10,Light Bow,1,None,1.4,"1 hit, no knockdown",,,b9:27
+Keane,ba,18,18,Leaf Barrier,1,Wind,0.9,"shield around self, knocks away",,81,b9:26
+Keane,ba,18,38,Forest Drop,2,Curative,25%*,"one ally, fastest cast in the game",,,ba:25
+Keane,ba,18,54,Light Bow,2,None,1.6*,"1 hit, no knockdown",,301,b9:27
+Keane,ba,18,72,Forest Blessing,1,Curative,20%,"one ally, cures all ailments",,,b5:25
+Lufa,c4,23,1,Fireball,1,Fire,1.3,no knockdown,Blaze,,c2:25
+Lufa,c4,23,12,Healing,1,Curative,20%,one ally,,,c4:26
+Lufa,c4,23,32,Fireball,2,Fire,1.5*,no knockdown,Blaze,202,c2:25
+Lufa,c4,23,48,Healing,2,Curative,30%*,one ally,,,c4:26
+Lufa,c4,23,66,Inferno,1,Fire,1.0*,close range,Blaze,235,bb:25
+Marsha,c3,9,1,Fireball,1,Fire,1.3,no knockdown,Blaze,,c2:25
+Marsha,c3,9,9,Lightning Bolt,1,Wind,1.6,no knockdown,Bind,112,c3:26
+Marsha,c3,9,30,Fireball,2,Fire,1.5*,no knockdown,Blaze,208,c2:25
+Marsha,c3,9,48,Lightning Bolt,2,Wind,1.8*,no knockdown,Bind,355,c3:26
+Marsha,c3,9,66,Wave of Thunder,1,Wind,1.5,longest reach of the elf spells,Bind,386,bb:26
+Mikey,c9,10,1,Fireball,1,Fire,1.3,no knockdown,Blaze,,c2:25
+Mikey,c9,10,10,Lightning Bolt,1,Wind,1.6,no knockdown,,106,c5:26
+Mikey,c9,10,30,Lightning Bolt,2,Wind,1.8*,no knockdown,,226,c5:26
+Mikey,c9,10,48,Fireball,2,Fire,1.5*,no knockdown,Blaze,273,c2:25
+Mikey,c9,10,66,Magma Gash,1,Fire,1.4*,"breaks guard, launches",Blaze,331,bb:27
+Pitt,b7,16,1,Leaf Barrier,1,Wind,0.9,"shield around self, knocks away",,,b9:26
+Pitt,b7,16,8,Light Bow,1,None,1.4,"1 hit, no knockdown",,,b9:27
+Pitt,b7,16,16,Forest Drop,1,Curative,20%,one ally,,,b4:25
+Pitt,b7,16,36,Leaf Barrier,2,Wind,1.2*,"shield around self, knocks away",,175,b9:26
+Pitt,b7,16,52,Light Bow,2,None,1.6*,"1 hit, no knockdown",,312,b9:27
+Pitt,b7,16,70,Forest Drop,2,Curative,30%*,one ally,,,b4:25
+Rika,c8,19,1,Fireball,1,Fire,1.3,no knockdown,Blaze,,c2:25
+Rika,c8,19,12,Healing,1,Curative,20%,one ally,,,c4:26
+Rika,c8,19,32,Healing,2,Curative,25%*,one ally,,,c4:26
+Rika,c8,19,50,Fireball,2,Fire,1.5*,no knockdown,Blaze,286,c2:25
+Rika,c8,19,68,High Healing,1,Curative,20%,one ally; cures the whole party,,,c2:26
+Romaria,c2,15,1,Fireball,1,Fire,1.3,no knockdown,Blaze,,c2:25
+Romaria,c2,15,15,High Healing,1,Curative,20%,one ally; cures the whole party,,,c2:26
+Romaria,c2,15,36,Fireball,2,Fire,1.5*,no knockdown,Blaze,237,c2:25
+Romaria,c2,15,54,High Healing,2,Curative,30%*,one ally; cures the whole party,,,c2:26
+Romaria,c2,15,72,Inferno,1,Fire,1.2*,close range,Blaze,329,bb:25
+Row,b6,29,1,Light Bow,1,None,1.4,"1 hit, no knockdown",,,b9:27
+Row,b6,29,12,Leaf Barrier,1,Wind,0.9,"shield around self, knocks away",,,b9:26
+Row,b6,29,26,Earth Needles,1,Earth,1.3,"breaks guard, launches",,,b9:25
+Row,b6,29,44,Light Bow,2,None,1.6*,"1 hit, no knockdown",,273,b9:27
+Row,b6,29,58,Projection Bash,1,Wind,1.0,no knockdown,,209,b8:26
+Row,b6,29,74,Earth Needles,2,Earth,1.7*,"breaks guard, launches",,431,b9:25
+Shin,b4,14,1,Leaf Barrier,1,Wind,0.9,"shield around self, knocks away",,,b9:26
+Shin,b4,14,8,Light Bow,1,None,1.4,"1 hit, no knockdown",,,b9:27
+Shin,b4,14,14,Forest Drop,1,Curative,20%,one ally,,,b4:25
+Shin,b4,14,34,Projection Bash,1,Wind,1.0,no knockdown,,136,b8:26
+Shin,b4,14,50,Light Bow,2,None,1.7*,"1 hit, no knockdown",,311,b9:27
+Shin,b4,14,68,Leaf Barrier,2,Wind,1.2*,"shield around self, knocks away",,284,b9:26
+Zida,c0,13,1,Fireball,1,Fire,1.3,no knockdown,Blaze,,c2:25
+Zida,c0,13,13,Healing,1,Curative,20%,one ally,,,c4:26
+Zida,c0,13,30,Fireball,2,Fire,1.5*,no knockdown,Blaze,194,c2:25
+Zida,c0,13,46,Healing,2,Curative,25%*,one ally,,,c4:26
+Zida,c0,13,64,Fireball,3,Fire,1.7*,no knockdown,Blaze,397,c2:25

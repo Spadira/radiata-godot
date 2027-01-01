@@ -1,0 +1,376 @@
+room,name,script,object,thing,what,count,share,flag,comes_back
+1,Nuevo Village,2.213,EVA_OR_kibako01,823,Herb Extract,1,,a36,once
+1,Nuevo Village,2.228,EVA_treasure01,846,Evasion Berry,1,,7e6,once
+6,Adele's Residence,2.210,EVA_OR_max05,,dagols,1000,,ac2,once
+6,Adele's Residence,2.213,EVA_OR_mmin07,835,Bell Amulet,1,,ac4,once
+8,Adien Region,2.204,EVA_OR_normal03,161,Empty Bottle,1,,a32,once
+8,Adien Region,2.206,EVA_OR_normal05,833,Cure Needle,1,,a34,once
+8,Adien Region,2.213,EVA_OR_kibako01,846,Evasion Berry,1,,a36,never (no ground at this place in this room)
+8,Adien Region,2.214,EVA_OR_kibako05,838,Mint Drop,1,,a38,once
+8,Adien Region,2.217,EVA_OR_max02,848,Life Berry,1,,a30,never (no ground at this place in this room)
+8,Adien Region,2.219,EVA_OR_normal13,866,Flee Ball,1,,8de,once
+8,Adien Region,2.226,EVA_OR_min02,867,Analysis Ball,1,,a3a,never (no ground at this place in this room)
+8,Adien Region,2.228,EVA_treasure01,846,Evasion Berry,1,,7e6,never (no ground at this place in this room)
+a,Adien Region,2.204,EVA_OR_normal03,941,さくじょアイテム,1,,a32,never (no ground at this place in this room)
+a,Adien Region,2.206,EVA_OR_normal05,833,Cure Needle,1,,a34,never (no ground at this place in this room)
+a,Adien Region,2.213,EVA_OR_kibako01,846,Evasion Berry,1,,a36,never (no ground at this place in this room)
+a,Adien Region,2.214,EVA_OR_kibako05,847,Luck Berry,1,,a38,never (no ground at this place in this room)
+a,Adien Region,2.217,EVA_OR_max02,848,Life Berry,1,,a30,never (no ground at this place in this room)
+a,Adien Region,2.219,EVA_OR_normal13,934,さくじょアイテム,1,,bea,never (no ground at this place in this room)
+a,Adien Region,2.226,EVA_OR_min02,867,Analysis Ball,1,,a3a,once
+a,Adien Region,2.227,EVA_OR_min01,832,Cure Drop,1,,a30,once
+a,Adien Region,2.228,EVA_treasure01,846,Evasion Berry,1,,7e6,never (no ground at this place in this room)
+14,Earth Valley,2.213,EVA_OR_normal02,862,Panic Powder,1,,970,once
+14,Earth Valley,2.216,EVA_OR_normal04,834,Eye Drops,1,,922,once
+16,Elder's Residence 2nd Floor,2.205,EVA_OR_mmin02,848,Life Berry,1,,968,once
+16,Elder's Residence 2nd Floor,2.209,EVA_OR_mmin05,859,Startle Powder,1,,97a,once
+1d,Boulder Frog Inn Room 102,2.204,EVA_OR_mmin03,836,Heating Tablet,1,,96c,once
+1e,Vashtel Liquor Store,2.102,,967,Dwarf Liquor,1,,,as long as Gregory (18) needs it
+1f,Dawnbay Diner,2.215,EVA_OR_normal03,857,Mud Powder,1,,97c,once
+20,Treasury,2.206,EVA_treasure01,850,Mystery Berry,1,,81a,once
+23,Blacksmith Gehrmann,2.202,EVA_OR_min01,823,Herb Extract,1,,974,once
+25,Dormitory Room 101,2.210,EVA_OR_max03,867,Analysis Ball,1,,96a,once
+26,Dormitory,2.206,EVA_OR_normal05,864,Cement Powder,1,,978,once
+27,Dormitory Room 102,2.202,EVA_OR_min01,748,Earth Valley,1,,976,once
+28,Marke's Place,2.205,EVA_OR_mmin01,866,Flee Ball,1,,964,once
+2e,Dova Region,2.204,EVA_OR_min03,833,Cure Needle,1,,a3c,once
+2e,Dova Region,2.207,EVA_treasure01,845,Defense Berry,1,,7e4,once
+2f,Dova Region,2.207,EVA_treasure01,824,Herb Extract S,1,,7e4,never (no door leads to this room)
+31,Dova Region,2.202,EVA_OR_kibako01,,dagols,25,,a3e,once
+31,Dova Region,2.204,EVA_OR_min05,866,Flee Ball,1,,a40,once
+31,Dova Region,2.210,EVA_OR_min07,834,Eye Drops,1,,a48,once
+31,Dova Region,2.212,EVA_OR_min03,823,Herb Extract,1,,a4a,once
+3d,Tria Village,2.205,EVA_OR_normal01,857,Mud Powder,1,,8a2,once
+3e,Tria Village,2.204,EVA_OR_roll01,837,Cooling Spray,1,,a5e,once
+3f,Cuatour Region,2.202,EVA_OR_mmin01,868,Celestial Nectar,1,,a4c,once
+40,Tria Village,2.202,EVA_OR_mmin05,860,Snow Powder,1,,a4e,once
+40,Tria Village,2.206,EVA_OR_mmin04,823,Herb Extract,1,,a50,once
+47,Elder's Residence Kitchen,2.202,EVA_OR_min01,,dagols,1500,,a5a,once
+47,Elder's Residence Kitchen,2.212,EVA_OR_mmin03,849,Tria Milk,1,,a58,once
+49,Elder's Residence Bedroom,2.203,EVA_OR_min01,836,Heating Tablet,1,,a5c,once
+4a,Tarkin's Residence Livingroom,2.203,EVA_OR_normal01,866,Flee Ball,1,,a56,once
+4d,Barn 2nd Floor,2.219,EVA_OR_normal03,,dagols,15,,a54,once
+50,Septem Region,2.203,EVA_OR_normal02,902,Pointura's Thread,1,,bb4,once
+50,Septem Region,2.204,EVA_OR_normal01,867,Analysis Ball,1,,bb6,once
+50,Septem Region,2.205,EVA_OR_mmin03,858,Mustard Powder,1,,a76,once
+50,Septem Region,2.208,EVA_OR_mmin02,841,Sage,1,,a78,once
+50,Septem Region,2.210,EVA_treasure01,787,Book of Fairies,1,,7ee,once
+53,Septem Cave,2.202,EVA_treasure01,585,Thief Bangle,1,,806,once
+54,Septem Cave,2.202,EVA_treasure01,848,Life Berry,1,,808,once
+58,Septem Cave,2.202,EVA_treasure01,913,Book of Angels,1,,838,once
+60,Septem Region,2.202,EVA_OR_mmin06,867,Analysis Ball,1,,a80,once
+60,Septem Region,2.204,EVA_OR_mmin04,827,Moon Stone Chip,1,,a82,once
+60,Septem Region,2.206,EVA_OR_wood01,841,Sage,1,,914,once
+71,Desneuf Region,2.202,EVA_OR_min01,866,Flee Ball,1,,a70,once
+71,Desneuf Region,2.203,EVA_OR_min02,825,Herb Extract DX,1,,8a4,once
+71,Desneuf Region,2.204,EVA_OR_min03,856,Toadstool Powder,1,,a72,once
+71,Desneuf Region,2.206,EVA_OR_min05,,dagols,200,,a74,once
+71,Desneuf Region,2.207,EVA_OR_min06,837,Cooling Spray,1,,910,once
+71,Desneuf Region,2.208,EVA_treasure01,847,Luck Berry,1,,7ea,once
+71,Desneuf Region,2.209,EVA_treasure03,828,Moon Stone,1,,7ec,once
+72,Borgandiazo,2.206,EVA_OR_min04,863,Mass of Enmity,1,,a06,once
+72,Borgandiazo,2.208,EVA_OR_min06,867,Analysis Ball,1,,a00,once
+72,Borgandiazo,2.211,EVA_treasure01,830,Revival Stone,1,,82e,once
+72,Borgandiazo,2.212,EVA_treasure03,139,Rock Axe,1,,830,once
+72,Borgandiazo,2.213,EVA_treasure05,848,Life Berry,1,,832,once
+73,Borgandiazo,2.211,EVA_OR_mmin09,,dagols,350,,a08,once
+75,Borgandiazo,2.208,EVA_OR_mmin06,867,Analysis Ball,1,,a0a,once
+75,Borgandiazo,2.209,EVA_OR_mmin07,864,Cement Powder,1,,a0e,once
+76,Borgandiazo,2.206,EVA_treasure01,851,Growth Stone,1,,834,once
+77,Borgandiazo,2.208,EVA_OR_mmin07,843,Strength Berry,1,,a08,once
+78,Dorse Region,2.208,EVA_OR_mmin01,,dagols,1,,a88,once
+78,Dorse Region,2.209,EVA_OR_mmin02,161,Empty Bottle,1,,a8a,once
+78,Dorse Region,2.210,EVA_OR_mmin03,824,Herb Extract S,1,,a8c,once
+78,Dorse Region,2.211,EVA_OR_mmin04,,dagols,550,,a8e,once
+78,Dorse Region,2.212,EVA_OR_mmin05,866,Flee Ball,1,,a90,once
+78,Dorse Region,2.216,EVA_treasure01,850,Mystery Berry,1,,7f0,once
+78,Dorse Region,2.217,EVA_treasure03,853,Invincibility Med,1,,7f2,once
+79,Dorse Region,2.202,EVA_OR_mmin04,856,Toadstool Powder,1,,a92,once
+79,Dorse Region,2.203,EVA_OR_mmin01,863,Mass of Enmity,1,,a52,once
+79,Dorse Region,2.204,EVA_OR_mmin06,,dagols,1,,a94,once
+7a,Shangri La,2.207,EVA_OR_normal01,848,Life Berry,1,,9da,once
+7b,Shangri La,2.212,EVA_OR_max02,856,Toadstool Powder,1,,9e2,once
+7c,Shangri La,2.208,EVA_OR_max04,840,Flexibility Lotion,1,,9e4,once
+7c,Shangri La,2.210,EVA_OR_min01,847,Luck Berry,1,,9de,once
+7d,Shangri La,2.204,EVA_OR_mmin02,859,Startle Powder,1,,9e6,once
+7e,Algandars Castle,2.202,EVA_treasure01,329,Demon Mail,1,,804,once
+7f,Shed,2.206,EVA_OR_max02,866,Flee Ball,1,,a7a,once
+7f,Shed,2.207,EVA_OR_min01,864,Cement Powder,1,,a7c,once
+7f,Shed,2.210,EVA_OR_max04,161,Empty Bottle,1,,912,once
+7f,Shed,2.215,EVA_OR_mmin05,,dagols,50,,a7e,once
+89,Guards' Room,2.207,EVA_OR_mmin01,867,Analysis Ball,1,,b5a,once
+8a,Guards' Room,2.204,EVA_OR_max01,823,Herb Extract,1,,b56,once
+8d,Lounge,2.202,EVA_OR_mmin01,866,Flee Ball,1,,b54,once
+8d,Lounge,2.209,EVA_OR_min04,,dagols,50,,b52,once
+92,Men's Toilet,2.202,EVA_OR_max01,839,Holy Water,1,,b6a,once
+9a,Banquet Hall,2.202,EVA_OR_mmin01,832,Cure Drop,1,,b64,once
+9a,Banquet Hall,2.203,EVA_OR_normal01,832,Cure Drop,1,,b64,once
+9d,Radiata Castle 2nd Floor Hall,2.202,EVA_OR_min01,838,Mint Drop,1,,b5c,once
+a3,Trainee's Room,2.202,EVA_OR_mmin01,867,Analysis Ball,1,,b3e,once
+a3,Trainee's Room,2.203,EVA_OR_mmin02,832,Cure Drop,1,,b40,once
+a3,Trainee's Room,2.207,EVA_OR_mmin07,,dagols,10,,b46,once
+a4,Trainee's Room,2.206,EVA_OR_normal02,832,Cure Drop,1,,b4e,once
+aa,Supply Store,2.202,EVA_OR_min01,,dagols,5,,b3a,once
+ab,Ridley's Room,2.202,EVA_OR_mmin01,839,Holy Water,1,,b3c,once
+ab,Ridley's Room,2.204,EVA_OR_mmin03,736,Ridley's Theme,1,,b58,once
+b1,Study,2.219,EVA_OR_min13,838,Mint Drop,1,,b44,once
+b1,Study,2.222,EVA_OR_mmin15,823,Herb Extract,1,,b32,once
+b2,Cross's Room,2.204,EVA_OR_normal01,837,Cooling Spray,1,,b42,once
+b5,Ganz's Room,2.203,EVA_OR_mmin02,738,Ganz's Theme,1,,b36,once
+b5,Ganz's Room,2.204,EVA_OR_mmin03,,dagols,15,,b38,once
+bb,Jasne's Room,2.206,EVA_OR_mmin12,823,Herb Extract,1,,b4c,once
+c3,Jiorus's Closet,2.204,EVA_OR_mmin04,850,Mystery Berry,1,,b68,once
+d1,Storeroom,2.202,EVA_OR_min01,83,Knight Edge,1,,b66,once
+db,Storeroom,2.205,EVA_OR_mmin01,833,Cure Needle,1,,b48,once
+db,Storeroom,2.206,EVA_OR_mmin02,823,Herb Extract,1,,b4a,once
+dc,Dichett Region,2.202,EVA_OR_mmin01,827,Moon Stone Chip,1,,a9c,once
+dc,Dichett Region,2.206,EVA_OR_mmin05,825,Herb Extract DX,1,,a9e,once
+dc,Dichett Region,2.208,EVA_OR_mmin07,837,Cooling Spray,1,,94a,once
+dc,Dichett Region,2.210,EVA_OR_mmin09,866,Flee Ball,1,,aa0,once
+dc,Dichett Region,2.214,EVA_OR_mmin13,861,Magma Powder,1,,aa2,once
+dc,Dichett Region,2.216,EVA_OR_mmin15,861,Magma Powder,1,,94c,once
+dc,Dichett Region,2.218,EVA_OR_mmin17,867,Analysis Ball,1,,aa4,once
+dc,Dichett Region,2.224,EVA_OR_mmin23,861,Magma Powder,1,,94e,once
+dc,Dichett Region,2.226,EVA_treasure01,848,Life Berry,1,,7fe,once
+dc,Dichett Region,2.227,EVA_treasure03,325,Scale Armor,1,,800,once
+dd,Fire Mountain,2.202,EVA_treasure01,107,Efreet,1,,816,once
+de,Parsec's Chamber,2.202,EVA_treasure01,830,Revival Stone,1,,818,once
+e2,Lockup,2.203,EVA_OR_max01,857,Mud Powder,1,,9ce,once
+e7,Algandars Castle,2.202,EVA_treasure01,587,Lucky Charm,1,,802,once
+ed,Ocho Region,2.203,EVA_OR_min06,824,Herb Extract S,1,,a64,once
+ed,Ocho Region,2.205,EVA_OR_max02,863,Mass of Enmity,1,,a66,once
+ed,Ocho Region,2.208,EVA_OR_min01,836,Heating Tablet,1,,a68,once
+ee,Ocho Region,2.202,EVA_OR_min01,852,Recovery Pills,1,,a6a,once
+ee,Ocho Region,2.206,EVA_treasure01,848,Life Berry,1,,7e8,once
+ef,Ocho Region,2.202,EVA_OR_min01,860,Snow Powder,1,,a6c,once
+ef,Ocho Region,2.205,EVA_OR_min06,832,Cure Drop,1,,8e2,once
+f2,Private House,2.202,EVA_OR_min01,845,Defense Berry,1,,98a,once
+f3,Private House,2.203,EVA_hukuro_d01,846,Evasion Berry,1,,994,once
+f3,Private House,2.206,EVA_OR_min03,,dagols,1200,,992,once
+f4,City of Flowers Meeting Area,2.206,EVA_OR_min04,823,Herb Extract,1,,99c,once
+f4,City of Flowers Meeting Area,2.208,EVA_hukuro_d01,848,Life Berry,1,,988,once
+f5,Private House,2.206,EVA_OR_max01,833,Cure Needle,1,,9a2,once
+f6,Elder's Residence,2.202,EVA_OR_min01,841,Sage,1,,990,once
+f7,Private House,2.204,EVA_OR_max01,,dagols,1000,,996,once
+f8,Elf Region,2.204,EVA_OR_ha03,823,Herb Extract,1,,a60,once
+f9,Elf Region,2.202,EVA_OR_ojigi01,841,Sage,1,,8e0,once
+f9,Elf Region,2.204,EVA_OR_ha02,867,Analysis Ball,1,,a62,once
+fa,Elf Region,2.204,EVA_treasure01,156,Aqua Spear,1,,7de,once
+fa,Elf Region,2.205,EVA_treasure03,847,Luck Berry,1,,7e0,once
+fe,Dichett Region-Dorse Region,2.204,EVA_OR_mmin02,837,Cooling Spray,1,,a96,once
+fe,Dichett Region-Dorse Region,2.208,EVA_OR_mmin05,861,Magma Powder,1,,a9a,once
+104,Cellar,2.203,EVA_OR_normal01,838,Mint Drop,1,,9ba,once
+106,Forest Metropolis 1st Floor,2.214,EVA_OR_min03,848,Life Berry,1,,9b0,once
+107,Forest Metropolis 1st Floor,2.203,EVA_OR_min02,848,Life Berry,1,,9b2,once
+108,Kitchen,2.209,EVA_OR_min07,839,Holy Water,1,,9c4,once
+108,Kitchen,2.212,EVA_OR_mmin09,858,Mustard Powder,1,,9c6,once
+109,Brewery,2.205,EVA_OR_mmin02,861,Magma Powder,1,,9c8,once
+10b,Room,2.203,EVA_OR_mmin01,743,Elf Region,1,,9b4,once
+10e,Room,2.206,EVA_OR_min04,836,Heating Tablet,1,,9c2,once
+10e,Room,2.207,EVA_OR_min03,835,Bell Amulet,1,,9b8,once
+10f,Room,2.202,EVA_OR_min01,846,Evasion Berry,1,,9c0,once
+113,Nowem Region,2.202,EVA_OR_min01,,dagols,90,,a1c,once
+113,Nowem Region,2.204,EVA_OR_min03,866,Flee Ball,1,,a1e,once
+113,Nowem Region,2.206,EVA_OR_rockm01,867,Analysis Ball,1,,a20,once
+113,Nowem Region,2.208,EVA_OR_rockm03,824,Herb Extract S,1,,a22,once
+114,Nowem Region,2.202,EVA_OR_wood01,841,Sage,1,,a24,once
+114,Nowem Region,2.203,EVA_treasure01,852,Recovery Pills,1,,7d4,once
+115,Nowem Region,2.202,EVA_OR_roll01,835,Bell Amulet,1,,a26,once
+115,Nowem Region,2.204,EVA_OR_roll03,,dagols,150,,a28,once
+115,Nowem Region,2.207,EVA_OR_mmin02,840,Flexibility Lotion,1,,8a6,once
+116,Nowem Region,2.205,EVA_OR_roll08,824,Herb Extract S,1,,a2a,once
+116,Nowem Region,2.210,EVA_treasure01,863,Mass of Enmity,1,,7dc,once
+117,Nowem Region,2.217,EVA_treasure01,,dagols,300,,7da,once
+11c,Wind Valley,2.214,EVA_treasure01,851,Growth Stone,1,,7d6,once
+11c,Wind Valley,2.215,EVA_treasure03,86,Jinn,1,,7d8,once
+120,Nowem Region,2.202,EVA_OR_roll03,838,Mint Drop,1,,a2c,once
+120,Nowem Region,2.204,EVA_OR_roll02,832,Cure Drop,1,,a2e,once
+120,Nowem Region,2.206,EVA_OR_roll04,866,Flee Ball,1,,bb2,once
+122,Goblin Haven,2.205,EVA_OR_roll03,862,Panic Powder,1,,9f6,once
+122,Goblin Haven,2.216,EVA_OR_normal04,847,Luck Berry,1,,9f2,once
+122,Goblin Haven,2.217,EVA_OR_normal08,850,Mystery Berry,1,,9ec,once
+123,Sediche Region,2.203,EVA_OR_kinoko02,856,Toadstool Powder,1,,a14,once
+123,Sediche Region,2.208,EVA_treasure01,868,Celestial Nectar,1,,7d0,once
+124,Sediche Region,2.203,EVA_OR_kinoko02,856,Toadstool Powder,1,,a16,once
+124,Sediche Region,2.205,EVA_OR_kinoko03,867,Analysis Ball,1,,a18,once
+125,Sediche Region,2.203,EVA_OR_kinoko03,856,Toadstool Powder,1,,a1a,once
+125,Sediche Region,2.206,EVA_OR_kinoko04,856,Toadstool Powder,1,,bc2,every day
+125,Sediche Region,2.208,EVA_treasure01,848,Life Berry,1,,7d2,once
+126,Sediche Region,2.203,EVA_OR_kinoko02,825,Herb Extract DX,1,,a18,never (the floor has no area for it)
+126,Sediche Region,2.206,EVA_OR_kinoko05,825,Herb Extract DX,1,,9d0,once
+130,Fort Helencia Anteroom,2.211,EVA_treasure01,125,Glory Axe,1,,850,once
+136,Tria Region,2.208,EVA_OR_min02,163,Garden Fork,1,,ab2,once
+136,Tria Region,2.210,EVA_OR_min03,823,Herb Extract,1,,b04,once
+136,Tria Region,2.211,EVA_OR_min04,867,Analysis Ball,1,,b06,once
+137,Tria Region,2.203,EVA_OR_mmin06,841,Sage,1,,abc,once
+137,Tria Region,2.207,EVA_OR_normal01,824,Herb Extract S,1,,abe,once
+138,Solieu Village,2.209,EVA_OR_min02,858,Mustard Powder,1,,9a6,once
+138,Solieu Village,2.213,EVA_OR_min04,858,Mustard Powder,1,,9a8,once
+138,Solieu Village,2.214,EVA_OR_min05,,dagols,1,,aba,once
+138,Solieu Village,2.220,EVA_treasure01,845,Defense Berry,1,,7e2,once
+139,Tria Region,2.202,EVA_OR_mmin01,867,Analysis Ball,1,,aae,once
+139,Tria Region,2.206,EVA_OR_mmin04,866,Flee Ball,1,,ab0,once
+13a,Fort Helencia Entrance,2.210,EVA_treasure01,83,Knight Edge,1,,856,once
+148,Fort Helencia Jack's Room,2.211,EVA_OR_min05,161,Empty Bottle,1,,9aa,once
+14b,Dorse Region,2.202,EVA_treasure01,848,Life Berry,1,,7f6,once
+14d,Dorse Region,2.202,EVA_treasure01,938,Rainbow Crystal,1,,7f4,once
+156,Goblin Cemetery,2.202,EVA_treasure01,848,Life Berry,1,,82a,once
+158,Goblin Cemetery,2.202,EVA_treasure01,826,Herb Extract MAX,1,,82c,once
+15c,Goblin Cemetery,2.202,EVA_treasure01,164,Umbrella,1,,822,once
+15c,Goblin Cemetery,2.203,EVA_treasure03,,dagols,3000,,824,once
+15c,Goblin Cemetery,2.204,EVA_treasure05,868,Celestial Nectar,1,,826,once
+15c,Goblin Cemetery,2.205,EVA_treasure07,337,Recruitment Suit,1,,828,once
+17e,Natalie's Room,2.202,EVA_OR_min01,832,Cure Drop,1,,b34,once
+17f,Infirmary,2.212,EVA_OR_mmin05,823,Herb Extract,1,,b6c,once
+186,Dysett Region,2.202,EVA_OR_roll12,848,Life Berry,1,,aa6,once
+186,Dysett Region,2.203,EVA_OR_roll01,833,Cure Needle,1,,950,once
+186,Dysett Region,2.204,EVA_OR_roll04,833,Cure Needle,1,,982,once
+186,Dysett Region,2.207,EVA_OR_roll08,866,Flee Ball,1,,aa8,once
+187,Dysett Region,2.202,EVA_OR_roll01,833,Cure Needle,1,,984,once
+187,Dysett Region,2.203,EVA_OR_roll02,841,Sage,1,,986,once
+187,Dysett Region,2.204,EVA_OR_roll03,826,Herb Extract MAX,1,,aaa,once
+187,Dysett Region,2.206,EVA_OR_roll06,830,Revival Stone,1,,aac,once
+18a,City of White Nights,2.202,EVA_treasure01,865,Tsuchinoko Dumpling,1,,7f8,once
+18a,City of White Nights,2.203,EVA_treasure03,583,Monk Bangle,1,,7fa,once
+18a,City of White Nights,2.204,EVA_treasure05,106,Falvern,1,,7fc,once
+19a,Path of the Spider,2.202,EVA_treasure01,622,Feather Earring,1,if Jack has none,80a,once
+19a,Path of the Spider,2.202,EVA_treasure01,826,Herb Extract MAX,1,if Jack already has a Feather Earring,80a,once
+19e,Path of the Spider,2.202,EVA_treasure01,103,Knight Saber,1,,80c,once
+1a5,Path of the Spider,2.204,EVA_treasure01,648,Leprechaun,1,,80e,once
+1b1,Path of the Spider,2.202,EVA_treasure01,843,Strength Berry,1,,84e,once
+1b5,Path of the Spider,2.202,EVA_treasure01,145,Paradigm,1,,86e,never (the floor has no area for it)
+1b8,Dwarf Tunnel,2.202,EVA_OR_mmin01,860,Snow Powder,1,,8e6,once
+1b8,Dwarf Tunnel,2.203,EVA_OR_mmin03,864,Cement Powder,1,,916,once
+1b8,Dwarf Tunnel,2.204,EVA_OR_mmin05,,dagols,15,,8e4,once
+1ba,Dwarf Tunnel,2.204,EVA_OR_mmin03,861,Magma Powder,1,,920,once
+1ba,Dwarf Tunnel,2.207,EVA_OR_normal01,824,Herb Extract S,1,,91a,once
+1ba,Dwarf Tunnel,2.213,EVA_OR_mmin10,864,Cement Powder,1,,8a8,once
+1ba,Dwarf Tunnel,2.215,EVA_OR_mmin14,,dagols,80,,91e,once
+1ba,Dwarf Tunnel,2.217,EVA_OR_mmin16,840,Flexibility Lotion,1,,8aa,once
+1ba,Dwarf Tunnel,2.224,EVA_treasure01,829,Revival Stone Chip,1,,812,once
+1bf,Dwarf Tunnel,2.232,EVA_treasure01,842,Cleansing Stone,1,,814,once
+1c4,Dwarf Tunnel,2.202,EVA_treasure01,841,Sage,1,,810,once
+1ca,Dwarf Tunnel,2.203,EVA_OR_mmin01,864,Cement Powder,1,,952,once
+1ca,Dwarf Tunnel,2.206,EVA_OR_mmin04,,dagols,60,,956,once
+1ca,Dwarf Tunnel,2.213,EVA_OR_max03,859,Startle Powder,1,,958,once
+1ca,Dwarf Tunnel,2.218,EVA_OR_min10,856,Toadstool Powder,1,,954,once
+1cd,Dwarf Tunnel,2.204,EVA_OR_min01,835,Bell Amulet,1,,95a,once
+1cd,Dwarf Tunnel,2.209,EVA_OR_min04,823,Herb Extract,1,,95e,once
+1cd,Dwarf Tunnel,2.213,EVA_OR_mmin12,823,Herb Extract,1,,95c,once
+1cd,Dwarf Tunnel,2.216,EVA_treasure01,586,Luck Bracelet,1,,854,once
+1cf,Dwarf Tunnel,2.202,EVA_OR_mmin01,864,Cement Powder,1,,9d4,once
+1cf,Dwarf Tunnel,2.209,EVA_OR_mmin12,837,Cooling Spray,1,,9d6,once
+1cf,Dwarf Tunnel,2.213,EVA_OR_mmin16,161,Empty Bottle,1,,9ae,once
+1cf,Dwarf Tunnel,2.216,EVA_OR_min07,161,Empty Bottle,1,,9ac,once
+1f5,Yellow Town of the Sun and Glory,2.207,EVA_OR_mmin05,838,Mint Drop,1,,b76,never (no ground at this place in this room)
+1f5,Yellow Town of the Sun and Glory,2.209,EVA_OR_min03,862,Panic Powder,1,,b7a,never (no ground at this place in this room)
+1f8,Theater Vancoor 1st Floor,2.202,EVA_OR_normal01,847,Luck Berry,1,,870,once
+1f8,Theater Vancoor 1st Floor,2.218,EVA_OR_mmin29,858,Mustard Powder,1,,89e,once
+1f9,Interview Room,2.208,EVA_OR_max05,823,Herb Extract,1,,880,once
+1fd,The Triton Squad Locker Room,2.202,EVA_OR_mmin01,838,Mint Drop,1,,89a,once
+1fd,The Triton Squad Locker Room,2.205,EVA_OR_mmin13,,dagols,50,,88c,once
+1fe,The Quarto Squad Locker Room,2.208,EVA_OR_max02,,dagols,80,,88a,once
+1ff,Theater Vancoor 3rd Floor,2.208,EVA_OR_mmin13,836,Heating Tablet,1,,88e,once
+200,The Zweit Squad Locker Room,2.208,EVA_OR_mmin14,859,Startle Powder,1,,890,once
+201,Theater Vancoor 4th Floor,2.206,EVA_OR_mmin05,823,Herb Extract,1,,892,once
+201,Theater Vancoor 4th Floor,2.207,EVA_OR_mmin09,837,Cooling Spray,1,,89c,once
+203,Treasury,2.202,EVA_OR_min01,824,Herb Extract S,1,,894,once
+203,Treasury,2.203,EVA_treasure01,617,Eagle Crest,1,,820,once
+205,Infirmary,2.209,EVA_OR_min01,843,Strength Berry,1,,876,once
+205,Infirmary,2.212,EVA_OR_mmin07,833,Cure Needle,1,,882,once
+206,The Hecton Squad Locker Room,2.207,EVA_OR_normal04,823,Herb Extract,1,,872,once
+20a,Storeroom,2.209,EVA_OR_mmin13,834,Eye Drops,1,,8a0,once
+20b,Star's Room,2.213,EVA_OR_max09,,dagols,1,,87a,once
+20b,Star's Room,2.216,EVA_treasure01,336,Robot Suit,1,,86a,never (the chest is always hidden)
+20c,Yellow Town of the Sun and Glory,2.207,EVA_OR_mmin05,838,Mint Drop,1,,b76,once
+20c,Yellow Town of the Sun and Glory,2.209,EVA_OR_min03,862,Panic Powder,1,,b78,once
+20d,Swords and Silver Coins Inn,2.202,EVA_OR_mmin01,824,Herb Extract S,1,,baa,once
+20e,Swords and Silver Coins Inn 2nd Floor,2.202,EVA_OR_normal01,,dagols,50,,bac,once
+215,San Patty Accessories,2.207,EVA_treasure01,848,Life Berry,1,,836,once
+216,San Patty Accessories 2nd Floor,2.202,EVA_OR_min01,,dagols,50,,b92,once
+216,San Patty Accessories 2nd Floor,2.208,EVA_OR_normal03,,dagols,200,,b94,once
+22d,Distortion Corridor,2.202,EVA_treasure01,865,Tsuchinoko Dumpling,1,,848,once in every round of the dungeon after the end
+22e,Distortion Corridor,2.202,EVA_treasure01,843,Strength Berry,1,,84a,once in every round of the dungeon after the end
+231,Morfinn's Clinic Med Storeroom,2.205,EVA_OR_mmin16,862,Panic Powder,1,,b9e,once
+234,Morfinn's Clinic 2nd Floor,2.211,EVA_OR_min02,,dagols,50,,ba0,once
+235,Eisenhower Pharmacy,2.203,EVA_OR_mmin01,823,Herb Extract,1,,b9c,once
+237,The Last Word Book Store,2.211,EVA_OR_normal04,859,Startle Powder,1,,ba2,once
+242,Heliforde Gate Guard Post,2.202,EVA_OR_min01,835,Bell Amulet,1,,ba4,once
+24f,Olacion Order Chapel,2.203,EVA_OR_mmin02,839,Holy Water,1,,8f6,once
+254,Anastasia's Room,2.203,EVA_OR_mmin06,860,Snow Powder,1,,904,once
+255,Fernando's Room,2.207,EVA_OR_max03,898,Worn Belt,1,,,as long as Edgar (67) waits for it
+256,Dwight's Room,2.202,EVA_OR_normal01,832,Cure Drop,1,,902,once
+257,Godwin's Room,2.202,EVA_OR_max01,838,Mint Drop,1,,908,once
+258,Vitas's Room,2.205,EVA_OR_mmin03,835,Bell Amulet,1,,8fa,once
+25b,Confessional,2.202,EVA_OR_normal01,839,Holy Water,1,,900,once
+25b,Confessional,2.204,EVA_OR_max01,824,Herb Extract S,1,,8fc,once
+25c,Mortal Tree Hallway,2.203,EVA_OR_mmin02,,dagols,70,,8f8,once
+25d,Universal Tree Hallway,2.204,EVA_OR_mmin03,823,Herb Extract,1,,90a,once
+26c,Path of Insanity and Fanaticism,2.205,EVA_OR_min04,161,Empty Bottle,1,the rest (about 95 %),f7e,every day
+26c,Path of Insanity and Fanaticism,2.205,EVA_OR_min04,825,Herb Extract DX,1,(luck of Jack + 100) * 3 of 10000: 3 to 6 %,f7e,every day
+279,Distortion Corridor,2.202,EVA_treasure01,334,Valiant Mail,1,,84c,once
+27d,Shrine of Fray,2.202,EVA_treasure01,845,Defense Berry,1,,846,once in every round of the dungeon after the end
+280,Path to the Beast Pit,2.207,EVA_OR_min07,826,Herb Extract MAX,1,1 of 5,f7a,every day
+280,Path to the Beast Pit,2.207,EVA_OR_min07,161,Empty Bottle,1,4 of 5,f7a,every day
+283,Shrine of Fray,2.202,EVA_treasure01,939,Boundary Crest,1,,852,once in every round of the dungeon after the end
+287,Shrine of Fray,2.202,EVA_treasure01,851,Growth Stone,1,,842,once in every round of the dungeon after the end
+289,Shrine of Fray,2.202,EVA_treasure01,145,Paradigm,1,,844,once
+28b,Star Tower Research Lab,2.204,EVA_OR_mmin02,858,Mustard Powder,1,,8ce,once
+28b,Star Tower Research Lab,2.207,EVA_OR_normal02,840,Flexibility Lotion,1,,8cc,once
+28c,Star Tower Research Lab,2.202,EVA_OR_normal01,856,Toadstool Powder,1,,8b6,once
+28c,Star Tower Research Lab,2.203,EVA_OR_mmin01,824,Herb Extract S,1,,8d4,once
+28d,Star Tower Research Lab,2.205,EVA_OR_mmin02,862,Panic Powder,1,,8d6,once
+28e,Moon Tower Research Lab,2.205,EVA_OR_mmin01,856,Toadstool Powder,1,,8c8,once
+28e,Moon Tower Research Lab,2.212,EVA_OR_mmin03,,dagols,50,,8ca,once
+28f,Moon Tower Research Lab,2.202,EVA_OR_normal01,837,Cooling Spray,1,,8c0,once
+291,President's Office,2.203,EVA_OR_normal01,863,Mass of Enmity,1,,8c2,once
+293,Cafeteria,2.202,EVA_OR_normal01,836,Heating Tablet,1,,8dc,once
+293,Cafeteria,2.209,EVA_OR_normal03,,dagols,10,,8bc,once
+294,Infirmary,2.202,EVA_OR_normal01,832,Cure Drop,1,,8ba,once
+294,Infirmary,2.210,EVA_OR_mmin06,834,Eye Drops,1,,8b8,once
+295,Storeroom,2.210,EVA_OR_min05,,dagols,30,,8da,once
+295,Storeroom,2.212,EVA_treasure01,333,Absolute Guard,1,,868,once
+29c,Library,2.203,EVA_OR_min02,823,Herb Extract,1,,8c6,once
+29c,Library,2.207,EVA_OR_mmin04,849,Tria Milk,1,,8b0,once
+2a7,Dragon Lair Cave,2.202,EVA_treasure01,126,Ancient Axe,1,,840,once
+2a8,Vancoor Square,2.204,EVA_OR_min01,838,Mint Drop,1,,b7a,once
+2aa,Belmont General Store,2.202,EVA_OR_normal01,857,Mud Powder,1,,b98,once
+2ae,Verontier Armory Storeroom,2.207,EVA_OR_mmin11,864,Cement Powder,1,,b9a,once
+2b1,Carl's Pub,2.210,EVA_OR_max07,862,Panic Powder,1,,b92,once
+2c0,Dragon Lair Cave,2.202,EVA_treasure01,865,Tsuchinoko Dumpling,1,,83c,once in every round of the dungeon after the end
+2c6,Path of the Sun,2.204,EVA_OR_min02,835,Bell Amulet,1,,b7c,once
+2cc,Dragon Lair Cave,2.202,EVA_treasure01,865,Tsuchinoko Dumpling,1,,83c,once in every round of the dungeon after the end
+2d2,Dragon Lair Cave,2.202,EVA_treasure01,830,Revival Stone,1,,83e,once in every round of the dungeon after the end
+2e0,Dragon Lair Cave,2.202,EVA_treasure01,579,Warrior Bangle,1,,83a,once
+2e4,Path of Swords and Wisdom,2.202,EVA_OR_min01,833,Cure Needle,1,,b74,once
+2e4,Path of Swords and Wisdom,2.205,EVA_OR_min05,161,Empty Bottle,1,4 of 5,f78,every day
+2e4,Path of Swords and Wisdom,2.205,EVA_OR_min05,857,Mud Powder,1,1 of 5,f78,every day
+2e6,Blade Pharmacy,2.202,EVA_OR_normal01,823,Herb Extract,1,,ba8,once
+2e8,Blade Pharmacy Vault,2.203,EVA_treasure01,,dagols,1000,,81c,once
+2e8,Blade Pharmacy Vault,2.204,EVA_OR_mmin01,,dagols,100,,ba6,once
+2e8,Blade Pharmacy Vault,2.207,EVA_treasure01,,dagols,500,,81c,never (the floor has no area for it)
+2f2,Jack's Place,2.202,EVA_OR_normal01,735,Jack's Theme,1,,bb0,once
+307,Club Vampire,2.202,EVA_OR_min01,857,Mud Powder,1,,93c,once
+309,Club Vampire 2nd Floor,2.202,EVA_OR_normal01,866,Flee Ball,1,,944,once
+309,Club Vampire 2nd Floor,2.210,EVA_OR_max05,,dagols,10,,942,once
+30a,The Vampire Casino,2.202,EVA_OR_max01,856,Toadstool Powder,1,,938,once
+30a,The Vampire Casino,2.204,EVA_OR_mmin02,837,Cooling Spray,1,,946,once
+30a,The Vampire Casino,2.210,EVA_OR_mmin04,864,Cement Powder,1,,93a,once
+30c,Void Community Vault Room,2.203,EVA_OR_mmin01,847,Luck Berry,1,,930,once
+30c,Void Community Vault Room,2.205,EVA_OR_normal01,867,Analysis Ball,1,,926,once
+30c,Void Community Vault Room,2.209,EVA_treasure01,846,Evasion Berry,1,,81e,once
+30d,Void Community Office,2.202,EVA_OR_min01,,dagols,100,,936,once
+30d,Void Community Office,2.205,EVA_OR_max01,866,Flee Ball,1,,92a,once
+30d,Void Community Office,2.211,EVA_OR_min05,867,Analysis Ball,1,,92e,once
+310,Void Community Torture Room,2.205,EVA_OR_mmin02,863,Mass of Enmity,1,,928,once
+328,Red Lotus Metropolis,2.205,EVA_OR_max01,840,Flexibility Lotion,1,,b8c,once
+32e,Gepald Apartments 1st Floor,2.202,EVA_OR_max01,,dagols,100,,b88,once
+333,Black Town of Night and Lust,2.202,EVA_OR_min01,858,Mustard Powder,1,,b7e,once
+333,Black Town of Night and Lust,2.217,EVA_OR_min12,161,Empty Bottle,1,4 of 5,f7c,every day
+333,Black Town of Night and Lust,2.217,EVA_OR_min12,824,Herb Extract S,1,1 of 5,f7c,every day
+340,Beast Pit,2.202,EVA_OR_normal01,823,Herb Extract,1,,b84,once
+35c,Beast Pit,2.203,EVA_OR_min03,863,Mass of Enmity,1,,b80,once
+365,Levante General Store,2.208,EVA_OR_normal07,823,Herb Extract,1,,bae,once
+3ae,Black Rose General Store,2.203,EVA_OR_min01,859,Startle Powder,1,,b8e,once
+3db,Vareth Magic Institute,2.204,EVA_OR_mmin01,867,Analysis Ball,1,,8ac,once
+3e2,Event Checking Room,2.200,EVA_treasure01,827,Moon Stone Chip,1,,1f8f,never (developers' room)

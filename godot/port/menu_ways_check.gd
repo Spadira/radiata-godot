@@ -280,13 +280,13 @@ func _settings() -> void:
 	PortSettings.kept_in = "user://ways_check_settings.json"
 	var p := PortSettings.new()
 	await _open(p)
-	p.list.at = PortSettings.LINES.map(func(l: Array) -> String: return l[0]).find("music")
+	p.list.at = PortSettings.lines().map(func(l: Array) -> String: return l[0]).find("music")
 	PortSettings.now["music"] = 9
 	ears.got()
 	for x: Array in [["right", [PortPage.CHOOSE]], ["right", []], ["left", [PortPage.CHOOSE]]]:
 		_press(p, x[0])
 		_tell("settings, music at %d after %s: noises" % [PortSettings.now["music"], x[0]], ears.got(), x[1])
-	p.list.at = PortSettings.LINES.map(func(l: Array) -> String: return l[0]).find("vsync")
+	p.list.at = PortSettings.lines().map(func(l: Array) -> String: return l[0]).find("vsync")
 	_press(p, "yes")
 	_tell("   cross on a line with two values: one noise", ears.got(), [PortPage.CHOOSE])
 	PortSettings.change("vsync", PortSettings.USUAL.vsync)

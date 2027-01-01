@@ -1,0 +1,3098 @@
+# Types and goals of fields that docs/fields.md, class-fields.txt and objects.txt leave open; read by tools/py/objects_h.py.
+#
+# class | +offset | type [x number, hex] or - | what a pointer points to or - | proof. The class is a table of classes.txt, a section of fields.md
+# or `Stem word` of objects.txt. ptr = an address; code = of a function, text = of a string, file = of a loaded file without a structure.
+# class | name | NewName: what the structure is called in include/objects.h.
+
+1 | name | MainGame
+11b | name | LoadedRoom
+11c | name | RoomPartMotion
+14e420 | name | ListBase
+14e568 | name | DiscSecondBase
+14e5d0 | name | DiscQueueUpdate
+14e640 | name | MusicJobBase
+14e820 | name | NodeBase
+14e8c8 | name | MovieDescrambler
+14e928 | name | GameInterruptLock
+150720 | name | CurveHangsOnMiddle
+1507b0 | name | CurveHangsOnBase
+150840 | name | CurveLooksAtFull
+151960 | name | ParticlesStillInner
+151a30 | name | StillStore
+151df0 | name | ParticlesProgramPicInner
+151ec0 | name | ParticlesProgramPicOwner
+151fe0 | name | ParticlesProgramPicBase
+1524e0 | name | MeshRoot
+152b50 | name | MeshWithData
+152f50 | name | ParticlesProgramFull
+153020 | name | ParticlesPushedPicFull
+1531c0 | name | ParticlesPushedFinal
+153430 | name | CircleStoreStepping
+153500 | name | ParticlesCircleInner
+1536a0 | name | ParticlesFadePicMiddle
+153770 | name | ParticlesFadePicInner
+153910 | name | ParticlesFadeMiddle
+1539e0 | name | ParticlesFadeInner
+153b80 | name | MovePicStoreStepping
+153c50 | name | ParticlesMovePicInner
+153df0 | name | ParticlesMoveMiddle
+153ec0 | name | ParticlesMoveInner
+153f90 | name | ParticlesStillStreaksFull
+154200 | name | ParticlesStillPicMiddle
+1542d0 | name | StillPicStorePass
+1543a0 | name | ParticlesStillLinesFull
+154610 | name | ParticlesStillPointsBase
+1546e0 | name | ParticlesCirclePicStore
+1547b0 | name | ParticlesCirclePicMiddle
+154880 | name | ParticlesCirclePicInner
+154950 | name | ParticlesProgramInner
+154b30 | name | ParticlesStillPicBase
+154c00 | name | MoveStore
+154cd0 | name | ParticlesMovePicBase
+154da0 | name | ParticlesFadeBase
+154e70 | name | ParticlesFadePicBase
+154f40 | name | CircleStore
+1550e0 | name | ParticlesProgramBase
+155480 | name | MotionFull
+155e80 | name | BodySystem
+156370 | name | WindowRoot
+1592d0 | name | TitleSaveTextFile
+15995c | name | SceneCastPart
+1599d0 | name | FieldModuleBase
+15acd0 | name | ObtainedNoteWindow
+15d870 | name | FriendBookOwnText
+15e360 | name | ComboLinksBase
+15e468 | name | FighterTable
+15e510 | name | FigureEndCondition
+15e600 | name | BoxFigureFollower
+15f0e0 | name | FighterFigure
+160520 | name | SteppingLinkMember
+160700 | name | OrderBase
+160f10 | name | ItemHelpText
+161a80 | name | BattlePersonPack
+161d20 | name | MenuModuleBase
+1653c0 | name | ResultTextFile
+165430 | name | ResultTextPlaced
+165490 | name | FightResultWindow
+18b | name | WidgetFull
+2 | name | GameTime
+20b | name | RunningScript
+21a | name | PeopleRecords
+23 | name | DiscOrderQueue
+23b | name | DiscOrder
+3 | name | SaveData
+4a | name | ActorList
+5c | name | FigureValues
+7a | name | MoverList
+8b | name | FighterPartHead
+8d | name | BattleBody
+8f | name | FigurePart
+FightOrderEntry entry | name | NextFightFighter
+FightStep answer | name | FightStepResult
+
+1 | +4 | u8 x 160 | - | Init_Game (00374da0), eight module entries of 2c bytes
+1 | +164 | ptr | SaveBlock block | Game_Reset (002b48c0)
+1 | +174 | u8 | - | Pause_IsAllowed (002a8cc0)
+1 | +176 | u8 | - | Pause_IsAllowed (002a8cc0)
+1 | +17c | ptr | SaveFile file | Game_Construct (002b5f10)
+1 | +184 | u8 x 34 | - | Init_Game (00374da0), the time object (section 2) lies here
+1 | +1cc | u8 x 4c | - | Init_Game (00374da0), heap, embedded
+1 | +21c | u8 x 4c | - | Init_Game (00374da0), heap, embedded
+1 | +300 | u8 x 224 | - | Init_Game (00374da0), FightOrder, embedded
+1 | +524 | u8 x bc | - | Init_Game (00374da0), GamePads, embedded
+10 | +18 | ptr | 1605c0 | Fight_Init (203d34a0)
+10 | +1c | ptr | 15fd50 | Fight_Init (203d34a0)
+10 | +20 | ptr | 15e2e0 | Fight_Init (203d34a0)
+10 | +24 | ptr | 15e230 | Fight_Init (203d34a0)
+10 | +28 | ptr | 15e450 | Fight_LoadEnemies (203d1650)
+10 | +2c | ptr | 15e450 | Fight_LoadEnemies (203d1650)
+10 | +48 | ptr | 15fe20 | Fight_OpenMenu (203cf880)
+10 | +50 | ptr | 8a | Fighter_DeathHits (20397640)
+10 | +58 | s32 x 3 | - | Fight_OpenMenu (203cf880)
+11 | +14 | ptr | DoorFile file | Doors_Update (003872f0)
+11 | +18 | ptr | 1554a0 | Room_Load (00275630)
+11 | +a0 | ptr | ShapeFile file | Room_FadeInFrontEnd (00271770)
+11 | +310 | u8 x 400 | - | Room_Construct (002766d0)
+11 | +710 | u8 x 700 | - | Room_Construct (002766d0)
+11 | +e10 | u8 x 620 | - | Room_Construct (002766d0)
+11 | +1450 | Vec4 | - | Floor_Move (00272880)
+11 | +1470 | ptr | Vec4 | Room_Construct (002766d0)
+11 | +14bc | ptr | 14e800 | Room_Load (00275630)
+11 | +14c0 | ptr | 158230 | Room_Load (00275630)
+11 | +14c4 | ptr | 14eba0 | Room_Start (00274430)
+11 | +14c8 | ptr | 14eba0 | Room_Start (00274430)
+11 | +14cc | ptr | 14eba0 | Room_Start (00274430)
+11 | +14d0 | ptr | 14eba0 | Room_Start (00274430)
+11 | +14d4 | ptr | 14eba0 | Room_Start (00274430)
+11 | +14d8 | ptr | 14eba0 | Room_Start (00274430)
+11 | +14dc | ptr | 14eba0 | Room_Start (00274430)
+11 | +14e8 | u8 | - | Fight_ShowRoom (203d2730)
+11 | +14ec | ptr | 155400 | Room_FadeInFrontEnd (00271770)
+11 | +14fc | ptr | 5b | Room_TakeOut (002753b0)
+11 | +1510 | ptr | Follow follow | Room_FadeInFrontOf (00271610)
+11 | +1514 | ptr | 12a | Room_SetCamera (00272770)
+11b | +10 | ptr | DoorFile file | Doors_Update (003872f0)
+11b | +18 | ptr x 1f | GridGround mesh | Room_SurfaceHeight (00272ed0)
+11b | +9c | ptr | Shapes holder | Room_Drop (00275150), made by Shapes_TakeFile in Room_Load
+11b | +a0 | ptr | file | Room_Drop (00275150), freed as a block of memory
+11b | +ac | ptr | TextFile file | MenuMap_WriteName (004163f0), handed to Message_TakeFile
+11b | +b0 | ptr | file | Room_Drop (00275150), script file (piece 2)
+11b | +b4 | ptr | file | Room_Load (00275630)
+11b | +b8 | ptr | SlzBlock block | Room_Load (00275630)
+11c | +4 | ptr | 5a | Room_StartTrack (002782c0)
+12a | +44 | u8 | - | Camera_StepTarget (00278c50)
+12a | +100 | ptr | 12b | Camera_Choose (0027a180)
+12a | +280 | ptr | 155e20 | Camera_Construct (0027ada0), first swing of the ring
+12a | +2a0 | ptr | 155e20 | Camera_Construct (0027ada0), first swing of the ring
+12a | +2c0 | ptr | 1553e0 | Camera_SetSkyCurve (00279230)
+12b | +210 | ptr | 5a | CameraBase_UpdateMatrix (00269910)
+12b | +290 | Vec4 | - | Camera_UpdateMatrix (001b4e20)
+12b | +2a0 | Vec4 | - | Camera_UpdateMatrix (001b4e20)
+12b | +3e4 | ptr | 5a | Camera_UpdateMatrix (001b4e20), reads the place +20
+12b | +568 | ptr | u64 | Fog_SendColour (001b4790)
+12b | +570 | Vec4 | - | Emitter_Update (001fed00), read as a quadword
+12b | +5c4 | s32 x 3 | - | ViewCamera_Construct (001b5330)
+12b | +6e0 | s32 x 4 | - | ViewCamera_Construct (001b5330)
+12b | +6f0 | s32 x 4 | - | ViewCamera_Construct (001b5330)
+12b | +700 | u64 x 2 | - | ViewCamera_Construct (001b5330)
+12b | +720 | u64 x 2 | - | ViewCamera_Construct (001b5330)
+12b | +730 | u64 x 2 | - | ViewCamera_Construct (001b5330)
+12b | +740 | u64 x 2 | - | ViewCamera_Construct (001b5330)
+12b | +784 | s32 x 3 | - | ViewCamera_Construct (001b5330)
+12b | +7d0 | u32 x 4 | - | ViewCamera_Construct (001b5330), packet codes; the first is only written as a float
+12b | +860 | ptr | 14ea50 | ViewCamera_Construct (001b5330), PacketJob_Queue takes it
+13a | +8 | ptr | 13a | Lights_ForObject (001e55b0)
+13a | +210 | ptr | 5a | Light_Update (001dd000)
+13b | +4 | ptr | 13a | Lights_ForObject (001e55b0)
+13b | +8 | ptr | 13a | Lights_ForObject (001e55b0)
+13b | +3a0 | Vec4 | - | Lights_ForObject (001e55b0)
+13b | +3b0 | ptr | 14b | Lights_Prepare (001e63e0)
+13b | +3b4 | ptr x 3 | 13a | Lights_ForObject (001e55b0)
+14a | +4 | ptr | 5a | Room_Load (275630)
+14a | +8 | ptr | 5a | Models_CullAll (1f3da0)
+14a | +6c | ptr | ptr | UpdateList_Remove (13a440)
+14a | +70 | ptr | 14e5f0 | UpdateList_Sort (13a190)
+14a | +78 | ptr | ptr | Renderer_BuildPackets (1f48e0)
+14a | +7c | ptr | ptr | Renderer_Construct (1f5310)
+14a | +80 | ptr x 1000 | 5a | Renderer_Frame (1f4dd0)
+14a | +4080 | ptr | 14b | Game_Construct (2b5f10)
+14a | +4084 | ptr | 13b | Game_Construct (2b5f10)
+14a | +40a8 | ptr | 5a | Renderer_BuildPackets (1f48e0)
+14a | +40ac | ptr | 5a | Renderer_SendSecond (1f4740)
+14a | +40d4 | ptr | PictureMemory memory | Renderer_BuildPackets (1f48e0)
+14a | +40d8 | u8 x c | - | Renderer_CullByOccluders (1f38b0)
+14a | +4150 | ptr x 80 | Occluder occluder | Renderer_CullByOccluders (1f38b0)
+14a | +43a0 | ptr | Vec4 | Models_CullAll (1f3da0)
+14a | +43a4 | ptr | s16 | Models_CullAll (1f3da0)
+14a | +43a8 | ptr x d | - | Renderer_Construct (1f5310)
+14a | +43e0 | ptr | ptr | Renderer_FillSubPictures (1f12d0)
+14a | +43e4 | ptr x 20 | ptr | Renderer_FillSubPictures (1f12d0)
+14a | +4478 | ptr | 151b30 | Renderer_Construct (1f5310)
+14a | +4480 | u8 x 1380 | - | Renderer_Construct (1f5310)
+14a | +5800 | u8 x 3000 | - | Renderer_Construct (1f5310)
+14a | +8800 | u8 x 2c00 | - | Renderer_Construct (1f5310)
+14a | +b400 | u8 x d00 | - | Renderer_Construct (1f5310)
+14a | +c100 | ptr x 20 | 12b | Renderer_Construct (1f5310)
+14a | +c1c0 | u8 x 2000 | - | Renderer_Construct (1f5310)
+14a | +e1c0 | u8 x 1800 | - | Renderer_Construct (1f5310)
+14e3c0 | +4 | ptr | DmaEntry entry | DmaQueue_StartNext (00125b00)
+14e3e0 | +4 | ptr | u32 | GsMemory_TakePicture (00126460)
+14e3e0 | +8 | ptr | u32 | GsMemory_TakePalettes (001261e0)
+14e400 | +8 | ptr x 400 | u8 | Release_Drain (12b780)
+14e400 | +1010 | ptr x 400 | - | Release_Drain (12b780)
+14e450 | +24 | ptr | u8 | Heap_Make (0012c280)
+14e4a0 | +10 | s32 x 8 | - | ThreadShare_Run (0012d670), thread numbers
+14e4a0 | +30 | s32 x 8 | - | ThreadShare_Run (0012d670), thread numbers
+14e4a0 | +50 | s32 | - | ThreadShare_Next (0012d530), thread number
+14e4c0 | +8 | ptr | u8 | Thread_Destroy (0012d9d0)
+14e4f0 | +44 | ptr | 14e4c0 | HardDiskThread_Order (134a10)
+14e4f0 | +48 | ptr | u8 | HardDiskThread_Construct (134b90)
+14e4f0 | +5c | ptr | u8 | HardDiskThread_Construct (134b90)
+14e4f0 | +60 | ptr x 4 | u8 | HardDiskThread_Construct (134b90)
+14e4f0 | +70 | ptr | file | HardDiskThread_Construct (134b90)
+14e4f0 | +74 | ptr | file | HardDiskThread_Construct (134b90)
+14e4f0 | +78 | ptr | file | HardDiskThread_Construct (134b90)
+14e530 | +10 | ptr | 14e4f0 | PowerOffThread_Run (134cc0)
+14e580 | +10 | ptr | Disc disc | ClockThread (00136400)
+14e5f0 | +8 | ptr | 14e800 | UpdateList_PlaceEntries (0013a2c0)
+14e5f0 | +6c | ptr | u32 | UpdateList_Remove (0013a440); table of pointers to 14e800
+14e5f0 | +70 | ptr | 14e5f0 | UpdateList_SetWalker (0013a120)
+14e5f0 | +74 | ptr | 14e5f0 | UpdateList_SetWalker (0013a120)
+14e630 | +4 | ptr | 14e650 | Music_FetchSamples (0013a870)
+14e630 | +8 | ptr | s16 | Music_FetchSamples (0013a870), written as quadwords of 16-bit samples
+14e630 | +10 | ptr x 2 | s32 | Music_FetchSamples (0013a870)
+14e630 | +1c | ptr x 2 | s32 | Music_FetchSamples (0013a870)
+14e630 | +24 | ptr x 2 | s32 | Music_FetchSamples (0013a870)
+14e650 | +14 | ptr | u8 | Voice_Construct (0013c680)
+14e650 | +20 | ptr | s32 | Sound_StatusArrived (0013c2f0)
+14e650 | +24 | ptr | s32 | Sound_StatusArrived (0013c2f0)
+14e650 | +3c | ptr | u8 | Voice_Construct (0013c680)
+14e650 | +40 | ptr | u8 | Voice_Construct (0013c680)
+14e650 | +44 | ptr | u8 | Voice_Construct (0013c680)
+14e650 | +4c | ptr | s32 | Music_SendNext (0013c3e0)
+14e650 | +64 | ptr x 2 | u8 | Voice_Construct (0013c680)
+14e650 | +6c | ptr | u8 | Voice_Construct (0013c680)
+14e650 | +70 | ptr | s32 | Stream_UpdatePlain (0013b820)
+14e650 | +7c | ptr | u8 | Stream_FeedPacked (0013b5b0)
+14e650 | +80 | ptr | u8 | Stream_FeedPlain (0013b6d0)
+14e650 | +84 | ptr | u8 | Stream_FeedPlain (0013b6d0)
+14e650 | +88 | ptr | u8 | Stream_FeedPlain (0013b6d0)
+14e650 | +8c | ptr | u8 | Stream_FeedPlain (0013b6d0)
+14e650 | +9c | ptr | file | Voice_SendNext (0013b520)
+14e650 | +c8 | ptr | u8 | Music_QueueBlock (0013ae90)
+14e650 | +f0 | ptr | s32 | Voice_Construct (0013c680)
+14e650 | +f4 | ptr | s32 | Voice_Construct (0013c680)
+14e650 | +f8 | ptr | 14e6a0 | Music_PlayDisc (0013b3d0)
+14e650 | +100 | ptr | 14e630 | Music_QueueBlock (0013ae90)
+14e680 | +0 | s32 | - | SoundThread_Start (13d4e0)
+14e680 | +8 | ptr | u8 | SoundThread_Create (13d6d0)
+14e680 | +10 | ptr | u8 | SoundThread_Start (13d4e0)
+14e680 | +20 | u8 x 280 | - | SoundThread_Start (13d4e0)
+14e680 | +2a0 | ptr | u8 | SoundThread_Start (13d4e0)
+14e680 | +2a4 | ptr | s32 | SoundThread_Start (13d4e0)
+14e680 | +2a8 | ptr | s32 | SoundThread_Start (13d4e0)
+14e680 | +2ac | ptr | u8 | SoundThread_Start (13d4e0)
+14e680 | +2b0 | ptr | u8 | SoundThread_Start (13d4e0)
+14e680 | +2f4 | u32 x a | - | SoundThread_Start (13d4e0)
+14e6a0 | +90 | ptr | 14e650 | Movie_FeedSound (001acfc0)
+14e6a0 | +138 | ptr | SoundOrder order | DiscVoice_Add (0013e700)
+14e6a0 | +13c | ptr | SoundOrder order | DiscVoice_Add (0013e700)
+14e6a0 | +140 | ptr | SoundOrder order | DiscVoice_Add (0013e700)
+14e6a0 | +144 | ptr | SoundOrder order | DiscVoice_Add (0013e700)
+14e6a0 | +194 | ptr | SoundSetOrder order | SoundSet_Queue (0013e0e0)
+14e6a0 | +198 | ptr | SoundSetOrder order | SoundSet_Queue (0013e0e0)
+14e6a0 | +19c | ptr | SoundSetOrder order | SoundSet_Queue (0013e0e0)
+14e6a0 | +1a0 | ptr | SoundSetOrder order | SoundSet_Queue (0013e0e0)
+14e6a0 | +1a4 | ptr x 20 | s32 | Voice_FindLips (0013df30), chain of blocks: mark, length
+14e6b8 | +0 | ptr x 400 | 14e7d0 | JobQueue_Next (00141000)
+14e6e0 | +0 | ptr | u64 | Packet_Send (00141720)
+14e6e0 | +4 | ptr | u8 | Packet_Destruct (001b3cf0)
+14e6e0 | +8 | ptr | u64 | ClipWindow_BuildPacket (0022cdf0)
+14e6e0 | +c | ptr | u64 | Packet_CloseVif (00141610)
+14e730 | +c | s16 | - | UpdateList_PlaceEntries (0013a2c0); update group; the sound buffer is +15e74c
+14e720 | +0 | ptr | u8 | Movie_Construct (001ae360): the read buffer
+14e720 | +2c | ptr | 14e730 | Movie_Construct (001ae360)
+14e730 | +15e740 | ptr | u8 | Movie_Construct (001ae360)
+14e730 | +15e7a4 | ptr | u64 | Movie_Draw (001ae8a0)
+14e7f0 | +4 | ptr | 14e7f0 | List_Remove (0012bad0)
+14e7f0 | +8 | ptr | 14e7f0 | List_Remove (0012bad0)
+14e800 | +8 | ptr | 14e800 | UpdateList_PlaceEntries (0013a2c0)
+14e800 | +c | s16 | - | UpdateList_AddFirst (0013a5f0), halfword
+14e800 | +10 | ptr | 14e5f0 | UpdateList_Remove (0013a440)
+14e8a0 | +0 | ptr | s32 | Movie_NextPicture (1af330)
+14e8b0 | +10 | s16 | - | ThreadShare_Next (0012d530)
+14e8b0 | +1c | ptr | 14e730 | Movie_Construct (001ae360)
+14e8e0 | +15e640 | ptr | 14e938 | Movie_Drain (001afe10)
+14e938 | +40 | ptr x 2 | u8 | MoviePictures_SetSize (001b30a0)
+14e938 | +48 | ptr x 2 | u32 | MoviePictures_SetSize (001b30a0), 4 bytes a pixel, aligned to 40
+14e950 | +4 | ptr | 14e800 | FocusMeter_Construct (1b3b00)
+14e950 | +8 | ptr | 14e800 | FocusMeter_Construct (1b3b00)
+14e950 | +10 | ptr | 14e5f0 | FocusMeter_Construct (1b3b00)
+14e950 | +74 | ptr | 15 | FocusMeter_Construct (1b3b00)
+14e950 | +78 | ptr | 14b | FocusMeter_Construct (1b3b00)
+14e980 | +1c | ptr | file | DebugText_LoadLetters (00315370)
+14e980 | +20 | ptr | 14e970 | DebugText_Begin (00314fe0)
+14ead0 | +4 | ptr | ListedObject object | CameraLink_Update (001b6290)
+14ead0 | +8 | ptr | ListedObject object | CameraLink_Update (001b6290)
+14ead0 | +10 | ptr | 14e5f0 | Engine_Init (001cf6f0)
+14ead0 | +18 | ptr | 14b | CameraLink_Update (001b6290)
+14ead0 | +1c | ptr x 8 | 14b | CameraLink_Update (001b6290)
+14ec10 | +4 | ptr | s16 | CurveTurnPacked_ValueQuick (21be00)
+14ec10 | +22 | u8 | - | CurveTurnPacked_Fold (21df20)
+14ec10 | +24 | ptr | s16 | CurveTurnPacked_ValueQuick (21be00)
+14eca0 | +214 | float | - | Hair_Update (1bb940)
+14edc0 | +230 | Vec4 | - | WindPoint_Force (001ba0c0), lqc2
+14eee0 | +20e | u8 | - | Emitter_Emit (001f9220)
+14eee0 | +220 | Mtx | - | Emitter_Emit (001f9220)
+14eee0 | +260 | Vec4 | - | Emitter_Emit (001f9220)
+14ef70 | +20e | u8 | - | WindEven_Update (001b99b0)
+14ef70 | +230 | Vec4 | - | WindEven_Update (001b99b0)
+14f000 | +20e | u8 | - | HairRect_Update (001b9aa0)
+14f090 | +20e | u8 | - | Emitter_Emit (001f9220)
+14f120 | +20e | u8 | - | HairPlane_Update (001b9ca0)
+14f120 | +220 | Vec4 | - | HairPlane_Update (001b9ca0)
+14f120 | +230 | Vec4 | - | HairPlane_Update (001b9ca0)
+14f1b0 | +20e | u16 | - | HairBall_Update (1b9f30)
+14f240 | +20e | u8 | - | HairCapsule_Update (001b9e10)
+14f2d0 | +24 | ptr | 14f2f0 | Hair_SetData (00231f70)
+14f2d0 | +28 | ptr | u32 | Hair_SetData (00231f70)
+14f2d0 | +2c | ptr | u8 | Hair_Prepare (001bd1c0)
+14f2d0 | +30 | ptr | 5a | Hair_SetData (00231f70)
+14f2f0 | +4 | ptr | 5a | HairPoint_FromBone (001bae30)
+14f300 | +4 | ptr | 14e800 | UpdateList_Remove (13a440)
+14f300 | +68 | ptr | ptr | UpdateList_Remove (13a440)
+14f300 | +6c | ptr | ptr | UpdateList_Remove (13a440)
+14f300 | +70 | ptr | 14e5f0 | UpdateList_Remove (13a440)
+14f300 | +74 | ptr | 14e5f0 | UpdateList_Remove (13a440)
+14f370 | +90 | ptr | 14b | Engine_Init (001cf6f0)
+14f440 | +20 | ptr | u8 | Ribbon_Allocate (1bf5d0)
+14f440 | +24 | ptr | u8 | Ribbon_Allocate (1bf5d0)
+14f440 | +28 | ptr | MeshHead head | Ribbon_Begin (1bf500)
+14f5d0 | +280 | ptr | float | WarpTwist_SetGrid (001c1080)
+14f680 | +280 | ptr | float | WarpRipple_Draw (001c12d0)
+14f7b0 | +10 | ptr | 14e5f0 | ScreenCopy_Construct (001c3f20)
+14f7b0 | +94 | ptr | 15 | ScreenCopy_Construct (001c3f20)
+14f7b0 | +98 | ptr | 14e970 | ScreenCopy_Construct (001c3f20)
+14f7b0 | +d0 | ptr | PictureHead picture head | ScreenCopy_Construct (001c3f20)
+14f840 | +230 | ptr | 14e970 | Patch_Setup (00306610)
+14f840 | +234 | ptr | u32 | Warp_BeginPacket (001c4ab0)
+14f8e0 | +94 | ptr | 14e970 | Dof_Construct (001ce020)
+14f8e0 | +5e8 | ptr | 12b | Dof_DrawLayers (001cbcc0)
+14f8e0 | +6c8 | ptr | Mtx | Dof_DrawLayers (001cbcc0)
+14f8e0 | +6cc | ptr | float | Dof_DrawLayers (001cbcc0)
+14f8e0 | +6d0 | ptr | float | Dof_DrawLayers (001cbcc0)
+14f8e0 | +700 | ptr | 15 | Dof_SetScreen (001c8be0)
+14fa20 | +14 | ptr | u64 | CurveNumberLine_MarkFree (0021f430)
+14faa0 | +8 | ptr | u64 | Particles_New (001fffd0)
+15 | +0 | u64 x 15 | - | Screen_SetUpDisplay (00129a30)
+15 | +a8 | u64 x 15 | - | Screen_SetUpDisplay (00129a30)
+15 | +150 | u64 | - | Screen_Start (00129fb0)
+15 | +158 | u64 | - | Screen_Start (00129fb0)
+15 | +190 | u16 | - | Screen_DrawWord (001255a0)
+15 | +260 | u64 x 80 | - | Screen_MakeWipePacket (001252a0)
+15 | +660 | u64 | - | Screen_Start (00129fb0)
+15 | +668 | u64 | - | Screen_Start (00129fb0)
+15 | +770 | u64 x 80 | - | Screen_MakeWipePacket (001252a0)
+15 | +b70 | u64 | - | Screen_Start (00129fb0)
+15 | +b78 | u64 | - | Screen_Start (00129fb0)
+15 | +b80 | u64 | - | Screen_SetUpDrawing (001291a0)
+15 | +c00 | u64 | - | Screen_SetUpDrawing (001291a0)
+15 | +c80 | u64 x 80 | - | Screen_MakeWipePacket (001252a0)
+15 | +1080 | u64 | - | Screen_Start (00129fb0)
+15 | +1088 | u64 | - | Screen_Start (00129fb0)
+15 | +1090 | u64 | - | Screen_SetUpDisplay (00129a30)
+15 | +1190 | u64 | - | Screen_Start (00129fb0)
+15 | +1198 | u64 | - | Screen_Start (00129fb0)
+15 | +11a0 | u64 | - | Screen_SetUpDisplay (00129a30)
+15 | +12b0 | u64 | - | Screen_VBlank (00126ea0)
+15 | +12b8 | u64 | - | Screen_VBlank (00126ea0)
+15 | +1cf3 | u8 | - | Screen_SetView (00126da0)
+15 | +1cf6 | u8 | - | Screen_SetView (00126da0)
+15 | +1cf8 | s16 | - | Screen_SetView (00126da0)
+15 | +1cfa | s16 | - | Screen_SetView (00126da0)
+15 | +1cfc | s16 | - | Screen_SetView (00126da0)
+15 | +3c84 | ptr | 14e3c0 | Screen_VBlank (00126ea0)
+15 | +3c88 | ptr | u64 | Screen_SetSoftFocus (001267b0)
+15 | +3c8c | ptr | u64 | Screen_SetSoftFocus (001267b0)
+15 | +3c98 | ptr x 2 | u64 | Screen_QueueSoftFocus (00127a60)
+15 | +3ca8 | ptr x 2 | u64 | Screen_MakeSoftFocus (00127d80)
+15 | +3dd8 | ptr x 4 | u64 | Screen_QueueLatePackets (00127890)
+15 | +3e20 | ptr | u64 | Screen_ClearLatePackets (00126710)
+15 | +3e24 | ptr | u64 | Screen_ClearLatePackets (00126710)
+15 | +3e34 | ptr | u64 | Screen_Present (001271a0)
+15 | +3e38 | ptr | u64 | Screen_SetFade (001266d0)
+15 | +3e50 | s32 | - | Screen_WaitPicture (00126a80)
+15 | +3e69 | u8 | - | Screen_WaitPicture (00126a80)
+150000 | +4 | ptr | float | CurveNumberLine_Value (001d6730), pairs of time and value
+150000 | +8 | float | - | CurveNumberLine_Value (001d6730)
+150000 | +24 | u8 x 10 | - | CurveNumberLine_Value (001d6730), LastTwoNumbers, table at +34
+150090 | +4 | ptr | VectorKey key | CurveVectorLine_InsertKey (1d62d0)
+150090 | +40 | u8 x 20 | - | CurveVectorLine_Value (1d3190)
+150120 | +14 | ptr | u64 | CurveTurnLine_New (22c510)
+150120 | +50 | u8 x 20 | - | CurveTurnLine_Value (21e820)
+1501b0 | +4 | ptr | float | CurveNumberCurve_Value (001d6ef0)
+150240 | +4 | ptr | VectorKey key | CurveVectorCurve_Value (001d2250)
+150240 | +60 | u8 x 4c | - | CurveVectorCurve_Value (001d2250), curve piece inside, table at +ac
+1502d0 | +4 | ptr | SlopeTurnKey key | CurveTurnCurve_Value (0021cd90)
+1502d0 | +5c | ptr | SlopeTurnKey key | CurveTurnCurve_Value (0021cd90)
+150360 | +4 | ptr | TurnKey key | CurveTurnSmooth_ValueQuick (002313a0)
+150360 | +64 | ptr x 2 | TurnKey key | CurveTurnSmooth_ValueQuick (002313a0)
+1503f0 | +4 | ptr | s8 | CurveTurnPacked12_Quick (0021a2b0), c hex bytes each
+1503f0 | +28 | ptr x 2 | s8 | CurveTurnPacked12_Quick (0021a2b0), c hex bytes each
+150480 | +4 | ptr | 14e800 | UpdateList_CallAll (001bd060)
+150480 | +8 | ptr | 14e800 | UpdateList_CallAll (001bd060)
+150480 | +10 | ptr | 14e5f0 | FlareTest_Construct (001d9730)
+150480 | +14 | ptr | 150540 | FlareTest_Draw (001d93f0)
+150480 | +18 | ptr | 14b | Scene_BuildShared (00235cf0)
+150480 | +430 | ptr | 1551d0 | FlareTest_Construct (001d9730)
+1504c0 | +4 | ptr | 1504a0 | FlareGroup_Destruct (001dc830); ring of flare parts, as +8 of 1504a0
+1504c0 | +44 | ptr | float | FlareRays_Make (001d9f30)
+150540 | +218 | ptr | 1504a0 | Flare_AllocatePacket (001dc730)
+150540 | +228 | ptr | 14e970 | Flare_AllocatePacket (001dc730)
+150540 | +238 | ptr | u64 | Flare_Draw (001dbbe0)
+150690 | +4 | ptr | HangKey key | CurveHangsOn_Value (1dd370)
+150690 | +c | ptr | 5a | CurveHangsOn_SetStart (1ddd30)
+150960 | +4 | ptr | HangKey key | Curve_LooksAt (001de030)
+150960 | +c | ptr | 5a | Curve_LooksAt (001de030)
+150960 | +28 | ptr | 5a | Motion_ReadHeader (0022aaf0), from Scene_FindByName
+150a80 | +10 | ptr | 14e5f0 | BrightGlow_Draw (1e0210)
+150a80 | +94 | ptr | 15 | BrightGlow_Draw (1e0210)
+150a80 | +98 | ptr | 14e970 | BrightGlow_Draw (1e0210)
+150b10 | +10 | ptr | 14a | BrightGlow_Draw (001e0210)
+150b10 | +94 | ptr | 15 | BrightGlow_Draw (001e0210)
+150b10 | +98 | ptr | 14e6e0 | BrightGlow_Draw (001e0210)
+150ba0 | +94 | ptr | 15 | ClearAlpha_Draw (001e3e20)
+150ba0 | +98 | ptr | 14e970 | ClearAlpha_Draw (001e3e20)
+150ba0 | +a0 | ptr | u64 | ClearAlpha_Draw (001e3e20)
+150c90 | +280 | ptr | 14b | DetailGroup_Update (001e6a30)
+150c90 | +284 | ptr x 40 | 5a | DetailGroup_Update (001e6a30)
+150d20 | +10 | ptr | 150d50 | Modifier_AddToMesh (001ebff0)
+150d20 | +24 | ptr | u32 | Tint_SetData (002198b0)
+150d40 | +8 | ptr | - | Mesh_MakePictureMotions (0020a680)
+150d50 | +34 | ptr | u32 | ModifierList_BuildLoads (001ed570)
+150d50 | +48 | ptr | u32 | ModifierList_BuildLoads (001ed570)
+150d50 | +5c | ptr | u64 | ModifierList_SetMesh (001ee4e0)
+150d50 | +68 | ptr | s32 | ModifierList_BuildLoads (001ed570), loads of 4 words
+150d50 | +70 | ptr | ModifierPiece piece | ModifierList_BuildLoads (001ed570)
+150d50 | +74 | ptr | u8 | ModifierList_GiveCopies (001ec230)
+150d50 | +78 | ptr | u8 | ModifierList_GiveCopies (001ec230)
+150d50 | +7c | ptr x 2 | Vec4 | ModifierList_FillBuffer (001ee140)
+150d50 | +8c | u8 | - | Mesh_RunModifiers (001ec910)
+150db0 | +10 | ptr | 150d50 | Modifier_AddToMesh (001ebff0)
+150db0 | +24 | ptr | u32 | FaceChange_SetData (001eed90)
+150db0 | +34 | ptr | MorphBlock block | FaceChange_SetData (001eed90)
+150db0 | +38 | ptr | MorphBlock block | FaceChange_Piece (001ec7a0)
+150df0 | +30 | ptr | WaveData settings | Waves_SetData (1efe00)
+150df0 | +34 | ptr | s16 | Waves_NextPiece (1efc60)
+150df0 | +38 | ptr | s16 | Waves_NextPiece (1efc60)
+150df0 | +3c | ptr | 151c00 | Waves_Step (1ef7c0)
+150df0 | +40 | ptr | Vec4 | Waves_Step (1ef7c0)
+150df0 | +44 | ptr | Vec4 | Waves_Step (1ef7c0)
+150df0 | +48 | ptr | float | Waves_Step (1ef7c0)
+150e10 | +80 | ptr | 14b | BlindMosaic_Update (203b1950)
+150e90 | +10 | ptr | 14e5f0 | Model_AllocateBuffers (003130c0)
+150ef0 | +e0 | u8 x 60 | - | SubPictureEnd_Build (001f0680)
+151230 | +228 | ptr | 1553b0 | WallPlane_Prepare (001f6d50)
+151230 | +22c | ptr | 150df0 | WallPlane_Prepare (001f6d50)
+151230 | +300 | Mtx | - | WallPlane_Update (001f6bc0)
+1512c0 | +20e | u8 | - | PushWind_Prepare (001f78f0)
+151350 | +210 | u8 | - | Pushers_Prepare (001f83f0)
+151500 | +20e | u8 | - | Emitter_Emit (001f9220)
+151500 | +260 | Vec4 | - | PushEven_Force (001f7d30)
+151500 | +270 | Vec4 | - | PushEven_Force (001f7d30)
+151590 | +20e | u8 | - | Emitter_Emit (001f9220)
+151620 | +20e | u8 | - | Emitter_Emit (001f9220)
+151620 | +3e0 | ptr | Vec4 | Emitter_CopyFrom (001f8c80)
+151620 | +3e8 | ptr | 152cb0 | Emitter_Update (001fed00), given to Scene_ForgetEmitter
+151620 | +42c | ptr | 151c00 | Emitter_Emit (001f9220)
+151620 | +618 | ptr | PictureLayout layout | Emitter_Emit (001f9220)
+151620 | +a80 | ptr | 1516d0 | Emitter_Emit (001f9220)
+1517a0 | +80 | ptr | 14b | Models_CullAll (001f3da0)
+1517a0 | +5a4 | u8 | - | Particles_Construct (00202be0)
+1517a0 | +610 | ptr | u64 | Particles_BuildPacket (00200750)
+1517a0 | +614 | ptr | ParticleDrawing drawing | Particles_AllocatePackets (002026d0)
+1517a0 | +640 | ptr | MeshPicture picture | Particles_SetPicture (002024a0)
+1517a0 | +648 | ptr | PictureHead picture head | Particles_SetPicture (002024a0)
+1517a0 | +6f0 | u64 x 14 | - | Particles_LoadPicture (001ffc50)
+1517a0 | +a40 | Vec4 | - | Particles_Box (00202110)
+1517a0 | +a70 | float | - | Particles_SetLight (00201a70)
+1517a0 | +a84 | ptr | u64 | Particles_BuildPacket (00200750)
+1517a0 | +a88 | ptr | u64 | Particles_AllocatePackets (002026d0)
+1517a0 | +a8c | ptr | u64 | Particles_BuildPacket (00200750)
+1517a0 | +a90 | ptr | BatchHead batch | Particles_BuildPacket (00200750)
+1517a0 | +a94 | ptr | BatchHead batch | Particles_AllocatePackets (002026d0)
+1517a0 | +ad8 | ptr | 1517a0 | Particles_BuildPacket (00200750)
+1517a0 | +b28 | u8 | - | ParticlesTinted_Update (00306cd0)
+151890 | +20 | ptr | ParticleTail piece | ParticlesCircle_StepTails (002586f0)
+151890 | +24 | ptr | ParticleTail piece | ParticlesCircle_StepTails (002586f0)
+151890 | +4e | u8 | - | ParticlesMovePic_CallAtDeath (002681b0)
+151890 | +54 | u8 | - | ParticlesMovePic_CallTimed (00268340)
+151890 | +60 | Mtx | - | ParticlesMovePic_CallAtDeath (002681b0)
+151b30 | +10 | ptr | 14a | ScreenFeedback_BuildPacket (00207420)
+151b30 | +b8 | u32 x 8 | - | ScreenFeedback_BuildPacket (00207420)
+151b30 | +dc | float x 8 | - | Cmd68_ScreenLook (002d79f0)
+151b30 | +fc | float x 8 | - | Cmd68_ScreenLook (002d79f0)
+151b30 | +128 | ptr | 15 | ScreenFeedback_BuildPacket (00207420)
+151b30 | +12c | ptr | 14e6e0 | ScreenFeedback_BuildPacket (00207420)
+151bc0 | +10 | ptr | 150d50 | Modifier_AddToMesh (001ebff0)
+151bc0 | +34 | ptr | SkinHead head | Skin_ReadData (00209470)
+151bc0 | +38 | ptr | s32 | Skin_ReadData (00209470)
+151bc0 | +40 | ptr | Mtx | Skin_ReadData (00209470)
+151bc0 | +4c | ptr | Mtx | Skin_ReadData (00209470)
+151c00 | +5a4 | ptr | - | Mesh_Init (0020f320)
+151c00 | +5ac | ptr | 150d20 | Mesh_NoteLayerEffect (00307700)
+151c00 | +638 | ptr | 151bc0 | Mesh_BuildPieceList (0020bb90)
+151c00 | +700 | ptr | u64 | Mesh_BuildPieceList (0020bb90)
+151c00 | +704 | ptr | u64 | Mesh_BuildPieceList (0020bb90)
+151c00 | +708 | ptr x 2 | u64 | Mesh_BuildPieceList (0020bb90)
+151c00 | +714 | ptr | u64 | Mesh_BuildPieceList (0020bb90)
+151c00 | +718 | ptr | u64 | Mesh_BuildPieceList (0020bb90)
+151c00 | +71c | ptr | SendTags tags | Mesh_AddPictureLoads (00209a60)
+151c00 | +724 | ptr | MeshMaterial material | Mesh_BuildPieceList (0020bb90)
+151c00 | +728 | u8 x 20 | - | Mesh_AllocatePackets (0020ec20)
+151d20 | +b0 | ptr | u8 | ParticlesProgramPic_StepPictures (20f600)
+151d20 | +b4 | ptr | Vec4 | ParticlesProgram_Step (2654e0)
+151d20 | +b8 | ptr | 152f10 | ParticlesProgram_Step (2654e0)
+151df0 | +50 | ptr | 151620 | ParticlesProgramPic_SetTimedEmitter (00212d80)
+151fe0 | +14 | ptr | ParticleProgramPic particle | ParticlesProgramPic_Allocate (00212ef0)
+151fe0 | +18 | ptr | ParticleProgramPic particle | ParticlesProgramPic_Allocate (00212ef0)
+151fe0 | +1c | ptr | 14faa0 | ParticlesProgramPic_Allocate (00212ef0)
+151fe0 | +20 | ptr | * tail | ParticlesProgramPic_Allocate (00212ef0)
+151fe0 | +24 | ptr | * tail | ParticlesProgramPic_Allocate (00212ef0)
+1522d0 | +8 | ptr | 152330 | Projectors_Find (00217470)
+1522d0 | +c | s32 | - | UpdateList_Remove (0013a440)
+152330 | +230 | ptr | 5a | Projector_UpdateBox (00217970)
+152330 | +260 | ptr | PictureHead picture head | Projector_MakeMatrix (00217b20)
+152330 | +2b0 | ptr | 155310 | Projector_StepPicture (00217930)
+152330 | +2b8 | ptr | 12b | Projector_FollowCamera (002177d0)
+152420 | +34 | ptr | u8 | ReflectionB_SetData (00218e10)
+152420 | +38 | ptr | u8 | ReflectionB_NextPiece (00218b50)
+152440 | +10 | ptr | 14a | Flare_Draw (001dbbe0)
+152440 | +594 | ptr | 152440 | Mesh_LeaveChain (00219040)
+152440 | +598 | ptr | 152440 | Mesh_LeaveChain (00219040)
+152860 | +30 | ptr | FilePiece piece | Motion_ReadHeader (0022aaf0)
+152860 | +48 | ptr | 14eba0 | Motion_SetValues (002203f0)
+152860 | +58 | ptr | 5b | Motion_ReadHeader (0022aaf0)
+152860 | +5c | ptr | 5b | Motion_ReadHeader (0022aaf0)
+152880 | +94 | ptr | 15 | ClipWindow_BuildPacket (0022cdf0)
+152880 | +98 | ptr | 14e6e0 | ClipWindow_BuildPacket (0022cdf0)
+152a20 | +10 | ptr | 14e5f0 | Shadow_ForLamp (0022ec80)
+152a20 | +830 | ptr | FigureMesh mesh | Shadow_ForLamp (0022ec80)
+152a20 | +860 | ptr x 2 | Vec4 | ShadowBody_BuildPacket (0022d770)
+152a20 | +868 | ptr x 2 | Vec4 | ShadowBody_BuildPacket (0022d770)
+152a20 | +870 | ptr x 2 | Vec4 | ShadowBody_BuildPacket (0022d770)
+152a20 | +88c | ptr | 152a20 | ShadowBody_Send (0022eb10)
+152b30 | +0 | u8 | - | ModelData_ForgetPictures (00269a60)
+152b30 | +8 | ptr | file | Mesh_Box (0020ad80), the MeshHead stands at +10
+152b30 | +10 | ptr | MeshPiece piece | ModelData_NextPiece (002301a0)
+152b30 | +14 | ptr | MeshHead head | Mesh_Box (0020ad80)
+152d80 | +820 | Vec4 | - | MeshOrigin_CopyFrom (00237e90)
+152e80 | +250 | ptr | HeightGrid grid | GridGround_HeightAt (001d8ec0)
+152f20 | +4 | ptr | 152f20 | Scene_BuildShared (00235cf0)
+152f20 | +8 | ptr | 152f20 | Scene_BuildShared (00235cf0)
+152f20 | +c | ptr | 151620 | Scene_BuildShared (00235cf0)
+152f20 | +10 | ptr | 152f40 | Scene_BuildShared (00235cf0)
+152f20 | +14 | s32 | - | Scene_BuildShared (00235cf0)
+152f40 | +c | u8 | - | Walls_Prepare (001f7270)
+1530f0 | +b0 | ptr | 152f10 | ParticlesPushed_Begin (002649d0)
+1530f0 | +b4 | ptr | 152f30 | ParticlesPushed_Begin (002649d0)
+153290 | +b0 | ptr | 152f10 | ParticlesPushed_Begin (002649d0)
+153290 | +b4 | ptr | 152f30 | ParticlesPushed_Begin (002649d0)
+153360 | +4e | u8 | - | ParticlesCircle_CallAtDeath (00267760)
+153360 | +54 | u8 | - | ParticlesCircle_CallTimed (002678f0)
+154060 | +4e | u8 | - | ParticlesCircle_CallAtDeath (00267760)
+154060 | +54 | u8 | - | ParticlesCircle_CallTimed (002678f0)
+154130 | +4e | u8 | - | ParticlesCircle_CallAtDeath (00267760)
+154130 | +54 | u8 | - | ParticlesCircle_CallTimed (002678f0)
+154470 | +14 | ptr | 151b08 | ParticlesStill_Allocate (002037c0)
+154470 | +18 | ptr | 151b08 | ParticlesStill_Allocate (002037c0)
+154470 | +20 | ptr | 151af8 | ParticlesStillPic_Allocate (00244af0), same class of pieces in all stores
+154470 | +24 | ptr | 151af8 | ParticlesStillPic_Allocate (00244af0), same class of pieces in all stores
+154470 | +4e | u8 | - | ParticlesCirclePic_SetDeathGives (002414a0)
+154470 | +54 | u8 | - | ParticlesCirclePic_SetTimedGives (002414f0)
+154470 | +60 | Mtx | - | ParticlesPushed_Begin (002649d0)
+154950 | +50 | ptr | 151620 | ParticlesCircle_CallTimed (002678f0)
+154a20 | +b0 | ptr | u8 | ParticlesProgram_Step (002654e0)
+154a20 | +b4 | ptr | Vec4 | ParticlesProgram_Step (002654e0)
+154a20 | +bc | ptr | 152f30 | ParticlesProgram_Step (002654e0)
+154e70 | +14 | ptr | 154af8 | ParticlesFadePic_Allocate (00246610)
+154e70 | +18 | ptr | 154af8 | ParticlesFadePic_Allocate (00246610)
+154e70 | +1c | ptr | 14faa0 | ParticlesFadePic_Allocate (00246610)
+154e70 | +20 | ptr | 151af8 | ParticlesFadePic_Allocate (00246610)
+154e70 | +24 | ptr | 151af8 | ParticlesFadePic_Allocate (00246610)
+154f40 | +14 | ptr | ParticleCircle particle | ParticlesCircle_Allocate (00246d40)
+154f40 | +18 | ptr | ParticleCircle particle | ParticlesCircle_Allocate (00246d40)
+154f40 | +1c | ptr | 14faa0 | ParticlesCircle_Allocate (00246d40)
+154f40 | +20 | ptr | ParticleTail piece | ParticlesCircle_Allocate (00246d40)
+154f40 | +24 | ptr | ParticleTail piece | ParticlesCircle_Allocate (00246d40)
+155010 | +14 | ptr | ParticleCirclePic particle | ParticlesCircle_StepPictures (00257fb0)
+155010 | +18 | ptr | ParticleCirclePic particle | ParticlesCircle_Allocate (00246d40)
+155010 | +1c | ptr | 14faa0 | ParticlesCircle_Allocate (00246d40)
+155010 | +20 | ptr | ParticleTail piece | ParticlesCircle_Allocate (00246d40)
+155010 | +24 | ptr | ParticleTail piece | ParticlesCircle_Allocate (00246d40)
+1550e0 | +14 | ptr | ProgramParticle particle | ParticlesProgram_Allocate (247b20)
+1550e0 | +18 | ptr | ProgramParticle particle | ParticlesProgram_Allocate (247b20)
+1550e0 | +1c | ptr | 14faa0 | ParticlesProgram_Allocate (247b20)
+1550e0 | +20 | ptr | ParticleTail piece | ParticlesProgram_StepTails (25ebe0)
+1550e0 | +24 | ptr | ParticleTail piece | ParticlesProgram_StepTails (25ebe0)
+1551b0 | +10 | ptr | - | StoreImageFromGS (00268bf0), packet that orders the copy
+1551b0 | +14 | ptr | Vec4 | StoreImageFromGS (00268bf0), quadwords
+1551d0 | +e0 | u8 x e0 | - | DepthProbe_Set (00269620)
+1551d0 | +200 | ptr x 2 | - | DepthProbe_Set (00269620)
+1552f0 | +48 | ptr | Vec4 | PaletteBlend_Write (00269f60)
+1552f0 | +4c | ptr | Vec4 | PaletteBlend_Write (00269f60)
+1552f0 | +50 | ptr | u8 | PaletteBlend_Write (00269f60)
+1552f0 | +54 | ptr | PictureHead picture head | PaletteBlend_Write (00269f60)
+1552f0 | +58 | ptr | 152b30 | Mesh_MakePictureMotions (0020a680)
+155310 | +4c | ptr | - | PictureStrip_Setup (0026a4e0), texture behind the entry or in its data
+155310 | +50 | ptr | u32 | PictureStrip_Setup (0026a4e0)
+155310 | +54 | ptr | file | PictureStrip_Choose (0026a3e0), u16 count, u16 mode, s32 length, pairs of s32
+155310 | +58 | ptr | 152b30 | Mesh_MakePictureMotions (0020a680)
+155350 | +30 | ptr | ScrollTextureData data | ScrollTexture_SetData (0026bc80)
+155350 | +34 | ptr | s32 | ScrollTexture_SetData (0026bc80)
+155350 | +38 | ptr | s32 | ScrollTexture_Piece (0026b8f0)
+155390 | +18 | ptr | 14a | Engine_Init (001cf6f0)
+1553b0 | +30 | ptr | file | WaveGrid_SetData (0026d820)
+1553b0 | +3c | ptr | 151c00 | WaveGrid_Step (0026d2b0)
+1553b0 | +40 | ptr | float | WaveGrid_SetData (0026d820)
+1553b0 | +44 | ptr | float | WaveGrid_SetData (0026d820)
+1553b0 | +48 | ptr | float | WaveGrid_SetData (0026d820)
+1553b0 | +4c | ptr | Vec4 | WaveGrid_SetData (0026d820)
+1553e0 | +0 | u8 | - | Curve_Start (00270ef0)
+155400 | +0 | ptr | 155400 | ObjectFade_Stop (0026da60)
+155400 | +8 | u8 | - | ObjectFade_Stop (0026da60); the makers write number and kind as one word
+1554a0 | +14 | ptr | Vec4 | Floor_HitPiece (002b38c0)
+1554a0 | +34 | ptr | ptr | Floor_Init (002b4010), table of FloorPiece pieces
+1554b0 | +4 | ptr | file | Shapes_TakeFile (001b8120)
+1554b0 | +a0 | ptr | file | Shapes_TakeFile (001b8120)
+1554f0 | +4 | ptr | 155530 | ZoomFade_Start (0027b930)
+155530 | +94 | ptr | u8 | ZoomFadeDraw_Construct (0027f730)
+155530 | +98 | ptr | u64 | ZoomFadeDraw_ClearUploads (0027bf90)
+155530 | +9c | ptr | 157e30 | ZoomFadeDraw_Setup (0027edb0)
+155530 | +a0 | ptr | 157e30 | ZoomFadeDraw_Setup (0027edb0)
+155530 | +c8 | ptr x 10 | 157e30 | ZoomFadeDraw_MakeStripPackets (0027df30)
+155530 | +1a4 | ptr | 157e30 | ZoomFadeDraw_MakeShownPacket (0027cca0)
+155530 | +5cc | ptr | u32 | ZoomFadeDraw_Setup (0027edb0); 256 (dec) colours
+155530 | +5d0 | ptr | 157e30 | ZoomFadeDraw_Setup (0027edb0)
+155530 | +5d4 | ptr | 157e30 | ZoomFadeDraw_Setup (0027edb0)
+155530 | +5d8 | ptr | 157e30 | ZoomFadeDraw_Setup (0027edb0)
+155530 | +5f8 | u8 x 10 | - | ZoomFadeDraw_SetPicture (0027c080); start of the entry, +608 is described apart
+155530 | +620 | ptr | PictureHead picture head | ZoomFadeDraw_Setup (0027edb0)
+155530 | +658 | u8 x 8 | - | ZoomFadeDraw_NeedPictures (0027bce0)
+155530 | +678 | ptr | ScreenSizes sizes | ZoomFadeDraw_Setup (0027edb0); screen + 3c60
+155650 | +4 | ptr | 155e80 | BodyRule_PrepareSlides (0027fb30)
+155650 | +8 | ptr | FightersPart fighters | BodyRule_PrepareSlides (0027fb30)
+155710 | +20 | u8 x 620 | - | ActorLoads_Update (002806c0); 8 bytes for each of c4 actors
+155760 | +14 | ptr | 4b | Actors_Init (00283ab0)
+155760 | +18 | ptr | s8 | Actors_SetOrder (00280dd0)
+155760 | +1c | ptr | u32 | Actors_UpdateParts (00283500)
+155b90 | +10 | ptr | 4b | Cmd35_ActorEnd (2cfce0)
+155ba8 | +20 | u8 | - | Eyes_Update (002aeda0)
+155ba8 | +24 | ptr | 151c00 | Eyes_Update (002aeda0)
+155bb8 | +18 | u8 | - | Face_Clear (2b0410)
+155bb8 | +1c0 | ptr | BlinkTimes times | Face_StepBlink (2afaf0)
+155bb8 | +1c8 | u8 | - | Face_Clear (2b0410)
+155bb8 | +1f8 | u8 x 34 | - | Face_SetUp (2af5a0)
+155bc8 | +1f8 | u8 x 34 | - | Face_SetUp (002af5a0)
+155bf0 | +c | ptr x 2 | 14e800 | ActorPart_Add (2830b0)
+155bf0 | +18 | ptr | 14e5f0 | Field_Start (385580)
+155bf0 | +1c | ptr | 4a | ActorPart_Add (2830b0)
+155c58 | +0 | ptr x c4 | 8a | Fighters_Shuffle (203b6fd0)
+155c58 | +310 | ptr | 8a | BackAwayOrder_Doubt (203d4450)
+155c90 | +4c | ptr | u64 | CameraFade_Restart (002920c0)
+155c90 | +58 | ptr x c4 | SightWatch watch | CameraFade_CollectMeshes (00291e80)
+155d10 | +0 | ptr | 155d10 | ActorEnd_Update (00298110)
+155d10 | +c | u32 | - | Worn_RemoveFigure (00297820)
+155d30 | +20 | ptr x c4 | 155cf0 | EffectsPart_OnCopy (00293d60), makes the list with this table at +c
+155d30 | +330 | ptr x c4 | Steps steps | Steps_Make (00293b60)
+155e08 | +0 | ptr | 155e08 | Worn_Attach (00297c30)
+155e08 | +e | u8 x 2 | - | Worn_Attach (00297c30)
+155e20 | +0 | ptr | Vec4 | Swing_Step (2be610)
+155e20 | +4 | u32 | - | Swing_Set (2be4e0)
+155e20 | +30 | ptr | 155e20 | Cmd57_CameraShake (2d5fb0)
+155e60 | +14 | ptr | 4b | Head_ListNeck (0029d520)
+155e60 | +20 | ptr | Quat | HeadBones_GiveTurns (0029dbe0)
+155e60 | +24 | ptr | u32 | Head_ListNeck (0029d520); list of pointers to 5a
+155e80 | +1d5c | ptr | 155620 | Body_StepFight (0029fda0), v01 asks if the rule applies
+155e80 | +1d64 | ptr | 1555f0 | Body_StepFight (0029fda0), rule for two bodies
+155e80 | +1d6c | ptr | 155620 | Body_StepFight (0029fda0)
+155e80 | +1d74 | ptr | 155620 | Body_StepFight (0029fda0)
+155e80 | +1d7c | ptr | 155620 | Body_StepFight (0029fda0)
+155e80 | +1d84 | ptr | 155620 | Body_StepFight (0029fda0)
+155e80 | +1d8c | ptr | 155620 | Body_StepFight (0029fda0)
+155e80 | +1d94 | ptr | 1555c0 | Body_StepFight (0029fda0)
+155f38 | +c | ptr | u8 | Level_TakeReport (2ad850)
+155f38 | +14 | s16 | - | Level_GiveExperience (2add90)
+155f38 | +16 | s16 | - | Level_GiveExperience (2add90)
+155f38 | +18 | s16 | - | Level_GiveExperience (2add90)
+155f38 | +1a | s16 | - | Level_GiveExperience (2add90)
+155f38 | +1c | s16 | - | Level_GiveExperience (2add90)
+155f50 | +4 | ptr | 1578d0 | CrossFade_Update (002b0b70), its +530 is asked, as in 1578d0
+155f70 | +4 | ptr | 157e20 | FadeColour_Draw (002b0ea0)
+155f90 | +0 | ptr | 155f70 | Fades_Update (002b12f0)
+155f90 | +4 | ptr | 1554f0 | Fades_StartZoom (002b15c0)
+155f90 | +8 | ptr | 155f50 | Fades_Update (002b12f0)
+155f90 | +c | ptr | 157e20 | Fades_Update (002b12f0)
+155fa0 | +4 | u16 | - | Module_EndAt (002b4440)
+155fa0 | +6 | u8 | - | Module_EndAt (002b4440)
+155fa0 | +c | ptr | 156010 | Game_Reset (002b48c0)
+155fa0 | +10 | u8 x 1c | - | Module_EndAt (002b4440); the read order inside the 2c-byte entry
+155fa0 | +174 | u8 | - | Pause_IsAllowed (002a8cc0)
+155fa0 | +176 | u8 | - | Pause_IsAllowed (002a8cc0)
+155fa0 | +184 | u8 x 34 | - | Init_Game (00374da0); Time_Construct
+155fa0 | +1cc | u8 x 48 | - | Game_Construct (002b5f10); Heap_Make, class table at +214
+155fa0 | +218 | ptr | u8 | Game_MakeHeap (002b67c0)
+155fa0 | +21c | u8 x 48 | - | Game_Construct (002b5f10); Heap_Make
+155fa0 | +268 | u8 x 28 | - | Game_Construct (002b5f10); Heap_Make, +290 is described apart
+155fa0 | +2b4 | u8 x 48 | - | Game_Construct (002b5f10); Heap_Make
+155fa0 | +308 | u8 | - | Game_Reset (002b48c0); clears four single bytes with one word
+155fa0 | +330 | u8 x 1f4 | - | Init_Game (00374da0); 25 (dec) entries of 14 bytes, ends at +524
+156280 | +6 | u8 | - | MotionRules_Step (002bcb40)
+156330 | +0 | ptr | Motion motion | Rails_Update (2bfe90)
+156330 | +10 | ptr | Rail rail | Rails_Find (2bf790)
+156330 | +14 | ptr | Rail rail | Rails_Find (2bf790)
+156330 | +18 | ptr x 32 | Rail rail | Rails_Find (2bf790)
+1563b0 | +4 | ptr | 157e20 | Animation_Step (003083f0)
+1563b0 | +8 | ptr | u64 | Sprite_Write (00310160)
+1564b0 | +24 | ptr | 1569f0 | Fighter_HasEffect (20389b60)
+1565b0 | +14 | float | - | EffectOf_WalkHeal_Tick (002e61e0)
+156930 | +14 | float | - | EffectOf_StatusCure_Tick (002e8a10)
+156a40 | +8 | ptr | 1569f0 | Effect_Start (002e02f0)
+156a40 | +10 | s32 | - | Effect_Start (002e02f0)
+156a60 | +840 | ptr | 1561e0 | ActorPatch_Add (002bacf0)
+156d80 | +4 | ptr | 155bf0 | ActorPart_Add (002830b0); the part begins at +4, its next is there
+156d80 | +10 | ptr x 2 | 14e800 | ActorPart_Add (002830b0)
+156d80 | +1c | ptr | 14e5f0 | ActorPart_Add (002830b0)
+156d80 | +20 | ptr | 4a | ActorPart_Add (002830b0); +1c of the part that begins at +4
+156d80 | +2c | u8 x 3c | - | Message_Start (002ec180); request places, +68 is described apart
+156d80 | +ac | ptr | TextFile file | Message_Start (002ec180)
+156d80 | +bc | ptr | u32 | MessageCmd_Page (002f1800); list of pointers to LetterPacket packet
+156d80 | +c0 | ptr | u32 | MessageCmd_Page (002f1800); list of pointers to LetterPacket packet
+156d80 | +c4 | ptr | u16 | MessageCmd_Insert (002f1760)
+156d80 | +10a | u8 | - | Message_Letter (002f1350)
+156d80 | +11c | u8 | - | MessageCmd_Wait (002f2510)
+156d80 | +12c | ptr | HandPlace place | MessageCmd_ChoiceAt (002f20b0)
+156d80 | +140 | ptr | u16 | Message_MakeChoices (002f0d50)
+156d80 | +148 | ptr x 4 | u32 | Message_MakeChoices (002f0d50); lists of pointers to LetterPacket packet
+156d80 | +190 | ptr x a | 4b | Message_Start (002ec180)
+156d80 | +1da | u8 | - | MessageCmd_Speaker (002f2fd0)
+156d80 | +1dc | ptr | MessageMarks marks | Message_Update (002eb2f0)
+156e00 | +20 | ptr | 12b | TalkPortraits_ConstructAll (002ef150)
+156e00 | +24 | ptr | 12b | TalkPortraits_ConstructAll (002ef150)
+156e00 | +30 | ptr x 2 | 14b | TalkPortraits_ConstructAll (002ef150)
+156e00 | +38 | ptr | 13b | TalkPortraits_ConstructAll (002ef150)
+156e00 | +3c | ptr | 156e50 | TalkPortraits_Show (002eec00)
+156e00 | +40 | ptr | 156e50 | TalkPortraits_Show (002eec00)
+156e50 | +0 | ptr | 156e00 | TalkPortrait_SetModel (002effe0)
+156e50 | +4 | ptr | 4b | TalkPortrait_SetModel (002effe0)
+156e50 | +8 | ptr | 4b | TalkPortrait_SetModel (002effe0)
+156e50 | +10 | u8 | - | TalkPortrait_SetVisible (002ef7c0)
+156ec0 | +4 | ptr | 157e20 | TextWindow_MakeBar (2f6180)
+156ec0 | +68 | ptr x 20 | LetterPacket packet | TextWindow_TextMade (2f58c0)
+156ec0 | +e8 | ptr x 20 | LetterPacket packet | TextWindow_TextMade (2f58c0)
+157050 | +10 | ptr | TextFile file | PagePack_Reset (003263e0), handed to Message_TakeFile
+157150 | +d0 | u8 x 1c | - | ShopValues_Write (2f6ee0)
+157410 | +108 | ptr | 157120 | ShopList_Button (002f86a0)
+157530 | +10c | ptr | 156f10 | ShopList_Build (002f9800)
+1577a0 | +14 | ptr | 157e20 | Question_Free (002fda00)
+1577a0 | +18 | ptr | 1580f0 | Question_Free (002fda00)
+1577a0 | +20 | ptr | 157e20 | Question_Hide (002fdca0)
+1577a0 | +24 | ptr | 1580f0 | Question_Free (002fda00)
+1577a0 | +2c | ptr | 157e20 | Question_Free (002fda00)
+1577a0 | +30 | ptr | 158090 | Question_Free (002fda00)
+1577a0 | +38 | ptr | 157e20 | Question_Hide (002fdca0)
+1577a0 | +3c | ptr | 1580f0 | Question_Free (002fda00)
+1577a0 | +60 | ptr | 1585e0 | Question_Update (002fe4e0)
+1577d0 | +24 | float | - | BlackBars_Update (003009c0)
+1577d0 | +28 | float | - | BlackBars_Update (003009c0)
+1577d0 | +30 | ptr | 14b | BlackBars_Update (003009c0)
+1577f0 | +8 | ptr | 17 | BattleWindow_MakePage (203e2e00)
+1578d0 | +534 | ptr | 157e30 | CrossFadePicture_Setup (003035e0)
+1578d0 | +538 | ptr x 10 | 157e30 | CrossFadePicture_BuildPacket (00303150)
+1578d0 | +578 | ptr | 157e30 | CrossFadePicture_Setup (003035e0)
+157960 | +4 | ptr x 2 | 14e800 | FadeCopy_Allocate (00303c50)
+157960 | +10 | ptr | 14e5f0 | FadeCopy_Allocate (00303c50)
+157960 | +54 | ptr | u8 | FadeCopy_Allocate (00303c50)
+157980 | +4 | ptr x 2 | 14e800 | LateFree_Construct (304450)
+157980 | +10 | ptr | 14e5f0 | LateFree_Construct (304450)
+157980 | +14 | ptr x 3f | u8 | LateFree_Update (304280)
+1579a0 | +14 | ptr | u8 | Request_Start (00304850)
+1579c0 | +14 | ptr | u8 | Card_Setup (00305f20)
+1579c0 | +18 | ptr | * slot state | Card_Ready (00305ff0)
+1579e0 | +278 | ptr | 5a | Patch_Follow (3063c0)
+157a80 | +90 | Mtx | - | Particles_Update (00200f70)
+157a80 | +150 | Mtx | - | Particles_Update (00200f70)
+157a80 | +a30 | Vec4 | - | Particles_Update (00200f70)
+157a80 | +a40 | Vec4 | - | Particles_Update (00200f70)
+157b70 | +840 | ptr | OwnPicture own picture | Mesh_CopyEffectPictures (00307840)
+157b70 | +844 | ptr | 14eaf0 | Mesh_NoteLayerEffect (00307700)
+157c90 | +10 | s16 | - | SpriteMove_Construct (3098d0)
+157c90 | +12 | u16 | - | SpriteMove_Construct (3098d0)
+157c90 | +20 | ptr | 1563b0 | SpriteMove_Setup (3093d0)
+157c90 | +40 | ptr x 4 | 14eba0 | SpriteMove_Setup (3093d0)
+157cb0 | +0 | ptr | 157cb0 | Texture_FreePlace (0030a590)
+157cb0 | +8 | ptr | 157cd0 | Texture_FreePlace (0030a590)
+157cb0 | +c | ptr | 157e20 | Animation_Setup (00308c60)
+157cb0 | +10 | u8 | - | Animation_Start (00309fa0)
+157cb0 | +12 | u8 | - | Animation_Setup (00308c60)
+157cb0 | +20 | ptr | AnimationHead head | Animation_Setup (00308c60)
+157cb0 | +38 | u8 | - | Animation_Start (00309fa0)
+157cb0 | +40 | ptr | s32 | Animation_Step (003083f0)
+157cb0 | +44 | ptr | 158090 | Animation_Setup (00308c60)
+157cb0 | +48 | ptr | u32 | Animation_Setup (00308c60)
+157cb0 | +50 | s32 | - | Texture_FreePlace (0030a590)
+157cd0 | +10 | ptr | 157cf0 | Animations_Construct (0030b030)
+157cd0 | +1c | ptr | Request request | Texture_FreePlace (0030a590)
+157cf0 | +e0 | ptr | u32 | Draw_Setup (0030c8d0)
+157cf0 | +e4 | ptr | 157cd0 | Draw_Setup (0030c8d0)
+157cf0 | +e8 | ptr | Request request | Draw_Setup (0030c8d0)
+157cf0 | +f0 | ptr | Vec4 | Draw_Setup (0030c8d0)
+157d80 | +90 | ptr | 157cf0 | LayerObject_Draw (0030cf40)
+157d80 | +94 | ptr | 157e30 | LayerObject_Draw (0030cf40)
+157d80 | +98 | ptr | 157e30 | LayerObject_Draw (0030cf40)
+157e20 | +0 | ptr | 157cf0 | Layer_Construct (0030e110)
+157e20 | +4 | ptr | 157e30 | Layer_Construct (0030e110)
+157e20 | +8 | ptr | 157e30 | Layer_Construct (0030e110)
+157e30 | +20 | ptr | u8 | DrawPacket_Construct (0030ea60)
+157e30 | +24 | ptr | u8 | DrawPacket_Construct (0030ea60)
+157e30 | +28 | ptr | u64 | DrawPacket_BuildChain (0030e3a0)
+157e30 | +2c | ptr | u64 | DrawPacket_BuildChain (0030e3a0)
+157e30 | +30 | ptr | u64 | DrawPacket_BuildChain (0030e3a0)
+157e30 | +34 | ptr | u64 | DrawPacket_BuildChain (0030e3a0)
+157e30 | +3c | ptr | u8 | DrawPacket_SendPicture (0030e2f0)
+158070 | +0 | ptr | 1553d0 | RingList_Append (0030fd80)
+158090 | +46 | u8 | - | Sprite_Attach (00310970)
+158090 | +48 | ptr | u64 | Sprite_Write (00310160)
+158090 | +4c | ptr | u64 | Sprite_Write (00310160)
+158230 | +94 | ptr | 15 | ScreenCover_BuildPacket (313440)
+158230 | +98 | ptr | 14e970 | ScreenCover_BuildPacket (313440)
+1582c0 | +30 | ptr | Vec4 | Trail_AddPoint (00313cc0)
+1582c0 | +34 | ptr | u8 | Trail_AddPoint (00313cc0)
+1582c0 | +820 | ptr | Ribbon builder | Trail_Create (003144e0)
+1582c0 | +824 | ptr | 1582c0 | Trail_Create (003144e0)
+1582e0 | +18 | ptr | file | Vibration_SetList (315a30)
+1582e0 | +1c | ptr | file | Vibration_SetList (315a30)
+1582e0 | +20 | ptr | file | Vibration_Update (3154b0)
+1582e0 | +24 | ptr | u32 | Vibration_Update (3154b0)
+1582e0 | +54 | u32 | - | Vibration_Update (3154b0)
+158370 | +8 | ptr | 1580f0 | PartTextBuffer_Destruct (00325380)
+158370 | +10 | ptr | 1580f0 | PartTextBuffer_Destruct (00325380)
+1583d0 | +10 | ptr | TextFile file | PackFile_TakeText (2fc440)
+158400 | +10 | ptr | TextFile file | PersonPack_Take (0031bc90)
+158400 | +18 | ptr x 4 | PersonPiece piece | PersonPack_Take (0031bc90)
+158400 | +28 | ptr x 4 | u8 | PagePack_FreeAll (003264e0)
+158570 | +20 | ptr | u64 | FieldWindow_MakePage (00390120), bit map, 64 to a word, as in the other owner_bits
+158570 | +3c | u32 | - | Page_NeedPack (00318a60)
+1585e0 | +d0 | ptr | 157e20 | HandTrail_Build (003196a0)
+1585e0 | +d4 | s16 x 28 | - | HandTrail_AddPoint (002fd370)
+1585e0 | +124 | ptr x 14 | TrailPiece trail piece | HandTrail_Fade (002fd290)
+1588f0 | +0 | ptr | 1588f0 | FadeSwitch_Step (0031cb60)
+1588f0 | +8 | ptr | 1588b0 | FadeSwitch_Step (0031cb60)
+1588f0 | +c | ptr | 18 | FadeSwitch_Step (0031cb60)
+158ad0 | +d8 | ptr | 158090 | ScrollBar_MoveTo (0031e480)
+158ad0 | +e0 | ptr | 158fc0 | ScrollBar_Set (0031e6a0)
+158ad0 | +e4 | ptr | 158090 | ScrollBar_Set (0031e6a0)
+158ad0 | +100 | ptr | 158fc0 | ScrollBar_Set (0031e6a0)
+158ad0 | +104 | ptr | 158fc0 | ScrollBar_Set (0031e6a0)
+158cc0 | +8 | ptr | 157e20 | PartHighlight_PutOn (00321d20)
+158cc0 | +c | ptr | 1563b0 | PartHighlight_PutOn (00321d20)
+158cc0 | +14 | ptr | 158fc0 | PartHighlight_PutOn (00321d20)
+158cc0 | +18 | ptr | 158fc0 | PartHighlight_PutOn (00321d20)
+158d80 | +c | ptr | 1563b0 | PartNumber_Set (00322c80)
+158d80 | +18 | ptr | 157e20 | PartNumber_Set (00322c80)
+158d80 | +1c | ptr | 1580f0 | PartNumber_Set (00322c80)
+158e40 | +8 | ptr | 157e20 | PartText_Clear (00323310)
+158e40 | +c | ptr | 1563b0 | PartText_Letter (00323170)
+158e40 | +20 | ptr | 1580f0 | PartText_Clear (00323310)
+158e40 | +28 | ptr | 1580f0 | PartText_Clear (00323310)
+158e40 | +34 | ptr | TextFile file | PartText_Line (00324440)
+159120 | +28 | ptr | 157e20 | Title_ShowLogo (10383af0)
+159120 | +2c | ptr x 3 | 157e20 | Title_Begin (103843d0)
+159120 | +48 | ptr | PackedFile file | Install_Update (10381ce0)
+159120 | +4c | ptr | PackedFile file | Install_Update (10381ce0)
+159120 | +50 | ptr | u8 | Install_Update (10381ce0)
+159120 | +5c | ptr x 3 | u8 | Install_Update (10381ce0)
+159120 | +68 | ptr | u8 | Install_Update (10381ce0)
+159120 | +6c | ptr | u8 | Install_Update (10381ce0)
+159120 | +78 | u8 | - | Title_WatchCards (103847f0)
+159120 | +7a | u8 | - | Title_WatchCards (103847f0)
+159120 | +7c | ptr | 1649d0 | Title_Settings (10382c50)
+159120 | +80 | ptr | - | Title_LoadPage (10386870)
+159120 | +9a | u8 x 10 | - | Title_CardWarning (10384ce0)
+159360 | +2ac | ptr | 158b30 | TitleSavePage_IsLoading (10388ed0)
+159360 | +2b0 | ptr | 1592e8 | TitleSavePage_Construct (103897b0)
+159360 | +304 | ptr | 1592d0 | TitleSavePage_Construct (103897b0)
+159360 | +308 | u8 | - | TitleSavePage_FillLines (10387ad0), date = 8 single bytes
+159360 | +310 | ptr | 159510 | TitleSavePage_IsLoading (10388ed0)
+159360 | +314 | ptr | 159540 | TitleSavePage_IsLoading (10388ed0)
+159360 | +318 | ptr | 159600 | TitleSavePage_StepRead (10388880)
+159360 | +31c | ptr | 158640 | TitleSavePage_ShowMessage (10387720)
+159360 | +320 | ptr | 159880 | TitleSavePage_Format (10386fd0)
+159300 | +8 | ptr | 17 | TitleSaveWindow_MakePage (10386c40)
+159300 | +34 | u8 | - | TitleSaveWindow_Hold (10386d80)
+159540 | +f0 | u8 x 2 | - | TitleSavePage_IsLoading (10388ed0)
+159540 | +f8 | ptr | 159360 | TitleSavePage_IsLoading (10388ed0)
+159600 | +120 | ptr | 159360 | TitleSaveList_Step (1038b0b0)
+159950 | +334 | u8 x c4 | - | SceneCast_Apply (003823a0); one byte of bits per actor, ends at +3f8
+15a060 | +2a8 | ptr | - | JobPage_Destroy (0038f830), class table of the text object inside
+15a060 | +398 | ptr | 159f60 | JobPage_Step (0038f5a0)
+15a290 | +8 | ptr | 17 | Window_EnsurePage (003025a0)
+15a310 | +8 | u8 x 14 | - | PlaceName_Order (003907a0), start of the text window inside (1b0 bytes; +1c is named)
+15a310 | +1b8 | u32 | - | PlaceName_Order (003907a0), bit 11 is set
+15a310 | +1bc | s32 | - | PlaceName_Order (003907a0), first word of a PlateOrder
+15a310 | +1e4 | float | - | PlaceName_ComeIn (003906a0)
+15a940 | +2ac | ptr | 15a8a0 | Reels_StepPage (3923e0)
+15ab80 | +2bc | ptr | - | GetNote_StepPage (392f30)
+15adf0 | +2a8 | ptr | 15ad40 | MoneyWindow_MakePage (393720)
+15b3c0 | +18 | s32 | - | FieldWindow_MakePage (00390120)
+15bc10 | +a0 | ptr | - | Widget_Build (00321020), list of pointers to Parts (158fc0)
+15bc10 | +c0 | ptr | 158090 | Widget_Build (00321020)
+15bcf0 | +c4 | ptr | 17 | Widget_Build (00321020)
+15bcf0 | +e0 | ptr | 158b00 | Widget_BuildFull (0031db80), made there
+15c000 | +2a0 | ptr | 16b | BoxPage_Collect (39b660)
+15c1f0 | +4 | ptr | code | PartyOrder_Destruct (0039ce80), class table
+15c240 | +10 | ptr | TextFile file | PackFile_TakeText (2fc440)
+15c360 | +fc | ptr | s32 | PartyCard_Write (0039db10), Status_ExpToNext(int*) gets its place
+15c390 | +d0 | u8 | - | PartySide_Build (0039e5f0)
+15c3c0 | +114 | ptr | 15c7c0 | PartyList_MakePage (3a1c30)
+15c480 | +108 | ptr | 15c7c0 | FriendList_Build (0039fb30)
+15c7c0 | +18 | s32 | - | FieldWindow_MakePage (00390120); first word of the OwnerMap
+15c7c0 | +1188 | ptr | 157cf0 | PartyList_OrderFiles (003a2400)
+15cd20 | +2a8 | s32 | - | MapPage_Construct (003a4ac0)
+15cd20 | +2d4 | ptr | 15d740 | MapWindow_MakePage (003a4180)
+15d740 | +e4 | ptr | 15ceb0 | FieldMap_Build (003a7f90)
+15d740 | +10c | ptr | 15d2a0 | FieldMap_Build (003a7f90)
+15d890 | +10c | ptr | 15da80 | FriendBook_StepPage (003aba40)
+15d990 | +d4 | ptr | 15da80 | FriendBook_StepPage (003aba40)
+15da80 | +18 | s32 | - | FieldWindow_MakePage (00390120)
+15da80 | +2c8 | ptr | 15da50 | FriendBook_MakePage (003ab860)
+15da80 | +2d4 | ptr | 15d990 | FriendBook_StepPage (003aba40)
+15da80 | +1138 | s32 | - | FriendBook_MakePage (003ab860)
+15da80 | +113c | s32 | - | FriendBook_OrderFiles (003abd70)
+15dce0 | +2ac | ptr | 158b30 | SavePage_IsLoading (003ae4c0), new(494), Menu_Construct
+15dce0 | +2b0 | ptr | Save saver | SavePage_Construct (003aeda0), new(1c00)
+15dce0 | +7e4 | s32 x 3 | - | SavePage_Finish (003adb30), pointer to a method, three words
+15dec0 | +f0 | u8 x 2 | - | SavePage_IsLoading (003ae4c0)
+15dec0 | +f8 | ptr | 15dce0 | SavePage_IsLoading (003ae4c0)
+15df80 | +120 | ptr | 15dce0 | SaveList_Step (003b05d0)
+15e080 | +e8 | ptr | 15dce0 | SaveList_Pressed (003b0b70)
+15e240 | +4 | ptr | 15e230 | Reward_MaybeItem (20383b30)
+15e240 | +8 | ptr | 8a | Reward_MaybeItem (20383b30)
+15e2e0 | +60 | u8 x 14 | - | BattleData_Construct (20384ce0), DefaultCommand of 24 bytes, table at +74
+15e2e0 | +84 | u8 x 14 | - | BattleData_Construct (20384ce0), DefaultItemAttack of 1c bytes, table at +98
+15e2e0 | +a0 | ptr | - | BattleData_Construct (20384ce0), class table word (ComboLinks) of an embedded object
+15e2e0 | +a4 | ptr x 1f | 15e3d0 | Commands_LoadTable (20384390)
+15e2e0 | +120 | ptr | 15e3b0 | ItemAttacks_Load (20384080)
+15e378 | +15 | u8 | - | ComboLinks_BlendTime (203857d0)
+15e390 | +c | ptr | u8 | ComboLinks_BlendTime (203857d0)
+15e3b0 | +0 | ptr | ptr | Attack_ReadDisc (20385cc0), table of Hits
+15e3b0 | +9 | u8 | - | Attack_ReadDisc (20385cc0)
+15e450 | +0 | s32 x 3 | - | FighterMark_CreateActor (20387540)
+15e480 | +4 | ptr | 15e480 | Fighter_SetPart (203a4650)
+15e480 | +8 | ptr | 15e480 | Fighter_SetPart (203a4650)
+15e4c0 | +14 | ptr | 4b | Target_Set (2038af50)
+15e4c0 | +18 | ptr | 8a | Target_Set (2038af50)
+15e4e0 | +14 | ptr | 15ffc0 | LinkBox_TakeIn (203c3f60)
+15e600 | +a0 | ptr x 4 | 8a | BoxFigureFollower_Update (2038ff10)
+15e600 | +b0 | ptr x 4 | 5a | BoxFigureFollower_Update (2038ff10)
+15e600 | +c0 | ptr | 4b | BoxFigureFollower_Update (2038ff10)
+15e700 | +8 | ptr | 8a | LineSign_Begin (2038dc40)
+15e7f0 | +30 | ptr | 5a | AttachedFigure_Update (2038e2c0)
+15e7f0 | +74 | ptr x 6 | 4b | BoxFigure_MakeFollower (2038ceb0)
+15e7f0 | +90 | ptr | 15e830 | Blind_RemoveFigure (203b2120)
+15e830 | +c | ptr | 4b | Ailment_MakeFollower (2038d4c0)
+15e8e0 | +4 | ptr | 14e800 | RandomSpin_Start (2039b440)
+15e8e0 | +8 | ptr | 14e800 | RandomSpin_Start (2039b440)
+15ef80 | +1c | ptr | 160040 | LinkBrain_Join (203a1e20)
+15ef80 | +20 | ptr | 160520 | LinkBrain_Join (203a1e20)
+15ef80 | +24 | ptr | 15fe10 | LinkBrain_Join (203a1e20)
+15f150 | +24 | ptr | 15e4c0 | Flight_StepAhead (203a67f0)
+15f150 | +34 | ptr | 15e4c0 | Flight_ToAttack (203a84e0)
+15f150 | +38 | ptr | TargetCounter counter | Flight_Destruct (203a8680)
+15f150 | +8c | s32 x 3 | - | Flight_Ahead (203a8200), pointer to a method, three words
+15f150 | +98 | s32 x 3 | - | Flight_Ahead (203a8200), pointer to a method, three words
+15f150 | +a4 | s32 x 3 | - | Flight_Clear (203a7ac0), pointer to a method, three words
+15f2d0 | +4 | ptr | 15e480 | Fighter_SetPart (203a4650)
+15f2d0 | +8 | ptr | 15e480 | Fighter_SetPart (203a4650)
+15f4b0 | +24 | ptr | AttackSet set | MissileBody_SetUp (203ad600)
+15f4b0 | +54 | ptr | 8a | MissileBody_SetUp (203ad600)
+15f870 | +0 | ptr | 8a | Fighter_Order (203ae8c0)
+15f870 | +1c | ptr | 160700 | Fighter_Order (203ae8c0)
+15f870 | +38 | ptr | 160700 | Fighter_Order (203ae8c0)
+15f880 | +4 | ptr | u32 | AttackRequest_Take (203b0e20)
+15f880 | +8 | ptr | Percents rows | AttackRequest_Take (203b0e20)
+15f8f0 | +14 | ptr | - | BlindEnd_Construct (203b15a0), first word of a TargetRef inside, table at +18
+15f8f0 | +1c | ptr | 4b | BlindEnd_Construct (203b15a0)
+15f8f0 | +20 | ptr | 151620 | BlindEnd_Construct (203b15a0)
+15fa20 | +28 | ptr | 15f980 | Blind_Update (203b1d00)
+15fc00 | +1c | ptr | 4b | FallingPiece_Update (203b4140)
+15fd38 | +4 | ptr | 15fd38 | Shout_Insert (203bdce0)
+15fd38 | +8 | ptr | 15fd38 | Shout_Insert (203bdce0)
+15fd38 | +10 | ptr | 8a | Shout_Destruct (203bd530)
+15fe10 | +0 | ptr | 8a | Leap_Update (203c0320)
+15fe10 | +30 | ptr | 15e6d0 | Leap_Update (203c0320)
+15fe20 | +38 | ptr | u8 | ScreenState_SetActorGroups (002c23f0)
+15fe20 | +40 | ptr | u8 | ScreenState_NoteHidden (002c21b0)
+15fe20 | +54 | ptr | s32 | ScreenState_NoteWindows (002c1ac0)
+15fe20 | +58 | ptr | u8 | ScreenState_NoteWindows (002c1ac0); 8 bytes for each window
+15fe70 | +9c | ptr | 8a | LinkSquare_EndWhirl (203c0c70)
+15fed0 | +9c | ptr | 8a | LinkArrow_Update (203c1a20)
+15fed0 | +a0 | ptr | 4b | LinkArrow_EndSign (203c1900)
+160090 | +4 | u8 | - | LinkMember_Init (203cc760)
+160090 | +20 | Vec4 | - | LinkMember_FixPlace (203cbc90)
+160090 | +34 | ptr | 1600e0 | SquareLink_MakeSteps (203c74c0)
+160090 | +38 | ptr | 1600e0 | SquareLink_MakeSteps (203c74c0)
+160090 | +3c | ptr | 1600e0 | SquareLink_MakeSteps (203c74c0)
+160090 | +40 | ptr | 1600e0 | SquareLink_MakeSteps (203c74c0)
+160090 | +44 | ptr | 1600e0 | SquareLink_MakeSteps (203c74c0)
+1601c0 | +20 | Vec4 | - | LinkMember_FixPlace (203cbc90)
+160280 | +20 | Vec4 | - | LinkMember_FixPlace (203cbc90)
+160280 | +34 | ptr | 160500 | WideLink_MakeSteps (203c8b90)
+160280 | +38 | ptr | 1604e0 | WideLink_MakeSteps (203c8b90)
+160280 | +3c | ptr | 1604c0 | WideLink_MakeSteps (203c8b90)
+160280 | +40 | ptr | 1604a0 | WideLink_MakeSteps (203c8b90)
+160280 | +44 | ptr | 160480 | WideLink_MakeSteps (203c8b90)
+160280 | +48 | ptr | 160260 | WideLink_MakeSteps (203c8b90)
+160420 | +20 | Vec4 | - | LinkMember_FixPlace (203cbc90)
+1606a0 | +28 | float | - | CureOrder_Doubt (203d46a0)
+160700 | +c | ptr | Orders list | Orders_Add (203d4dc0)
+160718 | +0 | ptr | 8a | BattleScript_Prepare (203d7cd0)
+160718 | +8 | ptr | 8a | BattleScript_Prepare (203d7cd0)
+160718 | +c | ptr | 8a | BattleScript_Prepare (203d7cd0)
+160718 | +14 | ptr | BattleScript header | BattleScript_Prepare (203d7cd0)
+160718 | +6c | ptr | 8a | BattleScript_FighterGone (203d8410)
+160718 | +a4 | u8 | - | BattleScript_SetGuard (203d6290)
+160750 | +4 | ptr | 160750 | List_Remove (0012bad0)
+160750 | +8 | ptr | 160750 | List_Remove (0012bad0)
+1607b0 | +2bc | ptr | code | EnemyPage_Destruct (203e1be0), class table 160930 of the pack
+160950 | +10 | ptr | TextFile file | BattlePack_OrderText (203e1380)
+1609e0 | +8 | ptr | 17 | BattleWindow_MakePage (203e2e00)
+160c50 | +d0 | ptr | 160aa0 | PlayerPage_ComeIn (203e3930)
+160c80 | +8 | ptr x e | HitNumber number | HitNumbers_Update (203e4770)
+160ca0 | +4 | ptr | 157e20 | Sprite_Write (00310160)
+160ca0 | +8 | ptr | u64 | Sprite_Write (00310160)
+160d20 | +304 | ptr | 161ae0 | BattleMenu_StepCommands (203e8bd0)
+160d20 | +310 | u8 x 5c | - | BattleMenu_HoldScreen (203e62f0)
+160d20 | +3a8 | ptr | BattleMenu row | BattleMenu_GiveCommand (203e6cb0)
+160d20 | +3ac | ptr | BattleMenu row | BattleMenu_GiveCommand (203e6cb0)
+160d20 | +48c | ptr | 161010 | BattleMenu_StepClosed (203e8f00)
+160d20 | +490 | ptr | 1610e0 | BattleMenu_StepCommand (203e8480)
+160d20 | +494 | ptr | 161040 | BattleMenu_StepClosed (203e8f00)
+160d20 | +498 | ptr | 161120 | BattleMenu_StepItemList (203e7e90)
+160d20 | +49c | ptr | 161220 | BattleMenu_StepCommand (203e8480)
+160d20 | +4a0 | ptr | 161320 | BattleMenu_StepItemWhom (203e7c10)
+160d20 | +4a8 | ptr | 1614a0 | BattleMenu_UpdatePeople (203e75a0)
+160d20 | +4ac | ptr | 1614d0 | BattleItems_Explain (203eb430)
+160d20 | +4b0 | ptr | 161500 | BattleMenu_StepCommand (203e8480)
+160d20 | +4b4 | s32 x 3 | - | StatusPage_Update (203e9630)
+160d20 | +4c0 | s32 x 3 | - | StatusPage_Construct (203e9e50)
+161120 | +100 | ptr | 160d20 | BattleMenu_StepCommand (203e8480)
+161220 | +100 | ptr | 160d20 | BattleMenu_StepCommand (203e8480)
+1613e0 | +11c | ptr | 160d20 | PartyBar_Draw (203ed770)
+161900 | +2a0 | ptr | 16b | BattleWindow_MakePage (203e2e00)
+161a50 | +10 | ptr | TextFile file | BattlePack_OrderText (203e1380)
+161a50 | +48 | ptr | TextFile file | BattlePersonText_SetForLeader (203f0440)
+161a80 | +10 | ptr | TextFile file | BattlePack_OrderText (203e1380)
+161a80 | +48 | ptr | TextFile file | BattlePersonText_SetForLeader (203f0440)
+161ba0 | +c | ptr | 1587f0 | MapMenu_Open (3f6290)
+161ba0 | +14 | ptr | - | MapMenu_Open (3f6290)
+161ba0 | +40 | ptr | 1648f0 | MapMenu_Open (3f6290)
+161ba0 | +48 | u32 x 3 | - | MapMenu_Begin (3f6660)
+161dd0 | +18 | ptr x 4 | PersonPiece piece | PersonPack_Take (0031bc90)
+161dd0 | +28 | ptr x 4 | u8 | PersonPack_Take (0031bc90), contents by place
+162110 | +8 | ptr | u64 | PauseMenu_Build (00410ad0)
+1622e0 | +e4 | ptr | 1623a0 | MenuLinkList_Pressed (003f8bf0)
+1623a0 | +f0 | ptr | 162220 | MenuLinkCross_Step (3f93d0)
+162520 | +100 | ptr | 162c50 | MenuStatusValues_Pressed (00401d70)
+162660 | +17c | ptr | 162d70 | MenuStatus_MakeParts (00403fa0)
+162790 | +e4 | ptr | 162890 | MenuStatusMoves_Pressed (003fd8f0)
+162890 | +130 | ptr | 162d70 | MenuStatus_MakeParts (00403fa0)
+162890 | +134 | ptr | u16 | MenuMovesList_Write (003fc3b0)
+162890 | +138 | ptr | CombatData data | MenuStatus_Redraw (00403a20)
+162950 | +100 | ptr | PersonValues values | MenuWornList_Build (003ff610)
+162950 | +9cc | ptr | 162a90 | MenuStatusWorn_Pressed (00400210)
+162a90 | +110 | ptr | 21b+c | MenuStatusWorn_Load (3ff900)
+162a90 | +114 | ptr | 162d70 | MenuStatus_MakeParts (403fa0)
+162b90 | +e4 | s32 | - | MenuStatus_MakeParts (00403fa0), stored as a word
+162b90 | +e8 | s32 | - | MenuStatus_MakeParts (00403fa0), stored as a word
+162c50 | +100 | ptr | 162d70 | MenuStatus_MakeParts (00403fa0)
+162d70 | +104 | ptr | 162d10 | MenuStatus_Build (00404db0)
+163420 | +100 | ptr | - | MenuItemList_Build (00407500), place +c of a Person (21b)
+163420 | +2bc | ptr | u16 | MenuItemList_Build (00407500), u16 list as in ItemSort_Run
+163420 | +2c0 | ptr | 163790 | MenuItemList_Pressed (00406720), handed to MenuItems_SwitchTabs
+163530 | +100 | ptr | 163790 | MenuItemList_Pressed (00406720)
+163790 | +e8 | ptr | 163890 | MenuItems_Build (408fa0)
+163790 | +f0 | ptr | 163180 | MenuItems_Build (408fa0)
+163790 | +f4 | ptr | 1630a0 | MenuItems_Build (408fa0)
+163790 | +f8 | ptr | 162fc0 | MenuItems_Build (408fa0)
+163900 | +154 | ptr | 163860 | MenuItemWhom_OpenCaption (00409770)
+1639d0 | +100 | ptr | 163d60 | MenuPersonStrip_Build (0040c0d0)
+163d60 | +118 | ptr x 4 | - | MenuCard_AddPicture (40d520)
+164020 | +9c | ptr x 4 | CombatData data | MenuStatus_CheckMoves (004033e0)
+164020 | +ec | ptr | 163fc0 | PauseMenu_Build (00410ad0)
+164020 | +f0 | ptr | 19 | PauseMenu_Build (00410ad0)
+164020 | +f4 | ptr | 163ea0 | PauseMenu_Build (00410ad0)
+164020 | +f8 | ptr x 6 | 163f00 | PauseMenu_Build (00410ad0)
+164020 | +114 | ptr | 163ff0 | PauseMenu_ShowHelp (0040f670)
+164020 | +11c | ptr | FriendsBookOpen state | PauseMenu_RunFriends (0040f6f0)
+164020 | +124 | u32 | - | PauseMenu_End (00410680)
+164020 | +158 | ptr | 1649d0 | PauseMenu_RunSettings (0040f7f0)
+164020 | +15c | ptr | u8 | PauseMenu_RunLoad (0040f940)
+164190 | +4 | ptr | 14e7f0 | List_Remove (0012bad0)
+164190 | +8 | ptr | 14e7f0 | List_Remove (0012bad0)
+164190 | +10 | ptr | 14e5f0 | Entry_Unlink (00139e90)
+1648f0 | +e4 | ptr | 1620d0 | MenuMap_Build (416f00)
+1648f0 | +10c | ptr | 164530 | MenuMap_Build (416f00)
+1648f0 | +18c | ptr x 18 | 164200 | MenuMap_AddSpots (415f30)
+1649d0 | +10 | ptr | 19 | Settings_Build (00417fb0)
+1649d0 | +18 | ptr | 164b90 | Settings_Build (00417fb0)
+164c80 | +a0 | ptr | - | Widget_Build (00321020), list of pointers to Parts (158fc0)
+164c80 | +c0 | ptr | 158090 | Widget_Build (00321020)
+164fc0 | +a0 | ptr | u32 | Widget_Build (00321020); list of pointers to 158fc0
+164fc0 | +e8 | ptr | 1649d0 | Settings_Build (00417fb0)
+165090 | +c4 | ptr | 158570 | Settings_Update (00417a00)
+165090 | +c8 | ptr | 159080 | Settings_Update (00417a00)
+165160 | +d4 | s32 | - | ResultPage_StepDiscard (203f6520)
+165160 | +2d0 | ptr | 161ae0 | ResultPage_StepDiscard (203f6520)
+165160 | +38c | ptr | s32 | ResultPage_ExpForLevel (203f6350)
+165160 | +398 | ptr | 1655e0 | ResultPage_Open (203f76f0)
+165160 | +39c | ptr | 1655b0 | ResultPage_Open (203f76f0)
+165460 | +48 | ptr | text | BattlePersonText_SetForLeader (203f0440), unpacked text of the leader
+1654f0 | +8 | ptr | 165160 | ResultWindow_MakePage (204005d0)
+1655e0 | +ec | ptr | - | ResultPeople_FillRow (203f9c30), class table of its sounds
+1655e0 | +f0 | ptr | 165160 | ResultPeople_FillRow (203f9c30)
+1655e0 | +124 | ptr | 8a | ResultPeople_Open (203fa420), first field of four rows of 28 bytes
+1655e0 | +1c4 | ptr x 4 | RisenPerson entry | ResultPeople_FillRow (203f9c30)
+1657f0 | +d4 | ptr | RisenAbility entry | ResultPeople_ShowAbilities (203f95e0)
+165ad0 | +100 | ptr | 165160 | ResultPage_StepDiscard (203f6520)
+165ad0 | +10c | ptr | 165ca0 | DiscardList_ReadPad (203fead0)
+16b | +0 | ptr | 16b | Window_CloseProgram (00301380)
+16b | +28 | u32 x 3 | - | Window_StepLoad (00317830), pointer to a method
+17 | +c | ptr | code | Page_Construct (00317eb0), class table
+17 | +10 | ptr | 17+29c | Page_AddWidget (2f6af0)
+17 | +20 | ptr | u64 | Page_Destruct (317dc0)
+17 | +2a0 | ptr | 16b | Page_Window (2fb250)
+18 | +8 | u32 | - | Widget_Animate (003205d0)
+18 | +30 | s32 | - | Widget_Animate (003205d0); settles wide_shift in every widget class
+18 | +a0 | ptr | ptr | Widget_DropContents (00321880), table of Parts 158fc0
+18 | +b8 | u8 | - | Widget_Animate (003205d0)
+18 | +bc | ptr | 157e20 | Widget_Build (00321020)
+18 | +c0 | ptr | 158090 | Widget_DropContents (00321880)
+18b | +dc | ptr | 158ad0 | Widget_SetScrollBar (0031da70)
+18b | +e0 | ptr | 158b00 | Widget_BuildFull (0031db80)
+19 | +458 | ptr | MenuEntry entry | Menu_GoTo (0031f970)
+19 | +478 | ptr | MenuEntry entry | Menu_SetScrollList (0031fdc0)
+19 | +47c | ptr | MenuEntry entry | Menu_SetScrollList (0031fdc0)
+19 | +488 | ptr | 16414c | Menu_Update (0031eca0)
+19 | +490 | ptr | 1585e0 | Menu_Build (0031ff20)
+2 | +4 | ptr | 14e800 | List_Remove (0012bad0)
+2 | +8 | ptr | 14e800 | List_Remove (0012bad0)
+2 | +10 | ptr | 14e5f0 | UpdateList_Remove (0013a440)
+2 | +14 | ptr | 157d80 | Time_DrawStandstill (002c4710)
+20a | +0 | u8 | - | Script_Destruct (002c6f20), bits, +2 has its own field
+20a | +2a00 | u8 x 40 | - | Script_Destruct (002c6f20), two requests of 20 hex bytes
+20a | +2a40 | u8 | - | Script_Reset (002c6e70)
+20a | +2a44 | ptr | ptr | Script_File (002c6010)
+20a | +2a48 | ptr x 3 | 157e20 | Script_ResetSprites (002c6c60)
+20a | +2a54 | u8 x 2ee0 | - | Script_Destruct (002c6f20), 150 sprites of 50 hex bytes
+20a | +5934 | ptr | 156340 | Cmd11_ScreenState (002cccb0)
+20b | +0 | u8 | - | Script_Start (002c6390)
+20b | +8 | ptr | file | Script_Start (002c6390)
+20b | +14 | u8 x 10 | - | Script_SetPart (002c6880)
+20b | +2c | ptr | code | Cmd0e_Event (002cd090)
+20b | +30 | ptr | u32 | Cmd0e_Event (002cd090)
+20b | +60 | Vec4 | - | Script_ResolvePlace (002c7550)
+20b | +80 | u8 x 60 | - | Cmd03_Wait (002cd970)
+21b | +4 | ptr | 4b | Person_React (00389d90)
+21b | +8 | u8 | - | ActorValue_SaveJustLoaded (00286310), bits 0-6 of one byte
+21b | +1c | u8 | - | PartyList_Fill (003a1900), +1d is a byte of its own
+21b | +90 | u8 x 28 | - | Items_Add (00292cd0), ten entries of 4 (id u16, count u8, marks u8)
+21b | +b8 | u8 x 190 | - | Items_Add (00292cd0), a hundred entries of 4
+21b | +330 | u8 | - | Person_React (00389d90), +331 is a byte of its own
+21b | +332 | u8 | - | Person_Update (0038b2d0), +333 is a byte of its own
+22 | +2aa | u8 x 40 | - | Pad_SendMotors (12c860)
+22 | +304 | s32 | - | Pads_Start (12d290)
+22 | +314 | ptr | 22 | Pads_Start (12d290)
+22 | +324 | ptr | 15 | Pads_Start (12d290)
+23 | +20 | ptr | Disc disc | DiscQueue_ListenToDisc (00139ba0)
+24a | +70 | ptr | Follow follow | Listener_AtCamera (002dea40)
+24a | +bc | ptr x 7 | 1579a0 | SoundSet_Load (002de740), Request_Start
+24a | +dc | ptr | file | Room_Load (00275630)
+24b | +0 | ptr | 14e6a0 | Sound_DriverStart (001312c0)
+24b | +4 | ptr | 14e550 | Sound_DriverStart (001312c0)
+24b | +8 | ptr | 23 | Sound_DriverStart (001312c0)
+24b | +c | ptr | 14a | Engine_Init (001cf6f0)
+24b | +35c | s32 | - | SoundSet_PlayLoaded (00130d70)
+24b | +4fc | s32 | - | Sound_Unmute (0012dc90)
+24b | +500 | u8 | - | Sound_Mute (0012dd50)
+3 | +4 | u8 | - | Save_Clear (2b47a0)
+3 | +848 | u8 | - | Night_Update (383b70)
+3 | +849 | u8 | - | Night_Update (383b70)
+4a | +14 | ptr | 4b | Actors_Init (00283ab0)
+4a | +18 | ptr | s8 | Actor_Create (00282d90)
+4a | +1c | ptr | u32 | Actors_UpdateParts (00283500)
+4a | +28 | ptr x 12 | - | Actors_Init (00283ab0)
+4a | +2c5 | u8 | - | Face_Update (002afd20)
+4b | +0 | s32 | - | Actor_DropModel (0028b4d0), read with lw
+4b | +a | u8 | - | Actor_ApplyWay (0028ae60)
+4b | +34 | ptr | 4b | Actor_HangOn (0028a8b0)
+4b | +38 | ptr | 4b | Actor_HangOn (0028a8b0)
+4b | +3c | ptr | 4b | Actor_HangOn (0028a8b0)
+4b | +40 | u8 x 10 | - | Actor_LetGo (0028a6f0), memset of 10 (hex), a name
+4b | +50 | ptr | 4b | Actor_BecomeCopy (0028a500)
+4b | +54 | ptr | 4b | Actor_BecomeCopy (0028a500)
+4b | +58 | ptr | 5b | Actor_DropModel (0028b4d0)
+4b | +60 | ptr | Shapes holder | Actor_SetShapes (0028b6d0)
+4b | +64 | ptr | file | Actor_DropModel (0028b4d0)
+4b | +70 | ptr | 5c | Steps_Update (00294500)
+4b | +74 | ptr | 6 | Actor_LoadMotions (002821b0)
+5a | +4 | ptr x 2 | 14e800 | List_Remove (0012bad0)
+5a | +c | s16 | - | UpdateList_PlaceEntries (0013a2c0)
+5a | +10 | ptr | 14a | MeshBase_Update (00219100); its list is the renderer
+5a | +6a | u8 | - | Object_Construct (001ceff0)
+5a | +80 | ptr | 14b | Object_FaceCamera (001ce5a0)
+5a | +190 | Mtx | - | HairBox_Push (001ba5c0)
+5a | +1d0 | Vec4 | - | Object_Construct (001ceff0)
+5a | +1e0 | Quat | - | Object_Construct (001ceff0)
+5a | +1f0 | Vec4 | - | Object_Construct (001ceff0)
+5b | +14 | ptr | file | Scene_Build (23a480)
+5b | +1c | ptr | s32 | Scene_Build (23a480)
+5b | +28 | ptr | 14e5f0 | Scene_BuildShared (235cf0)
+5b | +30 | ptr | 14b | Scene_BuildShared (235cf0)
+5b | +34 | ptr x 10 | Motion motion | Scene_NoteMotion (231ee0)
+5b | +74 | ptr | text | Scene_HangOnOther (23a290)
+5b | +7c | ptr | 5b | Scene_HangOnOther (23a290)
+5b | +80 | u8 x 14 | - | Scene_Construct (23fa20)
+5b | +b0 | ptr | 5a | Model_NewNode (312bf0)
+5c | +8 | u8 | - | Actor_SetUpParts (00281810)
+6 | +0 | ptr | 5b | Motion_ReadHeader (0022aaf0), given the model; Player_SetObject sets it
+6 | +4 | ptr | Shapes holder | Player_ShareMotion (0028bfd0), handed to Motion_ReadHeader; same as actor+60
+6 | +c | ptr | 6 | Player_Advance (0028cbb0), goes on to the next player
+6 | +10 | u8 x 80 | - | Player_Next (0028c120), eight MotionPlace of 10 bytes
+6 | +94 | ptr | 155480 | Player_Advance (0028cbb0)
+6 | +a0 | ptr x 8 | MotionOrder order | Player_Advance (0028cbb0)
+6 | +c0 | u32 | - | Player_Next (0028c120), one word: low 24 bits motion, top byte its place
+6 | +c4 | u16 | - | Cmd24_MotionSpeed (002d3860), halfword; +c6 is play_flags
+6 | +21c | ptr | u32 | Player_NextEvent (0028bdd0), reads command words
+6 | +290 | u8 x 60 | - | MotionPlayer_Destroy (002bbb80), Array_Destroy(WaitCondition_Destruct, c, 8): eight ScriptWait
+6 | +304 | ptr | 155480 | Player_Advance (0028cbb0)
+6 | +310 | u32 | - | Player_StartSecond (0028de00), one word: low 24 bits motion, top byte its place
+6 | +330 | ptr | 4b | MotionPlayer_Construct (002bbd20)
+6 | +334 | ptr x 8 | 156220 | MotionPlayer_Destroy (002bbb80), deletes by table 156220
+6 | +35e | u8 | - | MotionPlayer_Construct (002bbd20)
+6 | +384 | ptr | 156280 | MotionWish_PickRules (002bb1b0)
+6 | +388 | u8 | - | MotionPlayer_Construct (002bbd20), byte store
+6 | +389 | u8 | - | MotionPlayer_Construct (002bbd20)
+6 | +38c | u8 | - | MotionPlayer_Construct (002bbd20)
+6 | +38d | u8 | - | MotionPlayer_Construct (002bbd20)
+6 | +3a0 | u8 | - | MotionPlayer_Construct (002bbd20), byte store
+6 | +3a1 | u8 | - | MotionPlayer_Construct (002bbd20)
+6 | +3a4 | u8 | - | MotionPlayer_Construct (002bbd20)
+6 | +3a5 | u8 | - | MotionPlayer_Construct (002bbd20)
+7a | +20 | ptr x c4 | 7b | Mover_Update (00299f00)
+7b | +10 | ptr | 4b | Mover_BeginTurn (002992d0)
+7b | +18 | ptr | RoutePoint point | Mover_AngleTo (0029a790)
+7b | +1c | u8 | - | Mover_BeginTurn (002992d0); Mover_MakeRoute writes +1c and +1d together
+7b | +30 | ptr | code | Mover_WalkRoute (00299620)
+7b | +44 | ptr | 155e20 | Mover_StartSwing (0029ac90)
+7b | +48 | ptr | Arc arc | Mover_StartArc (0029abc0)
+7b | +4c | ptr | Push push | Mover_StartPush (0029aaf0)
+7b | +160 | ptr | 4b | Throw_Init (002b30a0)
+7c | +0 | ptr | 4b | Body_WallBetween (002a1cc0)
+7c | +10 | u8 x 4 | - | Doors_Update (003872f0), also read as one word
+7c | +14 | u8 x 3 | - | Kick_Floor (00386930)
+7c | +68 | u8 | - | Throw_Update (002b1be0)
+8a | +10 | u8 | - | Figure_FirstPicture (203a5a70)
+8a | +12 | u8 | - | EnemyPage_Fill (203e1860)
+8a | +a8 | ptr | 8a | Fighter_Construct (2038ac40)
+8a | +ae | u8 | - | Fight_Over (203d0340)
+8a | +b4 | ptr | u8 | Fighter_OrderNotes (203898e0)
+8b | +4 | ptr | 15e480 | Fighter_SetPart (203a4650)
+8b | +8 | ptr | 15e480 | Fighter_SetPart (203a4650)
+8b | +c | ptr | 8a | Fighter_SetPart (203a4650)
+8c | +4 | ptr | 15e480 | Fighter_SetPart (203a4650)
+8c | +8 | ptr | 15e480 | Fighter_SetPart (203a4650)
+8c | +1c | ptr | 8a | Fighter_MindJoin (2039dc90)
+8c | +74 | ptr | 8a | Fighter_MindJoin (2039dc90)
+8c | +78 | ptr | 8a | Grab_Begin (20394840)
+8c | +80 | ptr | 14eba0 | Grab_Begin (20394840)
+8c | +90 | ptr | 8a | Fighter_LoseHpAndFall (2039aec0)
+8c | +1a8 | ptr x 18 | 8a | Fighter_DeathHits (20397640)
+8c | +270 | ptr | 8a | Fighter_MindJoin (2039dc90)
+8c | +274 | ptr | 15e920 | Fighter_CommandWorks (20395ff0)
+8c | +278 | ptr | 160040 | Fighter_SetLink (20395520)
+8c | +27c | ptr | 15e760 | Fighter_MindUpdate (20398590)
+8c | +284 | u8 | - | Fighter_Act (20399d20)
+8c | +288 | ptr | 8a | Fighter_Act (20399d20)
+8c | +294 | ptr | 8a | Fighter_FaceFighter (20398100)
+8c | +2c0 | u8 | - | Fighter_IgnoresHit (203978a0)
+8c | +2ec | ptr | 8a | Fighter_StartCommand (203969a0)
+8c | +2f0 | ptr | 8a | Fighter_StartCommand (203969a0)
+8d | +1c | ptr | 8a | Fighter_BodyForget (203afee0)
+8d | +20 | ptr | 8a | Fighter_BodyForget (203afee0)
+8d | +34 | ptr | 8a | Fighter_BodyForget (203afee0)
+8d | +38 | ptr | 8a | Fighter_BodyForget (203afee0)
+8d | +74 | u8 | - | Fighter_Order (203ae8c0)
+8d | +76 | u8 | - | Fighter_Order (203ae8c0)
+8d | +88 | ptr | 15f870 | Fighter_BodySetUp (203b04a0)
+8d | +90 | ptr | 8e | Fighter_BodySetUp (203b04a0)
+8d | +94 | ptr | 8a | Fighter_SetTarget (203afbc0)
+8d | +98 | ptr | 15fce0 | Fighter_BodySetUp (203b04a0)
+8d | +9c | ptr | 15e378 | Fighter_LoadAttacks (203aec70)
+8e | +4 | s16 | - | Stats_Init (203bbae0)
+8e | +8 | s16 | - | Stats_Init (203bbae0)
+8e | +c | s16 | - | Stats_Init (203bbae0)
+8e | +18 | u8 x 4 | - | FighterValues_Construct (203bc130)
+8e | +5c | ptr | 8a | Stats_Init (203bbae0)
+8e | +60 | ptr | PersonValues values | Stats_Init (203bbae0)
+8f | +20 | ptr | 15f130 | Figure_Renew (203a53b0)
+8f | +24 | ptr | 8a | Figure_ChooseFiles (203a5c40)
+8f | +30 | ptr | 4b | Touch_HitAll (203a0150)
+8f | +34 | ptr | 8a | MissileTouch_HitAll (2039fa20)
+9 | +0 | ptr | 8a | AiMoves_Build (20386770)
+9 | +4 | ptr | u32 | AiMoves_Build (20386770); list of pointers to AiMove move
+ActorFade fades | +18 | ptr | ActorFades fades | ActorFades_OnCopy (00285050)
+ActorFades fades | +20 | ptr x c4 | ActorFade fades | ActorFade_Alpha (0028fec0)
+ActorNumbers block | +4 | s32 | - | ActorValue_Own (00287780)
+ActorNumbers block | +8 | s32 | - | ActorValue_Own (00287780)
+ActorNumbers block | +c | s32 | - | ActorValue_Own (00287780)
+ActorNumbers block | +10 | s32 | - | ActorValue_Own (00287780)
+ActorNumbers block | +18 | s32 | - | ActorValue_Own (00287780)
+AiMove move | +3 | u8 | - | AiMove_FromHit (203862d0)
+AiMove move | +6 | u16 | - | AiMove_FromHit (203862d0)
+AnimationHead head | +4 | u16 | - | Animation_Setup (00308c60)
+AnimationHead head | +8 | u16 | - | Animation_Setup (00308c60)
+AnimationOrder order | +8 | ptr | 157e20 | Animation_Setup (308c60)
+AnimationOrder order | +c | ptr | 158090 | Animation_Setup (308c60)
+Arc arc | +0 | ptr | Vec4 | Arc_Step (2bf060)
+Arc arc | +4 | u32 | - | Arc_SetAngle (2bef90)
+Arc arc | +8 | float | - | Arc_SetAngle (2bef90)
+Arc arc | +c | float | - | Arc_SetAngle (2bef90)
+Arc arc | +10 | float | - | Arc_SetAngle (2bef90)
+Arc arc | +14 | float | - | Arc_SetAngle (2bef90)
+Arc arc | +1c | float | - | Arc_SetAngle (2bef90)
+Arc arc | +20 | float | - | Arc_SetAngle (2bef90)
+Arc arc | +24 | float | - | Arc_SetAngle (2bef90)
+ArrowStep step | +8 | u8 | - | ArrowStep_Update (203c8290)
+Attack attack | +9 | u8 | - | Attack_ReadDisc (20385cc0)
+AttackRecord record | +3 | u8 | - | Attack_ReadDisc (20385cc0)
+AttackRecord record | +4 | u16 | - | Attack_ReadDisc (20385cc0)
+AttackRecord record | +6 | u8 | - | Attack_ReadDisc (20385cc0)
+AttackRecord record | +7 | u8 | - | Attack_ReadDisc (20385cc0)
+AttackRecord record | +8 | u16 | - | Attack_ReadDisc (20385cc0)
+AttackRecord record | +a | u8 | - | Attack_ReadDisc (20385cc0)
+AttackSet set | +1c | ptr | u32 | AttackSet_FreeAttacks (203852d0)
+BattleList list | +4 | ptr | BattleList entry | Orders_Add (203d4dc0)
+BattleList list | +8 | ptr | BattleList entry | Orders_Add (203d4dc0)
+BattleMenu row | +0 | s32 | - | BattleMenu_UpdatePeople (203e75a0)
+BattleMenu row | +4 | s32 | - | BattleMenu_UpdatePeople (203e75a0)
+BattleMenu row | +8 | s32 | - | BattleMenu_UpdatePeople (203e75a0)
+BattleMenu row | +c | s32 | - | BattleMenu_UpdatePeople (203e75a0)
+BattleMenu row | +10 | s32 | - | BattleMenu_UpdatePeople (203e75a0)
+BattleMenu row | +20 | s32 | - | BattleMenu_UpdatePeople (203e75a0)
+BattleMenu row | +24 | u32 | - | BattleMenu_UpdatePeople (203e75a0)
+BattleMenu row | +28 | bool8 | - | BattleMenu_UpdatePeople (203e75a0)
+BattleMenu row | +29 | bool8 | - | PartyBar_Draw (203ed770)
+BattleScript blocks | +c | ptr | file | BattleScript_Prepare (203d7cd0), file + distance
+BattleScript blocks | +14 | ptr | file | BattleScript_Prepare (203d7cd0), file + distance
+BattleScript blocks | +24 | ptr | file | BattleScript_Prepare (203d7cd0), file + distance
+BattleScript entry | +0 | s32 | - | BattleScript_KeepEvent (203d9490)
+BattleScript entry | +4 | u8 | - | BattleScript_KeepEvent (203d9490)
+BattleScript entry | +c | s32 | - | BattleScript_KeepEvent (203d9490)
+BattleScript events | +0 | s32 | - | BattleScript_PopEvent (203d6b60)
+BattleScript events | +4 | u8 | - | BattleScript_PopEvent (203d6b60)
+BattleScript events | +c | s32 | - | BattleScript_PopEvent (203d6b60)
+BattleScript events | +1c | s32 | - | BattleScript_PopEvent (203d6b60)
+BattleScript events | +28 | s32 | - | BattleScript_PopEvent (203d6b60)
+BattleScript events | +2c | u8 | - | BattleScript_PopEvent (203d6b60)
+BattleScript header | +a | u16 | - | BattleScript_Prepare (203d7cd0)
+BattleScript header | +14 | s32 | - | BattleScript_Prepare (203d7cd0)
+BattleScript header | +20 | s32 | - | BattleScript_Prepare (203d7cd0)
+BattleScript header | +24 | s32 | - | BattleScript_Prepare (203d7cd0)
+BattleScript header | +28 | s32 | - | BattleScript_Prepare (203d7cd0)
+BattleScript header | +30 | s32 | - | BattleScript_Prepare (203d7cd0)
+BattleScript mode | +2 | u16 | - | BattleScript_Prepare (203d7cd0)
+BattleScript mode | +4 | s32 | - | BattleScript_Prepare (203d7cd0)
+BattleScript mode | +c | s32 | - | BattleScript_Prepare (203d7cd0)
+BattleScript results | +0 | s32 | - | BattleScript_LastHitDone (203ddda0)
+BattleScript results | +4 | u8 | - | BattleScript_LastHitDone (203ddda0)
+BattleScript results | +c | s32 | - | BattleScript_LastHitDone (203ddda0)
+BattleScript results | +24 | s32 | - | BattleScript_LastHitDone (203ddda0)
+BattleScript results | +28 | u8 | - | BattleScript_LastHitDone (203ddda0)
+BattleScript state | +2 | u16 | - | BattleScript_Prepare (203d7cd0)
+BattleScript state | +4 | s32 | - | BattleScript_Prepare (203d7cd0)
+BattleScript state | +c | s32 | - | BattleScript_Prepare (203d7cd0)
+BattleScript tree | +0 | u16 | - | BattleScript_Prepare (203d7cd0)
+BattleScript tree | +c | ptr | u8 | BattleScript_Prepare (203d7cd0)
+BattleScript tree | +14 | ptr | u8 | BattleScript_Prepare (203d7cd0)
+BattleScript variable | +0 | s32 | - | BattleScript_KeepEvent (203d9490)
+BattleScript variable | +4 | u8 | - | BattleScript_KeepEvent (203d9490)
+BattleScript watch | +0 | u8 | - | BattleScript_AddWatch (203d6ab0)
+BattleScript watch | +1 | u8 | - | BattleScript_AddWatch (203d6ab0)
+BattleScript watch | +2 | u8 | - | BattleScript_AddWatch (203d6ab0)
+BattleScript watch | +3 | u8 | - | BattleScript_AddWatch (203d6ab0)
+BattleScript watch | +4 | float | - | BattleScript_AddWatch (203d6ab0)
+Blocks blocks | +2620 | u8 x 40 | - | Blocks_Reset (0026c5c0)
+Body body part | +c | ptr x 2 | - | Body_Construct (002a4910)
+BodyRule rule | +0 | ptr | Body body part | BodyRule_GroundReach (0027f970)
+BodyRule rule | +4 | ptr | Body body part | BodyRule_BumpsIntoOthers (002800b0)
+Brain brain | +4 | ptr | RoundWay way | Brain_StopAll (203d5a10)
+BrainOrderWords words | +0 | u32 | - | Cmdd6_BrainOrder (002db130)
+BrainOrderWords words | +8 | s32 | - | Cmdd6_BrainOrder (002db130)
+BuiltNode node | +214 | s32 | - | DetailGroup_Update (001e6a30)
+BuiltNode node | +218 | s32 x 8 | - | DetailGroup_Update (001e6a30)
+BuiltNode node | +884 | u8 x 14 | - | Scene_BuildShared (00235cf0)
+CardFile file | +0 | ptr | text | Card_ReadStep (00305340)
+CardOrder order | +0 | ptr | text | Card_WriteStep (00304fc0)
+CardTask task | +18 | ptr | * slot state | Card_Close (00305da0)
+ChangedThing thing | +5c | float | - | Motion_GlideFromHere (00229b90)
+ChangedThing thing | +2f0 | s32 | - | Motion_GlideFromHere (00229b90)
+ChangedThing thing | +2f4 | s32 | - | Motion_GlideFromHere (00229b90)
+CollisionShape shape | +10 | float x 3 | - | Shape_HitsShape (001b75b0), x, y, z; the radius +1c follows
+Combo combo | +0 | ptr | 8c | Combo_NextAttack (20394270)
+Combo combo | +4 | u8 | - | Fighter_Act (20399d20)
+Combo combo | +5 | u8 | - | Fighter_Act (20399d20)
+Combo combo | +6 | u8 | - | Fighter_Act (20399d20)
+Combo combo | +7 | u8 | - | Fighter_Act (20399d20)
+Combo combo | +8 | u8 | - | Fighter_Act (20399d20)
+CondButtons condition | +2 | u8 | - | Cond_Buttons (002c9dd0)
+CondNumber condition | +0 | u16 | - | Cond_DayPlan (002c8680)
+CondNumber condition | +7 | u8 | - | Cond_DayPlan (002c8680), bit 7 and seven more
+CondScript condition | +7 | u8 | - | Cond_Script (002c8c20)
+CondValue condition | +0 | u16 | - | Cond_ActorValue (002c9710)
+CondValue condition | +2 | u8 | - | Cond_ActorValue (002c9710)
+CondValue condition | +3 | u8 | - | Cond_ActorValue (002c9710)
+CurvePool pool | +8 | ptr | 14eba0 | CurvePool_CreateA (002b69e0)
+CurvePool pool | +14 | ptr | u64 | CurvePool_CreateA (002b69e0)
+DigitLook digits | +0 | s16 | - | PartNumber_SetPair (322610)
+DigitLook digits | +2 | s16 | - | PartNumber_SetPair (322610)
+DigitLook digits | +4 | s16 | - | PartNumber_SetPair (322610)
+DigitLook digits | +6 | s16 | - | PartNumber_SetPair (322610)
+DigitLook digits | +8 | s16 | - | PartNumber_SetPair (322610)
+DigitLook look | +0 | s16 | - | PartNumber_Set (00322c80)
+DigitLook look | +2 | s16 | - | PartNumber_Set (00322c80)
+DigitLook look | +4 | s16 | - | PartNumber_Set (00322c80)
+DigitLook look | +6 | s16 | - | PartNumber_SetPair (00322610)
+DigitLook look | +8 | s16 | - | PartNumber_SetPair (00322610)
+DigitLook look | +10 | s16 | - | PartNumber_Set (00322c80)
+Disc disc | +5e | u8 | - | Disc_StartRead (00137470)
+Disc disc | +90 | s32 | - | Disc_Thread (00135560)
+Disc disc | +94 | s32 | - | Disc_Thread (00135560)
+Disc disc | +c0 | s32 | - | Disc_GetClock (00137e70)
+Disc disc | +d0 | u8 | - | Disc_GetClock (00137e70)
+Disc disc | +d1 | u8 | - | Disc_GetClock (00137e70)
+Disc disc | +d2 | u8 | - | Disc_GetClock (00137e70)
+Disc disc | +d3 | u8 | - | Disc_GetClock (00137e70)
+Disc disc | +d4 | u8 | - | Disc_GetClock (00137e70)
+Disc disc | +d5 | u8 | - | Disc_GetClock (00137e70)
+Disc disc | +d6 | u8 | - | Disc_GetClock (00137e70)
+Disc disc | +d7 | u8 | - | Disc_GetClock (00137e70)
+DiscardList thing | +0 | u16 | - | BagDiscard_Fill (203fe340)
+DofLayer layer | +0 | s32 | - | Dof_DrawLayers (001cbcc0)
+DofLayer layer | +4 | float | - | Dof_DrawLayer (001c91c0)
+DofLayer layer | +8 | float | - | Dof_DrawLayers (001cbcc0)
+DofLayer layer | +c | float | - | Dof_DrawLayers (001cbcc0)
+DofLayer layer | +10 | float | - | Dof_DrawLayers (001cbcc0)
+DofLayer layer | +14 | float | - | Dof_DrawLayer (001c91c0)
+DofLayer layer | +1a | u16 | - | Dof_DrawLayers (001cbcc0)
+DofLayer layer | +1c | u8 | - | Dof_DrawLayer (001c91c0)
+DofLayer layer | +1d | u8 | - | Dof_DrawLayer (001c91c0)
+DofLayer layer | +20 | u8 | - | Dof_DrawLayer (001c91c0)
+DofLayer layer | +21 | u8 | - | Dof_DrawLayer (001c91c0)
+DofLayer layer | +22 | u8 | - | Dof_DrawLayer (001c91c0)
+DofLayer layer | +28 | float | - | Dof_DrawLayer (001c91c0)
+DofLayer layer | +2c | float | - | Dof_DrawLayer (001c91c0)
+DofLayer layer | +30 | float | - | Dof_DrawLayer (001c91c0)
+DofLayer layer | +34 | u32 | - | Dof_DrawLayer (001c91c0)
+DotsWithTags picture | +0 | u16 | - | Texture_MakeFile (00302840)
+DotsWithTags picture | +2 | u16 | - | Texture_MakeFile (00302840)
+DrawnNode node | +499 | u8 | - | Emitter_Construct (001ff570)
+EdgeInfo answer | +0 | Vec4 | - | EdgeInfo_Construct (203cea40)
+Effect effect | +8 | ptr | 1569f0 | EffectOf_StatusCure_Tick (002e8a10)
+EffectOrder order | +20 | ptr | u8 | Effect_Start (002e02f0), two bytes of bits
+EffectOwner owner | +0 | ptr | EffectOwner owner | Fighter_HasEffect (20389b60)
+EmitterData data | +0 | s32 | - | Scene_BuildShared (00235cf0)
+EmitterData data | +4 | s32 | - | Scene_BuildShared (00235cf0)
+EmitterData data | +8 | s32 | - | Scene_BuildShared (00235cf0)
+EmitterData data | +c | s32 | - | Scene_BuildShared (00235cf0)
+EmitterData data | +10 | s32 | - | Scene_BuildShared (00235cf0)
+EmitterData data | +69 | u8 | - | Scene_BuildShared (00235cf0)
+EmitterData data | +6a | u8 | - | Scene_BuildShared (00235cf0)
+EmitterData data | +78 | u8 | - | Scene_BuildShared (00235cf0)
+EmitterData data | +242 | s16 | - | Scene_BuildShared (00235cf0)
+EmitterData data | +250 | s32 | - | Scene_BuildShared (00235cf0)
+EnemyOrder order | +4 | u16 | - | Cmd1b_Window (2ca710)
+EnemyOrder order | +6 | u16 | - | Cmd1b_Window (2ca710)
+FadePicture picture | +4 | s16 | - | ZoomFadeDraw_SetPicture (0027c080)
+FadePicture picture | +10 | u64 | - | ZoomFadeDraw_NeedPictures (0027bce0)
+FadePicture picture | +18 | u64 | - | ZoomFadeDraw_NeedPictures (0027bce0)
+FadePicture picture | +28 | ptr | PictureHead picture head | ZoomFadeDraw_NeedPictures (0027bce0)
+Field field | +4 | ptr | 14e800 | Field_Construct (00385880)
+Field field | +8 | ptr | 14e800 | Field_Construct (00385880)
+Field field | +24 | float | - | Jack_Update (00387e90)
+Field field | +28 | float | - | Jack_Update (00387e90)
+Field field | +40 | ptr | 1598b0 | Field_Start (00385580)
+Fight step | +10 | u8 x 50 | - | Fight_SlideStep (2a75e0)
+FightOrder entry | +4 | s32 | - | PartyBar_Draw (203ed770)
+FightOrder order | +4 | s16 | - | Init_Game (00374da0)
+FightOrder order | +6 | s16 | - | Init_Game (00374da0)
+FightOrder order | +8 | u32 | - | Init_Game (00374da0)
+FightOrder order | +c | u8 | - | Init_Game (00374da0)
+FightOrder order | +10 | s32 | - | Init_Game (00374da0)
+FightOrder order | +1c | s16 | - | Init_Game (00374da0)
+FightOrder order | +1e | s16 | - | Init_Game (00374da0)
+FightOrder order | +20 | s16 x 6 | - | Cmd16_FightSetup (002cbd70)
+FightOrder order | +30 | u8 x 1f4 | - | Init_Game (00374da0), 25 entries of 14 hex bytes
+FightOrderEntry entry | +4 | s32 | - | Fighter_Init (2038a8e0)
+FightStep answer | +10 | u8 x 50 | - | Body_StepFight (0029fda0)
+FighterOrActor who | +5c | ptr | 5a | AttackLinkStep_GoRound (203c6890)
+FighterOrActor who | +a4 | ptr | 4b | AttackLinkStep_GoRound (203c6890)
+FighterTask fighter task | +0 | ptr | 155bf0 | ActorPart_Add (002830b0)
+Fighter_FightNotes notes | +0 | u8 | - | EndByRule_Test (203bf090)
+Fighter_FightNotes notes | +1 | u8 | - | EndByRule_Test (203bf090)
+Fighter_FightNotes notes | +2 | u8 | - | EndByRule_Test (203bf090)
+Fighter_FightNotes notes | +3 | u8 | - | EndByRule_Test (203bf090)
+Fighter_FightNotes notes | +4 | u8 | - | EndByRule_Test (203bf090)
+Fighter_FightNotes notes | +8 | u32 | - | Fighter_MotionChanged (20396c90)
+Fighters list | +0 | ptr x c4 | 8a | Fighters_KeepTouchedBySwingFilter (203b7740)
+FightersPart fighters | +20 | ptr x c4 | 8a | Fighters_All (203b6360)
+Figure figure | +24 | u8 x 4 | - | Figure_ChooseFiles (203a5c40)
+Figure removal | +8 | u8 | - | Ailment_RemoveFigure (2038f1a0)
+Figure removal | +9 | u8 | - | Ailment_RemoveFigure (2038f1a0)
+Figure removal | +a | s16 | - | Ailment_RemoveFigure (2038f1a0)
+Figure removal | +c | s16 | - | Ailment_RemoveFigure (2038f1a0), only the constructor clears +c as a word
+Figure removal | +e | u8 | - | Ailment_RemoveFigure (2038f1a0)
+FigureMesh mesh | +7e0 | s32 | - | Mesh_Init (0020f320)
+FileChunk chunk | +0 | u32 | - | Particles_SetPicture (002024a0)
+FileChunk chunk | +10 | u32 | - | Particles_SetPicture (002024a0)
+FilesIndex index | +24 | ptr | PackHead pack | PersonPlan_Get (002aaa80)
+Film film | +50 | ptr | u8 | Film_Start (002bd780)
+Film film | +58 | ptr | FilmEntry entry | Film_Start (002bd780)
+FilmForReader film | +ce580 | u8 x 40 | - | Movie_ReadThread (001ada30), a Ring
+FilmForReader film | +ce5c0 | u8 x 90088 | - | Movie_ReadThread (001ada30)
+FilmForReader film | +15e797 | u8 | - | Movie_ReadThread (001ada30)
+FlagGroup group | +0 | u16 | - | FlagGroup_Find (381b50)
+FlagGroup group | +6 | u16 | - | FlagGroup_StartCount (381640)
+FlareData data | +4 | s32 | - | Scene_BuildShared (00235cf0)
+FlareData data | +8 | float | - | Scene_BuildShared (00235cf0)
+FlareData data | +c | u16 | - | Scene_BuildShared (00235cf0)
+FlareData data | +e | u8 | - | Scene_BuildShared (00235cf0)
+FlareData data | +f | u8 | - | Scene_BuildShared (00235cf0)
+FlareOrProjector object | +214 | ptr | - | FlareGroup_Destruct (001dc830)
+FlareOrProjector object | +22c | float | - | Flare_Draw (001dbbe0)
+FloorFile file | +8 | ptr | Vec4 | Floor_HitPiece (002b38c0)
+FloorFile head or piece | +0 | u16 | - | Cmd48_Floor (2d54c0)
+FloorFile head or piece | +2 | u8 | - | Cmd48_Floor (2d54c0)
+FloorPiece piece | +2 | u8 | - | Floor_FastenToRoom (2b3dc0)
+FloorPiece piece | +8 | float | - | Floor_FindWall (2b3430)
+FloorPiece piece | +18 | float | - | Floor_HitPiece (2b38c0)
+FloorPiece piece | +20 | float | - | Floor_HitPiece (2b38c0)
+FloorPiece piece | +24 | float | - | Floor_HitPiece (2b38c0)
+FloorPiece piece | +2c | float | - | Floor_HitPiece (2b38c0)
+Follow follow | +5 | u8 | - | Follow_WorkOut (00291600)
+Follow follow | +6 | u8 | - | Follow_WorkOut (00291600)
+Follow follow | +90 | u8 x 10 | - | Follow_FindMatrix (00291340)
+Follow follow | +a0 | ptr | 1553e0 | Follow_Update (002918d0)
+Follow follow | +a4 | ptr | 1553e0 | Follow_Update (002918d0)
+Font font | +408 | u8 x 14 | - | Font_Take (002ba200), a Request inside
+Font font | +a28 | ptr x 6 | file | Font_Take (002ba200)
+Font font | +a40 | ptr x 6 | - | Font_Take (002ba200), unpacked by SLZ_Unpack
+FootstepMaker steps | +f0 | u32 | - | Cmd37_Effect (2ceee0)
+FoundOrder order | +8 | u8 | - | Cmd1b_Window (002ca710)
+FriendPicture picture | +d4 | u32 x 3 | - | FriendPicture_Step (003a8cb0), pointer to a method
+Frustum view | +0 | Vec4 | - | Frustum_BoxVisible (1e7780)
+Frustum view | +10 | Vec4 | - | Frustum_BoxVisible (1e7780)
+Frustum view | +20 | Vec4 | - | Frustum_BoxVisible (1e7780)
+Frustum view | +30 | Vec4 | - | Frustum_BoxVisible (1e7780)
+GameModule entry | +4 | u16 | - | Game_Reset (002b48c0)
+GameModule entry | +6 | u8 | - | Game_Reset (002b48c0)
+GameModule entry | +7 | u8 | - | Game_Reset (002b48c0)
+GameModule entry | +8 | u32 | - | Game_Reset (002b48c0)
+GameModule entry | +c | ptr | 156010 | Game_Reset (002b48c0)
+GamePads pads | +4 | u8 x b8 | - | Pad_Read (2bde20)
+Glow glow | +8 | ptr | 8a | Glow_Update (203938a0)
+GridGround mesh | +250 | ptr | HeightGrid grid | GridGround_HeightAt (001d8ec0)
+GroundCorners four corners | +0 | float | - | Body_Corners (002a1a00)
+GroundCorners four corners | +4 | float | - | Body_Corners (002a1a00)
+GroundCorners four corners | +8 | float | - | Body_Corners (002a1a00)
+GroundHit hit | +20 | float | - | Steps_Update (00294500)
+GroundHit hit | +24 | float | - | Steps_Update (00294500)
+GroundHit hit | +28 | float | - | Steps_Update (00294500)
+GroundKind kind | +0 | ptr | text | Steps_Update (00294500)
+GroundKind kind | +4 | s32 | - | Steps_Update (00294500)
+GroundKind kind | +8 | s32 | - | Steps_Update (00294500)
+GroundKind kind | +c | ptr | text | Steps_Update (00294500)
+GroundKind kind | +14 | u8 | - | Steps_SurfaceHeight (00294190)
+GroundNote note | +20 | u8 x 30 | - | Fight_NoteGround (002a7dc0)
+GroundNumbers numbers | +0 | u32 | - | Floor_Height (00273000)
+GroundPoint point | +0 | float | - | Body_Corners (2a1a00)
+GroundPoint point | +4 | float | - | Body_Corners (2a1a00)
+HairCapsule body | +220 | float | - | Hair_Update (001bb940)
+HairData data | +0 | float | - | Hair_SetData (00231f70)
+HairData data | +4 | float | - | Hair_SetData (00231f70)
+HairData data | +8 | float | - | Hair_SetData (00231f70)
+HairData data | +c | float | - | Hair_SetData (00231f70)
+HairData data | +10 | s16 | - | Hair_SetData (00231f70)
+HairLink link | +20 | u8 | - | Hair_SetData (00231f70)
+HairLink link | +24 | float | - | Hair_SetData (00231f70)
+HairLink link | +30 | float | - | Hair_SetData (00231f70)
+HairLink link | +34 | float | - | Hair_SetData (00231f70)
+HairLink link | +38 | ptr | 14f2f0 | Hair_SetData (00231f70)
+HandTrailRing trail | +54 | ptr x 14 | TrailPiece trail piece | HandTrail_Fade (002fd290)
+HandTrailRing trail | +b0 | s32 | - | HandTrail_MakeLayer (002fd850)
+HangKey key | +0 | float | - | CurveHangsOn_Fold (001ddc50)
+Head head | +50 | u8 x 4 | - | Head_Destruct (00285cf0)
+Head head | +54 | u8 | - | Head_SetOffset (0029d100)
+Head head | +55 | u8 | - | Head_LookAtPlace (0029d420)
+Head head | +100 | u8 | - | Head_Update (0029cc30)
+Head head | +2e4 | s32 | - | MessageCmd_Sound (002f1440)
+Head head | +2f8 | float x 2 | - | Head_Update (0029cc30)
+Head head | +320 | float | - | Head_Update (0029cc30)
+Head head | +324 | float | - | Head_Update (0029cc30)
+HeightGrid grid | +0 | s32 | - | GridGround_HeightAt (001d8ec0)
+HeightGrid grid | +4 | s32 | - | GridGround_HeightAt (001d8ec0)
+HeightGrid grid | +8 | s32 | - | GridGround_HeightAt (001d8ec0)
+HeightGrid grid | +10 | s32 | - | GridGround_HeightAt (001d8ec0)
+HeightGrid grid | +14 | s32 | - | GridGround_HeightAt (001d8ec0)
+HeightGrid grid | +18 | s32 | - | GridGround_HeightAt (001d8ec0)
+HeightGrid grid | +1c | s32 | - | GridGround_HeightAt (001d8ec0)
+Hit to | +0 | float | - | Hit_ReadDisc (20385f30)
+Hit to | +4 | float | - | Hit_ReadDisc (20385f30)
+Hit to | +8 | float | - | Hit_ReadDisc (20385f30)
+HitMemory list | +4 | ptr | 8a | HitMemory_Set (20393e10)
+HitNumber number | +0 | u16 | - | HitNumber_Set (203e4c20)
+HitNumber number | +4 | u8 | - | HitNumber_Set (203e4c20)
+HitNumber number | +5 | u8 | - | HitNumber_Set (203e4c20)
+HitNumber number | +b8 | ptr | 157e20 | HitNumber_Destruct (203e5170)
+HitNumbers order | +4 | s32 | - | HitNumbers_Update (203e4770)
+HitRecord record | +2 | u8 | - | Hit_ReadDisc (20385f30)
+HitRecord record | +4 | u16 | - | Hit_ReadDisc (20385f30)
+HitRecord record | +6 | u16 | - | Hit_ReadDisc (20385f30)
+HitRecord record | +8 | u16 | - | Hit_ReadDisc (20385f30)
+HitRecord record | +a | u16 | - | Hit_ReadDisc (20385f30)
+HitRecord record | +e | u8 | - | Hit_ReadDisc (20385f30)
+HitRecord record | +f | u8 | - | Hit_ReadDisc (20385f30)
+HitRecord record | +10 | float | - | Hit_ReadDisc (20385f30)
+HitRecord record | +1a | u16 | - | Hit_ReadDisc (20385f30)
+HitResult out | +0 | s32 | - | Fight_WorkOutHit (20387fe0)
+HitResult out | +4 | s32 | - | Fight_WorkOutHit (20387fe0)
+HitResult out | +8 | u8 | - | Fight_WorkOutHit (20387fe0)
+HitResult out | +9 | u8 | - | Fight_WorkOutHit (20387fe0)
+IconSys description | +6 | s16 | - | Save_MakeIconSys (003b2650)
+Install installer | +48 | ptr | PackedFile file | Install_Update (10381ce0)
+Install installer | +4c | ptr | PackedFile file | Install_Update (10381ce0)
+Install installer | +50 | ptr | u8 | Install_Update (10381ce0)
+Install installer | +54 | ptr | u8 | Install_Update (10381ce0)
+Install installer | +58 | ptr | u8 | Install_Update (10381ce0)
+Install installer | +5c | ptr | u8 | Install_Update (10381ce0)
+Install installer | +60 | ptr | u8 | Install_Update (10381ce0)
+Install installer | +64 | ptr | u8 | Install_Update (10381ce0)
+Install installer | +68 | ptr | u8 | Install_Update (10381ce0)
+Install installer | +6c | ptr | u8 | Install_Update (10381ce0)
+ItemRecord item | +14 | u8 | - | Items_Add (00292cd0), two halves of 4 bits
+ItemRecord item | +16 | u8 | - | Items_Add (00292cd0), bits
+ItemSorter sorter | +1bc | ptr | u16 | ItemSort_Run (003f6fa0)
+Jack field | +18 | s32 | - | Jack_Update (00387e90)
+Jack field | +24 | float | - | Jack_Update (00387e90)
+Jack field | +28 | float | - | Jack_Update (00387e90)
+Jack field | +34 | u8 | - | Jack_Update (00387e90)
+JackDoors doors | +194 | float | - | Jack_AvoidDoor (2a1100)
+JackDoors doors | +198 | float | - | Jack_AvoidDoor (2a1100)
+KeptCamera kept | +0 | Vec4 | - | ScreenState_NoteCamera (002c1df0)
+LampList lamps | +0 | s32 | - | Shadow_Draw (0022f790)
+LampShadow shadow | +8 | ptr | LampShadow shadow | Shadow_Draw (0022f790)
+LampShadow shadow | +62 | u8 | - | Shadow_Draw (0022f790)
+LampShadow shadow | +830 | ptr | FigureMesh mesh | Shadow_Draw (0022f790)
+LampShadow shadow | +835 | u8 | - | Shadow_Draw (0022f790)
+LampShadow shadow | +878 | ptr x 3 | 152910 | Shadow_Draw (0022f790)
+LampShadow shadow | +884 | ptr | - | ShadowBody_Destroy (0022fe80), table word of a list (UpdateList_Construct)
+LampShadow shadow | +88c | ptr | LampShadow shadow | Shadow_Draw (0022f790)
+LampTable lamps | +0 | s32 | - | FloorShadow_Draw (216390)
+LastTwo track | +6 | s16 | - | LastTwo_AddNumber (0021f8a0)
+LetterPacket packet | +10 | u64 | - | Layer_OpenPicture (0030d110)
+LetterPacket packet | +38 | u16 | - | SpriteFlat_FromPacket (00310fc0)
+LetterPacket packet | +3a | u16 | - | SpriteFlat_FromPacket (00310fc0)
+LetterPacket packet | +48 | u16 | - | SpriteFlat_FromPacket (00310fc0)
+LetterPacket packet | +4a | u16 | - | SpriteFlat_FromPacket (00310fc0)
+LetterRow row | +0 | ptr | 1580f0 | TextLetters_MakeRow (002eace0)
+LetterRow row | +4 | u32 | - | TextLetters_MakeRow (002eace0)
+LevelReport report | +0 | s32 | - | Level_TakeReport (002ad850)
+LevelReport report | +4 | ptr | u8 | Level_TakeReport (002ad850)
+LevelReport report | +8 | s32 | - | Level_TakeReport (002ad850)
+LevelReport report | +c | s16 | - | Level_TakeReport (002ad850)
+LevelReport report | +e | s16 | - | Level_TakeReport (002ad850)
+LevelReport report | +10 | s16 | - | Level_TakeReport (002ad850)
+LevelReport report | +12 | s16 | - | Level_TakeReport (002ad850)
+LevelReport report | +14 | s16 | - | Level_TakeReport (002ad850)
+LineFigure line figure | +8 | ptr | 8a | LineSign_Begin (2038dc40)
+LineLink member | +0 | ptr | 8a | LineLink_Place (203c97f0)
+LinkWave link | +a4 | ptr x 4 | WaveLeap leap | LinkWave_Update (203c4240)
+ListedThing thing | +8 | ptr | ListedThing thing | Motion_ReadHeader (22aaf0)
+ListedThing thing | +30 | ptr | s32 | Motion_ReadHeader (22aaf0)
+LoadEntry entry | +4 | u16 | - | ActorLoads_Update (002806c0)
+LoadEntry entry | +6 | u16 | - | ActorLoads_Update (002806c0)
+LoadedPersonFile entry | +4 | ptr | 155f18 | PersonPlan_Take (002aa680)
+LoadedPersonFile entry | +8 | u16 | - | PersonBrain_Release (002aad70)
+LoadedPersonFile entry | +a | u16 | - | PersonBrain_Release (002aad70)
+MapPlace place | +8 | s16 | - | MenuMap_Build (00416f00)
+MapPlace place | +d | u8 | - | MenuMap_Build (00416f00)
+MapSpot spot | +8 | s16 | - | FieldMap_Build (003a7f90); copy at +f2 of the map
+MapSpot spot | +d | u8 | - | FieldMap_Build (003a7f90); copy at +f7 of the map
+MaterialBlock block | +20 | s32 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +24 | s32 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +28 | s32 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +2c | s32 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +30 | u64 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +38 | u64 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +40 | u64 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +48 | u64 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +50 | float | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +54 | float | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +58 | float | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +60 | u64 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +68 | u64 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +70 | u64 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +78 | u64 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +80 | s32 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +88 | s32 | - | Ribbon_SetMaterial (1be850)
+MaterialBlock block | +8c | s32 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +2 | u8 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +3 | u8 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +4 | u8 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +5 | u8 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +6 | u8 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +7 | u8 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +8 | float | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +c | float | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +10 | float | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +14 | float | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +18 | u8 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +19 | u8 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +1a | u8 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +1b | u8 | - | Ribbon_SetMaterial (1be850)
+MaterialSettings settings | +1c | u8 | - | Ribbon_SetMaterial (1be850)
+Matrix matrix | +0 | Vec4 | - | Matrix_TimesMatrix (001eb800)
+MemoryPiece memory piece | +0 | ptr | - | MemoryReport_Show (1413d0)
+MemoryPiece memory piece | +4 | ptr | text | MemoryReport_Show (1413d0)
+MemoryPiece memory piece | +8 | s32 | - | MemoryReport_Show (1413d0)
+MeshBlock block | +128 | u64 | - | MeshBase_Construct (219430)
+MeshBlock block | +138 | u64 | - | MeshBase_Construct (219430)
+MeshFile file | +8 | ptr | file | Emitter_Emit (001f9220)
+MeshHead head | +3c | u8 | - | Mesh_ChooseLayer (20b060)
+MeshHead head | +56 | u8 | - | Ribbon_Begin (1bf500)
+MeshMaterial material | +24 | s32 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +28 | s32 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +2c | s32 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +30 | u64 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +38 | u64 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +3c | s32 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +40 | u64 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +48 | u64 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +50 | float | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +54 | float | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +58 | float | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +80 | s32 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +88 | s32 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +8c | s32 | - | Ribbon_SetMaterial (001be850)
+MeshMaterial material | +94 | float | - | Ribbon_SetMaterial (001be850)
+MeshModifier modifier | +8 | ptr | MeshModifier modifier | Face_FindShapes (002b0160)
+MeshModifier modifier | +30 | ptr | s32 | Face_FindShapes (002b0160)
+MeshPicture picture | +28 | ptr | PictureHead picture head | Mesh_BuildPieceList (0020bb90)
+MeshPicture picture entry | +10 | u64 | - | Mesh_LoadPicture (00209cd0)
+MeshPicture picture entry | +18 | u64 | - | Mesh_LoadPicture (00209cd0)
+MeshPicture picture entry | +2c | s32 | - | Cache_Get (0026c1c0)
+MeshPiece piece | +6 | s16 | - | Ribbon_Build (001beb50)
+MeshPiece piece | +8 | s16 | - | Mesh_SortPieces (0020b3d0)
+MeshPiece piece | +c | s16 | - | Mesh_SortPieces (0020b3d0)
+MeshPiece piece | +e | s16 | - | Mesh_SortPieces (0020b3d0)
+MeshPiece piece | +10 | s16 | - | Mesh_SortPieces (0020b3d0)
+MeshPiece piece | +18 | u16 | - | ModifierList_BuildLoads (001ed570)
+MeshPiece piece | +1a | u16 | - | ModifierList_BuildLoads (001ed570)
+MeshPiece piece | +1c | u16 | - | ModifierList_BuildLoads (001ed570)
+MeshPiece piece | +1e | u16 | - | ModifierList_BuildLoads (001ed570)
+MeshPiece piece | +20 | u16 | - | ModifierList_BuildLoads (001ed570)
+MessageMarks marks | +c | ptr | 158090 | MessageMarks_SetHand (002ee1c0)
+MessageMarks marks | +30 | ptr x 4 | 158090 | MessageMarks_MakeBoxes (002eda20)
+MessageMarks marks | +58 | ptr x 2 | 158090 | MessageMarks_MakeBoxes (002eda20)
+ModelUnpacker state | +20 | u8 x 10 | - | PersonModel_Unpack (002ac110)
+ModifierLoad load | +0 | s32 | - | ModifierList_BuildLoads (001ed570)
+ModifierLoad load | +4 | u32 | - | ModifierList_BuildLoads (001ed570)
+ModifierLoad load | +8 | s32 | - | ModifierList_BuildLoads (001ed570)
+ModifierLoad load | +c | s32 | - | ModifierList_BuildLoads (001ed570)
+ModifierPiece piece | +4 | ptr | Vec4 | FaceChange_Piece (001ec7a0)
+ModifierPiece piece | +8 | ptr | Vec4 | FaceChange_Piece (001ec7a0)
+ModifierPiece piece | +c | ptr | s16 | Reflection_Map (00218240)
+ModifierPiece piece | +10 | ptr | s32 | Tint_Piece (002196f0)
+ModifierPiece piece | +14 | ptr | u8 | ModifierList_BuildLoads (001ed570)
+ModuleEntry place | +2 | u8 | - | Module_Update (002b4d40)
+ModuleEntry place | +3 | u8 | - | Module_Update (002b4d40)
+ModuleEntry place | +4 | s32 | - | Module_Update (002b4d40)
+MoneyWindow money window | +8 | s32 | - | Window_Update (003175f0)
+MorphBlock block | +0 | s32 | - | FaceChange_Piece (001ec7a0)
+Motion motion | +30 | ptr | FilePiece piece | Motion_UseData (22b990)
+Motion motion | +3c | ptr | s32 | Motion_ReadHeader (22aaf0)
+Motion motion | +48 | ptr | 14eba0 | Motion_SetValues (2203f0)
+Motion motion | +54 | ptr | FilePiece piece | Motion_UseData (22b990)
+Motion motion | +60 | ptr | 5a | Motion_SetValues (2203f0)
+Motion motion part | +30 | float | - | Motion_UpdateFight (20391ab0), a speed, no pointer
+MotionFile motion file | +50 | ptr | * track | Motion_FindTrack (00229890)
+MotionOrder order | +60 | Vec4 | - | Cmd23_Motion (002d3aa0)
+MotionOrder order | +70 | Vec4 | - | Cmd23_Motion (002d3aa0)
+MotionWish wish | +1 | u8 | - | MotionRules_FindRecordKind1 (002bd0f0)
+MotionWish wish | +2 | u8 | - | MotionRules_FindRecordKind1 (002bd0f0)
+MouthTable table | +4 | s32 | - | Sound_MouthAt (0012e270)
+MouthTable table | +8 | s32 | - | Sound_MouthAt (0012e270)
+MouthTable table | +c | s32 | - | Sound_MouthAt (0012e270)
+Mover depth | +10 | Vec4 | - | Mover_StepDepth (0029bd20)
+Mover depth | +34 | float | - | Mover_StepDepth (0029bd20)
+Mover depth | +3c | float | - | Mover_StepDepth (0029bd20)
+Mover depth | +44 | u8 | - | Mover_StepDepth (0029bd20)
+MovieStream stream | +c99d0 | s32 | - | MovieStream_Clear (001b1d20)
+MovieStream stream | +ce4e4 | s32 | - | MovieStream_AddTime (001b0710)
+MovieStream stream | +ce4e8 | s32 | - | MovieStream_AddTime (001b0710)
+MovingPicture head | +0 | u8 | - | ParticlesProgramPic_StepPictures (20f600)
+MovingPicture head | +3 | u8 | - | ParticlesProgramPic_StepPictures (20f600)
+MusicRecord record | +14 | u8 | - | Person_SetInUse (00296900)
+MusicRecord record | +18 | u16 | - | Phonograph_Do (00398a70)
+NamePlate name plate | +8 | u8 x 368 | - | NamePlate_ComeIn (002f44a0), two text windows of 1b4 bytes
+NodeData data | +8 | s32 | - | Scene_DeleteObjects (239f20)
+NumberOrder order | +4 | s32 | - | Cmd1b_Window (002ca710)
+NumberOrder order | +8 | s32 | - | Cmd1b_Window (002ca710)
+NumberOrder order | +c | s32 | - | Cmd1b_Window (002ca710)
+NumberOrder order | +10 | s32 | - | Cmd1b_Window (002ca710)
+ObjectLamps lamps | +0 | s32 | - | Shadow_ForLamp (0022ec80)
+OccluderData data | +0 | float | - | Scene_BuildShared (00235cf0)
+OccluderData data | +4 | float | - | Scene_BuildShared (00235cf0)
+OccluderData data | +8 | u8 | - | Scene_BuildShared (00235cf0)
+OrderedPiece ordered piece | +4 | ptr | MeshMaterial material | Mesh_UndoBlend (0020b260)
+OwnerMap map | +8 | ptr | u64 | FieldWindow_MakePage (00390120)
+PackedFile file | +0 | u8 x 3 | - | Ribbon_AddPicture (001be740), three letters; +3 is a byte of its own
+PackedFile file | +10 | u8 | - | Ribbon_AddPicture (001be740), the data begin
+PackedTurnCurve curve | +4 | ptr | u8 | CurveTurnPacked12_KeyAt (001d7b40), keys of 12 (decimal) bytes
+PackedTurnCurve curve | +8 | u8 x c | - | CurveTurnPacked12_ValueAll (0021aaa0), a key: four 24-bit numbers
+PackedTurnCurve curve | +28 | ptr | u8 | CurveTurnPacked12_Quick (0021a2b0)
+PackedTurnCurve curve | +2c | ptr | u8 | CurveTurnPacked12_Quick (0021a2b0)
+PadCamera state | +0 | float | - | BattleCamera_Input (20388b10)
+PadCamera state | +4 | float | - | BattleCamera_Input (20388b10)
+PadState pad | +2 | u16 | - | Pad_Read (002bde20)
+PadState pad | +24 | u16 | - | Pad_Read (002bde20)
+PadState pad | +28 | float | - | Pad_Read (002bde20)
+PadState pad | +2c | float | - | Pad_Read (002bde20)
+PadState pad | +30 | float | - | Pad_Read (002bde20)
+PadState pad | +34 | float | - | Pad_Read (002bde20)
+PadState pad | +38 | float | - | Pad_Read (002bde20)
+PadState pad | +3c | float | - | Pad_Read (002bde20)
+PadState pad | +44 | float | - | Pad_Read (002bde20)
+PadState pad | +4c | float | - | Pad_Read (002bde20)
+PadState pad | +50 | float | - | Pad_Read (002bde20)
+PadState pad | +54 | float | - | Pad_Read (002bde20)
+PadState pad | +58 | u8 | - | Pad_Read (002bde20)
+PadState pad | +59 | u8 | - | Pad_Read (002bde20)
+PaletteBlendData blend | +8 | s32 | - | Mesh_MakePictureMotions (0020a680)
+PaletteBlendData blend | +10 | s16 | - | Mesh_MakePictureMotions (0020a680)
+PaletteBlendData blend | +12 | s16 | - | Mesh_MakePictureMotions (0020a680)
+PaletteBlendData blend | +14 | s16 | - | Mesh_MakePictureMotions (0020a680)
+PaletteBlendData blend | +16 | s16 | - | Mesh_MakePictureMotions (0020a680)
+PaletteBlendData blend | +18 | s32 | - | Mesh_MakePictureMotions (0020a680)
+PaletteBlendData blend | +1c | s32 | - | Mesh_MakePictureMotions (0020a680)
+ParticleCommand command | +4 | float | - | Particles_CreateStore (002329f0)
+ParticleCommand command | +8 | float | - | Particles_CreateStore (002329f0)
+ParticleCommand command | +c | float | - | Particles_CreateStore (002329f0)
+ParticleCommand command | +10 | float | - | Particles_CreateStore (002329f0)
+ParticleDrawing drawing | +60 | u64 | - | Particles_SetDrawing (00200420); +64 is its upper half
+ParticlePicture picture | +20 | Vec4 | - | Emitter_Emit (001f9220)
+ParticlePiece piece | +1d | u8 | - | Particles_CreateStore (002329f0)
+ParticlePiece piece | +1e | u8 | - | Particles_CreateStore (002329f0)
+ParticleStart particle | +10 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +20 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +30 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +40 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +50 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +60 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +70 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +80 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +90 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +a0 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +b0 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +c0 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +d0 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleStart particle | +e0 | Vec4 | - | Emitter_Emit (001f9220)
+ParticleTurn turn | +10 | Vec4 | - | ParticlesProgram_Step (002654e0)
+PartyOrder order | +6 | u8 | - | Cmd1b_Window (002ca710)
+PartyOrder order | +7 | u8 | - | Cmd1b_Window (002ca710)
+PartyOrder order | +8 | u8 | - | Cmd1b_Window (002ca710)
+PersonMessage message | +4 | u16 | - | Effect_Start (002e02f0)
+PersonMessage message | +6 | u8 | - | Effect_Start (002e02f0)
+PersonPack pack | +18 | ptr x 4 | CombatData data | MenuVolty_Moved (400dd0)
+PersonPack pack | +28 | ptr x 4 | u8 | PersonPack_Take (31bc90)
+PersonPlan files | +8 | ptr | FilesIndex index | PersonPlan_Get (002aaa80)
+PersonValues values | +14 | s16 | - | Save_Apply (10385380)
+PersonValues values | +26 | u16 | - | Save_Apply (10385380)
+PersonValues values | +28 | u16 | - | Save_Apply (10385380)
+PersonValues values | +2a | u16 | - | Save_Apply (10385380)
+PictureDots dots | +e | u8 | - | FadeCopy_Allocate (00303c50)
+PictureDots dots | +f | u8 | - | FadeCopy_Allocate (00303c50)
+PictureEntry entry | +28 | ptr | PictureHead picture head | DataList_FindPicture (00269cd0)
+PictureMemory memory | +4 | s32 | - | Blocks_Reset (0026c5c0)
+PictureMemory memory | +1010 | u64 | - | Mesh_LoadPicture (00209cd0), list of u64
+PictureMemory memory | +2220 | u64 | - | Mesh_LoadPicture (00209cd0), list of u64
+PictureRecord record | +100c | ptr | MeshPicture picture entry | PictureMemory_Find (0020da50)
+PictureSheet sheet | +c | ptr | SheetEntry entry | PictureSheet_Add (003168b0)
+PictureSheet sheet | +18 | ptr | u8 | PictureSheet_Copy (003164c0)
+PictureSheet sheet | +40 | ptr | u8 | PictureSheet_FindData (00316d90)
+PictureSheet sheet | +44 | ptr | u8 | PictureSheet_Copy (003164c0)
+PictureSheet sheet | +4c | u8 | - | PictureSheet_MakeTexture (00316c30)
+PictureSize wanted | +0 | u16 | - | Renderer_OpenSubPicture (001f0e30)
+PictureSize wanted | +2 | u16 | - | Renderer_OpenSubPicture (001f0e30)
+PictureSize wanted | +e | u8 | - | Renderer_OpenSubPicture (001f0e30)
+PictureSize wanted | +f | u8 | - | Renderer_OpenSubPicture (001f0e30)
+PieceHead head | +6 | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +8 | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +a | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +16 | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +18 | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +1a | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +1c | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +1e | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +20 | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +2c | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +2e | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +30 | s16 | - | Ribbon_Build (001beb50)
+PieceHead head | +32 | s16 | - | Ribbon_Build (001beb50)
+PlacesInUse set | +8 | ptr | u64 | Model_RemoveParticles (00312270)
+PlateOrder order | +6 | u8 | - | NamePlate_ComeIn (002f44a0)
+PlateOrder order | +7 | u8 | - | NamePlate_ComeIn (002f44a0)
+PlateOrder order | +8 | s16 | - | NamePlate_ComeIn (002f44a0)
+PlateOrder order | +a | s16 | - | NamePlate_ComeIn (002f44a0)
+PlateOrder order | +12 | u16 | - | TextWindow_Start (002f64d0)
+PlateOrder order | +14 | u16 | - | TextWindow_Start (002f64d0)
+PlateOrder order | +18 | s32 | - | TextWindow_Start (002f64d0)
+PlateOrder order | +1c | u32 | - | TextWindow_Start (002f64d0)
+PlateOrder order | +24 | float | - | NamePlate_ComeIn (002f44a0)
+PlateOrder order | +28 | float | - | NamePlate_ComeIn (002f44a0)
+PlateOrder order | +2c | ptr | text | TextWindow_Start (002f64d0)
+Point point | +0 | float | - | Mover_SetPoint (29b890)
+Point point | +4 | float | - | Mover_SetPoint (29b890)
+Point point | +8 | float | - | Mover_SetPoint (29b890)
+Program program | +11480 | ptr | 14e6d0 | Engine_Init (001cf6f0)
+ProjectorOrList projector | +8 | ptr | ProjectorOrList projector | Projectors_Find (00217470)
+Push push | +0 | ptr | Vec4 | Push_Step (002bea50)
+PushAnswer answer | +0 | Vec4 | - | Fight_PushCircles (002a7790)
+Quad four corners | +0 | float | - | Quad_Contains (002a53e0)
+Quad four corners | +4 | float | - | Quad_Contains (002a53e0)
+Quad four corners | +8 | float | - | Quad_Contains (002a53e0)
+Rail rail | +20 | u8 | - | Rail_Init (002c0690)
+Rail rail | +22 | u8 | - | Rail_Init (002c0690)
+Rail rail | +23 | u8 | - | Rail_Init (002c0690)
+Rail rail | +24 | ptr | 14eba0 | Rail_Init (002c0690)
+Rail rail | +28 | ptr | Vec4 | Rail_Init (002c0690)
+RecordItem item | +14 | u8 | - | Phonograph_Do (00398a70)
+RecordItem item | +16 | u8 | - | Phonograph_Do (00398a70)
+Ref counted pointer | +4 | ptr | RefCounts counts | Flight_StepAhead (203a67f0)
+RefCounts counts | +0 | ptr | - | Ref_New (002a5840)
+Request request | +14 | ptr | file | Request_Free (003047a0)
+Request request | +1a | u8 | - | Request_Free (003047a0)
+ResultPerson row | +1c | s32 | - | ResultPeople_FillRow (203f9c30)
+ResultPerson row | +24 | s32 | - | ResultPeople_FillRow (203f9c30)
+ResultRow row | +d0 | ptr | ResultPerson row | ResultRow_Draw (203fa800)
+Ribbon builder | +30 | ptr | u64 | Ribbon_Build (001beb50)
+Ribbon builder | +34 | ptr | u64 | Ribbon_Build (001beb50)
+Ribbon builder | +38 | ptr | u64 | Ribbon_Build (001beb50)
+Ribbon builder | +40 | ptr | u64 | Ribbon_Build (001beb50)
+Ribbon builder | +44 | ptr | Vec4 | Ribbon_NextPiece (001bf1d0)
+Ribbon builder | +48 | ptr | u64 | Ribbon_Build (001beb50)
+Ribbon builder | +4c | ptr | Vec4 | Ribbon_NextPiece (001bf1d0)
+Ribbon builder | +50 | ptr | u64 | Ribbon_Build (001beb50)
+Ribbon builder | +54 | ptr | s32 | Ribbon_Build (001beb50)
+Ribbon builder | +58 | ptr | u64 | Ribbon_Build (001beb50)
+Ribbon builder | +5c | ptr | s32 | Ribbon_Build (001beb50)
+Ribbon builder | +60 | ptr | s32 | Ribbon_Build (001beb50)
+Ribbon builder | +cf | u8 | - | Ribbon_Build (001beb50)
+Ring ring | +90080 | s32 | - | Ring_Put (001aef70)
+Ring ring | +90088 | s32 | - | Ring_Put (001aef70)
+RisenAbility entry | +2 | u8 | - | ResultPeople_ShowAbilities (203f95e0)
+RisenAbility entry | +3 | u8 | - | ResultPeople_ShowAbilities (203f95e0)
+RisenPerson entry | +0 | s32 | - | ResultPeople_FillRow (203f9c30)
+RisenPerson entry | +4 | ptr | u8 | ResultPeople_LevelUp (203f97b0)
+RisenPerson entry | +c | s16 | - | ResultPeople_FillRow (203f9c30)
+RisenPerson entry | +e | s16 | - | ResultPeople_FillRow (203f9c30)
+RisenPerson entry | +10 | s16 | - | ResultPeople_FillRow (203f9c30)
+RisenPerson entry | +12 | s16 | - | ResultPeople_FillRow (203f9c30)
+RisenPerson entry | +14 | s16 | - | ResultPeople_FillRow (203f9c30)
+Room scene | +14c0 | ptr | 158230 | Room_Load (275630)
+RoomPlace place | +8 | s16 | - | Room_GetPlace (002735b0)
+RoutePoint point | +0 | s16 | - | Mover_SetPoint (29b890)
+RoutePoint point | +2 | s16 | - | Mover_SetPoint (29b890)
+RoutePoint point | +4 | s16 | - | Mover_SetPoint (29b890)
+RoutePoint point | +6 | u16 | - | Mover_MeasureRoute (29b710)
+RoutePoint point | +8 | u16 | - | Mover_MeasureRoute (29b710)
+Save saver | +18 | u8 x 40 | - | Save_List (003b4790), text
+Save saver | +1bf8 | ptr | text | Save_List (003b4790), entries of 40 bytes, name at +20
+SaveBlock block | +4 | u8 | - | Save_Apply (10385380)
+SaveBlock block | +5 | u8 | - | Save_Apply (10385380)
+SaveBlock block | +6 | u8 | - | Save_Apply (10385380)
+SaveBlock block | +7 | u8 | - | Save_Apply (10385380)
+SaveBlock block | +810 | Vec4 | - | Cmd1c_Return (002ca520)
+SaveBlock block | +820 | Quat | - | Cmd1c_Return (002ca520)
+SaveBlock block | +84c | u16 | - | Save_Apply (10385380)
+SaveBlock block | +84e | u16 | - | Save_Apply (10385380)
+SaveBlock block | +850 | u16 | - | Save_Apply (10385380)
+SaveBlock block | +852 | u16 | - | Save_Apply (10385380)
+SaveDate date | +0 | u8 | - | SavePage_IsNewer (003ad6b0)
+SaveDate date | +1 | u8 | - | SavePage_IsNewer (003ad6b0)
+SaveDate date | +2 | u8 | - | SavePage_IsNewer (003ad6b0)
+SaveDate date | +3 | u8 | - | SavePage_IsNewer (003ad6b0)
+SaveDate date | +4 | u8 | - | SavePage_IsNewer (003ad6b0)
+SaveDate date | +5 | u8 | - | SavePage_IsNewer (003ad6b0)
+SaveDate date | +6 | u16 | - | SavePage_IsNewer (003ad6b0)
+SaveFile file | +5b | u8 | - | TitleSave_Fill (1038c9d0)
+SaveFile file | +70 | u32 | - | TitleSave_Seal (1038d670)
+SaveFile file | +8f0 | u32 | - | TitleSave_Seal (1038d670)
+SaveFile file | +2b270 | u32 | - | TitleSave_Seal (1038d670)
+SaveLine line | +0 | u32 | - | SaveList_WriteLine (003afb40)
+SaveLine line | +4 | u16 | - | SaveList_WriteLine (003afb40)
+SaveLine line | +7 | u8 | - | SaveList_WriteLine (003afb40)
+SceneNode entry | +c | ptr | * file node | Scene_BuildShared (00235cf0)
+ScreenSizes sizes | +8 | s16 | - | ZoomFadeDraw_LastShown (0027c920)
+ScreenSizes sizes | +a | s16 | - | ZoomFadeDraw_LastShown (0027c920)
+ScreenView view | +a51 | u8 | - | Screen_Present (001271a0)
+ScreenView view | +a52 | u8 | - | Screen_MakeCopyPackets (00127af0)
+ScreenView view | +a53 | u8 | - | Screen_MakeCopyPackets (00127af0)
+ScreenView view | +a55 | u8 | - | Screen_Present (001271a0)
+ScreenView view | +a57 | u8 | - | Screen_Present (001271a0)
+ScreenView view | +a58 | s16 | - | Screen_SetUpDrawing (001291a0)
+ScreenView view | +a5a | s16 | - | Screen_SetUpDrawing (001291a0)
+ScreenView view | +a5c | s16 | - | Screen_SetUpDrawing (001291a0)
+ScreenView view | +a62 | s16 | - | Screen_SetUpDrawing (001291a0)
+ScreenView view | +a64 | s16 | - | Screen_SetUpDrawing (001291a0)
+ScriptBrain brain | +4 | ptr | 15e480 | Fighter_SetPart (203a4650)
+ScriptBrain brain | +8 | ptr | 15e480 | Fighter_SetPart (203a4650)
+ScriptNode node | +8 | ptr | u8 | BattleScript_Prepare (203d7cd0)
+ScriptWait wait | +1 | u8 | - | Cmd03_Wait (002cd970)
+ScrollData scroll | +8 | s32 | - | Mesh_MakePictureMotions (20a680)
+ScrollData scroll | +24 | s32 | - | Mesh_MakePictureMotions (20a680)
+ScrollData scroll | +28 | s32 | - | Mesh_MakePictureMotions (20a680)
+SendTags tags | +10 | u64 | - | Mesh_AllocatePackets (0020ec20)
+SendTags tags | +18 | u64 | - | Mesh_AllocatePackets (0020ec20)
+SendTags tags | +28 | u64 | - | Texture_MakeFile (00302840)
+SendTags tags | +30 | u64 | - | Mesh_AllocatePackets (0020ec20)
+SendTags tags | +38 | u64 | - | Mesh_AllocatePackets (0020ec20)
+SendTags tags | +50 | u64 | - | Mesh_AllocatePackets (0020ec20)
+SendTags tags | +58 | u64 | - | Mesh_AllocatePackets (0020ec20)
+ShapeFile file | +1 | u8 | - | Shapes_Connect (001b8020)
+ShapeFile file | +8 | ptr | u8 | Shapes_Connect (001b8020)
+Shapes data | +2 | s16 | - | Link_CreateWave (203c4da0)
+Shapes data | +40 | Vec4 | - | Touch_SetSize (2039ff80)
+Shapes holder | +4 | ptr | file | Shapes_TakeFile (001b8120)
+Shapes shape | +0 | float x 3 | - | Touch_SetSizeOf (2039f860), not a pointer
+Shapes shape | +c | u8 | - | Shape_HitsBall (001b68a0), low 4 bits kind, bit 4 off
+SharedCounter counter | +4 | s32 | - | Flight_StepAhead (203a67f0)
+SheetEntry entry | +2 | u8 | - | PictureSheet_Copy (3164c0)
+SheetEntry entry | +8 | u16 | - | PictureSheet_Copy (3164c0)
+ShopOrder order | +4 | u16 | - | Cmd1b_Window (002ca710)
+ShopOrder order | +6 | u16 | - | Cmd1b_Window (002ca710)
+ShopOrder order | +8 | u8 | - | Cmd1b_Window (002ca710)
+ShopOrder order | +9 | u8 | - | Cmd1b_Window (002ca710)
+ShoutList calls | +1e | u8 | - | Shout_Update (203be210)
+SightWatch watch | +4 | ptr | u32 | CameraFade_UpdateSight (00291c90)
+SightWatch watch | +a | u8 | - | CameraFade_UpdateSight (00291c90)
+SlopeTurnKey key | +0 | float | - | CurveTurnCurve_AddFloats (0021a110)
+SlopeTurnKey key | +4 | float | - | CurveTurnCurve_AddFloats (0021a110)
+SlopeTurnKey key | +8 | float | - | CurveTurnCurve_AddFloats (0021a110)
+SomeItem item | +14 | u8 | - | Phonograph_Do (398a70)
+SomeItem item | +16 | u8 | - | Phonograph_Do (398a70)
+SortOrder comparison | +0 | ptr | Vec4 | Fighters_SortNearRange (203baaf0)
+SoundCommand command | +4 | ptr | s32 | SoundThread_Answer (0013d270)
+SoundCommand command | +8 | ptr | code | SoundThread_Answer (0013d270)
+SoundOrder order | +0 | ptr | file | DiscVoice_Add (0013e700)
+SoundOrder order | +4 | ptr | s32 | DiscVoice_SendStep (0013ea60)
+SoundOrder order | +18 | s32 | - | DiscVoice_Add (0013e700)
+SoundPiece piece | +8 | ptr | u8 | Movie_TakePicture (001aeff0)
+SoundPlace place | +1 | u8 | - | SoundDriver_PlayFromDisc (00130710)
+SoundPlace place | +2 | u8 | - | SoundDriver_PlayFromDisc (00130710)
+SoundPlace place | +3 | u8 | - | SoundDriver_PlayFromDisc (00130710)
+SoundPlace place | +4 | u8 | - | SoundDriver_PlayFromDisc (00130710)
+SoundPlace place | +6 | u8 | - | SoundDriver_PlayFromDisc (00130710)
+SoundPlace place | +c | s32 | - | Sound_EndFilmSound (0012e1f0)
+SoundPlace place | +14 | s32 | - | Sound_EndFilmSound (0012e1f0)
+SoundSetFile set | +8 | u32 | - | SoundSet_SendStep (0013e1c0)
+SoundSetOrder order | +4 | ptr | SoundSetFile set | SoundSet_SendStep (0013e1c0)
+SoundSetOrder order | +1c | ptr | s32 | SoundSet_SendStep (0013e1c0)
+SoundSlot slot | +8 | s32 | - | DiscVoice_SendStep (0013ea60)
+SoundSlot slot | +c | s32 | - | DiscVoice_SendStep (0013ea60)
+StatusPage message | +0 | s32 | - | StatusPage_Message (203e92d0)
+StatusPage message | +4 | s32 | - | StatusPage_Message (203e92d0)
+StatusPage message | +8 | ptr | 8a | StatusPage_Message (203e92d0)
+Steps steps | +4 | s32 | - | Steps_Construct (00295e20)
+Steps steps | +e4 | float | - | Steps_Update (00294500)
+Steps steps | +e8 | float | - | Steps_Update (00294500)
+Steps steps | +f0 | u32 | - | Actor_SetUpParts (00281810), copied as a word
+StripData strip | +8 | s32 | - | Mesh_MakePictureMotions (0020a680)
+SubPicture entry | +0 | s32 | - | Renderer_SetSubPicture (1f0a10)
+SubPicture entry | +3c | u32 | - | Renderer_SetSubPicture (1f0a10)
+TeachingBook book | +14 | u8 | - | MenuItemHeal_SetBook (40d120)
+Text texts | +404 | ptr | u8 | Text_Draw (002b8d30)
+Text texts | +40c | s32 | - | Request_Start (00304850)
+Text texts | +410 | s32 | - | Request_Start (00304850)
+Text texts | +414 | s32 | - | Request_Start (00304850)
+Text texts | +418 | s32 | - | Request_Start (00304850)
+Text texts | +41c | ptr | - | Request_Start (00304850)
+Text texts | +420 | u16 | - | Request_State (00304500)
+Text texts | +422 | u16 | - | Request_State (00304500)
+Text texts | +424 | s32 | - | Request_Start (00304850)
+Text texts | +428 | u8 x 600 | - | Text_Setup (002ba720)
+Text texts | +a58 | ptr | u16 | Font_Take (002ba200)
+Text texts | +a5c | ptr | u16 | Font_Take (002ba200)
+Text texts | +a60 | s32 | - | Font_Take (002ba200)
+Text texts | +a64 | s32 | - | Font_Take (002ba200)
+TextEntry text | +34 | ptr | u16 | Message_MakeChoices (002f0d50)
+TextEntry text | +38 | ptr | 157e20 | Text_Create (002b99d0)
+TextEntry text | +3c | ptr | 157e20 | Text_Create (002b99d0)
+TextFiles set | +20 | u32 | - | ResultFileSet_Destruct (20400220)
+TextRecord head | +8 | u16 | - | BattlePersonText_SetForLeader (203f0440)
+TextRecord record | +18 | u8 | - | BattlePersonText_SetForLeader (203f0440)
+Texture description | +0 | ptr | u32 | Texture_MakeFile (00302840)
+Texture description | +4 | s32 | - | Texture_MakeFile (00302840)
+Texture description | +c | ptr | u8 | Texture_MakeFile (00302840)
+Texture description | +28 | s32 | - | Texture_MakeFile (00302840)
+Texture description | +2c | s32 | - | Texture_MakeFile (00302840)
+Texture description | +30 | s32 | - | Texture_MakeFile (00302840)
+Texture drawing | +e8 | ptr | Request request | Texture_OrderPiece (0030c220)
+Texture drawing | +fc | u16 | - | Texture_TakePalette (0030c3a0)
+Throw thrown | +30 | float x 4 | - | Throw_Set (002b2cc0)
+Throw thrown | +64 | float x 4 | - | Throw_Begin (002b2ab0)
+TintFile file | +0 | s16 | - | Tint_SetData (002198b0), halfword
+TintFile file | +4 | s32 | - | Tint_SetData (002198b0)
+TintFile file | +8 | float | - | Tint_SetData (002198b0)
+TitleSave saver | +1bf8 | ptr | text | TitleSave_List (1038f280), entries of 40 bytes, name at +20
+Touch touch | +1c | u8 x 1c | - | Touch_HitAll (203a0150)
+TouchShapes head | +2 | s16 | - | Room_FadeInFront (2712b0)
+TouchShapes walker | +4 | ptr | Shapes shape | TouchShapes_Next (0030f3e0)
+TouchShapes walker | +8 | ptr | ShapeBone bone | TouchShapes_Next (0030f3e0)
+TouchShapes walker | +14 | s16 | - | TouchShapes_Next (0030f3e0)
+TouchShapes walker | +16 | s16 | - | TouchShapes_Next (0030f3e0)
+TradeOrder order | +4 | u16 | - | Shop_OpenWidgets (002fb390)
+TradeOrder order | +6 | u16 | - | Shop_OpenWidgets (002fb390)
+TradeOrder order | +8 | u8 | - | Shop_OpenWidgets (002fb390)
+TradeOrder order | +9 | u8 | - | Shop_FillList (002fa840)
+TrailPiece trail piece | +3b | u8 | - | HandTrail_Fade (002fd290)
+TrailPiece trail piece | +4b | u8 | - | HandTrail_Fade (002fd290)
+UnpackState state | +10 | ptr | u8 | SLZ_UnpackSome (00132560)
+WallEdges walk | +0 | Vec4 | - | WallEdges_Next (1b64f0)
+WallEdges walk | +48 | ptr | FloorPiece piece | WallEdges_Next (1b64f0)
+WallEdges walk | +58 | ptr | FloorFile file | WallEdges_Next (1b64f0)
+WeaponItem item | +14 | u8 | - | Worn_Switch (00296dd0)
+WidgetRing ring | +c | ptr | code | Page_Construct (00317eb0), class table
+WindowState block | +4 | u32 | - | FightActor_Order (203f19c0)
+11 | +10 | ptr | RoomSettings settings | Room_Load (00275630), Room_Update
+150c90 | +238 | s32 | - | Scene_Build (0023a480), LevelData +0
+150db0 | +30 | ptr | FaceData face | FaceChange_SetData (001eed90)
+151bc0 | +44 | ptr | SkinPieceData piece | Skin_ReadData (00209470)
+AbilityRecord ability | +0 | u32 | - | chapter of docs/formats
+AbilityRow row | +0 | s32 | - | chapter of docs/formats
+AnimationKey key | +0 | u16 | - | chapter of docs/formats
+AnimationKey key | +2 | u16 | - | chapter of docs/formats
+AnimationKey key | +4 | u32 | - | chapter of docs/formats
+AnimationKey key | +8 | u32 | - | chapter of docs/formats
+AttackFile file | +4 | u32 | - | chapter of docs/formats
+AttackFile file | +8 | u16 | - | chapter of docs/formats
+AttackFile file | +c | u32 | - | chapter of docs/formats
+AttackFile file | +10 | u32 | - | chapter of docs/formats
+AttackTableHead head | +4 | u32 | - | chapter of docs/formats
+AttackTableHead head | +8 | u16 | - | chapter of docs/formats
+BattleScriptFile file | +4 | u32 | - | chapter of docs/formats
+BattleScriptFile file | +8 | u16 | - | chapter of docs/formats
+BattleScriptFile file | +a | u16 | - | chapter of docs/formats
+BattleScriptFile file | +10 | u32 x b | - | chapter of docs/formats
+BattleScriptMode mode | +2 | u16 | - | chapter of docs/formats
+BattleScriptMode mode | +4 | u32 | - | chapter of docs/formats
+BattleScriptMode mode | +8 | u32 | - | chapter of docs/formats
+BattleScriptMode mode | +c | u32 | - | chapter of docs/formats
+BattleScriptState state | +2 | u16 | - | chapter of docs/formats
+BattleScriptState state | +4 | u32 | - | chapter of docs/formats
+BattleScriptState state | +8 | u32 | - | chapter of docs/formats
+BattleScriptState state | +c | u32 | - | chapter of docs/formats
+BattleScriptState state | +10 | u32 | - | chapter of docs/formats
+CameraData camera | +0 | float | - | chapter of docs/formats
+CameraData camera | +4 | u32 | - | chapter of docs/formats
+CameraData camera | +8 | float | - | chapter of docs/formats
+CameraData camera | +c | float | - | chapter of docs/formats
+CameraData camera | +10 | float | - | chapter of docs/formats
+CameraData camera | +14 | u32 | - | chapter of docs/formats
+CameraData data | +0 | float | - | chapter of docs/formats
+CameraData data | +4 | u32 | - | chapter of docs/formats
+CameraData data | +8 | float | - | chapter of docs/formats
+CameraData data | +c | float | - | chapter of docs/formats
+CameraData data | +10 | float | - | chapter of docs/formats
+CameraData data | +14 | u32 | - | chapter of docs/formats
+CameraData data | +1c | float | - | chapter of docs/formats
+CollisionShape shape | +e | u8 | - | chapter of docs/formats
+CollisionShape shape | +f | u8 | - | chapter of docs/formats
+CreatureRecord creature | +68 | u8 | - | chapter of docs/formats
+DoorRecord door | +24 | u16 | - | Doors_Update (003872f0)
+DoorRecord door | +26 | u8 | - | Doors_Update (003872f0)
+EvdFile script | +4 | u32 | - | chapter of docs/formats
+EvdFile script | +8 | u32 | - | chapter of docs/formats
+FaceData data | +0 | u16 | - | chapter of docs/formats
+FaceData data | +2 | u16 | - | chapter of docs/formats
+FaceData data | +4 | s32 | - | chapter of docs/formats
+FaceData face | +0 | u32 | - | chapter of docs/formats
+FaceData face | +4 | u32 | - | chapter of docs/formats
+FaceData face | +8 | u32 | - | chapter of docs/formats
+FaceData face | +c | u32 | - | chapter of docs/formats
+FaceData face | +10 | u8 | - | chapter of docs/formats
+FaceData face | +14 | float | - | chapter of docs/formats
+FaceData face | +18 | float | - | chapter of docs/formats
+FaceData face | +1c | float | - | chapter of docs/formats
+FaceExpression expression | +1 | u8 | - | chapter of docs/formats
+FaceExpression expression | +3 | u8 | - | chapter of docs/formats
+FaceShapeValue value | +0 | u8 | - | chapter of docs/formats
+FaceShapeValue value | +1 | u8 | - | chapter of docs/formats
+FigureValues values | +4 | u16 | - | version, 4; the game does not read it: all 424 files, no reader in named/
+FigureValues values | +6 | u16 | - | length in words of 4 bytes: right in all 424 files
+FigureValues values | +14 | u32 | - | distance to FaceData: Face_SetUp (2af5a0), Cmd31_FigureValues (2d0e30)
+FlagGroupFile file | +4 | u32 | - | chapter of docs/formats
+FlagGroupFile file | +8 | u32 | - | chapter of docs/formats
+FlareDiscData element | +0 | u32 | - | chapter of docs/formats
+FlareDiscData element | +4 | float | - | chapter of docs/formats
+FlareDiscData element | +8 | float | - | chapter of docs/formats
+FlareDiscData element | +c | u32 | - | chapter of docs/formats
+FlareDiscData element | +10 | u32 | - | chapter of docs/formats
+FlareDiscData element | +14 | u32 | - | chapter of docs/formats
+FlareDiscData element | +18 | u32 | - | chapter of docs/formats
+FlareDiscData element | +1c | float | - | chapter of docs/formats
+FlareDiscData element | +20 | float | - | chapter of docs/formats
+FlareDiscData element | +24 | float | - | chapter of docs/formats
+FlarePolygonData element | +0 | u32 | - | chapter of docs/formats
+FlarePolygonData element | +4 | float | - | chapter of docs/formats
+FlarePolygonData element | +8 | float | - | chapter of docs/formats
+FlarePolygonData element | +c | u32 | - | chapter of docs/formats
+FlarePolygonData element | +10 | u32 | - | chapter of docs/formats
+FlarePolygonData element | +14 | float | - | chapter of docs/formats
+FlarePolygonData element | +18 | float | - | chapter of docs/formats
+FlareRaysData element | +0 | u32 | - | chapter of docs/formats
+FlareRaysData element | +4 | float | - | chapter of docs/formats
+FlareRaysData element | +8 | float | - | chapter of docs/formats
+FlareRaysData element | +c | u32 | - | chapter of docs/formats
+FlareRaysData element | +10 | u32 | - | chapter of docs/formats
+FlareRaysData element | +14 | u32 | - | chapter of docs/formats
+FlareRaysData element | +18 | u32 | - | chapter of docs/formats
+FlareRaysData element | +1c | float | - | chapter of docs/formats
+FlareRaysData element | +20 | float | - | chapter of docs/formats
+FlareRaysData element | +24 | float | - | chapter of docs/formats
+FlareRaysData element | +28 | float | - | chapter of docs/formats
+FlareRaysData element | +2c | float | - | chapter of docs/formats
+FlareRaysData element | +30 | float | - | chapter of docs/formats
+FlareRaysData element | +34 | float | - | chapter of docs/formats
+FlareRingData element | +0 | u32 | - | chapter of docs/formats
+FlareRingData element | +4 | float | - | chapter of docs/formats
+FlareRingData element | +8 | float | - | chapter of docs/formats
+FlareRingData element | +c | u32 x 5 | - | chapter of docs/formats
+FlareRingData element | +20 | float | - | chapter of docs/formats
+FlareRingData element | +24 | float x 4 | - | chapter of docs/formats
+FloorCorner corner | +0 | float x 3 | - | chapter of docs/formats
+FloorCorner corner | +c | float | - | chapter of docs/formats
+FloorFile file | +0 | u32 | - | Room_Load (00275630), fmt_4.py
+FloorFile file | +6 | u16 | - | chapter of docs/formats
+FloorFile file | +c | u32 | - | Floor_Place (002b3cc0)
+FloorPiece piece | +14 | ptr | 5a | Floor_FastenToRoom (002b3dc0)
+FloorPiece piece | +1c | float | - | chapter of docs/formats
+FloorPiece piece | +28 | float | - | chapter of docs/formats
+FloorTriangle triangle | +0 | u16 | - | chapter of docs/formats
+FloorTriangle triangle | +2 | u16 | - | chapter of docs/formats
+FloorTriangle triangle | +4 | u16 | - | chapter of docs/formats
+FloorTriangle triangle | +6 | u16 | - | chapter of docs/formats
+FloorTriangle triangle | +8 | u32 | - | chapter of docs/formats
+FloorWall wall | +0 | u16 | - | chapter of docs/formats
+FloorWall wall | +2 | u16 | - | chapter of docs/formats
+GlowData glow | +0 | float | - | chapter of docs/formats
+GlowData glow | +4 | float | - | chapter of docs/formats
+GlowData glow | +8 | u32 | - | chapter of docs/formats
+GlowData glow | +c | u8 | - | chapter of docs/formats
+GlowData glow | +d | u8 | - | chapter of docs/formats
+GlowData glow | +f | u8 | - | chapter of docs/formats
+GlowData glow | +10 | u8 | - | chapter of docs/formats
+GrowthTable table | +0 | u8 | - | chapter of docs/formats
+GrowthTable table | +1 | u8 | - | chapter of docs/formats
+GrowthTable table | +2 | u8 | - | chapter of docs/formats
+GrowthTable table | +3 | u8 | - | chapter of docs/formats
+GrowthTable table | +4 | u8 | - | chapter of docs/formats
+HairBoxData data | +0 | u32 | - | chapter of docs/formats
+HairBoxData data | +4 | float | - | chapter of docs/formats
+HairBoxData data | +8 | float | - | chapter of docs/formats
+HairBoxData data | +c | float | - | chapter of docs/formats
+HairBoxData data | +10 | float | - | chapter of docs/formats
+HairCapsuleData data | +0 | float | - | chapter of docs/formats
+HairCapsuleData data | +4 | float | - | chapter of docs/formats
+HairCapsuleData data | +8 | float | - | chapter of docs/formats
+HairData data | +12 | s16 | - | chapter of docs/formats
+HairData data | +14 | s16 | - | chapter of docs/formats
+HairData data | +16 | u8 | - | chapter of docs/formats
+HairData data | +17 | u8 | - | chapter of docs/formats
+HairLinkData link | +8 | float | - | chapter of docs/formats
+HairLinkData link | +c | float | - | chapter of docs/formats
+HairLinkData link | +10 | float | - | chapter of docs/formats
+HairLinkData link | +14 | float | - | chapter of docs/formats
+HairLinkData link | +18 | u8 | - | chapter of docs/formats
+HairLinkData link | +19 | u8 | - | chapter of docs/formats
+HairLinkData link | +1a | u8 | - | chapter of docs/formats
+HairLinkData link | +1b | u8 | - | chapter of docs/formats
+HairLinkData link | +1c | float x 3 | - | chapter of docs/formats
+HairLinkData link | +28 | float x 3 | - | chapter of docs/formats
+HairPointData point | +8 | float | - | chapter of docs/formats
+HairPointData point | +c | float | - | chapter of docs/formats
+HairPointData point | +10 | float | - | chapter of docs/formats
+HairPointData point | +14 | float | - | chapter of docs/formats
+HairPointData point | +18 | float | - | chapter of docs/formats
+HairPointData point | +1c | u8 | - | chapter of docs/formats
+HairPointData point | +1d | u8 | - | chapter of docs/formats
+HairPointData point | +1e | u8 | - | chapter of docs/formats
+HairPointData point | +1f | u8 | - | chapter of docs/formats
+HairPointData point | +20 | u8 | - | chapter of docs/formats
+HairPointData point | +21 | u8 | - | chapter of docs/formats
+HairPointData point | +22 | u8 | - | chapter of docs/formats
+HairPointData point | +23 | u8 | - | chapter of docs/formats
+HangNameKey key | +0 | float | - | chapter of docs/formats
+HangNameKey key | +4 | u8 x 10 | - | chapter of docs/formats
+HeightGrid grid | +c | s32 | - | chapter of docs/formats
+HeightGrid grid | +20 | s16 | - | GridGround_HeightAt (001d8ec0)
+InstrumentsFile instruments | +0 | u8 x 4 | - | chapter of docs/formats
+InstrumentsFile instruments | +4 | u32 | - | chapter of docs/formats
+InstrumentsFile instruments | +8 | u32 | - | chapter of docs/formats
+InstrumentsFile instruments | +c | u32 | - | chapter of docs/formats
+InstrumentsFile instruments | +10 | u32 | - | chapter of docs/formats
+InstrumentsFile instruments | +14 | u32 | - | chapter of docs/formats
+InstrumentsFile instruments | +18 | u16 | - | chapter of docs/formats
+InstrumentsFile instruments | +1a | u16 | - | chapter of docs/formats
+LevelData levels | +0 | u32 | - | chapter of docs/formats
+LevelData levels | +4 | float x 8 | - | chapter of docs/formats
+LevelData levels | +24 | float x 8 | - | chapter of docs/formats
+LightPiece light | +0 | u8 | - | chapter of docs/formats
+LightPiece light | +1 | u8 | - | chapter of docs/formats
+LightPiece light | +2 | u8 | - | chapter of docs/formats
+LightPiece light | +3 | u8 | - | chapter of docs/formats
+LightPiece light | +4 | s32 | - | chapter of docs/formats
+LightPiece light | +8 | float x 3 | - | chapter of docs/formats
+LightPiece light | +14 | float | - | chapter of docs/formats
+LightPiece light | +18 | float | - | chapter of docs/formats
+LightPiece light | +1c | float | - | chapter of docs/formats
+LightPiece light | +20 | float | - | chapter of docs/formats
+LightPiece light | +24 | float | - | chapter of docs/formats
+LightPiece light | +28 | float | - | chapter of docs/formats
+LightPiece light | +2c | float | - | chapter of docs/formats
+LightPiece light | +30 | float | - | chapter of docs/formats
+LightPiece light | +34 | u32 | - | chapter of docs/formats
+LightPiece light | +38 | u8 | - | chapter of docs/formats
+LightPiece light | +39 | u8 | - | chapter of docs/formats
+LightPiece light | +3a | u8 | - | chapter of docs/formats
+LightPiece light | +3b | u8 | - | chapter of docs/formats
+LightPiece light | +3c | float | - | chapter of docs/formats
+LightPiece light | +40 | u8 | - | chapter of docs/formats
+LightPiece light | +41 | u8 | - | chapter of docs/formats
+LightPiece light | +42 | u8 | - | chapter of docs/formats
+MapPlaceTable table | +0 | u32 | - | chapter of docs/formats
+MeshPiece piece | +0 | u32 | - | chapter of docs/formats
+MeshPiece piece | +a | u16 | - | chapter of docs/formats
+MeshPiece piece | +12 | s16 | - | chapter of docs/formats
+MeshPiece piece | +24 | u16 x 4 | - | chapter of docs/formats
+MeshPiece piece | +2c | u16 x 4 | - | chapter of docs/formats
+ModelPiece piece | +0 | u8 x 4 | - | chapter of docs/formats
+ModelPiece piece | +4 | u32 | - | chapter of docs/formats
+ModelPiece piece | +8 | u32 | - | chapter of docs/formats
+ModelPiece piece | +c | u32 | - | chapter of docs/formats
+MotionHead head | +8 | u32 | - | chapter of docs/formats
+MotionNode node | +16 | u16 | - | chapter of docs/formats
+MotionNode node | +1c | u32 | - | chapter of docs/formats
+MotionTrackTarget target | +0 | u32 | - | chapter of docs/formats
+MotionTrackTarget target | +4 | u32 | - | chapter of docs/formats
+MotionTrackTarget target | +8 | u32 | - | chapter of docs/formats
+MouthFile mouths | +0 | u8 x 4 | - | chapter of docs/formats
+MouthFile mouths | +4 | u32 | - | chapter of docs/formats
+MouthFile mouths | +8 | u32 | - | chapter of docs/formats
+MouthList list | +0 | u8 x 4 | - | chapter of docs/formats
+MouthList list | +4 | u32 | - | chapter of docs/formats
+MouthTable table | +0 | s32 | - | size of the part in all tables; no code reads it
+MusicFile music | +0 | u32 | - | chapter of docs/formats
+MusicFile music | +4 | u32 | - | chapter of docs/formats
+MusicFile music | +8 | u16 | - | chapter of docs/formats
+MusicFile music | +a | u16 | - | chapter of docs/formats
+MusicFile music | +c | u16 | - | chapter of docs/formats
+MusicFile music | +e | u16 | - | chapter of docs/formats
+MusicFile music | +10 | u32 | - | chapter of docs/formats
+MusicFile music | +14 | u32 | - | chapter of docs/formats
+MusicFile music | +18 | u8 | - | chapter of docs/formats
+MusicFrame frame | +0 | u16 | - | chapter of docs/formats
+MusicFrame frame | +2 | u16 | - | chapter of docs/formats
+MusicFrame frame | +4 | u16 | - | chapter of docs/formats
+MusicFrame frame | +6 | u16 | - | chapter of docs/formats
+NodeData data | +10 | u32 | - | chapter of docs/formats
+NodeData data | +14 | u32 | - | chapter of docs/formats
+NodeData data | +18 | u32 | - | chapter of docs/formats
+NodeData data | +1c | u32 | - | chapter of docs/formats
+NodeData data | +20 | float | - | chapter of docs/formats
+NodeData data | +24 | float x 4 | - | chapter of docs/formats
+NodeData data | +34 | float x 3 | - | chapter of docs/formats
+NodeData data | +40 | float | - | chapter of docs/formats
+NodeData data | +44 | float x 3 | - | chapter of docs/formats
+NodeData data | +50 | float | - | chapter of docs/formats
+NodeData data | +54 | float x 4 | - | chapter of docs/formats
+NodeData data | +64 | float x 3 | - | chapter of docs/formats
+NodeData data | +70 | float | - | chapter of docs/formats
+NodeData data | +74 | float x 3 | - | chapter of docs/formats
+NodeData data | +80 | float | - | chapter of docs/formats
+NodeData data | +84 | s32 | - | chapter of docs/formats
+NodeData data | +88 | u32 | - | chapter of docs/formats
+NodeShadowData shadow | +0 | u8 | - | chapter of docs/formats
+NodeShadowData shadow | +1 | u8 | - | chapter of docs/formats
+NodeShadowData shadow | +2 | u8 | - | chapter of docs/formats
+NodeShadowData shadow | +3 | u8 | - | chapter of docs/formats
+NodeShadowData shadow | +4 | u8 | - | chapter of docs/formats
+NodeShadowData shadow | +5 | u8 x 3 | - | chapter of docs/formats
+NodeShadowData shadow | +8 | float | - | chapter of docs/formats
+NodeShadowData shadow | +c | float x 4 | - | chapter of docs/formats
+NodeShadowData shadow | +1c | float | - | chapter of docs/formats
+NodeShadowData shadow | +20 | float | - | chapter of docs/formats
+NodeShadowData shadow | +24 | float | - | chapter of docs/formats
+NodeShadowData shadow | +28 | float | - | chapter of docs/formats
+NodeShadowData shadow | +2c | float | - | chapter of docs/formats
+NumberSlopeKey key | +0 | float | - | chapter of docs/formats
+NumberSlopeKey key | +4 | float | - | chapter of docs/formats
+NumberSlopeKey key | +8 | float | - | chapter of docs/formats
+NumberSlopeKey key | +c | float | - | chapter of docs/formats
+PackedTurnKey key | +0 | s16 x 3 | - | chapter of docs/formats
+PackedTurnKey key | +6 | s16 | - | chapter of docs/formats
+ParticleFrameData frame | +0 | float x 2 | - | chapter of docs/formats
+ParticleFrameData frame | +c | float | - | chapter of docs/formats
+ParticleFrameData frame | +10 | float x 2 | - | chapter of docs/formats
+ParticleFrameData frame | +1c | float | - | chapter of docs/formats
+ParticleFrameData frame | +20 | float x 4 | - | chapter of docs/formats
+ParticleFrameData frame | +30 | float x 4 | - | chapter of docs/formats
+ParticleFrameData frame | +40 | float x 4 | - | chapter of docs/formats
+ParticlePicture layout | +0 | u8 | - | chapter of docs/formats
+ParticlePicture layout | +1 | u8 | - | chapter of docs/formats
+ParticlePicture layout | +2 | u8 | - | Particles_LoadPicture (001ffc50)
+ParticlePicture layout | +3 | u8 | - | chapter of docs/formats
+ParticlePicture layout | +4 | u32 | - | chapter of docs/formats
+ParticlePicture layout | +8 | u16 | - | chapter of docs/formats
+ParticlePicture layout | +a | u16 | - | chapter of docs/formats
+ParticlePicture layout | +10 | u32 x 2c | - | chapter of docs/formats
+ParticlePiece piece | +0 | s32 | - | chapter of docs/formats
+ParticlePiece piece | +4 | s32 | - | chapter of docs/formats
+ParticlePiece piece | +8 | s32 | - | chapter of docs/formats
+ParticlePiece piece | +c | s32 | - | chapter of docs/formats
+ParticlePiece piece | +10 | s32 | - | chapter of docs/formats
+ParticlePiece piece | +14 | s32 | - | chapter of docs/formats
+ParticlePiece piece | +18 | s32 | - | chapter of docs/formats
+ParticlePiece piece | +1c | u8 | - | chapter of docs/formats
+ParticlePiece piece | +1f | u8 | - | chapter of docs/formats
+ParticlePiece piece | +20 | float | - | chapter of docs/formats
+ParticlePiece piece | +24 | float | - | chapter of docs/formats
+ParticlePiece piece | +2c | u8 | - | chapter of docs/formats
+ParticlePiece piece | +2d | u8 | - | chapter of docs/formats
+ParticlePiece piece | +2e | u8 | - | chapter of docs/formats
+ParticlePiece piece | +2f | u8 | - | chapter of docs/formats
+ParticlePiece piece | +31 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +32 | s16 | - | chapter of docs/formats
+ParticlePiece piece | +34 | float | - | chapter of docs/formats
+ParticlePiece piece | +38 | float x 4 | - | chapter of docs/formats
+ParticlePiece piece | +48 | float x 4 | - | chapter of docs/formats
+ParticlePiece piece | +58 | float | - | chapter of docs/formats
+ParticlePiece piece | +5c | u32 | - | chapter of docs/formats
+ParticlePiece piece | +60 | float | - | chapter of docs/formats
+ParticlePiece piece | +64 | float | - | chapter of docs/formats
+ParticlePiece piece | +69 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +6a | u8 | - | chapter of docs/formats
+ParticlePiece piece | +6b | u8 | - | chapter of docs/formats
+ParticlePiece piece | +6c | u8 | - | chapter of docs/formats
+ParticlePiece piece | +6d | u8 | - | chapter of docs/formats
+ParticlePiece piece | +6e | u8 | - | chapter of docs/formats
+ParticlePiece piece | +6f | u8 | - | chapter of docs/formats
+ParticlePiece piece | +70 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +71 | u8 x 4 | - | chapter of docs/formats
+ParticlePiece piece | +75 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +77 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +78 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +79 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +7a | u8 x 7 | - | chapter of docs/formats
+ParticlePiece piece | +81 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +82 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +83 | u8 x 4 | - | chapter of docs/formats
+ParticlePiece piece | +87 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +88 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +8c | float | - | chapter of docs/formats
+ParticlePiece piece | +90 | float | - | chapter of docs/formats
+ParticlePiece piece | +94 | float | - | chapter of docs/formats
+ParticlePiece piece | +9c | float | - | chapter of docs/formats
+ParticlePiece piece | +a0 | float | - | chapter of docs/formats
+ParticlePiece piece | +a4 | float | - | chapter of docs/formats
+ParticlePiece piece | +a8 | float | - | chapter of docs/formats
+ParticlePiece piece | +ac | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +b8 | float | - | chapter of docs/formats
+ParticlePiece piece | +bc | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +c4 | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +cc | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +d8 | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +e4 | float | - | chapter of docs/formats
+ParticlePiece piece | +e8 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +e9 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +ea | u8 | - | chapter of docs/formats
+ParticlePiece piece | +eb | u8 | - | chapter of docs/formats
+ParticlePiece piece | +ec | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +f8 | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +104 | float | - | chapter of docs/formats
+ParticlePiece piece | +108 | float | - | chapter of docs/formats
+ParticlePiece piece | +10c | float | - | chapter of docs/formats
+ParticlePiece piece | +110 | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +118 | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +120 | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +12c | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +138 | float | - | chapter of docs/formats
+ParticlePiece piece | +13c | u8 | - | chapter of docs/formats
+ParticlePiece piece | +13d | u8 | - | chapter of docs/formats
+ParticlePiece piece | +13e | u8 | - | chapter of docs/formats
+ParticlePiece piece | +13f | u8 | - | chapter of docs/formats
+ParticlePiece piece | +140 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +141 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +142 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +143 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +144 | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +150 | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +15c | float | - | chapter of docs/formats
+ParticlePiece piece | +160 | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +168 | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +170 | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +17c | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +188 | float x 4 | - | chapter of docs/formats
+ParticlePiece piece | +198 | float x 4 | - | chapter of docs/formats
+ParticlePiece piece | +1a8 | u8 x 4 | - | chapter of docs/formats
+ParticlePiece piece | +1ac | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +1b4 | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +1bc | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +1c4 | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +1cc | u8 | - | chapter of docs/formats
+ParticlePiece piece | +1cd | u8 | - | chapter of docs/formats
+ParticlePiece piece | +1ce | u8 | - | chapter of docs/formats
+ParticlePiece piece | +1cf | u8 | - | chapter of docs/formats
+ParticlePiece piece | +1d0 | u8 x 3 | - | chapter of docs/formats
+ParticlePiece piece | +1d3 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +1d4 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +1d5 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +1d6 | u8 | - | chapter of docs/formats
+ParticlePiece piece | +1d8 | float x 4 | - | chapter of docs/formats
+ParticlePiece piece | +1e8 | float x 4 | - | chapter of docs/formats
+ParticlePiece piece | +1f8 | float x 4 | - | chapter of docs/formats
+ParticlePiece piece | +208 | float | - | chapter of docs/formats
+ParticlePiece piece | +20c | float | - | chapter of docs/formats
+ParticlePiece piece | +210 | float | - | chapter of docs/formats
+ParticlePiece piece | +214 | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +21c | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +224 | float x 3 | - | chapter of docs/formats
+ParticlePiece piece | +230 | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +238 | float x 2 | - | chapter of docs/formats
+ParticlePiece piece | +242 | s16 | - | chapter of docs/formats
+ParticlePiece piece | +248 | u8 x 3 | - | chapter of docs/formats
+ParticlePiece piece | +24b | u8 | - | chapter of docs/formats
+ParticlePiece piece | +24c | u8 | - | chapter of docs/formats
+ParticleSheetData sheet | +0 | u8 | - | chapter of docs/formats
+ParticleSheetData sheet | +1 | u8 | - | chapter of docs/formats
+ParticleSheetData sheet | +2 | u8 | - | chapter of docs/formats
+ParticleSheetData sheet | +3 | u8 | - | chapter of docs/formats
+ParticleSheetData sheet | +4 | u32 | - | chapter of docs/formats
+ParticleSheetData sheet | +8 | u16 | - | chapter of docs/formats
+ParticleSheetData sheet | +a | u16 | - | chapter of docs/formats
+ParticleSheetData sheet | +c | u8 x 4 | - | chapter of docs/formats
+ParticleSheetData sheet | +1c | u32 | - | chapter of docs/formats
+ParticleSheetData sheet | +20 | u32 | - | chapter of docs/formats
+ParticleSheetData sheet | +24 | u32 | - | chapter of docs/formats
+ParticleSheetData sheet | +28 | u32 | - | chapter of docs/formats
+ParticleSheetData sheet | +30 | u32 x 4 | - | chapter of docs/formats
+ParticleSheetData sheet | +40 | u32 x 8 | - | chapter of docs/formats
+ParticleSheetData sheet | +60 | u32 x 4 | - | chapter of docs/formats
+ParticleSheetData sheet | +70 | u32 x 10 | - | chapter of docs/formats
+ParticleSheetData sheet | +bc | u32 | - | chapter of docs/formats
+PersonValues | +57 | u8 | group_place | values are 1 to 20 and all different within each group of the 305 records of file 18, but for group 8; no reader found
+PictureDots dots | +10 | u32 | - | chapter of docs/formats
+PictureEntry entry | +0 | u32 | - | chapter of docs/formats
+PictureEntry entry | +4 | s16 | - | chapter of docs/formats
+PictureEntry entry | +6 | s16 | - | chapter of docs/formats
+PictureFrame frame | +0 | float | - | chapter of docs/formats
+PictureFrame frame | +4 | float | - | chapter of docs/formats
+PictureFrame frame | +c | float | - | ParticlesFadePic_StepPictures (00254bf0)
+PictureFrame frame | +10 | float | - | chapter of docs/formats
+PictureFrame frame | +14 | float | - | chapter of docs/formats
+PictureFrame frame | +1c | float | - | chapter of docs/formats
+PictureFrame frame | +20 | float | - | chapter of docs/formats
+PictureFrame frame | +24 | float | - | chapter of docs/formats
+PictureFrame frame | +30 | float | - | chapter of docs/formats
+PictureFrame frame | +34 | float | - | chapter of docs/formats
+PictureFrame frame | +40 | float x 4 | - | chapter of docs/formats
+PictureHead picture head | +20 | u32 | - | chapter of docs/formats
+PictureTable table | +0 | u32 | - | chapter of docs/formats
+PracticeLimits limits | +4 | u32 | - | chapter of docs/formats
+RoomSettings settings | +0 | u32 | - | chapter of docs/formats
+RoomSettings settings | +6 | u16 | - | chapter of docs/formats
+RoomSettings settings | +8 | u32 | - | chapter of docs/formats
+RoomSettings settings | +c | ptr | - | chapter of docs/formats
+RoomSettings settings | +10 | u64 | - | chapter of docs/formats
+RoomSettings settings | +22 | u8 | - | chapter of docs/formats
+RoomSettings settings | +23 | u8 | - | chapter of docs/formats
+RoomSettings settings | +24 | u32 | - | chapter of docs/formats
+RoomSettings settings | +28 | u32 | - | chapter of docs/formats
+RoomSettings settings | +30 | u8 | - | chapter of docs/formats
+SceneHead head | +0 | float x 3 | - | chapter of docs/formats
+SceneHead head | +c | u8 | - | chapter of docs/formats
+SceneHead head | +d | u8 | - | chapter of docs/formats
+SceneHead head | +e | u8 | - | chapter of docs/formats
+SceneHead head | +f | u8 | - | chapter of docs/formats
+SceneHead head | +10 | u32 | - | chapter of docs/formats
+SceneHead head | +14 | s32 | - | chapter of docs/formats
+SceneHead head | +18 | s32 | - | chapter of docs/formats
+SceneHead head | +1c | u8 | - | chapter of docs/formats
+SceneHead head | +1d | u8 | - | chapter of docs/formats
+ScriptFile file | +3 | u8 | - | chapter of docs/formats
+ScriptFile file | +8 | u32 | - | chapter of docs/formats
+ShapeBone bone | +b | u8 | - | Body_ReadShape (002a2090)
+ShapeBone bone | +10 | Vec4 | - | Shapes_HitBall (001b6990)
+ShapeFile file | +0 | u8 | - | chapter of docs/formats
+ShapeFile file | +4 | u32 | - | chapter of docs/formats
+ShapeFile file | +10 | float x 3 | - | chapter of docs/formats
+ShapeFile file | +20 | float x 3 | - | chapter of docs/formats
+ShapeMap map | +8 | u32 | - | chapter of docs/formats
+ShapeMap map | +c | u32 | - | chapter of docs/formats
+ShapeMap map | +10 | float | - | chapter of docs/formats
+ShapeMap map | +14 | float | - | chapter of docs/formats
+ShapeMap map | +18 | float | - | chapter of docs/formats
+ShapeMap map | +1c | float | - | chapter of docs/formats
+ShapeMap map | +20 | u8 | - | chapter of docs/formats
+ShapeName name | +0 | float | - | chapter of docs/formats
+ShapeName name | +4 | u8 x 10 | - | chapter of docs/formats
+SkinHead head | +0 | u32 | - | chapter of docs/formats
+SkinPieceData piece | +0 | u16 | - | chapter of docs/formats
+SkinPieceData piece | +2 | u16 | - | chapter of docs/formats
+SkinPieceData piece | +4 | u16 | - | chapter of docs/formats
+SkinPieceData piece | +6 | u8 | - | chapter of docs/formats
+SkinPieceData piece | +7 | u8 | - | chapter of docs/formats
+SkinPieceData piece | +8 | u32 | - | chapter of docs/formats
+SkinPieceData piece | +c | u32 | - | chapter of docs/formats
+SkinPieceData piece | +10 | u8 x c | - | chapter of docs/formats
+SoundNotes sound | +0 | u32 | - | chapter of docs/formats
+SoundNotes sound | +4 | u16 | - | chapter of docs/formats
+SoundNotes sound | +6 | u16 | - | chapter of docs/formats
+SoundNotes sound | +8 | s8 | - | chapter of docs/formats
+SoundNotes sound | +9 | u8 | - | chapter of docs/formats
+SoundNotes sound | +a | u8 | - | chapter of docs/formats
+SoundNotes sound | +b | u8 | - | chapter of docs/formats
+SoundRegion region | +0 | s16 | - | chapter of docs/formats
+SoundRegion region | +2 | s16 | - | chapter of docs/formats
+SoundRegion region | +5 | u8 | - | chapter of docs/formats
+SoundRegion region | +6 | u16 | - | chapter of docs/formats
+SoundRegion region | +8 | u8 | - | chapter of docs/formats
+SoundRegion region | +9 | u8 | - | chapter of docs/formats
+SoundRegion region | +a | u8 | - | chapter of docs/formats
+SoundRegion region | +b | u8 | - | chapter of docs/formats
+SoundRegion region | +c | u8 | - | chapter of docs/formats
+SoundRegion region | +d | u8 | - | chapter of docs/formats
+SoundRegion region | +e | s8 | - | chapter of docs/formats
+SoundRegion region | +f | s8 | - | chapter of docs/formats
+SoundRegion region | +10 | u32 | - | chapter of docs/formats
+SoundSetFile set | +c | s32 | - | DiscVoice_Add (0013e700) and 06:44b0
+SoundSetFile set | +14 | s32 | - | DiscVoice_Add (0013e700) and 06:44b0
+SoundSetFile set | +1a | u16 | - | chapter of docs/formats
+SoundTone tone | +0 | u16 | - | chapter of docs/formats
+SoundTone tone | +2 | u16 | - | chapter of docs/formats
+SoundTone tone | +4 | u8 | - | chapter of docs/formats
+SoundTone tone | +5 | u8 | - | chapter of docs/formats
+SoundTone tone | +6 | s16 | - | chapter of docs/formats
+SoundTone tone | +8 | u8 | - | chapter of docs/formats
+SoundTone tone | +c | s16 | - | chapter of docs/formats
+SoundTone tone | +e | s16 | - | chapter of docs/formats
+SoundTone tone | +10 | s16 | - | chapter of docs/formats
+SoundTone tone | +12 | s16 | - | chapter of docs/formats
+SoundTone tone | +14 | s16 | - | chapter of docs/formats
+SoundTone tone | +16 | s16 | - | chapter of docs/formats
+SpriteChange change | +0 | u16 | - | chapter of docs/formats
+SpriteChange change | +2 | u16 | - | chapter of docs/formats
+SpriteChange change | +4 | u32 | - | chapter of docs/formats
+StandingPlace place | +0 | u64 x 4 | - | chapter of docs/formats
+StandingPlace place | +20 | u8 x 4 | - | chapter of docs/formats
+StandingPlace place | +24 | u32 | - | chapter of docs/formats
+StandingPlace place | +28 | float x 3 | - | chapter of docs/formats
+StandingPlace place | +34 | float | - | chapter of docs/formats
+TextFile file | +0 | u8 x 4 | - | chapter of docs/formats
+TextFile file | +4 | u32 | - | chapter of docs/formats
+TextLine line | +0 | u32 | - | chapter of docs/formats
+TextLine line | +4 | u32 | - | chapter of docs/formats
+ThingAttackFile file | +4 | u32 | - | chapter of docs/formats
+ThingAttackFile file | +8 | u16 | - | chapter of docs/formats
+VectorSlopeKey key | +0 | float x 3 | - | chapter of docs/formats
+VectorSlopeKey key | +c | float | - | chapter of docs/formats
+VectorSlopeKey key | +10 | float x 3 | - | chapter of docs/formats
+VectorSlopeKey key | +1c | float | - | chapter of docs/formats
+VectorSlopeKey key | +20 | float x 3 | - | chapter of docs/formats
+VectorSlopeKey key | +2c | float | - | chapter of docs/formats
+VibrationList list | +4 | u32 | - | chapter of docs/formats
+VibrationList list | +c | u32 | - | chapter of docs/formats
+WarpRingData warp | +0 | u8 | - | chapter of docs/formats
+WarpRingData warp | +1 | u8 | - | chapter of docs/formats
+WarpRingData warp | +2 | u8 | - | chapter of docs/formats
+WarpRingData warp | +3 | u8 | - | chapter of docs/formats
+WarpRingData warp | +4 | u8 | - | chapter of docs/formats
+WarpRingData warp | +8 | float | - | chapter of docs/formats
+WarpRingData warp | +c | float | - | chapter of docs/formats
+WarpRingData warp | +10 | float | - | chapter of docs/formats
+WarpRingData warp | +14 | float | - | chapter of docs/formats
+WarpRingData warp | +18 | float | - | chapter of docs/formats
+WarpRingData warp | +1c | float | - | chapter of docs/formats
+WarpRingData warp | +20 | float | - | chapter of docs/formats
+WarpRingData warp | +24 | float | - | chapter of docs/formats
+WarpRingData warp | +28 | float x 4 | - | chapter of docs/formats
+WarpRingData warp | +38 | float x 4 | - | chapter of docs/formats
+WarpRingData warp | +48 | float x 2 | - | chapter of docs/formats
+WarpWaveData warp | +0 | u8 | - | chapter of docs/formats
+WarpWaveData warp | +1 | u8 | - | chapter of docs/formats
+WarpWaveData warp | +2 | u8 | - | chapter of docs/formats
+WarpWaveData warp | +3 | u8 | - | chapter of docs/formats
+WarpWaveData warp | +4 | float | - | chapter of docs/formats
+WarpWaveData warp | +8 | float | - | chapter of docs/formats
+WarpWaveData warp | +c | float | - | chapter of docs/formats
+WarpWaveData warp | +1c | float x 2 | - | chapter of docs/formats
+WarpWaveData warp | +24 | float x 4 | - | chapter of docs/formats
+WarpWaveData warp | +34 | float x 2 | - | chapter of docs/formats
+11 | +8 | s8 | - | Room_ShowZone (00273be0)
+11 | +9 | u8 | - | docs/fields.md 11b, Room_Drop (00275150)
+11 | +a | u16 | - | docs/fields.md 11b, Room_Drop (00275150)
+11 | +9c | float | - | Cmd4c_RoomValues, Camera_StepRoomValues (0027a520)
+11 | +a4 | ptr | - | Room_Drop (00275150)
+11 | +a8 | u8 | - | Room_Drop (00275150)
+11 | +b0 | ptr | - | Room_Load (00275630), Script_OrderTexts (002c7b80)
+11 | +b4 | ptr | - | Script_File (002c6010), Room_Drop (00275150)
+11 | +b8 | ptr | - | Room_Drop (00275150)
+11 | +bc | ptr | - | Room_Load (00275630), Room_Drop (00275150)
+11 | +c0 | ptr | - | Room_Drop (00275150)
+12a | +45 | u8 | - | Cmd52_CameraPlace (002d6f10) hands +40 to Follow_Update; layout of Follow
+12a | +80 | Quat | - | same block as Follow, handed to Follow_Update in Cmd52_CameraPlace (002d6f10)
+12a | +90 | Mtx | - | Cmd52_CameraPlace (002d6f10), Follow_FindMatrix (00291340)
+12a | +d0 | u8 x 10 | - | same block as Follow; Follow_FindMatrix (00291340)
+12a | +e0 | ptr | 1553e0 | same block as Follow; Follow_Update (002918d0), Follow_SetOffset (00290d90)
+12a | +e4 | ptr | 1553e0 | same block as Follow; Follow_Update (002918d0)
+12b | +240 | float | - | ViewCamera_Construct (001b5330); no other access of a camera to +240 in asm
+12b | +248 | float | - | ViewCamera_Construct (001b5330); no other access of a camera in asm
+12b | +24c | float | - | Camera_CopyLens (001b4870)
+14a | +4090 | s32 | - | Renderer_BuildPackets (001f48e0); only access in asm
+14a | +40a0 | s32 | - | Renderer_Frame (001f4dd0); only access in asm
+14a | +40b4 | s32 | - | Renderer_Construct (001f5310); only access in asm
+14a | +40cb | u8 | - | Renderer_Frame (001f4dd0); only access in asm
+14e420 | +0 | ptr | - | PartList_Destruct (203a4cd0), List_Construct (0012bbc0)
+14e420 | +4 | ptr | 14e7f0 | List_AddLast (0012bb90), List_Construct (0012bbc0)
+14e420 | +8 | ptr | 14e7f0 | List_Construct (0012bbc0), PartList_Send (203a4560)
+14e420 | +c | s32 | - | List_AddLast (0012bb90), List_Remove (0012bad0)
+14e420 | +10 | ptr | - | PartList_Destruct (203a4cd0)
+14e470 | +10 | ptr | 22 | PadThread_Run (0012d120)
+14e650 | +0 | ptr | - | Voice_Construct (0013c680)
+14e650 | +104 | u8 | - | Voice_Construct (0013c680)
+14e6d0 | +0 | ptr | - | docs/classes.txt, Screen_Create (002b5b00)
+14e730 | +15e744 | ptr | - | Movie_Construct (001ae360): answer of Program_SoundDriver
+14e730 | +15e76c | ptr | 14e730 | Movie_Construct (001ae360)
+14e730 | +15e784 | s32 | - | Movie_Start (function at 001ae000); only access in asm, at 001ae15c
+14e7f0 | +0 | ptr | - | View_Destroy (001b60d0)
+14e970 | +15 | u8 | - | Patch_Setup (00306610), Packet_Allocate (00141840)
+14e970 | +18 | ptr | - | Engine_Init (001cf6f0), Packet_DestructBase (00141480)
+14ec10 | +20 | s16 | - | CurveTurnPacked Clear and Forget
+14ec10 | +28 | ptr | - | CurveTurnPacked_ValueQuick (0021be00)
+14ee50 | +4 | ptr | 14ee50 | Hair_Update (001bb940)
+15 | +194 | u16 | - | Screen_SetClearColour (00128ff0)
+15 | +3de8 | ptr x 4 | - | Screen_QueueLatePackets (00127890)
+15 | +3df8 | ptr x 4 | - | Screen_QueueLatePackets (00127890)
+15 | +3e08 | ptr x 2 | - | Screen_QueueLatePackets (00127890)
+150e10 | +68 | u8 | - | CrossFadePicture_Construct (00303a50)
+151230 | +234 | float | - | Scene_Build (0023a480), kind b: S3(half width, 0, half depth); WallPlane_Bounce reads only +230 and +238
+1516d0 | +8 | s32 | - | Particles_DropStore (002029f0), Emitter_Update (001fed00)
+1520b0 | +870 | s8 | - | FloorShadow_Prepare (00216b50)
+1520b0 | +874 | s32 | - | FloorShadow_Prepare (00216b50)
+1521c0 | +850 | Vec4 | - | FloorShadow_Draw (00216390)
+1521c0 | +860 | float | - | FloorShadow_Draw (00216390)
+1521c0 | +864 | float | - | FloorShadow_Draw (00216390)
+1521c0 | +868 | float | - | FloorShadow_Draw (00216390)
+152b30 | +4 | ptr | - | docs/classes.txt
+155010 | +c | s32 | - | ParticlesCirclePic_Allocate (002473d0)
+155010 | +10 | s32 | - | ParticlesCirclePic_Allocate (002473d0)
+155010 | +28 | float | - | ParticlesCirclePic_StepTails, class 1546e0
+155010 | +2c | s32 | - | ParticlesCirclePic_Step (002639b0)
+155010 | +30 | float | - | ParticlesCirclePic_Step (002639b0)
+155010 | +34 | float | - | ParticlesCirclePic_StepTails, class 1546e0
+155010 | +38 | float | - | ParticlesCirclePic_Step (002639b0)
+155010 | +3c | float | - | ParticlesCirclePic_CallTimed (00267580)
+155010 | +40 | float | - | ParticlesCirclePic_CallTimed (00267580)
+155010 | +44 | float | - | ParticlesCirclePic_StepTails, class 1546e0
+155010 | +48 | ptr | 151620 | ParticlesCirclePic_CallAtDeath (002673f0)
+155010 | +4c | u8 | - | ParticlesCirclePic_Step (002639b0)
+155010 | +4d | u8 | - | ParticlesCirclePic_StepTails, class 1546e0
+155010 | +4e | u8 | - | ParticlesCirclePic_CallAtDeath (002673f0)
+155010 | +4f | u8 | - | ParticlesCirclePic_CallAtDeath (002673f0)
+155010 | +50 | ptr | 151620 | ParticlesCirclePic_CallTimed (00267580)
+155010 | +54 | u8 | - | ParticlesCirclePic_CallTimed (00267580)
+155010 | +55 | u8 | - | ParticlesCirclePic_CallTimed (00267580)
+155010 | +56 | u8 | - | ParticlesCirclePic_StepTails, class 1546e0
+155010 | +57 | u8 | - | ParticlesCirclePic_StepPictures, class 1546e0
+155010 | +60 | Mtx | - | ParticlesCirclePic_CallAtDeath (002673f0)
+155010 | +a0 | ptr | - | ParticlesCirclePic_StepPictures, class 1546e0
+155010 | +a4 | ptr | - | ParticlesCirclePic_StepPictures, class 1546e0
+155010 | +b0 | ptr | - | ParticlesCirclePic_Step (002639b0)
+155010 | +b4 | ptr | - | ParticlesCirclePic_Step (002639b0)
+155530 | +ac | s32 | - | ZoomFadeDraw_Setup (0027edb0)
+155530 | +6ec | float | - | ZoomFadeDraw_Setup (0027edb0)
+155530 | +6f0 | u32 | - | ZoomFadeDraw_Setup (0027edb0)
+155530 | +6f4 | s16 | - | ZoomFadeDraw_Setup (0027edb0)
+1559b0 | +20 | ptr x c4 | - | Steps_Construct (00295e20), Head_SetUp (0029d8c0)
+155a00 | +20 | ptr x c4 | - | TurnerPart_Destruct (00285910)
+155aa0 | +20 | ptr x c4 | Head head | HeadPart_Destruct (00285eb0)
+155af0 | +20 | ptr x c4 | - | ActorFades_Destruct (002846d0), CounterTurns_Destruct (002851d0)
+155bf0 | +16 | u8 | - | CameraFade_Construct (00292470)
+155bf0 | +17 | u8 | - | CameraFade_Construct (00292470)
+155e48 | +0 | ptr | - | Push_Step (002bea50), Mover_Update (00299f00)
+155e48 | +54 | ptr | - | Mover_Clear (00299cd0), Mover_Hold (0029aed0)
+156a40 | +0 | ptr | 156a40 | Effect_End (002e4970)
+156ec0 | +0 | ptr | - | TextWindow_Construct (002f67c0)
+156ee0 | +d4 | ptr | - | ShopMarker_Update (002f69e0), ShopMarker_Leave (002f6990)
+157630 | +2a8 | u8 x 1c | - | Shop_PutOn (002f9b00), ShopTrade_Construct (002fbdc0)
+157630 | +2c4 | u8 | - | Shop_Update (002fb7f0)
+157630 | +2c5 | u8 | - | ShopTrade_Construct (002fbdc0), Shop_Update (002fb7f0)
+157630 | +2c8 | s32 | - | Shop_Update (002fb7f0)
+157630 | +2cc | s32 | - | Shop_SetPeople (002fb260), Shop_Trade (002fa510)
+157630 | +2d0 | s32 | - | Shop_SetPeople (002fb260), Shop_PutOn (002f9b00)
+157630 | +2d4 | s32 | - | Shop_OpenWidgets (002fb390)
+157630 | +2d8 | s32 | - | Shop_Update (002fb7f0)
+157630 | +2dc | s32 | - | Shop_EnterPage (002fb7b0), Shop_LeavePage (002fb780)
+157630 | +2e0 | ptr | - | ShopTrade_Construct (002fbdc0)
+157630 | +2e4 | s32 | - | Shop_IsLoading (002fbb00)
+157630 | +2e8 | s32 | - | Shop_IsLoading (002fbb00)
+157630 | +2f4 | ptr | - | ShopTrade_Construct (002fbdc0)
+157630 | +2f8 | ptr | 157530 | Shop_OpenWidgets (002fb390)
+157630 | +2fc | ptr | 1574f0 | Shop_OpenWidgets (002fb390), Shop_SwapBox (002fa360)
+157630 | +300 | ptr | 1571b0 | Shop_OpenWidgets (002fb390), Shop_Update (002fb7f0)
+157630 | +304 | ptr | 157150 | Shop_SwapBox (002fa360)
+157630 | +308 | ptr | ShopMarker marker | Shop_SetMarker (002f9fb0)
+157630 | +30c | ptr | 157180 | Shop_OpenWidgets (002fb390)
+157630 | +310 | ptr | 157290 | Shop_Update (002fb7f0)
+157630 | +320 | s32 | - | Shop_OrderFiles (002fbb60), Shop_WaitNewModel (002f9980)
+157630 | +324 | s32 | - | Shop_WaitNewModel (002f9980)
+157630 | +328 | s32 | - | Shop_WaitNewModel (002f9980)
+157630 | +330 | s32 | - | Shop_WaitNewModel (002f9980)
+157630 | +340 | Vec4 | - | Shop_WaitNewModel (002f9980)
+157630 | +350 | s32 | - | Shop_OpenWidgets (002fb390)
+157630 | +354 | u8 | - | ShopTrade_Construct (002fbdc0)
+157630 | +358 | s32 | - | Shop_Update (002fb7f0)
+157630 | +35c | u8 x a50 | - | Shop_FillList (002fa840)
+157630 | +dac | s32 | - | ShopList_Build (002f9800), ShopTrade_Construct (002fbdc0)
+157630 | +db0 | ptr | - | ShopTrade_Construct (002fbdc0), ShopTrade_TextFile (002fd160)
+1579a0 | +0 | ptr | - | Request_Start (00304850)
+1579a0 | +4 | s32 | - | Request_Start (00304850)
+1579a0 | +8 | s32 | - | Request_Start (00304850)
+157d80 | +68 | u8 | - | LayerObject_Construct (0030cff0), Models_CullAll
+158790 | +d0 | s32 | - | ItemPicture_Update (0031b4e0)
+158790 | +d4 | s32 | - | ItemPicture_Update (0031b4e0), MenuStatusCommands_Pressed (003fb4e0)
+158790 | +d8 | u8 | - | ItemPicture_Update (0031b4e0)
+158790 | +dc | s32 | - | ItemPicture_Construct (0031b920)
+158790 | +e0 | s32 | - | ItemPicture_Construct (0031b920)
+158790 | +e4 | s32 | - | ItemPicture_Construct (0031b920)
+1588b0 | +4 | ptr | - | PartFades_Destruct (00320190)
+1588b0 | +c | ptr | - | PartFades_Destruct (00320190)
+158b30 | +458 | ptr | - | Menu_GoTo, MenuFree_Update; already in docs/fields.md +458 of the menu
+158b30 | +470 | u8 | - | Menu_GoTo, MenuFree_Update; already in docs/fields.md, +470 of the menu
+158bd0 | +0 | ptr | - | BattleMenu_StepCommands (203e8bd0)
+158bd0 | +30 | s32 | - | MapHalo_Build (003a4de0)
+158bd0 | +94 | u32 | - | GotThing_WaitButton (00394ad0)
+158bd0 | +98 | u32 | - | GotThing_WaitButton (00394ad0)
+158bd0 | +c4 | ptr | - | ShopMarker_Update (002f69e0)
+158d80 | +0 | ptr | - | PartNumber_Set (00322c80), PartNumber_SetPair (00322610)
+159120 | +38 | u32 | - | Title_Begin (103843d0)
+159120 | +3c | u32 | - | Title_Begin (103843d0)
+159120 | +44 | u32 | - | Title_Begin (103843d0)
+159300 | +0 | ptr | - | layout of section 16b, Window_Construct (00317c70); table at +4 as there
+159300 | +4 | ptr | - | TitleSaveWindow_MakePage (10386c40) calls method 5 through it
+159510 | +d8 | s32 | - | TitleSaveText_Step (10389a70)
+159510 | +dc | s32 | - | TitleSaveText_Step (10389a70)
+159510 | +e0 | s32 | - | TitleSaveText_Step (10389a70)
+159510 | +e4 | s32 | - | TitleSaveText_Step (10389a70)
+159510 | +e8 | float | - | TitleSaveText_Step (10389a70), TitleSavePage_IsLoading (10388ed0)
+15ab80 | +2a8 | ptr | 15aae0 | GetNote_MakePage (00392ea0)
+15b160 | +d4 | float | - | GotThing_WaitButton (00394ad0)
+15c580 | +2c8 | s32 | - | PartyNote_Step (003a0bb0)
+15c580 | +11d8 | ptr | PartyPlate plate | PartyNote_ShowJoin (003a0940)
+15c580 | +11dc | ptr | 15c360 | PartyNote_MakePage (0039feb0), PartyNote_LeaveParts (0039fd90)
+15c580 | +11e0 | u8 | - | PartyNote_Apply (003a0830), PartyNote_Disband (003a0670)
+15c580 | +11e1 | u8 | - | PartyNote_MakePage (0039feb0)
+15c580 | +11e2 | u8 | - | PartyNote_MakePage (0039feb0)
+15c580 | +11e3 | u8 | - | PartyNote_Step (003a0bb0)
+15c580 | +11e4 | s32 x 3 | - | PartyNote_Step (003a0bb0)
+15c7c0 | +2cc | s32 | - | PartyList_Construct (003a2670)
+15cd20 | +29c | ptr | - | MapPage_Destroy (003a4a00)
+15da20 | +d1 | u8 | - | FriendPortrait_Step (003aabb0)
+15da20 | +d4 | s32 | - | FriendPortrait_Step (003aabb0), FriendPortrait_Reload (003aaaf0)
+15de90 | +4 | ptr | - | SavePage_IsLoading (003ae4c0)
+15de90 | +d8 | s32 | - | SavePage_IsLoading (003ae4c0)
+15de90 | +dc | s32 | - | SavePage_IsLoading (003ae4c0), SaveText_Step (003af010)
+15de90 | +e0 | s32 | - | SaveText_Step (003af010)
+15de90 | +e4 | s32 | - | SavePage_IsLoading (003ae4c0)
+15de90 | +e8 | float | - | SaveText_Step (003af010)
+15e378 | +0 | ptr | - | AttackSet_Destruct (203849f0)
+15e378 | +c | ptr | - | AttackSet_Destruct (203849f0)
+15e378 | +10 | u8 x 5 | - | AttackSet_ReadRecord (20385370), AttackSet_JackComboFromFlags (203851c0)
+15e378 | +18 | ptr | - | AttackSet_ReadRecord (20385370), AttackSet_Destruct (203849f0)
+15e378 | +1c | ptr | - | AttackSet_ReadRecord (20385370)
+15e378 | +20 | s32 | - | AttackSet_ReadRecord (20385370)
+15e378 | +24 | s32 | - | AttackSet_CountOrNth (20385040)
+15e378 | +2c | s32 | - | AttackSet_Load (203846c0), MissileBody_SetUp (203ad600)
+15e378 | +30 | u16 | - | AttackSet_FindLoaded (20384660), AttackSet_JackComboFromFlags (203851c0)
+15e378 | +36 | u8 | - | AttackSet_JackComboFromFlags (203851c0), AttackSet_Load (203846c0)
+15e5a0 | +a0 | ptr | - | Ailment_MakeFollower (2038d4c0), AilmentFollower_Update (2038fcd0)
+15e5a0 | +a4 | float | - | Ailment_MakeFollower (2038d4c0), AilmentFollower_Update (2038fcd0)
+15e5e0 | +c | s16 | - | UpdateList_AddLast (0013a690), RandomSpin_Start (2039b440)
+15e6d0 | +14 | float | - | Leap_PlaySound (2038d890)
+15e790 | +14 | u8 | - | HealFigure_Begin (2038e0b0)
+15eff0 | +40 | ptr | 160090 | LinkBrain_Join (203a1e20), LinkLeap_Place (203a23f0)
+15eff0 | +44 | ptr | 160040 | LinkBrain_Join (203a1e20), LinkLeap_Destruct (203a2380)
+15f0e0 | +28 | u8 | - | Fighter_SetPart (203a4650), docs/fields.md 8f
+15fd50 | +0 | ptr | - | ShoutList_Construct (203be730)
+15fd50 | +4 | ptr | 15fd38 | ShoutList_Construct (203be730)
+15fd50 | +8 | ptr | 15fd38 | ShoutList_Construct (203be730)
+15fd50 | +c | s32 | - | ShoutList_Construct (203be730)
+15fd50 | +10 | ptr | - | ShoutList_Construct (203be730)
+15fd50 | +14 | float | - | ShoutList_Construct (203be730)
+15fd50 | +18 | float | - | ShoutList_Construct (203be730)
+15fd50 | +1c | bool8 | - | ShoutList_Construct (203be730)
+15fd50 | +1d | bool8 | - | ShoutList_Construct (203be730)
+15fd50 | +1e | bool8 | - | ShoutList_Construct (203be730)
+15fd50 | +20 | float | - | ShoutList_Construct (203be730)
+15fd50 | +24 | ptr | 8a | ShoutList_Construct (203be730)
+1600e0 | +4 | ptr | - | docs/classes.txt 160200, 1600e0: table at +4
+1605d0 | +0 | ptr | 1605e8 | TargetRef_Construct (203d41a0), TargetRef_Destruct (203d4080)
+1605e8 | +c | ptr | 1605d0 | TargetRef_Construct (203d41a0), TargetRef_Destruct (203d4080)
+1605e8 | +10 | ptr | - | TargetRef_Construct (203d41a0), TargetRef_Destruct (203d4080)
+160750 | +0 | ptr | - | docs/classes.txt
+160aa0 | +2b4 | s32 | - | PlayerPage_Update (203e34d0)
+160aa0 | +2b8 | s32 | - | PlayerPage_Update (203e34d0)
+160aa0 | +2bc | s32 | - | PlayerPage_Update (203e34d0)
+160aa0 | +2c0 | s32 | - | PlayerPage_Update (203e34d0)
+160aa0 | +2c4 | s32 | - | PlayerPage_Update (203e34d0)
+160aa0 | +2c8 | s32 | - | PlayerPage_Update (203e34d0)
+160d20 | +29c | ptr | - | docs/classes.txt
+160d20 | +460 | s32 | - | BattleMenu_NoteTarget (203e73d0)
+160d20 | +464 | s32 | - | BattleMenu_NoteTarget (203e73d0)
+160d20 | +488 | u8 | - | BattleMenu_NoteTarget (203e73d0)
+1614a0 | +d4 | s32 | - | HitCount_Open (203ee070), HitCount_Write (203ede60)
+161a50 | +0 | ptr | - | BattlePersonText_Destruct (203f0f90)
+161ae0 | +494 | s32 | - | BattleMenu_StepCommands (203e8bd0), ResultPage_StepDiscard
+161ae0 | +498 | s32 | - | BattleMenuFrame_Write (203f0d20)
+1636d0 | +e8 | u8 | - | MenuItemAsk_Build (00408680) makes +d4 = 1 or 2 of it; MenuItemWhom_Build, MenuItemWhom_Pressed set 0
+163d60 | +108 | s32 | - | MenuPersonStrip_Build (0040c0d0), MenuItemWhom_Build (0040b420)
+164020 | +170 | s32 | - | PauseMenu_RunLoad (0040f940)
+24a | +2c | u16 | - | Save_Fill (003b1ee0), TitleSave_Fill (1038c9d0)
+24b | +356 | u8 | - | Sound_DriverUpdate (0012f240), part 0012f728
+24b | +374 | s32 | - | Sound_DriverUpdate (0012f240), part 0012f728
+24b | +3bc | s32 | - | Sound_DriverUpdate (0012f240), part 0012f728; MusicStream_Start (00131000), Sound_Update (002dd580)
+24b | +3c0 | s32 | - | Sound_DriverUpdate (0012f240), part 0012f728
+5a | +70 | Vec4 | - | Models_CullAll (001f3da0) writes; ShadowBody_BuildPacket (0022d770), Shadow_ForLamp (0022ec80) read
+5c | +8c | float | - | Cmd31_FigureValues (002d0e30)
+8c | +208 | s32 x 18 | - | Fighter_DeathHits (20397640)
+8e | +58 | ptr | - | FighterValues_Construct (203bc130)
+AnimationHead head | +c | u16 | - | Animation_Setup (00308c60), docs/formats/pictures.md
+AnimationOrder order | +0 | u32 | - | HitNumber_Set (203e4c20): S0, S1, At; same block as +8 of every widget
+BatchHead batch | +0 | u32 x 4 | - | Particles_Update (00200f70)
+BatchHead batch | +10 | s32 | - | Particles_Update (00200f70)
+BatchHead batch | +18 | s32 | - | Particles_Update (00200f70)
+BattleList list | +14 | u8 | - | TargetList_CallMethod2 (203d4220), TargetList_CallMethod1 (203d42b0)
+Blocks blocks | +0 | s16 | - | PictureMemory_Allocate (0026c490)
+Blocks blocks | +2 | s16 | - | PictureMemory_Allocate (0026c490)
+Blocks blocks | +4 | s32 | - | PictureMemory_Take (0020de40), Blocks_Reset (0026c5c0)
+Blocks blocks | +220c | s32 | - | Blocks_Reset (0026c5c0)
+Blocks blocks | +2210 | s32 | - | PictureMemory_TakePalette (0020dbd0)
+Blocks blocks | +2664 | s32 | - | PictureMemory_TakePalette (0020dbd0)
+CopyOrder order | +c | s32 | - | PictureScroll_Construct (0026ae70)
+CopyOrder order | +10 | u64 | - | PictureScroll_Construct (0026ae70)
+CopyOrder order | +18 | u64 | - | PictureScroll_Construct (0026ae70)
+CopyOrder order | +20 | u64 | - | PictureScroll_SetBuffers (0026afc0)
+CopyOrder order | +70 | s32 | - | PictureScroll_Build (0026a920)
+CopyOrder order | +7c | s32 | - | PictureScroll_Construct (0026ae70)
+DrawnNode node | +590 | u32 | - | TalkPortrait_SetModel (002effe0); docs/class-fields.txt 1517a0 +590 and the mesh
+Effect effect | +10 | s32 | - | Effect_Start (002e02f0)
+Effect effect | +14 | s32 | - | Effects_List (002dfdc0)
+F 17 BattleMenu | +39c | s32 | - | BattleMenu_SetOpen (203e64c0)
+FaceShape entry | +4 | float | - | FaceShape_Step (002b0570)
+FaceShape entry | +8 | float | - | FaceShape_Step (002b0570), Face_Clear (002b0410)
+FaceShape entry | +c | float | - | FaceShape_Start (002b09d0), FaceShape_Step (002b0570)
+FaceShape entry | +10 | float | - | FaceShape_Start (002b09d0), FaceShape_Step (002b0570)
+FaceShape entry | +14 | float | - | FaceShape_Start (002b09d0), FaceShape_Step (002b0570)
+FaceShape entry | +18 | u8 | - | FaceShape_Start (002b09d0), FaceShape_Step (002b0570)
+FilePiece piece | +10 | s32 | - | Motion_UseData (0022b990), docs/motions.md
+FilePiece piece | +14 | s32 | - | Motion_UseData (0022b990), docs/motions.md
+FilmEntry entry | +0 | s32 | - | Film_Start (002bd780), Film_Table (0034f940)
+FilmEntry entry | +4 | s32 | - | Film_Start (002bd780), Film_Table (0034f940)
+FilmEntry entry | +18 | s32 | - | Film_Start (002bd780), Film_Table (0034f940)
+FoundOrder order | +0 | s32 | - | Cmd1b_Window (002ca710)
+FoundOrder order | +c | ptr | - | Cmd1b_Window (002ca710)
+GamePads pads | +0 | ptr | - | Init_Game (00374da0), ConstructPads
+HitNumbers order | +0 | s32 | - | HitNumbers_Add (203e4600)
+HitRecord record | +1 | u8 | - | Hit_ReadDisc (20385f30), docs/formats/people.md
+ItemRecord item | +2 | u16 | - | Worn_Switch (00296dd0)
+ItemRecord item | +4 | u16 | - | PartPicture_SetItem (00325b40)
+KamikazeStep step | +4 | ptr | - | KamikazeLink_MakeSteps (203c8080), KamikazeReady_Destruct (203ccd50)
+LastTwo track | +14 | float x 2 | - | LastTwo_AddNumber (0021f8a0), LastTwo_NumberAt (0021f6f0)
+LoadEntry entry | +0 | s32 | - | ActorLoads_Forget (00280530), ActorLoads_Update (002806c0)
+LookCurve data | +0 | float | - | Motion_ReadHeader (0022aaf0), kind 1b: AddKey(0, first value)
+LookCurve data | +8 | float | - | Motion_ReadHeader (0022aaf0), kind 1b: AddKey(1, second value)
+MapOrder order | +0 | s32 | - | Cmd1b_Window (002ca710)
+MorphBlock block | +4 | s32 | - | FaceChange_Piece (001ec7a0), docs/formats/models.md section 5
+MorphBlock block | +c | s32 | - | FaceChange_Piece (001ec7a0), docs/formats/models.md section 5
+MotionPlace place | +8 | u16 | - | Motions_FindPlace (0028d760)
+NodeCounts counts | +0 | u8 | - | docs/formats/models.md piece 2; the same object as SceneCounts counts
+NotesOrder order | +0 | s32 | - | BattleNoteMessage_Construct (203ef8e0)
+NumberOrder order | +0 | s32 | - | Cmd1b_Window (002ca710), HitNumbers_Add (203e4600)
+NumberOrder order | +14 | float | - | HitNumbers_Add (203e4600) copies it to the waiting order; Cmd1b_Window (002ca710)
+NumberOrder order | +18 | float | - | HitNumbers_Add (203e4600), HitNumber_Set (203e4c20)
+Occluder occluder | +8 | ptr | Occluder occluder | Occluders_Choose (001f5930)
+Orders list | +0 | ptr | - | FighterOrders_Destruct (203b0bc0), Fighter_BodySetUp (203b04a0)
+Orders list | +10 | ptr | - | Fighter_BodySetUp (203b04a0), Orders_Add (203d4dc0)
+PackedFile file | +4 | s32 | - | docs/formats/packs.md, Texture_MakeFile (00302840)
+PartyOrder order | +0 | s32 | - | Cmd1b_Window (002ca710)
+PartyOrder order | +c | ptr | - | Cmd1b_Window (002ca710)
+PartyPlace entry | +2 | u8 | - | PartyList_Apply (003a0e50), docs/fields.md +834
+PersonMessage message | +0 | s32 | - | EnemyWindowOrder_Construct (203e1fb0)
+PersonNoteOrder order | +0 | s32 | - | Cmd1b_Window (002ca710)
+PersonNoteOrder order | +8 | ptr | - | Cmd1b_Window (002ca710)
+PersonPack pack | +14 | ptr | - | PersonPack_Take (0031bc90), PackFile +14
+PersonValues values | +54 | u8 | - | Fighter_SetAilment (203af880), EffectOf_Ailment_Start (002e98f0)
+PersonValues values | +55 | u8 | - | ActorValue_Group
+PersonValues values | +57 | u8 | - | docs/field-types.txt, 21b +63
+PersonValues values | +58 | u8 | - | Ability_Choose, Fight_CountUp (20381680)
+PersonValues values | +59 | u8 | - | Fight_CountUp (20381680)
+PersonValues values | +5a | u8 | - | Fight_CountUp (20381680)
+PersonValues values | +5b | u8 | - | Fight_CountUp (20381680)
+PersonValues values | +5c | s32 | - | ActorValue_Money (00289860)
+PersonValues values | +60 | s32 | - | ActorValue_M6c (00288a60)
+PersonValues values | +64 | u32 | - | Person_KeepTime, Plan_SetPercent
+PersonValues values | +68 | s16 x 3 | - | Person_DropPlan, Person_SetPlan
+PersonValues values | +6e | s16 | - | Person_SetPlan, Person_EnterLeave
+PersonValues values | +70 | u16 | - | Person_SetPlan, Person_LoadPlan
+PersonValues values | +72 | u16 | - | People_NewDay, People_RunNewDay
+PersonValues values | +74 | u16 | - | Person_SetPlan
+PersonValues values | +76 | u8 | - | Person_SetPlan
+PersonValues values | +77 | u8 | - | Shop_PutOn (002f9b00), ResultPage_Load (203f7860)
+PersonValues values | +78 | u16 | - | 21b +84, Save_Apply (10385380)
+PersonValues values | +7c | u8 | - | ActorValue_SpokenTo (00288f80)
+PersonValues values | +7d | u8 | - | ActorValue_Kicked (00288e60)
+PersonValues values | +7e | u8 | - | ActorValue_DoingNow (00288c60)
+PersonValues values | +7f | u8 | - | 002884c0
+PersonValues values | +80 | u8 | - | 002883c0
+PersonValues values | +81 | u8 | - | 00288b60
+PersonValues values | +82 | u8 | - | 002882c0
+PersonValues values | +83 | u8 | - | 002881c0
+PersonValues values | +84 | u32 x a | - | Items_Swap (002927c0)
+PersonValues values | +ac | u32 x 64 | - | 21b +b8, Items_Swap (002927c0)
+PictureBlock block | +8 | s32 | - | PictureMemory_Take (0020de40)
+PictureEntry entry | +10 | u64 | - | Mesh_LoadAllPictures (0020d0c0), Mesh_LoadPicture (00209cd0)
+PictureEntry entry | +18 | u64 | - | Mesh_LoadAllPictures (0020d0c0), Mesh_LoadPicture (00209cd0)
+PictureHead picture head | +1a | u16 | - | Texture_MakeFile (00302840), docs/formats/pictures.md
+PictureHead picture head | +1c | s32 | - | Texture_MakeFile (00302840), docs/formats/pictures.md
+PictureMemory memory | +1008 | s32 | - | PictureMemory_Take (0020de40), PictureMemory_Find (0020da50)
+PictureMemory memory | +100c | ptr | - | PictureMemory_Take (0020de40)
+PictureMemory memory | +2218 | s32 | - | PictureMemory_TakePalette (0020dbd0)
+PictureMemory memory | +221c | s32 | - | PictureMemory_TakePalette (0020dbd0)
+PictureSize wanted | +8 | s32 | - | Mesh_LoadAllPictures (0020d0c0), Mesh_LoadPicture (00209cd0)
+PieceHead head | +0 | u32 | - | Ribbon_Build (001beb50), docs/formats/models.md
+PieceHead head | +c | s16 x 3 | - | docs/formats/models.md
+PieceHead head | +12 | s16 | - | docs/formats/models.md
+PieceHead head | +22 | u16 | - | Ribbon_Build (001beb50)
+PieceHead head | +24 | u16 x 4 | - | docs/formats/models.md, Ribbon_Build (001beb50)
+PieceHead head | +34 | u32 | - | Ribbon_Build (001beb50)
+PieceHead head | +38 | u64 | - | Ribbon_Build (001beb50)
+PlacesInUse set | +0 | s32 | - | ParticlesCircle_Allocate and the other stores, method 10
+PlateOrder order | +0 | s32 | - | Cmd1b_Window (002ca710), PlaceName_Order (003907a0)
+Program program | +1149c | s32 | - | Stack_Keep (001241f0), Stack_Back
+Program program | +114a0 | s32 | - | Stack_Keep (001241f0), Stack_Back
+Program program | +114b0 | Vec4 | - | Movie_Unscramble (001aea50), StartUp (00124630)
+ScreenView view | +5d0 | u16 | - | Screen_MakeCopyPackets (00127af0), Screen setup (001291a0)
+ScriptWait wait | +6 | u8 | - | Wait_GoesOn, Cmd42_RoomStart (002d5a10), Cmd03_Wait (002cd970)
+ScriptWait wait | +7 | u8 | - | Wait_GoesOn, Cmd42_RoomStart (002d5a10)
+ShopOrder order | +0 | s32 | - | Cmd1b_Window (002ca710)
+ShopOrder order | +c | ptr | - | Cmd1b_Window (002ca710)
+HeldItem held | +2 | u8 | - | Items_RemoveEntry (00292bc0) moves it as +86 and +ae of the record; docs/class-fields.txt, pocket list: "the first how many"
+HeldItem held | +3 | u8 | - | Person_SetInUse (00296900), Items_RemoveEntry (00292bc0)
+SoundSetFile set | +10 | s32 | - | docs/formats/sound.md, SoundSet_SendStep (0013e1c0)
+SoundSetOrder order | +0 | s32 | - | SoundSet_Queue (0013e0e0), Sound_Message
+SubPicture entry | +8 | s32 | - | Renderer_SetSubPicture (001f0a10)
+SubPicture entry | +c | s16 | - | Renderer_SetSubPicture (001f0a10)
+SubPicture entry | +e | s16 | - | Renderer_SetSubPicture (001f0a10)
+SubPicture entry | +3a | s16 | - | Renderer_SetSubPicture (001f0a10)
+SubPictureTags packet | +20 | u64 | - | Renderer_OpenSubPicture, ShadowBody_BuildPacket (0022d770)
+SubPictureTags packet | +30 | u64 | - | Renderer_OpenSubPicture, ShadowBody_BuildPacket (0022d770)
+SubPictureTags packet | +40 | u64 | - | Renderer_OpenSubPicture
+SubPictureTags packet | +50 | u64 | - | Renderer_OpenSubPicture
+TextLetters letters | +0 | ptr | - | TextLetters_Make (002ea9a0)
+TextLetters letters | +8 | ptr | - | TextLetters_MakeRow (002eace0)
+TextLetters letters | +c | s32 | - | TextLetters_MakeRow (002eace0)
+TextLetters letters | +10 | ptr | - | TextLetters_Make (002ea9a0)
+TextLetters letters | +14 | s32 | - | TextLetters_Make (002ea9a0)
+TextLetters letters | +1c | ptr | - | TextLetters_Make (002ea9a0), PartText_Line (00324440)
+Turner turner | +c0 | Vec4 | - | Turner_Target, Follow_WorkOut
+UnpackState state | +0 | s32 | - | SLZ_UnpackSomeBytes (001320f0) loads it, SLZ_UnpackBegin (00132650) sets 0

@@ -115,6 +115,8 @@ var _came := 0.0  # rounds it has
 var _rest := 0.0                   # seconds the piece still has, INF = no end
 var _line: Voice                   # what is being said in a message
 var _files := {}  # data/sound/sound.json: lengths, loops, mouths
+var _japan := {}                   # data/sound/japanese.json of tools/export_voices_japan.py: what differs in Japanese, by the same numbers. Empty = there are no such voices
+var _spoken := 0                   # the language the noises read ahead are for
 var _data := ""  # folder of the sounds
 var _mods: Mods  # may bring other music
 var _player := AudioStreamPlayer.new()  # the music
@@ -135,6 +137,10 @@ func open(data: String, mods: Mods) -> bool:
 		_limits = PortKnown.take(_data.path_join("limits.json"))
 	if FileAccess.file_exists(_data.path_join("voice_places.json")):
 		_places = PortKnown.take(_data.path_join("voice_places.json"))
+	if _noises and has_japanese(_data):
+		_japan = PortKnown.take(_data.path_join("japanese.json"))
+		(_noises["noises"] as Dictionary).merge(_japan["noises"])
+	_spoken = PortSettings.now.language
 	if not _player.get_parent():
 		add_child(_player)
 		_player.bus = PortSettings.bus("music")
@@ -446,13 +452,15 @@ static func _single(loud: float) -> int:
 func say(kind: String, key: int, loud: float, mark := 0, place := Callable()) -> bool:
 	if PortSkip.now:
 		return false
-	var known: Array = _files.get(kind, {}).get(str(key), [])
+	var own: Array = _in_japanese(kind, str(key), [])
+	var known: Array = own if own else _files.get(kind, {}).get(str(key), [])
 	if not known:
 		missed[kind] = missed.get(kind, 0) + 1
 		_note(kind, key, loud, "no file")
 		return false
 	var v := Voice.new()
-	v.takes = int(_places.get(kind, {}).get(str(key), 1))
+	v.takes = int(own[3]) if own else int(_places.get(kind, {}).get(str(key), 1))
+	var limit: Array = own[4] if own else _limits.get(kind, {}).get(str(key), [])
 	if v.takes > SINGLE:
 		_note(kind, key, loud, "too long")
 		return false
@@ -462,10 +470,10 @@ func say(kind: String, key: int, loud: float, mark := 0, place := Callable()) ->
 	var full := _single(loud)
 	v.gain = mini(63 * int(known[1]) * full >> 6, 16383) / 16383.0 * SETTLED
 	v.player = AudioStreamPlayer.new()
-	v.player.stream = AudioStreamOggVorbis.load_from_file(_data.path_join("%s/%d.ogg" % [kind, key]))
+	v.player.stream = AudioStreamOggVorbis.load_from_file(_data.path_join("%s%s/%d.ogg" % ["japanese/" if own else "", kind, key]))
 	v.player.volume_linear = v.gain * middle()
 	v.player.bus = PortSettings.bus("voices")
-	if _before(v, _limits.get(kind, {}).get(str(key), [])):
+	if _before(v, limit):
 		v.player.free()
 		_note(kind, key, loud, "more important ones sound")
 		return false
@@ -473,7 +481,7 @@ func say(kind: String, key: int, loud: float, mark := 0, place := Callable()) ->
 		v.player.free()
 		_note(kind, key, loud, "no place in a row")
 		return false
-	if not _has_room(v, _limits.get(kind, {}).get(str(key), []), LOADS):      # then it is started like any noise: a cry of his set gives way to it, or keeps it silent (Sound_CheckLimit)
+	if not _has_room(v, limit, LOADS):      # then it is started like any noise: a cry of his set gives way to it, or keeps it silent (Sound_CheckLimit)
 		v.player.free()
 		_note(kind, key, loud, "a more important noise sounds")
 		return false
@@ -667,7 +675,7 @@ func ready_set(name_of: String) -> void:
 	if not _noises or _sets_ready.has(name_of) or DisplayServer.get_name() == "headless":
 		return
 	_sets_ready[name_of] = true
-	var files: Array = _noises["sets"].get(name_of, {}).values().filter(func(f: String) -> bool: return f and not _streams.has(f))
+	var files: Array = _noises["sets"].get(name_of, {}).keys().map(func(n: String) -> String: return _file_of(name_of, n)).filter(func(f: String) -> bool: return f and not _streams.has(f))
 	if files:
 		var out := {}
 		_reading.append([WorkerThreadPool.add_task(func() -> void:
@@ -710,12 +718,22 @@ func _add_borrowed() -> void:
 func _file_of(name_of: String, n: String) -> String:
 	if name_of == "0" and _borrowed and "%x" % room in _borrowed["rooms"].get(n, []):
 		return _borrowed["files"][n]
-	return _noises["sets"].get(name_of, {}).get(n, "")
+	return _in_japanese("sets", name_of, {}).get(n, _noises["sets"].get(name_of, {}).get(n, ""))
+
+
+## Are there Japanese voices in this folder of sounds? The list alone is not enough: without the waves everybody would be silent.
+static func has_japanese(folder_of: String) -> bool:
+	return FileAccess.file_exists(folder_of.path_join("japanese.json")) and ["speech", "noises"].all(func(d: String) -> bool: return DirAccess.dir_exists_absolute(folder_of.path_join("japanese/" + d)))
+
+
+## What the Japanese disc has in place of the usual: a voice of a kind, or the noises or limits of a set that differ. usual = it is the same there, or English is chosen.
+func _in_japanese(what: String, which: String, usual: Variant) -> Variant:
+	return _japan[what].get(which, usual) if _japan and PortSettings.now.language == PortSettings.JAPANESE else usual
 
 
 ## In which folder of data/sound the wave of a noise lies.
 func folder(file: String) -> String:
-	return "swells" if _swells.has(file) else "borrowed" if _borrowed and _borrowed["noises"].has(file) else "noises"
+	return "swells" if _swells.has(file) else "borrowed" if _borrowed and _borrowed["noises"].has(file) else "japanese/noises" if _japan and _japan["noises"].has(file) else "noises"
 
 
 ## The wave of a noise, with the place it goes back to if it never ends. Nothing if the file is not there.
@@ -765,7 +783,7 @@ func noise(set_of: int, n: int, loud: float, mark: int, place := Callable(), sid
 	if PortSkip.now and _noises["noises"][file][1] < 0:      # a scene that is skipped: only what has no end is still there when it is seen again
 		return true
 	var v := Voice.new()
-	var limit: Array = _limits.get(name_of, {}).get(str(n), [])
+	var limit: Array = _in_japanese("limits", name_of, {}).get(str(n), _limits.get(name_of, {}).get(str(n), []))
 	if folder(file) == "borrowed":
 		limit = _borrowed["limits"].get(str(n), [])
 	if not _buses:
@@ -1067,6 +1085,11 @@ func step(clock: int, stands := false) -> void:
 		_nap -= 1
 		if _up:
 			wakes()
+	if _spoken != PortSettings.now.language:             # from the next voice on; what is being said ends as it began
+		_spoken = PortSettings.now.language
+		_sets_ready.clear()
+		for of: String in slots.values():
+			ready_set(of)
 	if _mixed != output:
 		_mixed = output
 		for v in voices:

@@ -177,18 +177,18 @@ func _go() -> void:
 	tell("cross opens the settings", title.above is PortSettings, true)
 	var page := title.above as PortSettings
 	var before: bool = PortSettings.now.vibration
-	page.list.at = PortSettings.LINES.map(func(l: Array) -> String: return l[0]).find("vibration")
+	page.list.at = PortSettings.lines().map(func(l: Array) -> String: return l[0]).find("vibration")
 	await _hand()
 	await _tap(JOY_BUTTON_DPAD_RIGHT)
 	tell("right switches vibration", PortSettings.now.vibration, not before)
 	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(PortSettings.kept_in))
 	tell("and it is kept", saved.vibration, not before)
-	page.list.at = PortSettings.LINES.map(func(l: Array) -> String: return l[0]).find("music")
+	page.list.at = PortSettings.lines().map(func(l: Array) -> String: return l[0]).find("music")
 	PortSettings.change("music", 10)
 	await _hand()
 	await _tap(JOY_BUTTON_DPAD_LEFT)
 	tell("music quieter by one, on its own bus", snappedf(AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Music")), 0.01), 0.9)
-	page.list.at = PortSettings.LINES.size()
+	page.list.at = PortSettings.lines().size()
 	await _hand()
 	await _tap(JOY_BUTTON_A)
 	tell("the page of the controls", page.above is PortControls and (page.above as PortControls)._by_pad, true)
@@ -198,7 +198,7 @@ func _go() -> void:
 	tell("a key: it shows the keyboard", page.above is PortControls and not (page.above as PortControls)._by_pad, true)
 	await _tap(JOY_BUTTON_B)
 	tell("circle closes only that page", page.above == null and title.above == page, true)
-	page.list.at = PortSettings.LINES.size() + 1
+	page.list.at = PortSettings.lines().size() + 1
 	await _hand()
 	await _tap(JOY_BUTTON_A)
 	tell("default settings", PortSettings.now, PortSettings.USUAL)

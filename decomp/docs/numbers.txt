@@ -1,0 +1,1767 @@
+# What bare numbers mean, for tools/py/named.py, which writes the words behind them in named/. All numbers are hex.
+# part | CLASS (as in pointers.txt) | number or from-to | the part of that widget: Widget_Part(widget, number)
+# num | FUNCTION or * | word of the argument in functions.txt, or its place from 0 (File11, Line, Line21 and String are no functions of the game but helpers in the sources; named.py knows them) | number, or c/n = n when the argument before it is c | meaning
+# text | FUNCTION in which the line is shown | line | its words on the US disc
+# Story flags, people and rooms come from flags.csv, people.csv and rooms.csv.
+
+part | 157120 | 3 | trade total
+part | 157120 | 5 | trade total caption
+part | 157120 | 6 | money left
+part | 157120 | 8 | money left caption
+part | 157150 | 4 | HP bar
+part | 157150 | 5 | strength caption
+part | 157150 | 6 | defense caption
+part | 157150 | 7 | evasion caption
+part | 157150 | 8 | luck caption
+part | 157150 | 9 | HP numbers
+part | 157150 | a | attack
+part | 157150 | b | defense
+part | 157150 | c | evasion
+part | 157150 | e | luck
+part | 157180 | 4 | places taken
+part | 157260 | 3 | item name
+part | 157260 | 5 | item description
+part | 157290 | 4 | question
+part | 157290 | 5 | yes
+part | 157290 | 6 | no
+part | 157290 | 7 | yes row
+part | 157290 | 8 | no row
+part | 157350 | 4 | question
+part | 157350 | 5 | yes
+part | 157350 | 6 | no
+part | 157350 | 7 | yes row
+part | 157350 | 8 | no row
+part | 1574f0 | 3 | item description
+part | 157530 | 3 | first item icon
+part | 157530 | 4-a | item icon
+part | 157530 | c | first item name
+part | 157530 | d-13 | item name
+part | 157530 | 15 | first row
+part | 157530 | 16-1c | row
+part | 157530 | 1e | first price
+part | 157530 | 1f-25 | price
+part | 157530 | 27 | first count
+part | 157530 | 28-2e | count
+part | 157530 | 30 | first worn mark
+part | 157530 | 31-37 | worn mark
+part | 157530 | 39 | first owned mark
+part | 157530 | 3a-40 | owned mark
+part | 157530 | 43 | name heading
+part | 157530 | 44 | price heading
+part | 157530 | 45 | count heading
+part | 157530 | b | spare item icon
+part | 157530 | 14 | spare item name
+part | 157530 | 26 | spare price
+part | 157530 | 2f | spare count
+part | 157530 | 38 | spare worn mark
+part | 157530 | 41 | spare owned mark
+part | 158670 | 3 | text
+part | 1586b0 | 3 | number
+part | 1586b0 | 4 | step one hand place
+part | 1586b0 | 5 | step ten hand place
+part | 158790 | 6 | item picture
+part | 1587f0 | 1 | hand
+part | 158ad0 | 2 | knob
+part | 158b00 | 1 | highlight
+part | 159600 | 1 | first line picture
+part | 159600 | 2-5 | line picture
+part | 159600 | 6 | first save number
+part | 159600 | 7-a | save number
+part | 159600 | b | first time caption
+part | 159600 | c-f | play time caption
+part | 159600 | 10 | first play time
+part | 159600 | 11-14 | play time
+part | 159600 | 15 | first save title
+part | 159600 | 16-19 | save title
+part | 159600 | 1a | first line portrait
+part | 159600 | 1b-1e | portrait
+part | 159600 | 1f | first line portrait
+part | 159600 | 20-23 | portrait
+part | 159600 | 24 | first line portrait
+part | 159600 | 25-28 | portrait
+part | 159600 | 29 | first line portrait
+part | 159600 | 2a-2d | portrait
+part | 159600 | 2e | first finished mark
+part | 159600 | 2f-32 | finished mark
+part | 159600 | 33 | first level
+part | 159600 | 34-37 | level
+part | 159600 | 39 | scroll bar place
+part | 159700 | 3 | continue
+part | 159700 | 4 | strong from start
+part | 159700 | 5 | cancel
+part | 159700 | 6 | continue row
+part | 159700 | 7 | strong start row
+part | 159700 | 8 | cancel row
+part | 1597c0 | 4 | yes
+part | 1597c0 | 5 | no
+part | 1597c0 | 6 | yes row
+part | 1597c0 | 7 | no row
+part | 159db0 | 4 | question
+part | 159db0 | 5 | yes
+part | 159db0 | 6 | no
+part | 159db0 | 7 | yes hand place
+part | 159db0 | 8 | no hand place
+part | 159e70 | 4 | question
+part | 159e70 | 5 | yes
+part | 159e70 | 6 | no
+part | 159e70 | 7 | yes hand place
+part | 159e70 | 8 | no hand place
+part | 159f30 | 3 | job name
+part | 159f30 | 4 | client caption
+part | 159f30 | 5 | client
+part | 159f30 | 6 | pay caption
+part | 159f30 | 7 | pay
+part | 159f30 | 8 | job caption
+part | 159f30 | 9 | job description
+part | 159f60 | 3 | first line name
+part | 159f60 | 4-c | line name
+part | 159f60 | d | spare line name
+part | 159f60 | e | first line hand place
+part | 159f60 | f-16 | line hand place
+part | 159f60 | 17 | last line hand place
+part | 159f60 | 19 | first line closed mark
+part | 159f60 | 1a-22 | line closed mark
+part | 159f60 | 23 | spare line closed mark
+part | 159f60 | 25 | title
+part | 15a330 | 4 | hour hand
+part | 15a330 | 5 | day picture
+part | 15a330 | 6 | night picture
+part | 15aae0 | 2 | plate
+part | 15aae0 | 3 | money amount
+part | 15aae0 | 4 | money sign
+part | 15aae0 | 5 | item name
+part | 15aae0 | 6 | obtained text
+part | 15af90 | 3 | question
+part | 15af90 | 5 | yes
+part | 15af90 | 6 | no
+part | 15af90 | 7 | yes hand place
+part | 15af90 | 8 | no hand place
+part | 15b0a0 | 3 | explanation
+part | 15b0e0 | 3 | title
+part | 15b120 | 3 | refusal text
+part | 15b160 | 2 | plate
+part | 15b160 | 3 | unused number
+part | 15b160 | 4 | item icon
+part | 15b160 | 5 | item name
+part | 15b160 | 6 | obtained text
+part | 15b200 | 3 | title
+part | 15b200 | 5 | first line name
+part | 15b200 | 6-9 | line name
+part | 15b200 | a | end
+part | 15b200 | b | first line hand place
+part | 15b200 | c-f | line hand place
+part | 15b200 | 10 | end hand place
+part | 15b200 | 11 | first line icon
+part | 15b200 | 12-15 | line icon
+part | 15b200 | 16 | first line number
+part | 15b200 | 17-1a | line number
+part | 15b2c0 | 3 | first line icon
+part | 15b2c0 | 4-a | line icon
+part | 15b2c0 | b | spare line icon
+part | 15b2c0 | c | first line name
+part | 15b2c0 | d-12 | line name
+part | 15b2c0 | 13 | last line name
+part | 15b2c0 | 14 | spare line name
+part | 15b2c0 | 15 | first line hand place
+part | 15b2c0 | 16-1c | line hand place
+part | 15b2c0 | 1e | first line number
+part | 15b2c0 | 1f-25 | line number
+part | 15b2c0 | 26 | spare line number
+part | 15b2c0 | 27 | first line worn mark
+part | 15b2c0 | 28-2e | line worn mark
+part | 15b2c0 | 2f | spare line worn mark
+part | 15b2c0 | 31 | title
+part | 15bbe0 | 3 | item name
+part | 15bbe0 | 5 | description
+part | 15bbe0 | 6 | item picture
+part | 15bc10 | 3 | question
+part | 15bc10 | 5 | yes
+part | 15bc10 | 6 | no
+part | 15bc10 | 7 | yes hand place
+part | 15bc10 | 8 | no hand place
+part | 15bdd0 | 3 | question
+part | 15bdd0 | 5 | yes
+part | 15bdd0 | 6 | no
+part | 15bdd0 | 7 | yes row
+part | 15bdd0 | 8 | no row
+part | 15be90 | 3 | note text
+part | 15bec0 | 3 | explanation
+part | 15c1f0 | 1 | sort order name
+part | 15c1f0 | 2 | first arrow place
+part | 15c1f0 | 3 | second arrow place
+part | 15c2a0 | 4 | question
+part | 15c2a0 | 5 | yes
+part | 15c2a0 | 6 | no
+part | 15c2a0 | 7 | yes hand place
+part | 15c2a0 | 8 | no hand place
+part | 15c360 | 3 | person name
+part | 15c360 | 5 | portrait
+part | 15c360 | 7 | level
+part | 15c360 | 9 | HP bar
+part | 15c360 | a | HP numbers
+part | 15c360 | b | ability name
+part | 15c360 | c | first ability mark
+part | 15c360 | d-10 | ability level mark
+part | 15c360 | 12 | experience still needed
+part | 15c360 | 14 | strength caption
+part | 15c360 | 15 | defense caption
+part | 15c360 | 16 | evasion caption
+part | 15c360 | 17 | luck caption
+part | 15c360 | 18 | attack
+part | 15c360 | 19 | defense
+part | 15c360 | 1a | evasion
+part | 15c360 | 1b | luck
+part | 15c3c0 | 4 | headline
+part | 15c3c0 | 5 | first member name
+part | 15c3c0 | 6-8 | member name
+part | 15c3c0 | 9 | first member frame
+part | 15c3c0 | a-c | member frame
+part | 15c3c0 | d | end text
+part | 15c3c0 | e | end frame
+part | 15c480 | 2 | scroll bar neighbour
+part | 15c480 | 3 | first line name
+part | 15c480 | 4-c | line name
+part | 15c480 | d | spare line name
+part | 15c480 | e | first line hand place
+part | 15c480 | f-16 | line hand place
+part | 15c480 | 17 | last line hand place
+part | 15c480 | 1a | title
+part | 15ca10 | 8 | first line number
+part | 15ca10 | 9-11 | line number
+part | 15ca10 | 13 | first done mark
+part | 15ca10 | 14-1c | done mark
+part | 15ca10 | 1e | first line text
+part | 15ca10 | 1f-27 | line text
+part | 15ca10 | 29 | first row
+part | 15ca10 | 2a-32 | row
+part | 15ca10 | 34 | weapon kind headline
+part | 15ca10 | 35 | caption
+part | 15d2a0 | 1 | own place mark
+part | 15d2a0 | 2 | direction arrow
+part | 15d580 | 2 | place name
+part | 15d740 | 2 | place name
+part | 15d890 | 1 | scroll bar neighbour
+part | 15d890 | 4 | title
+part | 15d890 | 5 | sort order
+part | 15d890 | 6 | first order arrow place
+part | 15d890 | 7 | second order arrow place
+part | 15d890 | 8 | first line name
+part | 15d890 | 9-11 | line name
+part | 15d890 | 12 | spare line name
+part | 15d890 | 13 | first line new mark
+part | 15d890 | 14-1c | line new mark
+part | 15d890 | 1d | spare line new mark
+part | 15d890 | 1e | first line hand place
+part | 15d890 | 1f-26 | line hand place
+part | 15d890 | 27 | last line hand place
+part | 15d990 | 1 | name caption
+part | 15d990 | 2 | race caption
+part | 15d990 | 3 | gender caption
+part | 15d990 | 4 | name
+part | 15d990 | 5 | race
+part | 15d990 | 6 | gender
+part | 15d990 | 7 | life story
+part | 15d990 | 8 | first page arrow place
+part | 15d990 | 9 | second page arrow place
+part | 15d990 | a | new mark
+part | 15d990 | b | friend number
+part | 15d990 | d | portrait
+part | 15da20 | 1 | picture
+part | 15da20 | 2 | friend count
+part | 15da20 | 3 | total caption
+part | 15df80 | 1 | first line picture
+part | 15df80 | 2-5 | line picture
+part | 15df80 | 6 | first save number
+part | 15df80 | 7-a | save number
+part | 15df80 | b | first time caption
+part | 15df80 | c-f | play time caption
+part | 15df80 | 10 | first play time
+part | 15df80 | 11-14 | play time
+part | 15df80 | 15 | first save title
+part | 15df80 | 16-19 | save title
+part | 15df80 | 1a | first line portrait
+part | 15df80 | 1b-1e | portrait
+part | 15df80 | 1f | first line portrait
+part | 15df80 | 20-23 | portrait
+part | 15df80 | 24 | first line portrait
+part | 15df80 | 25-28 | portrait
+part | 15df80 | 29 | first line portrait
+part | 15df80 | 2a-2d | portrait
+part | 15df80 | 2e | first finished mark
+part | 15df80 | 2f-32 | finished mark
+part | 15df80 | 33 | first level
+part | 15df80 | 34-37 | level
+part | 15df80 | 39 | scroll bar place
+part | 15e080 | 3 | continue
+part | 15e080 | 4 | strong from start
+part | 15e080 | 5 | cancel
+part | 15e080 | 6 | continue row
+part | 15e080 | 7 | strong start row
+part | 15e080 | 8 | cancel row
+part | 15e140 | 4 | yes
+part | 15e140 | 5 | no
+part | 15e140 | 6 | yes row
+part | 15e140 | 7 | no row
+part | 160a40 | 2 | enemy name
+part | 160a40 | 4 | level
+part | 160a40 | 5 | HP caption
+part | 160a40 | 6 | HP
+part | 160a40 | 7 | element caption
+part | 160a40 | 8 | element
+part | 160a40 | 9 | special caption
+part | 160a40 | a | attack effects
+part | 160a40 | b | attack effects, second line
+part | 160a40 | c | hidden HP
+part | 160c50 | 6 | HP bar
+part | 160c50 | 7 | gauge bar
+part | 160c50 | 8 | previous HP bar
+part | 160c50 | 9 | previous gauge bar
+part | 160c50 | a | HP numbers
+part | 160c50 | b | HP numbers
+part | 160c50 | c | gauge number
+part | 160c50 | d | gauge number
+part | 160c50 | 11 | full gauge sign
+part | 161120 | 2 | first line name
+part | 161120 | 3-9 | line name
+part | 161120 | a | spare line name
+part | 161120 | b | first line hand place
+part | 161120 | c-12 | line hand place
+part | 161120 | 14 | first line number
+part | 161120 | 15-1b | line number
+part | 161120 | 1c | spare line number
+part | 161120 | 1d | title
+part | 161120 | 1f | arrow up place
+part | 161120 | 20 | arrow down place
+part | 161220 | 2 | first line command
+part | 161220 | 3-9 | line command
+part | 161220 | a | spare line command
+part | 161220 | b | first line hand place
+part | 161220 | c-12 | line hand place
+part | 161220 | 14 | title
+part | 161220 | 16 | arrow up place
+part | 161220 | 17 | arrow down place
+part | 161320 | 2 | title
+part | 161320 | 4 | first row
+part | 161320 | 5-8 | row
+part | 161320 | 9 | first person name
+part | 161320 | a-d | person name
+part | 1613e0 | 7 | first row HP bar
+part | 1613e0 | 8-9 | row HP bar
+part | 1613e0 | a | first row new command mark
+part | 1613e0 | b-c | row new command mark
+part | 1613e0 | 10 | first row earlier HP
+part | 1613e0 | 11-12 | row earlier HP
+part | 1613e0 | 13 | first row face
+part | 1613e0 | 14-15 | row face
+part | 1613e0 | 16 | first row absent sign
+part | 1613e0 | 17-18 | row absent sign
+part | 1613e0 | 19 | first row ailment place
+part | 1613e0 | 1a-1b | row ailment place
+part | 1613e0 | d | first row blinking name
+part | 1613e0 | e-f | row blinking name
+part | 161500 | 2 | explanation
+part | 1616e0 | 2 | first note picture
+part | 1618d0 | 1 | ones
+part | 1618d0 | 2 | tens
+part | 1618d0 | 3 | hundreds
+part | 1618d0 | 4 | thousands
+part | 1618d0 | 5 | ones shine
+part | 1618d0 | 6 | tens shine
+part | 1618d0 | 7 | hundreds shine
+part | 1618d0 | 8 | thousands shine
+part | 161ae0 | 1 | cost field
+part | 161ae0 | 2 | cost
+part | 161ae0 | 3 | cost
+part | 162120 | 4 | page text
+part | 1621c0 | 3 | link name
+part | 1621c0 | 5 | explanation
+part | 1621c0 | 7 | formation picture place
+part | 162220 | 3 | link name
+part | 162220 | 4 | formation picture place
+part | 162220 | 5 | first place person name
+part | 162220 | 6-8 | place person name
+part | 162220 | 15 | first member hand place
+part | 162220 | 16-18 | member hand place
+part | 162220 | 19 | end
+part | 162220 | 1a | end hand place
+part | 1622e0 | 4 | title
+part | 1622e0 | 5 | first line hand place
+part | 1622e0 | 6-e | line hand place
+part | 1622e0 | f | remove hand place
+part | 1622e0 | 10 | first line link name
+part | 1622e0 | 11-19 | line link name
+part | 1622e0 | 1a | remove
+part | 1623a0 | 3 | title
+part | 1623a0 | c | left button link name
+part | 1623a0 | d | up button link name
+part | 1623a0 | e | right button link name
+part | 1623a0 | f | down button link name
+part | 1623a0 | 10 | left button hand place
+part | 1623a0 | 11 | up button hand place
+part | 1623a0 | 12 | right button hand place
+part | 1623a0 | 13 | down button hand place
+part | 162520 | 4 | title
+part | 162520 | 5 | first line hand place
+part | 162520 | 6-c | line hand place
+part | 162520 | e | first line skill name
+part | 162520 | f-15 | line skill name
+part | 162520 | 16 | spare line skill name
+part | 162520 | 17 | first level star
+part | 162520 | 18-1b | first line level star
+part | 162520 | 1c-3e | line level star
+part | 162520 | 3f-43 | spare line level star
+part | 162520 | 44 | level caption
+part | 162620 | 3 | explanation
+part | 162660 | 1 | box
+part | 162660 | 2 | hand place
+part | 162660 | 4 | title
+part | 162660 | 5 | party or single
+part | 162660 | 6 | first line command name
+part | 162660 | 7-d | line command name
+part | 162660 | e | spare line command name
+part | 162660 | f | first line hand place
+part | 162660 | 10-16 | line hand place
+part | 162660 | 18 | first arrow place
+part | 162660 | 19 | second arrow place
+part | 162760 | 3 | command name
+part | 162760 | 5 | explanation
+part | 162850 | 3 | explanation
+part | 162890 | 4 | title
+part | 162890 | 6 | points used and allowed
+part | 162890 | 7 | bar beside lines
+part | 162890 | 8 | first line move number
+part | 162890 | 9-c | line move number
+part | 162890 | d | first line move name
+part | 162890 | e-11 | line move name
+part | 162890 | 12 | first line move points
+part | 162890 | 13-16 | line move points
+part | 162890 | 17 | first line move icon
+part | 162890 | 18-1b | line move icon
+part | 162890 | 1c | first line picture
+part | 162890 | 1d-20 | line picture
+part | 162890 | 21 | first line hand place
+part | 162890 | 22-25 | line hand place
+part | 162950 | 3 | title
+part | 162950 | 5 | first line item name
+part | 162950 | 6-c | line item name
+part | 162950 | d | spare line item name
+part | 162950 | e | first line item icon
+part | 162950 | f-15 | line item icon
+part | 162950 | 16 | spare line item icon
+part | 162950 | 17 | first line hand place
+part | 162950 | 18-1e | line hand place
+part | 162950 | 20 | first line worn mark
+part | 162950 | 21-27 | line worn mark
+part | 162950 | 28 | spare line worn mark
+part | 162a50 | 3 | explanation
+part | 162a90 | 4 | title
+part | 162a90 | 5 | first line item name
+part | 162a90 | 6-8 | line item name
+part | 162a90 | 9 | first line item icon
+part | 162a90 | a-c | line item icon
+part | 162a90 | d | first line picture
+part | 162a90 | e-10 | line picture
+part | 162a90 | 11 | first line hand place
+part | 162a90 | 12-14 | line hand place
+part | 162b60 | 3 | item name
+part | 162b60 | 5 | long item text
+part | 162b90 | 2 | hand place
+part | 162b90 | 3 | title
+part | 162b90 | 5 | first line attack name
+part | 162b90 | 6 | first line picture
+part | 162b90 | 7 | first line hand place
+part | 162b90 | 8 | second line attack name
+part | 162b90 | 9 | second line hand place
+part | 162b90 | a | second line picture
+part | 162c50 | 2 | person name
+part | 162c50 | 3 | values hand place
+part | 162c50 | 4 | ailment icon
+part | 162c50 | 5 | ailment name
+part | 162c50 | 7 | level
+part | 162c50 | 9 | EXP to next level
+part | 162c50 | a | EXP
+part | 162c50 | b | HP caption
+part | 162c50 | d | HP bar
+part | 162c50 | e | HP numbers
+part | 162c50 | f | STR caption
+part | 162c50 | 10 | DEF caption
+part | 162c50 | 11 | EVA caption
+part | 162c50 | 12 | LCK caption
+part | 162c50 | 13 | STR value
+part | 162c50 | 14 | DEF value
+part | 162c50 | 15 | EVA value
+part | 162c50 | 16 | LCK value
+part | 162c50 | 19 | equipped skill caption
+part | 162c50 | 1a | ability name
+part | 162c50 | 1b | picture coloured for leader
+part | 162c50 | 1c | first ability level mark
+part | 162c50 | 1d-20 | ability level mark
+part | 162c50 | 21 | skill hand place
+part | 162d10 | 3 | person figure
+part | 162d10 | 4 | leader sign
+part | 162d10 | 5 | first arrow place
+part | 162d10 | 6 | second arrow place
+part | 162d40 | 2 | explanation
+part | 163420 | 3 | first line item name
+part | 163420 | 4-a | line item name
+part | 163420 | b | spare line item name
+part | 163420 | c | first line item count
+part | 163420 | d-13 | line item count
+part | 163420 | 14 | spare line item count
+part | 163420 | 15 | first line item icon
+part | 163420 | 16-1c | line item icon
+part | 163420 | 1d | spare line item icon
+part | 163420 | 1e | first line hand place
+part | 163420 | 1f-25 | line hand place
+part | 163420 | 27 | first line worn mark
+part | 163420 | 28-2e | line worn mark
+part | 163420 | 2f | spare line worn mark
+part | 163420 | 31 | title
+part | 163420 | 32 | L1 sign place
+part | 163420 | 33 | R1 sign place
+part | 163420 | 34 | sorting sign
+part | 163530 | 3 | use or read
+part | 163530 | 4 | use hand place
+part | 163530 | 5 | discard
+part | 163530 | 6 | discard hand place
+part | 1636d0 | 4 | question
+part | 1636d0 | 5 | sure answer
+part | 1636d0 | 6 | sure hand place
+part | 1636d0 | 7 | naw answer
+part | 1636d0 | 8 | naw hand place
+part | 163790 | 1 | items caption
+part | 163790 | 2 | count and limit
+part | 163790 | 3 | count picture
+part | 163860 | 3 | caption
+part | 163890 | 3 | explanation
+part | 1638d0 | 3 | item name
+part | 1638d0 | 5 | long item text
+part | 163aa0 | 2 | STR caption
+part | 163aa0 | 3 | DEF caption
+part | 163aa0 | 4 | EVA caption
+part | 163aa0 | 5 | LCK caption
+part | 163aa0 | 6 | STR value
+part | 163aa0 | 7 | DEF value
+part | 163aa0 | 8 | EVA value
+part | 163aa0 | 9 | LCK value
+part | 163aa0 | a | STR effect place
+part | 163aa0 | b | DEF effect place
+part | 163aa0 | c | EVA effect place
+part | 163aa0 | d | LCK effect place
+part | 163b90 | 3 | target picture
+part | 163b90 | 4 | target name
+part | 163b90 | 6 | hand place
+part | 163c70 | 6 | ailment icon
+part | 163c70 | d | HP numbers
+part | 163c70 | 16 | HP effect place
+part | 163d60 | 4 | portrait
+part | 163d60 | 5 | leader sign
+part | 163d60 | 6 | ailment icon
+part | 163d60 | 7 | hand place
+part | 163d60 | 9 | level
+part | 163d60 | a | person name
+part | 163d60 | c | HP bar
+part | 163d60 | d | HP numbers
+part | 163d60 | e | ability name
+part | 163d60 | f | first ability level mark
+part | 163d60 | 10-13 | ability level mark
+part | 163d60 | 15 | EXP to next level
+part | 163d60 | 17 | no HP sign
+part | 163e40 | 2 | box
+part | 163e40 | 3 | command name
+part | 163e40 | 4 | learned caption
+part | 163e70 | 3 | volty bar
+part | 163e70 | 4 | volty number
+part | 163ed0 | 3 | money
+part | 163ff0 | 4 | help text
+part | 164530 | 2 | direction arrow
+part | 1648f0 | 2 | place name
+part | 164bc0 | 1 | title
+part | 164bc0 | 2 | screen
+part | 164bc0 | 3 | vibration
+part | 164bc0 | 4 | sound
+part | 164bc0 | 5 | voices
+part | 164bc0 | 6 | battle camera
+part | 164bc0 | 8 | end
+part | 164c80 | 1 | title
+part | 164c80 | 2 | first answer
+part | 164c80 | 3 | second answer
+part | 164d50 | 1 | title
+part | 164d50 | 2 | voice only answer
+part | 164d50 | 3 | voice and text answer
+part | 164d50 | 4 | text only answer
+part | 164e20 | 1 | title
+part | 164e20 | 2 | mono answer
+part | 164e20 | 3 | stereo answer
+part | 164e20 | 4 | headphones answer
+part | 164ef0 | 1 | title
+part | 164ef0 | 2 | on answer
+part | 164ef0 | 3 | off answer
+part | 164fc0 | 1 | title
+part | 164fc0 | 2 | 4:3 answer
+part | 164fc0 | 3 | 16:9 answer
+part | 164fc0 | 9 | progressive scan note
+part | 165090 | 2 | first answer hand place
+part | 165090 | 3-6 | answer hand place
+part | 165090 | 8 | explanation
+part | 165090 | b | first answer set mark
+part | 165090 | c-f | answer set mark
+part | 165550 | 3 | experience caption
+part | 165550 | 4 | experience
+part | 165550 | 6 | dagols caption
+part | 165550 | 7 | dagols won
+part | 1656a0 | 3 | max HP caption
+part | 1656a0 | 4 | strength caption
+part | 1656a0 | 5 | evasion caption
+part | 1656a0 | 6 | defence caption
+part | 1656a0 | 7 | luck caption
+part | 1656a0 | 8 | level
+part | 1656a0 | 9 | max HP
+part | 1656a0 | a | strength
+part | 1656a0 | b | evasion
+part | 1656a0 | c | defence
+part | 1656a0 | d | luck
+part | 1656a0 | e | level shine place
+part | 1656a0 | f | max HP shine place
+part | 1656a0 | 10 | strength shine place
+part | 1656a0 | 11 | evasion shine place
+part | 1656a0 | 12 | defence shine place
+part | 1656a0 | 13 | luck shine place
+part | 165730 | 1 | text area
+part | 165730 | 3 | skill name
+part | 165730 | 4 | notice words
+part | 165730 | 5 | weapon icon
+part | 165730 | 6 | first shine place
+part | 165730 | 7-a | shine place
+part | 165790 | 1 | box
+part | 165790 | 2 | ability name
+part | 165790 | 3 | fixed text
+part | 1657c0 | 1 | box
+part | 1657c0 | 2 | link name
+part | 1657c0 | 3 | fixed text
+part | 1657f0 | 2 | ability name
+part | 1657f0 | 3 | first level mark
+part | 1657f0 | 4-7 | level mark
+part | 165850 | 2 | first item icon
+part | 165850 | 3-6 | item icon
+part | 165850 | 8 | first item name
+part | 165850 | 9-c | item name
+part | 165850 | e | first item count
+part | 165850 | f-12 | item count
+part | 165850 | 1a | title
+part | 165850 | 1f | finish entry
+part | 165850 | 7 | spare item icon
+part | 165850 | d | spare item name
+part | 165850 | 13 | spare item count
+part | 165850 | 14 | first line hand place
+part | 165850 | 15-18 | line hand place
+part | 165850 | 1c | arrow up place
+part | 165850 | 1d | arrow down place
+part | 165850 | 1e | end
+part | 165990 | 2 | first line icon
+part | 165990 | 3-9 | line icon
+part | 165990 | a | spare line icon
+part | 165990 | b | first line name
+part | 165990 | c-12 | line name
+part | 165990 | 13 | spare line name
+part | 165990 | 14 | first line number
+part | 165990 | 15-1b | line number
+part | 165990 | 1c | spare line number
+part | 165990 | 1d | first line hand place
+part | 165990 | 1e-24 | line hand place
+part | 165990 | 26 | title
+part | 165990 | 28 | arrow up place
+part | 165990 | 29 | arrow down place
+part | 165c10 | 2 | explanation
+part | 165c40 | 2 | help text
+part | 165c70 | 3 | notice text
+part | 165ca0 | 4 | yes
+part | 165ca0 | 5 | yes hand place
+part | 165ca0 | 6 | no
+part | 165ca0 | 7 | no hand place
+part | 165ca0 | 8 | question
+part | 19 | 1 | hand
+part | BoxList list | 3 | first line icon
+part | BoxList list | 4-a | line icon
+part | BoxList list | b | spare line icon
+part | BoxList list | c | first line name
+part | BoxList list | d-12 | line name
+part | BoxList list | 13 | last line name
+part | BoxList list | 14 | spare line name
+part | BoxList list | 15 | first line hand place
+part | BoxList list | 16-1c | line hand place
+part | BoxList list | 1e | first line number
+part | BoxList list | 1f-25 | line number
+part | BoxList list | 26 | spare line number
+part | BoxList list | 28 | title
+part | F 18 ActionName | 2 | action name
+part | F 18 BattleWidget | 2 | icon
+part | F 18 HitCount | 1 | ones
+part | F 18 HitCount | 2 | tens
+part | F 18 HitCount | 3 | ones, second copy
+part | F 18 HitCount | 4 | tens, second copy
+part | FriendNote note | 2 | plate
+part | FriendNote note | 3 | friend name
+part | FriendNote note | 4 | added text
+part | HelpText help text | 2 | explanation
+part | MapFloors floor bar | 1 | floor picture
+part | MenuFloorPicture floor picture | 1 | floor picture
+part | MoneyBox money box | 3 | money
+part | PartyPlate plate | 2 | text area
+part | PartyPlate plate | 3 | first text
+part | PartyPlate plate | 4 | second text
+part | ResultNotices notices | 1 | weapon notice place
+part | ResultNotices notices | 2 | learned ability place
+part | ResultNotices notices | 3 | link notice place
+part | ResultNotices notices | 4 | mastered notice place
+part | ResultRow row | 2 | portrait
+part | ResultRow row | 3 | person name
+part | ResultRow row | 5 | level
+part | ResultRow row | 7 | experience still needed
+part | ResultRow row | 9 | HP bar
+part | ResultRow row | a | defeated sign
+part | ResultRow row | d | leader sign
+part | ResultRow row | e | ailment icon place
+part | SaveText save text | 4 | headline
+part | SaveText save text | 5 | card slot
+part | SaveText save text | 7 | lower text
+part | ShopMarker marker | 1 | cursor sign place
+part | SkillNotice notice | 1 | text area
+part | SkillNotice notice | 2 | skill name
+part | SkillNotice notice | 3 | notice words
+part | SkillNotice notice | 4 | weapon icon
+part | TitleSaveText text | 4 | headline
+part | TitleSaveText text | 5 | card slot
+part | TitleSaveText text | 7 | lower text
+part | WonItems list | 2 | first item icon
+part | WonItems list | 3-6 | item icon
+part | WonItems list | 7 | incoming item icon
+part | WonItems list | 8 | first item name
+part | WonItems list | 9-c | item name
+part | WonItems list | d | incoming item name
+part | WonItems list | e | first item count
+part | WonItems list | f-12 | item count
+part | WonItems list | 13 | incoming item count
+part | WonItems list | 1a | title
+part | WonItems list | 1c | up arrow place
+part | WonItems list | 1d | down arrow place
+
+num | * | person | 26ac | who leads
+num | Actor_AddWay | own axes | 0 | no
+num | Actor_AddWay | own axes | 1 | yes
+num | Actor_Child | nth | 0 | first
+num | Actor_FileEntry | n | 1 | texts
+num | Actor_FileEntry | n | 2 | scripts
+num | Actor_FileEntry | n | 3 | vibrations
+num | Actor_Find | copy | 0 | first copy
+num | Actor_Find | mask | 0 | any copy
+num | Actor_Find | mask | ff | exactly this copy
+num | Actor_Find | person | 1 | Jack
+num | Actor_Find | person | fad | kick figure
+num | Actor_Find | person | fae | footstep dust
+num | Actor_Find | person | 26ac | the leader
+num | Actor_FindSystem | n | 1 | removal conditions
+num | Actor_FindSystem | n | 3 | loading
+num | Actor_FindSystem | n | 6 | trails, patches, footsteps
+num | Actor_FindSystem | n | 7 | fades
+num | Actor_FindSystem | n | d | nodes to renew
+num | Actor_FindSystem | n | f | scripts' numbers
+num | Actor_FindSystem | n | 10 | fade near camera
+num | Actor_FindSystem | n | 11 | people
+num | Actor_FindSystem | n | 12 | fighters
+num | Actor_FindSystem | n | 16 | stride speed
+num | Actor_FindSystem | n | 18 | ties
+num | Actor_FindSystem | n | 2 | notes and flag groups
+num | Actor_FindSystem | n | 13 | cast of the scene
+num | Actor_FreeCopy | mask | ff | copy number
+num | Actor_FreeCopy | person | fad | kick figure
+num | Actor_FreeCopy | person | 104f | link sign
+num | Actor_FreeCopy | person | 108b | link break flash
+num | Actor_HideAll | hide | 0 | show
+num | Actor_HideAll | hide | 1 | hide
+num | Actor_IsLoading | mask | 3ff | model, file, motions
+num | Actor_IsLoading | mask | ffff | anything
+num | Actor_LoadModel | hidden | 0 | shown
+num | Actor_LoadModel | hidden | 1 | hidden
+num | Actor_LoadModelKind | build | 0 | not at once
+num | Actor_LoadModelKind | extras | 0 | none
+num | Actor_LoadModelKind | uses | 1 | one user
+num | Actor_LoadMotions | uses | 1 | one user
+num | Actor_Mark | 0/1 or -1 | 0 | off
+num | Actor_Mark | 0/1 or -1 | 1 | on
+num | Actor_Mark | which | 0 | way counts
+num | Actor_Mark | which | 1 | way in own axes
+num | Actor_Mark | which | 2 | height from ground
+num | Actor_Mark | which | 3 | turns his neck
+num | Actor_Release | bits | -1 | everything
+num | Actor_Release | bits | 2 | scripts and movement
+num | Actor_Release | bits | 4 | motions, place 0
+num | Actor_Release | bits | 20 | motions, place 3
+num | Actor_Release | bits | 200 | motions, place 7
+num | Actor_Release | bits | 201 | model, motions place 7
+num | Actor_Release | bits | 20d | model and its motions
+num | Actor_Release | keep uses | 0 | no
+num | Actor_Remove | bits | 0 | only itself
+num | Actor_Remove | bits | 1 | with attached ones
+num | Actors_AreLoading | what | 1 | model
+num | Actors_AreLoading | what | 2 | single file
+num | Actors_AreLoading | what | 3fc | motions
+num | Actors_AreLoading | what | ffff | anything
+num | Actors_DeleteSome | only a few | 0 | no
+num | Actors_DeleteSome | only a few | 1 | yes
+num | Ailment_HoldStill | leave particles | 0 | no
+num | Ailment_HoldStill | leave particles | 1 | yes
+num | Ailment_HoldStill | still | 0 | let go
+num | Ailment_HoldStill | still | 1 | stop
+num | Animations_Stop | mask | -1 | exactly this number
+num | Animations_Stop | mask | 0 | all animations
+num | Archive_Get | n | 0 | start records
+num | Archive_Get | n | 1 | creatures
+num | Archive_Get | n | 5 | items
+num | Archive_Get | n | 6 | item names
+num | Archive_Load | n | 0 | start records
+num | Archive_Load | n | 1 | creatures
+num | Archive_Load | n | 5 | items
+num | Archive_Load | n | 6 | item names
+num | Array_DeleteDestruct | free wants size | 0 | no
+num | BattleCamera_Push | stop on reversal | 0 | no
+num | BattleCamera_Push | stop on reversal | 1 | yes
+num | BattleMenu_SetOpen | open | 0 | close
+num | BattleMenu_SetOpen | open | 1 | open
+num | BattleScript_Interrupt | keep target | 0 | no
+num | BattleScript_Interrupt | keep target | 1 | yes
+num | Bundle_State | slot or below 0 = all together | -1 | all together
+num | Bundle_State | slot or below 0 = all together | 1 | the room's
+num | Cache_Get | want address | 0 | no
+num | Cache_Get | want address | 1 | yes
+num | Card_Close | slot | 0 | first
+num | Card_Close | slot | 1 | second
+num | Card_Open | port | 0 | first
+num | Card_Open | port | 1 | second
+num | Card_Open | slot | 0 | first
+num | Card_Open | slot | 1 | second
+num | Disc_ChooseFile | number | 0 | directory
+num | Disc_ChooseFile | number | 1 | sound processor programs
+num | Disc_ChooseFile | number | 2 | main program
+num | Disc_ChooseFile | number | 5 | index
+num | Disc_FileSize | file number | 5 | index
+num | Disc_FileSize | file number | 6 | installer icon
+num | Disc_FileSize | file number | 7 | installer partition pictures
+num | Disc_FileSize | file number | b6 | flag groups
+num | Disc_FileSize | file number | cd | small portraits
+num | Disc_FileSize | file number | 4 | debug letters
+num | Disc_Read | waiting time | 3c | one second
+num | Disc_Read | waiting time | 34bc0 | one hour
+num | DmaQueue_Add | flags | 0 | keep object
+num | DmaQueue_Add | flags | 1 | free the object
+num | DmaQueue_Add | kind | 1 | picture upload
+num | DmaQueue_Add | kind | 2 | packet
+num | DmaQueue_Add | kind | 3 | DMA chain
+num | DmaQueue_Add | kind | 4 | self-sized packet
+num | DmaQueue_Add | kind | 5 | music samples
+num | DmaQueue_Add | kind | 6 | VIF1 job
+num | DmaQueue_Allow | allowed | 0 | no
+num | DmaQueue_Allow | allowed | 1 | yes
+num | Dof_ChooseSize | avoid smallest | 0 | no
+num | Dof_ChooseSize | avoid smallest | 1 | yes
+num | Draw_Layer | unsorted | 0 | sorted
+num | Draw_Layer | unsorted | 1 | unsorted
+num | Effect_End | mask | ffff | exact number
+num | Effect_End | number | 0 | all effects
+num | Effect_End | number | c000 | ability effects
+num | Effect_Find | mask | fff | any source
+num | Eyes_SetMode | mode | 0 | still
+num | Eyes_SetMode | mode | 1 | wander
+num | Eyes_SetMode | mode | 2 | dart
+num | Eyes_SetMode | mode | 3 | with the head
+num | Eyes_SetMode | mode | 4 | back to before
+num | Face_Do | action | 0 | let go
+num | Face_Do | action | c | mouth free
+num | Face_Do | action | d | mouth held still
+num | Fades_Start | bits | 10 | start, gone at the end
+num | Fades_Start | bits | 11 | start, last colour stays
+num | Fades_State | fade number | -1 | all together
+num | Fades_State | fade number | 0 | colour fade
+num | Fades_State | fade number | 1 | zoom fade
+num | FightEnd_AddCondition | kind | 0 | none
+num | FightEnd_AddCondition | kind | 1 | side is gone
+num | FightEnd_AddCondition | kind | 2 | time
+num | FightEnd_AddCondition | kind | 3 | lesson rule
+num | FightEnd_AddCondition | kind | 4 | person's HP low
+num | FighterMark_SetShown | shown | 0 | hidden
+num | FighterMark_SetShown | shown | 1 | shown
+num | Fighter_CreateHelper | number | 1d | earthquake
+num | Fighter_CreateHelper | person | fd2 | explosion
+num | Fighter_CreateHelper | person | 108a | Arrow Link charge
+num | Fighter_CreateHelper | person | 108d | wave of power
+num | Fighter_CreateHelper | person | 108e | Square Link whirl
+num | Fighter_EndEffects | kind | 0 | hit or spell
+num | Fighter_EndEffects | kind | 1 | hit or spell
+num | Fighter_EndEffects | kind | 9 | item
+num | Fighter_EndEffects | kind | b | command
+num | Fighter_EndEffects | kind | c | ability
+num | Fighter_EndEffects | kind | d | link
+num | Fighter_EndEffects | kind | ff | any source
+num | Fighter_EndEffects | number | 0 | all
+num | Fighter_EndEffects | number | 54 | grab slowdown
+num | Fighter_HasEffect | effect | 19 | hits everybody
+num | Fighter_HasEffect | effect | 3d | no ailments
+num | Fighter_HasEffect | effect | 4c | guards every side
+num | Fighter_HasEffect | effect | 59 | no defence
+num | Fighter_HasEffect | effect | 5d | cannot be targeted
+num | Fighter_HasEffect | effect | 60 | cannot be defeated
+num | Fighter_HasEffect | effect | 61 | guards by itself
+num | Fighter_HasEffect | effect | 76 | ailments end after fight
+num | Fighter_HasMotion | n | 1 | stand
+num | Fighter_HasMotion | n | 5 | flinch
+num | Fighter_HasMotion | n | 6 | flinch
+num | Fighter_HasMotion | n | 8 | guard
+num | Fighter_HasMotion | n | a | dodge
+num | Fighter_HasMotion | n | 10 | fall
+num | Fighter_HasMotion | n | 11 | lie
+num | Fighter_HasMotion | n | 12 | stand up
+num | Fighter_HasMotion | n | 13 | defeat
+num | Fighter_HasMotion | n | 17 | guard thrown open
+num | Fighter_HasMotion | n | 18 | fly
+num | Fighter_HasWorn | kind | 1 | weapon
+num | Fighter_HasWorn | kind | 2 | armour
+num | Fighter_HasWorn | kind | 3 | accessory
+num | Fighter_HasWorn | n | 0 | first
+num | Fighter_HasWorn | n | 1 | second
+num | Fighter_PlaySound | sound | 3a | leap
+num | Fighter_PlaySound | sound | 4c | poison
+num | Fighter_PlaySound | sound | 4d | poison ends
+num | Fighter_PlaySound | sound | 4e | paralyze
+num | Fighter_PlaySound | sound | 4f | paralyze ends
+num | Fighter_PlaySound | sound | 50 | blind
+num | Fighter_PlaySound | sound | 51 | blind ends
+num | Fighter_PlaySound | sound | 52 | freeze
+num | Fighter_PlaySound | sound | 53 | freeze ends
+num | Fighter_PlaySound | sound | 54 | bind
+num | Fighter_PlaySound | sound | 55 | bind ends
+num | Fighter_PlaySound | sound | 56 | blaze
+num | Fighter_PlaySound | sound | 57 | blaze ends
+num | Fighter_PlaySound | sound | 58 | curse
+num | Fighter_PlaySound | sound | 59 | curse ends
+num | Fighter_PlaySound | sound | 5a | petrify
+num | Fighter_PlaySound | sound | 5b | petrify ends
+num | Fighter_PlaySound | sound | 5c | confuse
+num | Fighter_PlaySound | sound | 5d | confuse ends
+num | Fighter_SetPart | kind | 100 | no brain
+num | Fighter_SetPart | kind | 102 | script
+num | Fighter_SetPart | kind | 104 | link member
+num | Fighter_SetPart | kind | 402 | missile body
+num | Fighter_SetPart | kind | 600 | no touch
+num | Fighter_SetPart | kind | 602 | missile touch
+num | Fighters_KeepOtherSides | side; -1 = that of the one who asks | -1 | the asker's
+num | Fighters_KeepOtherSides | side; -1 = that of the one who asks | 0 | Jack's side
+num | File11 | 2 | -1 | the part's own colour
+num | File11 | 2 | 80808080 | the letters' own colour
+num | Files_DropEntry | number | 2 | fight data
+num | Files_DropEntry | number | 5 | abilities and levels
+num | Files_DropEntry | number | 6 | growth
+num | Files_FreeSlot | n | 0 | start records
+num | Files_FreeSlot | n | 1 | creatures
+num | Files_FreeSlot | n | 5 | items
+num | Files_FreeSlot | n | 6 | item names
+num | Files_OrderEntry | entry number | 2 | fight data
+num | Files_OrderEntry | entry number | 5 | abilities and levels
+num | Files_OrderEntry | entry number | 6 | growth
+num | FindLoaded | number | 2 | fight data
+num | FindLoaded | number | 5 | abilities and levels
+num | FindLoaded | number | 6 | growth
+num | Flight_Clear | without end routine | 0 | no
+num | Flight_Clear | without end routine | 1 | yes
+num | Floor_FindWall | nearest | 0 | no
+num | Floor_FindWall | nearest | 1 | yes
+num | Follow_PlaceAxes | z | 0 | not followed
+num | Follow_PlaceAxes | z | 1 | followed
+num | Follow_TurnAxes | z | 0 | not followed
+num | Follow_TurnAxes | z | 1 | followed
+num | Glyphs_Release | owner | 1 | message
+num | Glyphs_Release | owner | 16 | question
+num | Glyphs_Release | owner | fa | script text
+num | HardDisk_Order | order | 1 | make partition
+num | HardDisk_Order | order | 2 | delete partition
+num | HardDisk_Order | order | 3 | mount
+num | HardDisk_Order | order | 4 | unmount
+num | HardDisk_Order | order | 5 | install
+num | HardDisk_Order | order | 6 | open
+num | HardDisk_Order | order | 7 | close
+num | HardDisk_Order | order | 8 | check
+num | HardDisk_Order | order | 9 | delete installed file
+num | HardDisk_Use | without one check | 0 | no
+num | HardDisk_Use | without one check | 1 | yes
+num | HitSpark_Make | which | 5 | critical hit
+num | HitSpark_Make | which | 1 | second spark
+num | HitSpark_Make | which | 2 | guarded
+num | HitSpark_Make | which | 3 | guard broken
+num | HitSpark_Make | which | 6 | along a wall
+num | Jack_LoadFigure | finish | 0 | begin
+num | Jack_LoadFigure | finish | 1 | ask if finished
+num | KamikazeLink_RemoveHelper | 1 = explode | 0 | only remove
+num | KamikazeLink_RemoveHelper | 1 = explode | 1 | explode
+num | Layer_Reset | only empty | 0 | no
+num | Layer_Reset | only empty | 1 | yes
+num | LevelNotice_DrawValue | part | 8 | level
+num | LevelNotice_DrawValue | part | 9 | HP
+num | LevelNotice_DrawValue | part | a | attack
+num | LevelNotice_DrawValue | part | b | evasion
+num | LevelNotice_DrawValue | part | c | defence
+num | LevelNotice_DrawValue | part | d | luck
+num | LevelNotice_DrawValue | 5 | e | shine of level
+num | LevelNotice_DrawValue | 5 | f | shine of HP
+num | LevelNotice_DrawValue | 5 | 10 | shine of attack
+num | LevelNotice_DrawValue | 5 | 11 | shine of evasion
+num | LevelNotice_DrawValue | 5 | 12 | shine of defence
+num | LevelNotice_DrawValue | 5 | 13 | shine of luck
+num | Line | 2 | 0 | name of the room
+num | Line | 3 | -1 | the part's own colour
+num | Line | 3 | 80808080 | the letters' own colour
+num | Line21 | 2 | -1 | the part's own colour
+num | LinkMember_IsBlocked | 2 | 0 | anything at the place
+num | LinkMember_IsBlocked | 2 | 1 | only what stops him now
+num | LinkMember_ShowLine | which line | 0 | first line
+num | LinkMember_ShowLine | which line | 1 | second line
+num | Link_GiveEffect | effect | 1b | ATK percent
+num | Link_GiveEffect | effect | 39 | walking speed
+num | Link_GiveEffect | effect | 4c | guards every side
+num | Link_GiveEffect | effect | 4d | not knocked down
+num | Link_GiveEffect | effect | 58 | DEF percent
+num | Link_GiveEffect | effect | 80 | small hits flinch
+num | LoadTexture | kind | 0 | menu pictures
+num | LoadTexture | kind | 2 | item picture
+num | LoadTexture | kind | 3 | friend pictures
+num | LoadTexture | kind | 6 | target mark pictures
+num | LoadTexture | number | 0 | none, frees place
+num | LoadTexture | number | 3e8 | all friends, first part
+num | LoadTexture | number | 3e9 | all friends, second part
+num | LoadTexture | number | 3ea | all friends, third part
+num | LoadTexture | place | a | menu background
+num | LoadTexture | place | 18 | target marks
+num | LoadTexture | place | 26 | friend picture
+num | Load_StillBusy | mask | 1ff | all but animations, plans, disc
+num | Load_StillBusy | mask | 8000 | disc
+num | MenuCard_AddPicture | part | 6 | ailment
+num | MenuCard_AddPicture | part | 16 | HP
+num | MenuMoveNote_Set | move | a | volty blow
+num | MenuMoveNote_Set | move | b | volty blast
+num | MenuMoveNote_Set | unknown | 0 | no
+num | MenuMoveNote_Set | unknown | 1 | yes
+num | MenuSetting_Explain | line | 9 | standard television
+num | MenuSetting_Explain | line | b | wide screen
+num | MenuSetting_Explain | line | d | vibration on
+num | MenuSetting_Explain | line | f | vibration off
+num | MenuSetting_Explain | line | 11 | mono
+num | MenuSetting_Explain | line | 13 | stereo
+num | MenuSetting_Explain | line | 15 | headphones
+num | MenuSetting_Explain | line | 19 | voice only
+num | MenuSetting_Explain | line | 1b | voice and text
+num | MenuSetting_Explain | line | 1d | text only
+num | MenuStatusCommands_ShowSigns | shown | 0 | hidden
+num | MenuStatusCommands_ShowSigns | shown | 1 | shown
+num | MessageMarks_Place | what | 0 | box
+num | MessageMarks_Place | what | 1 | start of way
+num | MessageMarks_Place | what | 2 | end of way
+num | Model_Hide | hidden | 0 | shown
+num | Model_Hide | hidden | 1 | hidden
+num | Module_Find | module number | 2 | field
+num | Module_Find | module number | 4 | fight
+num | Module_SetValue | n | 2 | field
+num | Module_SetValue | n | 3 | menu
+num | Module_SetValue | n | 4 | fight
+num | Module_Start | 1 | 2 | field
+num | Module_Start | 1 | 3 | menu
+num | Module_Start | 1 | 4 | fight
+num | Module_Start | 1 | 5 | fight results
+num | Module_State | module number | 1 | title
+num | Module_State | module number | 2 | field
+num | Module_State | module number | 3 | menu
+num | Module_State | module number | 4 | fight
+num | MotionWish_Set | what | 1 | stand
+num | MotionWish_Set | what | 3 | fall
+num | MotionWish_Set | what | 4 | kick
+num | MotionWish_SetUsual | number | 0 | none
+num | MotionWish_SetUsual | number | 1 | stand
+num | MotionWish_SetUsual | number | 3 | walk
+num | MotionWish_SetUsual | number | 7 | kicked
+num | Motion_MayBegin | wish | 1 | stand
+num | Motion_MayBegin | wish | 2 | guard
+num | Motion_MayBegin | wish | 3 | walk
+num | Motion_MayBegin | wish | 4 | attack
+num | Motion_MayBegin | wish | 5 | flinch
+num | Motion_MayBegin | wish | 6 | dodge
+num | Motion_MayBegin | wish | 7 | hurt by blaze
+num | Motion_MayBegin | wish | 8 | rest
+num | Motion_MayBegin | wish | b | big spell
+num | Motion_MayBegin | wish | c | use item
+num | Motion_MayBegin | wish | d | break guard
+num | Motion_MayBegin | wish | e | stand up
+num | Motion_MayBegin | wish | f | fly
+num | Motion_MayBegin | wish | 10 | fall down
+num | Motion_MayBegin | wish | 12 | defeat
+num | Motions_FindPlace | kind | -1 | any
+num | Motions_FindPlace | n | 1 | stand
+num | Movement_Clear | without end routine | 0 | no
+num | Movement_Clear | without end routine | 1 | yes
+num | Mover_Hold | hold state | 0 | go on
+num | Mover_Hold | hold state | 1 | stand still
+num | Mover_Hold | hold state | 2 | end
+num | Music_BackTo | place | 0 | room
+num | Music_BackTo | place | 1 | fight
+num | Music_BackTo | place | 2 | scene
+num | Music_Clear | place 0-2 or -1 = the one that plays | 0 | room
+num | Music_Clear | place 0-2 or -1 = the one that plays | 1 | fight
+num | Music_Clear | place 0-2 or -1 = the one that plays | 2 | scene
+num | Music_SendBlock | kind | 0 | music
+num | Music_SendBlock | kind | 1 | piece of set
+num | Music_SendBlock | kind | 2 | plain film sound
+num | Music_SendBlock | kind | 3 | packed stream
+num | Number_ToWide | filler | 20 | blank
+num | Number_ToWide | filler | 30 | zero
+num | Pack_Entry | number | 5 | ground of room
+num | Pack_Entry | number | 6 | texts of room
+num | Pack_Entry | number | 7 | vibration of room
+num | Pack_Entry | number | 8 | bump shapes of room
+num | Pack_Entry | number | 9 | sound set of room
+num | Packet_SetRegister | register number | 9 | clamping, second set
+num | Packet_SetRegister | register number | 15 | smoothing, second set
+num | Packet_SetRegister | register number | 43 | blending, second set
+num | Packet_SetRegister | register number | 48 | pixel tests, second set
+num | Page_NeedPicture | 0 | 0 | picture of file 189
+num | Page_NeedPicture | 0 | 1 | picture of file 190
+num | Page_NeedPicture | 1 | 1 | clock
+num | Page_NeedPicture | 1 | 1f | menu frame and signs
+num | Page_NeedPicture | 1 | 23 | digits and labels
+num | Page_NeedPicture | 1 | 24 | item icons
+num | Page_NeedPicture | 1 | 28 | Lucky Feeling reels
+num | Page_NeedPicture | 1 | 29 | weapon book marks
+num | Page_NeedPicture | 1 | 2a | settings paper
+num | Page_NeedPicture | 1 | 2e | friends' book
+num | Page_NeedPicture | 1 | 2f | friends' book frame, digits
+num | Page_NeedPicture | 1 | 32 | town map, top
+num | Page_NeedPicture | 1 | 33 | town map, middle
+num | Page_NeedPicture | 1 | 34 | town map, bottom
+num | Page_NeedPicture | 1 | 35 | world map, top
+num | Page_NeedPicture | 1 | 36 | world map, middle
+num | Page_NeedPicture | 1 | 37 | world map, bottom
+num | Page_NeedPicture | 1 | 38 | floor plans
+num | Page_NeedPicture | 1 | 39 | more floor plans
+num | Page_NeedPicture | 1 | 3a | floor map paper, signs
+num | Page_NeedPicture | 2 | 1 | clock place
+num | Page_NeedPicture | 2 | a | menu frame place
+num | Page_NeedPicture | 2 | b | menu digits place
+num | Page_NeedPicture | 2 | c | menu icons place
+num | Page_NeedPicture | 2 | e | field frame place
+num | Page_NeedPicture | 2 | 11 | save frame place
+num | Page_NeedPicture | 2 | 12 | save digits place
+num | Page_NeedPicture | 2 | 13 | settings place
+num | Page_NeedPicture | 2 | 14 | reels place
+num | Page_NeedPicture | 2 | 16 | weapon book place
+num | Page_NeedPicture | 2 | 1a | floor map place 1
+num | Page_NeedPicture | 2 | 1b | floor map place 2
+num | Page_NeedPicture | 2 | 1c | floor map place 3
+num | Page_NeedPicture | 2 | 1d | town map place 1
+num | Page_NeedPicture | 2 | 1e | town map place 2
+num | Page_NeedPicture | 2 | 1f | town map place 3
+num | Page_NeedPicture | 2 | 20 | world map place 1
+num | Page_NeedPicture | 2 | 21 | world map place 2
+num | Page_NeedPicture | 2 | 22 | world map place 3
+num | Page_NeedPicture | 2 | 23 | found note frame place
+num | Page_NeedPicture | 2 | 24 | friends' book place 1
+num | Page_NeedPicture | 2 | 25 | friends' book place 2
+num | Page_NeedPicture | 2 | 29 | shop digits place
+num | Party_Clear | keep leader | 0 | no
+num | Party_Clear | keep leader | 1 | yes
+num | Party_Remove | close gap | 0 | no
+num | Party_Remove | close gap | 1 | yes
+num | PauseMenu_DropPage | comes back | 0 | no
+num | PauseMenu_DropPage | comes back | 1 | yes
+num | PersonFile_DropUses | uses | 1 | one user
+num | PersonFile_DropUses | uses | 80000000 | only the mark for good
+num | PersonFile_Get | later | 0 | order now
+num | PersonFile_Get | later | 1 | only make entry
+num | PersonFile_Get | uses | 1 | one user
+num | PersonFile_Get | uses | 80000000 | keep loaded
+num | PersonFile_Get | uses | 0 | only hand over
+num | PersonFile_Get | buffer | 0 | none
+num | PersonFile_Release | uses | 1 | one user
+num | PersonFile_Release | uses | 80000000 | only the mark for good
+num | PersonFile_Where | part | 0 | figure
+num | PersonFile_Where | part | 1 | motions
+num | PersonFile_Where | part | 7 | events
+num | PersonFile_Where | part | 8 | fight script
+num | PersonFile_Where | part | 3 | motions for fights
+num | PersonFile_Where | part | 4 | victory or volty motions
+num | PersonModel_Get | uses | 1 | one user
+num | PersonModel_Get | uses | 80000000 | keep loaded
+num | Person_EnterLeave | come go bits | 1 | may come
+num | Person_EnterLeave | come go bits | 3 | may come and go
+num | Person_Files | buffer | 0 | none
+num | Person_Files | later | 0 | order now
+num | Person_Files | later | 1 | only make entry
+num | Person_Files | uses | 0 | only hand over
+num | Person_Files | uses | 1 | one user
+num | Person_Files | uses | 80000000 | keep loaded
+num | PictureMemory_TakePalette | want address | 0 | no
+num | PictureMemory_TakePalette | want address | 1 | yes
+num | PictureSheet_Create | place | d | party portraits, pause menu
+num | PictureSheet_Create | place | 10 | party portraits
+num | PictureSheet_Create | place | 19 | portraits
+num | PictureSheet_Create | place | 28 | save portraits
+num | PictureStrip_Setup | texture behind | 0 | no
+num | PictureStrip_Setup | texture behind | 1 | yes
+num | Program_Begin | kind | 1 | field
+num | Program_Begin | kind | 3 | pause menu
+num | Program_Begin | kind | 4 | map
+num | Program_IsRunning | n | 0 | any program
+num | Program_IsRunning | n | 1 | title
+num | Program_IsRunning | n | 2 | field
+num | Program_IsRunning | n | 4 | fight
+num | Program_IsRunning | n | 5 | fight results
+num | Program_IsRunning | really running | 0 | loaded is enough
+num | Program_IsRunning | really running | 1 | must be running
+num | Request_Give | forget file | 0 | no
+num | Request_Give | forget file | 1 | yes
+num | Request_Give | keep buffer | 0 | no
+num | Request_Give | keep buffer | 1 | yes
+num | Request_Start | file | 1a | letters
+num | Request_Start | file | b6 | flag groups
+num | Request_Start | file | b8 | shared scripts
+num | Request_Start | file | b9 | day plans
+num | Request_Start | file | cd | small portraits
+num | Room_Change | hidden | 0 | shown
+num | Room_Change | hidden | 1 | hidden
+num | Room_Change | place | 0 | room in use
+num | Room_Change | place | 1 | next room
+num | Room_Change | place | 2 | fight room
+num | Room_Change | room | 3de | title room
+num | Room_Change | room | 3df | installer room
+num | Room_Drop | place | 0 | room in use
+num | Room_Drop | place | 1 | next room
+num | Room_IsLoading | place | -1 | any
+num | Room_IsLoading | place | 0 | room in use
+num | Room_IsLoading | place | 1 | next room
+num | Room_SwitchOrder | bits | 20 | only start room script
+num | Room_SwitchOrder | bits | 21 | drop old, start script
+num | Room_SwitchOrder | place | 0 | room in use
+num | Room_SwitchOrder | place | 1 | next room
+num | SLZ_Block | number | 0 | first block
+num | SLZ_Unpack | number | 0 | first block
+num | SavePage_SetText | line | 1 | reading saves
+num | SavePage_SetText | line | 2 | choose file to save
+num | SavePage_SetText | line | 9 | leave without saving
+num | SavePage_SetText | line | b | choose data to load
+num | SavePage_ShowMessage | line | 8 | save complete
+num | SavePage_ShowMessage | line | a | not enough space
+num | SavePage_ShowMessage | line | e | loading complete
+num | SavePage_ShowMessage | line | 17 | save failed
+num | SavePage_ShowMessage | line | 18 | format failed
+num | Save_Checksum | head only | 0 | no
+num | Save_Checksum | head only | 1 | yes
+num | Save_Scramble | all | 0 | no
+num | Save_Scramble | all | 1 | yes
+num | ScreenState_NoteWindows | hold | 0 | no
+num | ScreenState_NoteWindows | hold | 1 | yes
+num | ScreenState_NoteWindows | keep shown | 0 | no
+num | ScreenState_NoteWindows | keep shown | 1 | yes
+num | ScreenState_RestoreActorGroups | drop | 0 | put back
+num | ScreenState_RestoreActorGroups | drop | 1 | only forget
+num | ScreenState_RestoreCameraStop | drop | 0 | put back
+num | ScreenState_RestoreCameraStop | drop | 1 | only forget
+num | ScreenState_RestoreColour | drop | 0 | put back
+num | ScreenState_RestoreColour | drop | 1 | only forget
+num | ScreenState_RestoreGlow | drop | 0 | put back
+num | ScreenState_RestoreGlow | drop | 1 | only forget
+num | ScreenState_RestoreHidden | drop | 0 | put back
+num | ScreenState_RestoreHidden | drop | 1 | only forget
+num | ScreenState_RestoreRoom | drop | 0 | put back
+num | ScreenState_RestoreRoom | drop | 1 | only forget
+num | ScreenState_RestoreRoomGroup | drop | 0 | put back
+num | ScreenState_RestoreRoomGroup | drop | 1 | only forget
+num | ScreenState_RestoreSwitches | drop | 0 | put back
+num | ScreenState_RestoreSwitches | drop | 1 | only forget
+num | ScreenState_RestoreWindows | drop | 0 | put back
+num | ScreenState_RestoreWindows | drop | 1 | only forget
+num | Screen_DrawWord | n | 0 | frame
+num | Screen_DrawWord | n | 1 | depth buffer
+num | Screen_DrawWord | n | 2 | offset
+num | Screen_DrawWord | n | 3 | scissor
+num | Screen_DrawWord | n | 4 | pixel tests
+num | Screen_SetView | own copy | 0 | no
+num | Screen_SetView | own copy | 1 | yes
+num | Screen_SetView | own memory | 0 | no
+num | Screen_SetView | own memory | 1 | yes
+num | Script_FindSlot | copy | 0 | first copy
+num | Script_FindSlot | kind | -1 | any
+num | Script_FindSlot | kind | 1 | scene
+num | Script_FindSlot | kind | 2 | the person's own
+num | Script_FindSlot | kind | 3 | room
+num | Script_FindSlot | kind | 4 | walks a route
+num | Script_FindSlot | kind | c | kick
+num | Script_FindSlot | kind | d | talk
+num | Script_FindSlot | number | -1 | any
+num | Script_FindSlot | person | 0 | anybody
+num | Script_Start | copy | 0 | first copy
+num | Script_Start | kind | 1 | scene
+num | Script_Start | kind | 2 | the person's own
+num | Script_Start | kind | 3 | room
+num | Script_Start | kind | b | new day
+num | Script_Start | kind | c | kick
+num | Script_Start | kind | d | talk
+num | Script_Start | number | 3e8 | shared new day
+num | Script_Start | person | 0 | nobody
+num | Script_Start | slot | -1 | any free
+num | Script_StopAll | kind | 0 | any kind
+num | Script_StopAll | kind | 1 | scene
+num | Script_StopAll | kind | 3 | room
+num | Script_StopAll | kind | c | kick
+num | Script_StopAll | kind | d | talk
+num | ScrollBar_Play | animation | 0 | up
+num | ScrollBar_Play | animation | 2 | down
+num | ScrollBar_Play | animation | 4 | still
+num | SetFlag | n | da | fight won, pictures run
+num | SetFlag | n | dc | fight is on
+num | SetFlag | n | 11a8 | won pictures shown
+num | Shout_End | at once | 0 | no
+num | Shout_End | at once | 1 | yes
+num | Shout_EndCurrent | at once | 0 | no
+num | Shout_EndCurrent | at once | 1 | yes
+num | Shout_EndOf | number | ca | cannot do it
+num | Shout_EndOf | number | cb | not now
+num | Shout_EndOf | number | cc | yes
+num | Shout_EndOf | number | cd | little HP left
+num | Shout_EndOf | number | da | nothing to do
+num | Shout_Start | number | c8 | defeated
+num | Shout_Start | number | cd | little HP left
+num | Shout_Start | number | d0 | enemy defeated
+num | Shout_Start | number | d1 | player's fighter lies
+num | Shout_Start | number | d2 | many aim at him
+num | Shout_Start | number | d6 | big spell
+num | Shout_Start | number | d7 | miracle
+num | Shout_Start | number | e0 | cry when hurt
+num | Shout_Start | number | e1 | robbed an enemy
+num | Shout_Start | number | e2 | was robbed
+num | SoundThread_QueueTransfer | from an interrupt | 0 | no
+num | SoundThread_QueueTransfer | from an interrupt | 1 | yes
+num | Sound_Command | command | 2 | exchange addresses
+num | Sound_Command | command | 3 | master volume
+num | Sound_Command | command | 6 | sound output
+num | Sound_Command | command | 7 | make set slot
+num | Sound_Command | command | 9 | voice update
+num | Sound_Command | command | a | plain stream
+num | Sound_Command | command | b | begin set
+num | Sound_Command | command | c | finish set
+num | Sound_Command | command | e | disc key
+num | Sound_Command | command | 10 | play
+num | Sound_Command | command | 12 | end sound
+num | Sound_Command | command | 13 | ask about one
+num | Sound_Command | command | 14 | ask what plays
+num | Sound_Command | command | 15 | volume
+num | Sound_Command | command | 17 | music volume
+num | Sound_Command | command | 18 | keep music place
+num | Sound_Command | command | 19 | ask music place
+num | Sound_Command | command | 1b | set echo
+num | Sound_Command | interrupts off | 0 | no
+num | Sound_Command | command | 1 | start sound program
+num | Sound_Command | command | 1c | ask if echo changes
+num | Sound_Play | number | 0 | cursor moves
+num | Sound_Play | number | 1 | chosen
+num | Sound_Play | number | 2 | back
+num | Sound_Play | number | 3 | not possible
+num | Sound_Play | number | 5 | menu opens
+num | Sound_Play | number | 8 | list sorted or reels won
+num | Sound_Play | number | f | page changes or money rises
+num | Sound_Play | number | 12 | value raised or new skill
+num | Sound_Play | number | 5e | item used
+num | Sound_Play | number | 63 | fight begins
+num | Sound_Play | number | 65 | defeated one fades
+num | Sound_Play | number | 7f | link breaks
+num | Sound_Play | number | 85 | link begins
+num | Sound_Play | set | -2 | voices, second file
+num | Sound_Play | set | 0 | always loaded set
+num | Sound_Play | set | 8 | the room's own
+num | Sound_Play | number | 4 | saved or loaded
+num | Sound_Play | number | 6 | thing obtained
+num | Sound_Play | number | 9 | somebody joins
+num | Sound_Play | number | a | somebody leaves
+num | Sound_Play | number | b | friend added to list
+num | Sound_Play | number | 10 | experience counts
+num | Sound_Play | number | 11 | money falls
+num | Sound_Play | number | c | target changed
+num | Sound_SendPlayStream | number | -5 | music, memory first
+num | Sound_SendPlayStream | number | -4 | packed film sound
+num | Sound_SendPlayStream | number | -3 | music in memory
+num | Sound_SendPlayStream | number | -2 | plain film sound
+num | Sound_StopKind | kind | 1 | sounds of scripts
+num | Sound_StopKind | kind | 2 | speech
+num | Sound_StopKind | kind | 3 | sounds of actors
+num | Sound_StopKind | kind | 4 | steps
+num | Sprite_Animate | what | 6 | texture place
+num | Sprite_Animate | what | 7 | colour
+num | Sprite_Animate | what | 8 | place
+num | Sprite_Animate | what | 9 | scale
+num | Sprite_Animate | what | a | turn
+num | Sprite_SetTexture | format | -1 | as in file
+num | Sprite_SetTexture | mode | 0 | modulate
+num | Sprite_SetTexture | use opacity | 1 | yes
+num | Status_Attack | item | -1 | as worn
+num | Status_Defence | item | -1 | as worn
+num | String | 2 | -1 | the part's own colour
+num | ActorPart_Destruct | free | 0 | no
+num | TextLetters_Make | how | 0 | line of file
+num | TextLetters_Make | how | 1 | program's string
+num | TextLetters_Make | how | 2 | ready letters
+num | Text_FreeGroup | mark | 3 | title
+num | Text_FreeGroup | mark | 16 | question
+num | Text_FreeGroup | mark | fa | script text
+num | Texture_FreeFiles | place | -1 | all
+num | Texture_FreeFiles | place | 18 | target marks
+num | Texture_FreeFiles | place | 26 | big portrait
+num | Texture_IsLoading | place | -1 | any
+num | Texture_IsLoading | place | 26 | big portrait or friends part 3
+num | Texture_IsLoading | place | 25 | all friends, first part
+num | Texture_IsLoading | place | 24 | all friends, second part
+num | Texture_MakeTex0 | format | -1 | as in file
+num | Texture_MakeTex0 | mode | 0 | modulate
+num | Texture_MakeTex0 | mode | 1 | decal
+num | Texture_MakeTex0 | use opacity | 1 | yes
+num | Texture_OrderPicture | n | 0 | none
+num | Throw_SetState | state | 0 | stands
+num | Throw_SetState | state | 1 | waits to fall
+num | Throw_SetState | state | 3 | falls
+num | Throw_SetState | state | 4 | bounces up
+num | Throw_SetState | state | 5 | comes down again
+num | Throw_SetState | state | a | held
+num | Throw_SetState | state | b | held in air
+num | Throw_SetState | state | c | let down
+num | Throw_SetWay | seen from actor | 0 | no
+num | Throw_SetWay | seen from actor | 1 | yes
+num | TitleSavePage_SetText | line | 1 | reading saves
+num | TitleSavePage_SetText | line | 2 | choose file to save
+num | TitleSavePage_SetText | line | 9 | leave without saving
+num | TitleSavePage_SetText | line | b | choose data to load
+num | TitleSavePage_ShowMessage | line | 8 | save complete
+num | TitleSavePage_ShowMessage | line | a | not enough space
+num | TitleSavePage_ShowMessage | line | e | loading complete
+num | TitleSavePage_ShowMessage | line | 17 | save failed
+num | TitleSavePage_ShowMessage | line | 18 | format failed
+num | TitleSave_Checksum | head only | 0 | no
+num | TitleSave_Checksum | head only | 1 | yes
+num | TitleSave_Scramble | all | 0 | no
+num | TitleSave_Scramble | all | 1 | yes
+num | WaitForVBlank | only look | 0 | no
+num | WaitForVBlank | only look | -1 | yes
+num | Warp_AddStripColoured | fan | 0 | strip
+num | Warp_AddStripColoured | fan | 1 | fan
+num | Widget_IsAnimating | mask | -1 | all animations
+num | Widget_LetterOwner | n 0-3 | 0 | first owner
+num | Widget_LetterOwner | n 0-3 | 1 | second owner
+num | Widget_LetterOwner | n 0-3 | 2 | third owner
+num | Widget_LetterOwner | n 0-3 | 3 | fourth owner
+num | Widget_ScrollTo | n | 0 | first entry
+num | BattleMenuFrame_ShowParts | show | 0 | hide
+num | BattleMenuFrame_ShowParts | show | 1 | show
+num | BattleMenuFrame_ShowParts | which | 1 | part 1
+num | BattleMenuFrame_ShowParts | which | 2 | part 5
+num | BattleMenuFrame_ShowParts | which | 3 | parts 1 and 5
+num | Widget_StopAnimations | mask | -1 | all animations
+num | Window_Tell | number | 4 | enemy information
+num | Window_Tell | number | 5 | place name
+num | Window_Tell | number | 6 | speech
+num | Window_Tell | number | 8 | player's HP
+num | Window_Tell | number | 9 | question
+num | Window_Tell | number | e | hit numbers
+num | Window_Tell | number | 10 | effects
+num | Window_Tell | number | 13 | save and load
+num | Window_Tell | number | 15 | party bars
+num | Window_Tell | number | 16 | friends' book
+num | Window_Tell | number | 19 | black bars
+num | Window_Tell | number | 1a | clock
+num | Window_Tell | order | 1 | open
+num | Window_Tell | order | 2 | close
+num | Window_Tell | order | 3 | show
+num | Window_Tell | order | 4 | hide
+num | Window_Tell | order | 5 | ask for answer
+num | Window_Tell | order | 7 | new contents
+num | Window_Tell | order | 8 | hold
+num | Window_Tell | order | 9 | go on
+num | Window_Tell | order | a | menu opens
+num | Window_Tell | order | b | come in
+num | Window_Tell | order | c | go out
+num | Window_Tell | order | d | ask for state
+num | Window_Tell | order | 15/3ea | L1 menu
+num | Window_Tell | order | 15/3eb | open links page
+num | Window_Tell | order | 15/3ed | close links page
+num | Window_Tell | order | 19/3ec | at once
+
+text | BagDiscard_Draw | 7 | Items in Possession
+text | BattleItems_Write | 3 | Which item?
+text | BoxList_Pressed | 2a | Inventory is full
+text | BoxList_Write | 6 | Give which item?
+text | BoxList_Write | 7 | Check which out?
+text | BoxList_Write | 8 | Return which book?
+text | BoxList_Write | 9 | Take which book?
+text | BoxList_Write | a | Return which book?
+text | BoxList_Write | b | Take which record?
+text | BoxList_Write | c | Insert which record?
+text | BoxList_Write | d | Play which record?
+text | CancelAsk_Write | e | Cancel?
+text | CancelAsk_Write | f | Yes
+text | CancelAsk_Write | 10 | No
+text | CommandList_Write | 1 | Which command?
+text | DiscardHelp_Write | 9 | Choose item to discard
+text | DiscardNotice_Write | a | Inventory is full
+text | DiscardQuestion_Write | 18 | End?
+text | DiscardQuestion_Write | 19 | Yes
+text | DiscardQuestion_Write | 1a | No
+text | EnemyInfo_Fill | 15 | HP:
+text | EnemyInfo_Fill | 16 | ELEMENT:
+text | EnemyInfo_Fill | 17 | SPECIAL:
+text | FriendBook_WriteLine | 35 | Extra
+text | FriendBook_WriteList | 2f | Friends
+text | FriendBook_WriteList | 33 | By Name
+text | FriendBook_WriteList | 34 | By Race
+text | FriendCard_Write | 30 | Name
+text | FriendCard_Write | 31 | Race
+text | FriendCard_Write | 32 | Gender
+text | FriendList_Write | 1b | List of Friends
+text | FriendList_WriteLine | 38 | Remove
+text | FriendNote_Write | 3e | added to Friend List
+text | FriendPortrait_Write | 2e | Total
+text | GetNote_Write | 17 | Obtained
+text | GotSwap_AskWrite | 1d | Yes
+text | GotSwap_AskWrite | 1e | No
+text | GotSwap_AskWrite | 46 | End?
+text | GotSwap_WriteNew | 39 | End
+text | GotSwap_WriteNew | 43 | Item to Discard
+text | GotSwap_WriteOwn | 42 | Items in Possession
+text | GotSwap_WriteRefusal | 45 | Obtain the item in red
+text | GotSwap_WriteTitle | 44 | Inventory is full. Choose item...
+text | GotThing_Write | 17 | Obtained
+text | JobAsk_Write | 24 | Accept?
+text | JobAsk_Write | 25 | Yes
+text | JobAsk_Write | 26 | No
+text | JobDetail_Write | 21 | Client
+text | JobDetail_Write | 22 | Pay
+text | JobDetail_Write | 23 | Job
+text | JobLeave_Write | 27 | Cancel?
+text | JobLeave_Write | 28 | Yes
+text | JobLeave_Write | 29 | No
+text | JobList_Write | 20 | Client List
+text | LevelNotice_Draw | e | MAX HP
+text | LevelNotice_Draw | f | STR
+text | LevelNotice_Draw | 10 | EVA
+text | LevelNotice_Draw | 11 | DEF
+text | LevelNotice_Draw | 12 | LUCK
+text | LinkPage_Draw | d | Cancel Link
+text | MenuAbilityList_Write | 22 | List of Skills
+text | MenuAbilityList_Write | 23 | LV
+text | MenuItemAsk_Write | 18 | Really?
+text | MenuItemAsk_Write | 19 | Sure
+text | MenuItemAsk_Write | 1a | Naw
+text | MenuItemList_Write | 2c | Common Items
+text | MenuItemList_Write | 2d | Important Items
+text | MenuItemRaise_Write | 0 | STR
+text | MenuItemRaise_Write | 1 | DEF
+text | MenuItemRaise_Write | 2 | EVA
+text | MenuItemRaise_Write | 3 | LCK
+text | MenuItemTarget_Write | 13 | All enemies
+text | MenuItemUse_Write | 15 | Use
+text | MenuItemUse_Write | 16 | Discard
+text | MenuItemUse_Write | 17 | Read
+text | MenuItemWhom_OpenCaption | 36 | Already learned
+text | MenuItemWhom_OpenCaption | 37 | Max growth achieved
+text | MenuItems_TabMoved | 1c | View all common items
+text | MenuItems_TabMoved | 1d | View items that are consumed...
+text | MenuItems_TabMoved | 1e | View armor, weapons and accessories
+text | MenuItems_TabMoved | 1f | View other items
+text | MenuItems_Write | 14 | Items
+text | MenuLearned_Write | 20 | Learned
+text | MenuLinkCross_Write | 27 | None
+text | MenuLinkList_Write | 25 | List of Links
+text | MenuLinkList_Write | 26 | Remove
+text | MenuLinkShape_Write | 28 | End
+text | MenuMovesList_Write | 10 | Combo Settings
+text | MenuMovesList_Write | 28 | End
+text | MenuSettingCamera_Write | 5 | Battle Camera
+text | MenuSettingCamera_Write | 1e | Manual
+text | MenuSettingCamera_Write | 20 | Homing
+text | MenuSettingScreen_Write | 1 | Screen
+text | MenuSettingScreen_Write | 8 | 4:3
+text | MenuSettingScreen_Write | 9 | Standard television mode. Use this...
+text | MenuSettingScreen_Write | a | 16:9
+text | MenuSettingScreen_Write | b | Wide screen television mode. Changes...
+text | MenuSettingScreen_Write | 22 | If you have a progressive...
+text | MenuSettingSound_Write | 3 | Sound
+text | MenuSettingSound_Write | 10 | Mono
+text | MenuSettingSound_Write | 11 | The simple choice if you...
+text | MenuSettingSound_Write | 12 | Stereo
+text | MenuSettingSound_Write | 13 | Choose this if you have...
+text | MenuSettingSound_Write | 14 | Headphones
+text | MenuSettingSound_Write | 15 | Choose this if you are...
+text | MenuSettingVibration_Write | 2 | Vibration
+text | MenuSettingVibration_Write | c | On
+text | MenuSettingVibration_Write | d | Enable Vibration Mode.
+text | MenuSettingVibration_Write | e | Off
+text | MenuSettingVibration_Write | f | Disable Vibration Mode.
+text | MenuSettingVoices_Write | 4 | Voices
+text | MenuSettingVoices_Write | 18 | Voice Only
+text | MenuSettingVoices_Write | 19 | Display subtitles for non-voiced events...
+text | MenuSettingVoices_Write | 1a | Voice + Text
+text | MenuSettingVoices_Write | 1b | Play all voices and display...
+text | MenuSettingVoices_Write | 1c | Text Only
+text | MenuSettingVoices_Write | 1d | Disable voices and display subtitles...
+text | MenuSettingsList_Write | 0 | Settings Menu
+text | MenuSettingsList_Write | 1 | Screen
+text | MenuSettingsList_Write | 2 | Vibration
+text | MenuSettingsList_Write | 3 | Sound
+text | MenuSettingsList_Write | 4 | Voices
+text | MenuSettingsList_Write | 5 | Battle Camera
+text | MenuSettingsList_Write | 7 | End
+text | MenuStatusCommands_Write | 29 | Commands
+text | MenuStatusCommands_Write | 2a | Party
+text | MenuStatusCommands_Write | 2b | Single
+text | MenuStatusMoves_Write | 11 | Attacks
+text | MenuStatusValues_Write | 0 | STR
+text | MenuStatusValues_Write | 1 | DEF
+text | MenuStatusValues_Write | 2 | EVA
+text | MenuStatusValues_Write | 3 | LCK
+text | MenuStatusValues_Write | 4 | HP
+text | MenuStatusValues_Write | 21 | Equipped Skill
+text | MenuStatusVolty_Write | 12 | Volty Attacks
+text | MenuStatusWorn_Write | f | Equipment
+text | MenuWornList_Write | e | Select item to equip
+text | NewAbilityNotice_Write | 5 | Learned
+text | NewLinkNotice_Write | 5 | Learned
+text | PartyAsk_Write | 1c | Remove this character?
+text | PartyAsk_Write | 1d | Yes
+text | PartyAsk_Write | 1e | No
+text | PartyAsk_Write | 37 | Continue with this party?
+text | PartyCard_Write | 11 | Str.
+text | PartyCard_Write | 12 | Def.
+text | PartyCard_Write | 13 | Eva.
+text | PartyCard_Write | 14 | Lck.
+text | PartyNote_MakePage | 47 | Party disbanded
+text | PartyOrder_Write | 2f | By Level
+text | PartyOrder_Write | 30 | By HP
+text | PartyOrder_Write | 31 | By Strength
+text | PartyOrder_Write | 32 | By Defense
+text | PartyOrder_Write | 33 | By Evasion
+text | PartyOrder_Write | 34 | By Luck
+text | PartyOrder_Write | 35 | By Race
+text | PartyOrder_Write | 36 | By Name
+text | PartyPlaces_Write | 1f | Current Party
+text | PartyPlaces_Write | 39 | End
+text | PartyPlate_Write | 2c | Remove who from party?
+text | PartyPlate_Write | 2d | leaves your party!
+text | PartyPlate_Write | 2e | joins your party!
+text | PauseMenu_ShowHelp | 1b | Confirm Cancel Close Menu Screen...
+text | PeopleList_Build | 0 | Order who?
+text | PeopleList_Build | 2 | On who?
+text | PeopleList_Build | 4 | Use on who?
+text | PeopleList_Draw | c | ALL
+text | ResultExp_Write | 13 | EXP
+text | ResultExp_Write | 14 | Dagols
+text | SaveAsk_Write | 20 | Yes
+text | SaveAsk_Write | 21 | No
+text | SaveFinished_CursorMoved | 25 | Start a new game with...
+text | SaveFinished_CursorMoved | 26 | Start from before the last...
+text | SaveFinished_Write | 22 | Strong from Start
+text | SaveFinished_Write | 23 | Continue
+text | SaveFinished_Write | 24 | Cancel
+text | SaveList_AskText | 2 | Select file slot in which...
+text | SaveList_AskText | b | Select data to load.
+text | SaveList_Pressed | 5 | Create new game save data...
+text | SaveList_Pressed | 6 | Game data already exists. Overwrite...
+text | SaveList_Pressed | c | Load selected data?
+text | SaveList_Step | 3 | Memory card (8MB) (for PlayStation2)...
+text | SaveList_StepLoad | e | Loading complete.
+text | SaveList_StepSave | 8 | Save complete.
+text | SaveList_WriteLine | 1e | Unused File
+text | SaveList_WriteLine | 1f | Other Game Data
+text | SaveList_WriteLine | 27 | File is corrupt.
+text | SavePage_Format | 4 | Formatting. Do not remove memory...
+text | SavePage_Format | 18 | Format failed.
+text | SavePage_Format | 28 | Format successful.
+text | SavePage_LoadFile | d | Loading game data. Do not...
+text | SavePage_LoadFile | 15 | Load failed! Game save data...
+text | SavePage_LoadFile | 16 | Load failed.
+text | SavePage_ReadCard | 1 | Getting game data. Do not...
+text | SavePage_ReadCard | 2 | Select file slot in which...
+text | SavePage_ReadCard | a | Insufficient free space on memory...
+text | SavePage_ReadCard | b | Select data to load.
+text | SavePage_ReadCard | 11 | No Radiata Stories save data...
+text | SavePage_ReadCard | 19 | Could not load file.
+text | SavePage_SaveFile | 7 | Saving data. Do not remove...
+text | SavePage_SaveFile | 17 | Save failed.
+text | SavePage_Step | 13 | No memory card (8MB) (for...
+text | SavePage_StepChoice | 13 | No memory card (8MB) (for...
+text | SaveSlots_AskText | 0 | Select MEMORY CARD slot.
+text | SaveSlots_Pressed | 9 | Game data has not been...
+text | SaveSlots_Write | 1c | MEMORY CARD Slot 1
+text | SaveText_Write | 1c | MEMORY CARD Slot 1
+text | ShopList_Button | 2a | Inventory is full
+text | ShopList_Button | 2b | Not enough money
+text | ShopList_Write | 3a | Product Name
+text | ShopList_Write | 3b | Rate
+text | ShopList_Write | 3c | Own
+text | ShopList_Write | 3d | Inventory
+text | ShopMoney_Write | 15 | Total
+text | ShopMoney_Write | 16 | Total
+text | ShopPutOn_Write | 3f | Equip?
+text | ShopPutOn_Write | 40 | Yes
+text | ShopPutOn_Write | 41 | No
+text | ShopSure_Write | 3 | Continue?
+text | ShopSure_Write | 4 | Yes
+text | ShopSure_Write | 5 | No
+text | ShopValues_Write | 11 | Str.
+text | ShopValues_Write | 12 | Def.
+text | ShopValues_Write | 13 | Eva.
+text | ShopValues_Write | 14 | Lck.
+text | SkillNotice_Write | 5 | Learned
+text | SureAsk_Write | 0 | You sure?
+text | SureAsk_Write | 1 | Yes
+text | SureAsk_Write | 2 | No
+text | TitleSaveAsk_Write | 20 | Yes
+text | TitleSaveAsk_Write | 21 | No
+text | TitleSaveFinished_CursorMoved | 25 | Start a new game with...
+text | TitleSaveFinished_CursorMoved | 26 | Start from before the last...
+text | TitleSaveFinished_Write | 22 | Strong from Start
+text | TitleSaveFinished_Write | 23 | Continue
+text | TitleSaveFinished_Write | 24 | Cancel
+text | TitleSaveList_AskText | 2 | Select file slot in which...
+text | TitleSaveList_AskText | b | Select data to load.
+text | TitleSaveList_Pressed | 5 | Create new game save data...
+text | TitleSaveList_Pressed | 6 | Game data already exists. Overwrite...
+text | TitleSaveList_Pressed | c | Load selected data?
+text | TitleSaveList_Step | 3 | Memory card (8MB) (for PlayStation2)...
+text | TitleSaveList_StepLoad | e | Loading complete.
+text | TitleSaveList_StepSave | 8 | Save complete.
+text | TitleSaveList_WriteLine | 1e | Unused File
+text | TitleSaveList_WriteLine | 1f | Other Game Data
+text | TitleSaveList_WriteLine | 27 | File is corrupt.
+text | TitleSavePage_Format | 4 | Formatting. Do not remove memory...
+text | TitleSavePage_Format | 18 | Format failed.
+text | TitleSavePage_Format | 28 | Format successful.
+text | TitleSavePage_LoadFile | d | Loading game data. Do not...
+text | TitleSavePage_LoadFile | 15 | Load failed! Game save data...
+text | TitleSavePage_LoadFile | 16 | Load failed.
+text | TitleSavePage_ReadCard | 1 | Getting game data. Do not...
+text | TitleSavePage_ReadCard | 2 | Select file slot in which...
+text | TitleSavePage_ReadCard | a | Insufficient free space on memory...
+text | TitleSavePage_ReadCard | b | Select data to load.
+text | TitleSavePage_ReadCard | 11 | No Radiata Stories save data...
+text | TitleSavePage_ReadCard | 19 | Could not load file.
+text | TitleSavePage_SaveFile | 7 | Saving data. Do not remove...
+text | TitleSavePage_SaveFile | 17 | Save failed.
+text | TitleSavePage_Step | 13 | No memory card (8MB) (for...
+text | TitleSavePage_StepChoice | 13 | No memory card (8MB) (for...
+text | TitleSaveSlots_AskText | 0 | Select MEMORY CARD slot.
+text | TitleSaveSlots_Pressed | 9 | Game data has not been...
+text | TitleSaveSlots_Write | 1c | MEMORY CARD Slot 1
+text | TitleSaveText_Write | 1c | MEMORY CARD Slot 1
+text | WeaponNotice_Write | 5 | Learned
+text | WonDiscard_Draw | 8 | Item to Discard
+text | WonDiscard_Draw | b | End
+text | WonItems_Draw | 6 | Acquired Items

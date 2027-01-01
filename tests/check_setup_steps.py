@@ -8,7 +8,7 @@ import ast, glob, os, re, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIND = r'\.(?:json|png|ogg|ogv|gltf|moves|bin|txt)(?:\.gz)?'
 # opened by scripts but not made by SETUP.cmd, and why that is right
-KNOWN = {'mod.json': 'of a mod', 'settings.json': "the player's", '_settings.json': "a hunt's own", 'save*.json': "the player's", 'autosave.json': "written by the game", 'autosave-*.json': "one that was set aside"}
+KNOWN = {'mod.json': 'of a mod', 'japanese.json': 'only with the Japanese disc as well', 'settings.json': "the player's", '_settings.json': "a hunt's own", 'save*.json': "the player's", 'autosave.json': "written by the game", 'autosave-*.json': "one that was set aside"}
 
 
 def read(path):

@@ -245,7 +245,7 @@ func _visit(p: PortPage, depth := 1) -> void:
 		for n in list.texts.size():
 			if depth >= DEEP or p is PortQuestion or p is PortSavePage or many >= FEW:
 				break
-			if p is PortSettings and n != PortSettings.LINES.size():      # nothing is changed there
+			if p is PortSettings and n != PortSettings.lines().size():      # nothing is changed there
 				continue
 			if not is_instance_valid(p) or p.is_queued_for_deletion():
 				return

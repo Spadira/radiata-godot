@@ -1,0 +1,843 @@
+scene,script,kind,room,people,starts,leads_to,flags_set,film_music,lines,first_line,used,certainty
+400,1,scene,1f Dawnbay Diner + 14 Earth Valley,"Jack, Gob, Ridley, Aesop, Monki, figure 2212","room 14 (Earth Valley), its script 103 (flag 145)",,"161, 1219, 121a, 121b, 121c, 121d","music 15, music 14, music 96",16,,yes,sure
+401,1,scene,1f8 Theater Vancoor 1st Floor + 1fb Theater Vancoor 2nd Floor,"Thanos, Jack, Clive",follows 506.18,later 508.1 (flag 1153),"1153, 698 = 1 (days to wait), 1296",music 7,44,,yes,sure
+402,1,scene,ab Ridley's Room + 2f2 Jack's Place,"Jack, Ganz, figure 2217",enter room ab (Ridley's Room) (flag 309),later 656.1 (flag 119a),"119a, 698 = 0 (days to wait)",music 127,13,,yes,sure
+403,1,scene,29c Library,Jack,floor area 106 of room 29c (Library) (flags 30e-30f = 1),later 403.2 (flag 30e) | later 403.3 (flag 30e),"79e, 30e = 2, 12ac",,19,,yes,sure
+403,2,scene,15c Goblin Cemetery,"Gobblehope IX, Jack, figure 1084 (Bone Goblin)",enter room 15c (Goblin Cemetery) (flags 30e-30f = 2),"fight (Gobblehope IX, figure 1084), then 403.4",,music 15,14,,yes,sure
+403,3,scene,14c Dorse Region,Jack,"floor area 100 of room 14c (Dorse Region) (flag 79e, flags 30e-30f = 2)",,30d,,4,,yes,sure
+403,4,scene,15c Goblin Cemetery,Jack,after the fight ordered in 403.2,later 403.5 (flag 30e),30e = 3,,2,,yes,sure
+403,5,scene,15c Goblin Cemetery,Jack,floor area 205 of room 15c (Goblin Cemetery) (flags 30e-30f = 3),,,music 112,2,,yes,sure
+404,1,scene,6f Algandars Castle,"Ardoph, Jack, Dimitri, figure 1138 (Subordinate Mage)",enter room 6f (Algandars Castle) (flags 30a-30b = 1),later 404.2 (flag 30a),"30a = 2, 31f, 12a9",music 15,35,,yes,sure
+404,2,scene,ea Summoning Room,"Jack, figure 1089 (Archdemon)",enter room ea (Summoning Room) (flags 30a-30b = 2),"fight (figure 1089, figure 1152), then 404.4",31f,music 85,2,,yes,sure
+404,3,scene,6f Algandars Castle + 60 Septem Region,"Jack, Ardoph, Dimitri, figure 1138 (Subordinate Mage)",enter room 6f (Algandars Castle) (flags 30a-30b = 3),,"31c, 1d56 = 2",music 15,9,,yes,sure
+404,4,scene,ea Summoning Room + 63 Algandars Castle,Jack,after the fight ordered in 404.2,,,,2,,yes,sure
+405,1,scene,1b5 Path of the Spider,"Jack, figure 1105 (Mud Ponbabar)",enter room 1b5 (Path of the Spider) (flag 30c),"fight (figure 1105, figure 1090), then 405.4","325, 1d50 = 2",music 104,3,,yes,sure
+405,2,scene,190 Path of the Spider,Jack,enter room 190 (Path of the Spider) (flag 122c),,,,1,,yes,sure
+405,3,scene,1ae Path of the Spider,Jack,enter room 1ae (Path of the Spider) (flag 122d),,,,6,,yes,sure
+405,4,scene,1b5 Path of the Spider,Jack,after the fight ordered in 405.1,,,,3,,yes,sure
+406,1,scene,309 Club Vampire 2nd Floor,"Nocturne, Jack, Gerald",after a fight with Nocturne (75) [never],406.2,,,25,,no start found,sure
+406,2,scene,205 Infirmary + 204 Theater Vancoor Basement 1st Floor,"Gerald, Jack",follows 406.1,,1d54 = 2,,9,,no start found,sure
+407,1,scene,2e4 Path of Swords and Wisdom,Jack,floor area 112 of room 2e4 (Path of Swords and Wisdom) (flag 308),later 407.2 (flag 125e),"125e, 698 = 0 (days to wait)",,7,,yes,sure
+407,2,scene,1f3,Jack,"story director: flag 125e, after a night in bed or 22:00-23:59",800.5,1347,,0,,yes,sure
+408,1,scene,55 Septem Cave,"Jack, figure 1127 (Trap Octopus)",enter room 55 (Septem Cave) (flag 7bf),"fight (figure 1127), then 408.2",,,6,,yes,sure
+408,2,scene,55 Septem Cave,Jack,after the fight ordered in 408.1,later 408.4 (flag 7c0),7c0,,2,,yes,sure
+408,3,scene,24f Olacion Order Chapel + 24e Olacion Order Shrine,"Kain, Jack",enter room 24f (Olacion Order Chapel) (flag 31d),later 408.1 (flag 7bf),7bf,music 74,29,,yes,sure
+408,4,scene,24f Olacion Order Chapel + c0 Conference Hall,"Kain, Jack, figure 2239",enter room 24f (Olacion Order Chapel) (flag 7c0),514.2,"33e, 1d58 = 2",music 74,26,,yes,sure
+409,1,scene,20b Star's Room + 1f5 Yellow Town of the Sun and Glory,"Jack, Sebastian, Star, figure 1085 (RoboStar)",enter room 20b (Star's Room) (flag 322),"fight (figure 1085), then 409.2",,music 35,44,,yes,sure
+409,2,scene,1f5 Yellow Town of the Sun and Glory + 1f8 Theater Vancoor 1st Floor,"Jack, Sebastian, Star",after the fight ordered in 409.1,,"1d5a = 2, 326",,5,,yes,sure
+410,1,scene,224 Radiata Echidna Gate Entrance,"Ursula, Jack, figure 1086 (Melissa)",enter room 224 (Radiata Echidna Gate Entrance) (flag 327),"fight (figure 1086), then 410.2",,"music 14, music 59",24,,yes,sure
+410,2,scene,224 Radiata Echidna Gate Entrance + 3ac Blue Town of Water and Wisdom,"Ursula, Jack, figure 1086 (Melissa)",after the fight ordered in 410.1,later 432.1 (flag 12a8),"12a8, 1d5e = 2",music 34,10,,yes,sure
+410,3,scene,202 Chief's Room + 201 Theater Vancoor 4th Floor,"Elwen, Jack",enter room 202 (Chief's Room) (flag 115c),later 410.1 (flag 327),327,,13,,yes,sure
+411,1,scene,224 Radiata Echidna Gate Entrance,"Ursula, Jack, figure 1087 (Melissa II)",enter room 224 (Radiata Echidna Gate Entrance) (flag 328),"fight (figure 1087), then 411.2",,"music 14, music 59",24,,yes,sure
+411,2,scene,224 Radiata Echidna Gate Entrance + 3ac Blue Town of Water and Wisdom,"Jack, Ursula, figure 1087 (Melissa II)",after the fight ordered in 411.1,,"1d60 = 2, 329","music 34, music 14",17,,yes,sure
+412,1,scene,1c6 Dwarf Tunnel,"Jack, figure 1083 (Rockdigger)",enter room 1c6 (Dwarf Tunnel) (flag 337),"fight (figure 1083), then 412.2",338,,1,,yes,sure
+412,2,scene,1c6 Dwarf Tunnel,Jack,after the fight ordered in 412.1,later 412.4 (flag 11af),"11af, 11ad",,4,,yes,sure
+412,3,scene,16 Elder's Residence 2nd Floor + 15 Elder's Residence 1st Floor,"Gonovitch, Jack",enter room 16 (Elder's Residence 2nd Floor) (flag 11ae),later 412.1 (flag 337),"337, 324",,29,,yes,sure
+412,4,scene,16 Elder's Residence 2nd Floor + 15 Elder's Residence 1st Floor,"Jack, Gonovitch",enter room 16 (Elder's Residence 2nd Floor) (flag 11af),,1d62 = 2,,4,,yes,sure
+413,1,scene,1d3 Dwarf Tunnel,Jack,enter room 1d3 (Dwarf Tunnel) (flag 334) [never],,33a,,3,,no start found,sure
+413,2,scene,1d3 Dwarf Tunnel,"Jack, Baade",enter room 1d3 (Dwarf Tunnel) (flag 335) [never],"fight (Baade), then 413.3",,,5,,no start found,sure
+413,3,scene,1d3 Dwarf Tunnel,Jack,after the fight ordered in 413.2,,,,3,,no start found,sure
+414,1,scene,206 The Hecton Squad Locker Room,"Jarvis, Jack, Daniel",enter room 206 (The Hecton Squad Locker Room) (flag 124b),"fight (Jarvis), then 414.2",,music 60,30,,yes,sure
+414,2,scene,212 Begin Eatery + 20c Yellow Town of the Sun and Glory,"Daniel, Jack, Jarvis, Yuri, figure 2244, figure 2240, figure 2047, figure 2242",after the fight ordered in 414.1,414.3,,music 60,8,,yes,sure
+414,3,scene,2b1 Carl's Pub + 2a8 Vancoor Square,"Gerald, Jack, Daniel, Jarvis, figure 2001, figure 2024, figure 2033, figure 2047","instead of 414.2, after the fight ordered in 414.1 was lost",,,"music 62, music 60",10,,yes,sure
+415,1,scene,3ac Blue Town of Water and Wisdom,"Leona, Jack, figure 2240",door 1 of room 26c (Path of Insanity and Fanaticism) (flag 7b1),,7b2,music 14,17,,yes,sure
+416,1,scene,2f9 Dragon Lair Cave,Jack,enter room 2f9 (Dragon Lair Cave) (flag 393),later 416.2 (flag 1fd) | later 416.4 (flag 1fe) | later 416.6 (flag 1ff) | later 416.8 (flag 200) | later 416.11 (flag 201) | later 416.14 (flag 202) | later 416.16 (flag 203) | later 416.18 (flag 658) | later 416.21 (flag 63d) | later 416.23 (flag 63e) | later 416.25 (flag 63f) | later 416.28 (flag 65a),"1fd, 1fe, 1ff, 200, 201, 63d, 202, 203, +6 more",,7,,yes,sure
+416,2,scene,2fd Dragon Lair Cave,"Baade, Jack",enter room 2fd (Dragon Lair Cave) (flag 1fd),"fight (Baade), then 416.3",,music 13,2,,yes,sure
+416,3,scene,2fd Dragon Lair Cave,"Baade, Jack",after the fight ordered in 416.2,416.10,1f5,,2,,yes,sure
+416,4,scene,2fb Dragon Lair Cave,"Kelvin, Jack",enter room 2fb (Dragon Lair Cave) (flag 1fe),"fight (Kelvin), then 416.5",,music 13,2,,yes,sure
+416,5,scene,2fb Dragon Lair Cave,"Kelvin, Jack",after the fight ordered in 416.4,416.10,1f3,,2,,yes,sure
+416,6,scene,2fc Dragon Lair Cave,"Parsec, Jack",enter room 2fc (Dragon Lair Cave) (flag 1ff),"fight (Parsec), then 416.7",,music 72,2,,yes,sure
+416,7,scene,2fc Dragon Lair Cave,"Parsec, Jack",after the fight ordered in 416.6,416.10,1f4,,2,,yes,sure
+416,8,scene,2fa Dragon Lair Cave,"Cepheid, Jack",enter room 2fa (Dragon Lair Cave) (flag 200),"fight (Cepheid), then 416.27",,"music 72, music 31",2,,yes,sure
+416,9,scene,2fa Dragon Lair Cave,"Cepheid, Jack",after the fight ordered in 416.27,416.10,1f2,,2,,yes,sure
+416,10,scene,2f9 Dragon Lair Cave + 2fd Dragon Lair Cave,Jack,follows 416.3 | follows 416.5 | follows 416.7 | +1 more,later 416.11 (flag 201),201,,0,,yes,sure
+416,11,scene,2fe Dragon Lair Cave,"Radian, Jack",enter room 2fe (Dragon Lair Cave) (flag 201),"fight (Radian), then 416.12",,"music 23, music 60",16,,yes,sure
+416,12,scene,2fe Dragon Lair Cave + 2f9 Dragon Lair Cave,"Radian, Jack",after the fight ordered in 416.11,later 416.28 (flag 1fc) | later 416.14 (flag 202),"1fc, 202",music 14,1,,yes,sure
+416,13,scene,226 Distortion Corridor,Jack,follows 416.28,,,,1,,yes,sure
+416,14,scene,2b4 Distortion Corridor + 2b7,"Cairn, Jack",enter room 2b4 (Distortion Corridor) (flag 202),"fight (Cairn), then 416.15",,music 38,23,,yes,sure
+416,15,scene,2b4 Distortion Corridor,"Cairn, Jack",after the fight ordered in 416.14,later 416.16 (flag 203),203,music 34,5,,yes,sure
+416,16,scene,266 Distortion Corridor,"Valkyrie, Jack",enter room 266 (Distortion Corridor) (flag 203),"fight (Valkyrie), then 416.17",,"music 74, music 14",19,,yes,sure
+416,17,scene,266 Distortion Corridor,"Valkyrie, Jack",after the fight ordered in 416.16,later 416.21 (flag 63d) | later 416.28 (flag 659),"63d, 659",music 14,13,,yes,sure
+416,18,scene,266 Distortion Corridor,"Quasar, Jack",enter room 266 (Distortion Corridor) (flag 658),"fight (Quasar), then 416.19",,music 41,2,,yes,sure
+416,19,scene,266 Distortion Corridor,"Quasar, Jack",after the fight ordered in 416.18,later 416.28 (flag 659),659,music 74,1,,yes,sure
+416,20,scene,284 Shrine of Fray,Jack,floor area 100 of room 284 (Shrine of Fray),,,,1,,yes,sure
+416,21,scene,2a1 Shrine of Fray,"Lezard, Jack",enter room 2a1 (Shrine of Fray) (flag 63d),"fight (Lezard), then 416.22",,music 19,17,,yes,sure
+416,22,scene,2a1 Shrine of Fray,"Lezard, Jack",after the fight ordered in 416.21,later 416.23 (flag 63e) | later 416.28 (flag 65a),"63e, 65a",,3,,yes,sure
+416,23,scene,2cf Corridor of Peril,"Gabriel Celesta, Jack",enter room 2cf (Corridor of Peril) (flag 63e),"fight (Gabriel Celesta), then 416.24",,"music 24, music 112",2,,yes,sure
+416,24,scene,2cf Corridor of Peril + 2d9 Space of Chaos,"Gabriel Celesta, Jack",after the fight ordered in 416.23,later 416.25 (flag 63f) | later 416.28 (flag 65a),"63f, 65a",,2,,yes,sure
+416,25,scene,2db Corridor of Delusions,"Ethereal Queen, Jack",enter room 2db (Corridor of Delusions) (flag 63f),"fight (Ethereal Queen), then 416.26",,music 51,3,,yes,sure
+416,26,scene,2db Corridor of Delusions + 2f2 Jack's Place (human side or none) or 148 Fort Helencia Jack's Room (nonhuman side),"Ethereal Queen, Jack",after the fight ordered in 416.25,later 416.1 (flag 393),"393, 77a = 1, 1281",,4,,yes,sure
+416,27,scene,2fa Dragon Lair Cave,"Jack, Cepheid",after the fight ordered in 416.8,"fight (Cepheid), then 416.9",,,0,,yes,sure
+416,28,scene,226 Distortion Corridor + 2f9 Dragon Lair Cave + 27a Shrine of Fray + 266 Distortion Corridor + 2 more,Jack,floor area 100 of room 27a (Shrine of Fray) | floor area 100 of room 2cd (Space of Imperium) | floor area 100 of room 2d9 (Space of Chaos) | +4 more,416.13,,,0,,yes,sure
+417,1,scene,13a Fort Helencia Entrance,"Gawain, Jack",talk to Gawain (10) (flag 1169),"fight (Gawain), then 417.2",,music 58,10,,yes,sure
+417,2,scene,13a Fort Helencia Entrance,"Gawain, Jack",after the fight ordered in 417.1,later 430.1 (flag 11c0) | later 757.1 (flag 7ac),"305 = 2 (side), 425 (story mark), 11c0, 7ac, 698 = 0 (days to wait), 706","music 22, music 58",26,,yes,sure
+418,1,scene,1fc Training Facility,"Elwen, Jack",,"fight (Elwen), then 418.2",,,12,,no start found,sure
+418,2,scene,1fc Training Facility,"Jack, Elwen",after the fight ordered in 418.1,"fight (Elwen), then 418.3",,,10,,no start found,sure
+418,3,scene,1fc Training Facility,"Elwen, Jack",after the fight ordered in 418.2,,11d4,,22,,no start found,sure
+418,4,scene,1fc Training Facility + 201 Theater Vancoor 4th Floor,"Elwen, Jack",,"fight (Elwen), then 418.5",11d4,,6,,no start found,sure
+418,5,scene,1fc Training Facility,"Elwen, Jack",after the fight ordered in 418.4,,"124d += 1, 11d4, 1226",,28,,no start found,sure
+419,1,scene,aa Supply Store + ac Radiata Castle 2nd Floor Hall,"Theresa, Jack",enter room aa (Supply Store) (flag 114),later 419.2 (flag 113a),"113a, 125f",,16,,yes,sure
+419,2,scene,a5 Basement 1st Floor Hall,"Jack, Heavy Guardsman",door 4 of room a5 (Basement 1st Floor Hall) (flag 113a),later 419.3 (flag 113b),113b,,6,,yes,sure
+419,3,scene,b5 Ganz's Room + b4 Radiata Castle 3rd Floor Hall,"Ganz, Jack",enter room b5 (Ganz's Room) (flag 113b),later 419.4 (flag 113c),113c,,13,,yes,sure
+419,4,scene,d0 Training Facility + cf Basement 1st Floor Hall,"Jack, Light Guardsman",enter room d0 (Training Facility) (flag 113c),later 419.5 (flag 113d),"113d, 1260",,4,,yes,sure
+419,5,scene,b4 Radiata Castle 3rd Floor Hall,"Jack, Natalie","room b4 (Radiata Castle 3rd Floor Hall), its script 110 (flag 113d)",419.6 | later 419.7 (flag 113e),113e,,20,,yes,sure
+419,6,scene,b4 Radiata Castle 3rd Floor Hall + aa Supply Store + ac Radiata Castle 2nd Floor Hall,"Jack, Theresa",follows 419.5,,,,12,,yes,sure
+419,7,scene,a3 Trainee's Room + aa Supply Store,"Leonard, Jack",enter room a3 (Trainee's Room) (flag 113e),419.8,113f,,27,,yes,sure
+419,8,scene,aa Supply Store + 17e Natalie's Room + ac Radiata Castle 2nd Floor Hall,"Jack, Theresa, Natalie",follows 419.7,,1140,,14,,yes,sure
+420,1,scene,,"Marco, Jack, figure 2015",talk to Marco (222) (flag 1162),later 420.2 (flag 1149) | later 420.5 (flag 1268) | later 429.1 (flag 11c8),"1149, 1268, 11c8, 11c7",music 47,69,,yes,sure
+420,2,scene,15c Goblin Cemetery,"Jack, Gobblehope IX, figure 1084 (Bone Goblin)",enter room 15c (Goblin Cemetery) (flag 1149),"fight (Gobblehope IX, figure 1084), then 420.4",,"music 15, music 28",12,,yes,sure
+420,3,scene,,"Marco, Jack, figure 2015",talk to Marco (222) (flag 1165),later 429.1 (flag 11c8),"11c8, 114a, 11c7",,9,,yes,sure
+420,4,scene,15c Goblin Cemetery,"Jack, figure 2078",after the fight ordered in 420.2,later 420.3 (flag 1165),1165,,5,,yes,sure
+420,5,scene,14c Dorse Region,Jack,"floor area 100 of room 14c (Dorse Region) (flag 79e, flags 305-307 = 2, flag 1268)",,30d,,4,,yes,sure
+421,1,scene,13d Fort Helencia Entrance,"Grigory, Jack, figure 2024",enter room 13d (Fort Helencia Entrance) (flag 115b),later 421.2 (flag 1156),"1156, 126f",music 16,26,,yes,sure
+421,2,scene,,"Vladimir, Jack",talk to Vladimir (165) (flag 1156),later 421.3 (flag 1157),1157,music 16,8,,yes,sure
+421,3,scene,,"Naom, Jack",talk to Naom (173) (flag 1157),later 421.4 (flag 1158),1158,music 16,12,,yes,sure
+421,4,scene,,"Jack, Dyvad",talk to Dyvad (170) (flag 1158),later 421.5 (flag 1159),1159,music 16,9,,yes,sure
+421,5,scene,13d Fort Helencia Entrance + 133 Fort Helencia Courtyard,"Grigory, Jack, figure 2024, figure 2223, figure 2001",enter room 13d (Fort Helencia Entrance) (flag 1159),,"126f, 115a",music 16,5,,yes,sure
+422,1,scene,117 Nowem Region,"Rocky, Jack",floor area 100 of room 117 (Nowem Region) (flag 1151),"fight (Rocky), then 422.2",,music 57,12,,yes,sure
+422,2,scene,117 Nowem Region,"Rocky, Jack",after the fight ordered in 422.1,,1d64 = 2,music 59,16,,yes,sure
+423,1,scene,214 The Survivor Armory + 1f5 Yellow Town of the Sun and Glory,"Warc, Jack",enter room 214 (The Survivor Armory) (flag 114b),later 423.2 (flag 114c) | later 423.3 (flag 114d) | later 423.4 (flag 114e) | later 423.6 (flag 11a0),"114c, 114d, 114e, 11a0",music 16,38,,yes,sure
+423,2,scene,22 Blacksmith Brockle + 14 Earth Valley,"Jack, Brockle, figure 2247",enter room 22 (Blacksmith Brockle) (flag 114c),later 423.5 (flag 114f),114f,,15,,yes,sure
+423,3,scene,21 Blacksmith Dyvad + 14 Earth Valley,"Jack, Dyvad, figure 2247",enter room 21 (Blacksmith Dyvad) (flag 114d),later 423.5 (flag 114f),114f,,14,,yes,sure
+423,4,scene,23 Blacksmith Gehrmann + 14 Earth Valley,"Jack, Gehrmann, figure 2247",enter room 23 (Blacksmith Gehrmann) (flag 114e),later 423.5 (flag 114f),114f,,22,,yes,sure
+423,5,scene,214 The Survivor Armory + 1f5 Yellow Town of the Sun and Glory,"Warc, Jack",enter room 214 (The Survivor Armory) (flag 114f),,1d66 = 2,music 16,10,,yes,sure
+423,6,scene,14 Earth Valley,Jack,enter room 14 (Earth Valley) (flag 11a0),,,,6,,yes,sure
+424,1,scene,,"Mikey, Jack",talk to Mikey (201) (flag 1171),later 424.2 (flag 1172),1172,music 56,20,,yes,sure
+424,2,scene,6f Algandars Castle,"Jack, Mikey",enter room 6f (Algandars Castle) (flag 1172),later 424.3 (flag 1173),1173,,2,,yes,sure
+424,3,scene,6d Algandars Castle,"Mikey, Jack",enter room 6d (Algandars Castle) (flag 1173),later 424.4 (flag 1174),1174,,11,,yes,sure
+424,4,scene,6b Algandars Castle,"Jack, Mikey",enter room 6b (Algandars Castle) (flag 1174),later 424.5 (flag 1175),1175,,6,,yes,sure
+424,5,scene,ea Summoning Room,"Mikey, Jack, figure 1089 (Archdemon), figure 1152 (Crystal Ball)",enter room ea (Summoning Room) (flag 1175),"fight (figure 1089, figure 1152), then 424.6",,music 19,12,,yes,sure
+424,6,scene,ea Summoning Room + 63 Algandars Castle,"Mikey, Jack",after the fight ordered in 424.5,later 424.7 (flag 1176),1176,music 56,34,,yes,sure
+424,7,scene,13d Fort Helencia Entrance,"Mikey, Jack",enter room 13d (Fort Helencia Entrance) (flag 1176),later 420.1 (flag 1162) | later 754.1 (flag 7ad),"1162, 7ad, 698 = 0 (days to wait), 1177",music 56,10,,yes,sure
+425,1,scene,7 Dorse Region-Adien Region,"Ryan, Jack, Elef, Hip, figure 1007 (King Serpent), figure 1157 (Trent)",enter room 7 (Dorse Region-Adien Region) (flag 1170),"fight (figure 1007, figure 1157), then 425.2",,music 16,21,,yes,sure
+425,2,scene,7 Dorse Region-Adien Region + 8 Adien Region,"Elef, Ryan, Hip, Jack",after the fight ordered in 425.1,,1d68 = 2,music 16,7,,yes,sure
+426,1,scene,134 Fort Helencia Accessories + 133 Fort Helencia Courtyard,"Jack, Keane, Marsha",enter room 134 (Fort Helencia Accessories) (flag 11a2),later 426.2 (flag 11a3),11a3,music 47,23,,yes,sure
+426,2,scene,141 Fort Helencia Shelter + 140 Fort Helencia Passage,"Zane, Jack",enter room 141 (Fort Helencia Shelter) (flag 11a3),,11a4,music 47,9,,yes,sure
+426,3,scene,,"Vladimir, Jack","talk to Vladimir (165) (flag 11a1, flag 11a4)",later 426.4 (flag 11a5),11a5,music 47,9,,yes,sure
+426,4,scene,,"Clarence, Jack","talk to Clarence (188) (flag 11a1, flag 11a5)",later 426.5 (flag 11a6),11a6,music 47,13,,yes,sure
+426,5,scene,141 Fort Helencia Shelter + 140 Fort Helencia Passage,"Zane, Jack",enter room 141 (Fort Helencia Shelter) (flag 11a6),later 426.6 (flag 11a7),11a7,music 47,12,,yes,sure
+426,6,scene,134 Fort Helencia Accessories + 133 Fort Helencia Courtyard,"Keane, Jack, Marsha",enter room 134 (Fort Helencia Accessories) (flag 11a7),later 433.1 (flag 1216),1216,music 47,14,,yes,sure
+427,1,scene,24f Olacion Order Chapel + 281 Olacion Order Shrine,"Achilles, Jack, Vitas, Alvin, Miranda",enter room 24f (Olacion Order Chapel) (flag 11a9),"fight (Vitas), then 427.3",,music 57,39,,yes,sure
+427,3,scene,281 Olacion Order Shrine,"Achilles, Vitas, Jack, Alvin, Miranda",after the fight ordered in 427.1,"fight (Alvin), then 427.4",,music 57,32,,yes,sure
+427,4,scene,281 Olacion Order Shrine,"Achilles, Jack, Alvin, Miranda, Vitas",after the fight ordered in 427.3,"fight (Miranda), then 427.5",,music 57,25,,yes,sure
+427,5,scene,281 Olacion Order Shrine,"Achilles, Jack, Miranda, Vitas, Alvin",after the fight ordered in 427.4,427.6,"1d6c = 3, 1d6c = 2",music 57,26,,yes,sure
+427,6,scene,281 Olacion Order Shrine,"Achilles, Jack",follows 427.5,"fight (Achilles), then 427.7",,,9,,yes,sure
+427,7,scene,281 Olacion Order Shrine,"Achilles, Jack, Vitas, Alvin, Miranda",after the fight ordered in 427.6,,"122f, 1d6c = 2, 12a7",music 59,14,,yes,sure
+428,1,scene,333 Black Town of Night and Lust + 44 Radiata Faucon Gate Entrance,"Jack, figure 1156 (Burglar)",door 1 of room 333 (Black Town of Night and Lust) (flag 11b0),"fight (figure 1156), then 428.2",,music 19,15,,yes,sure
+428,2,scene,44 Radiata Faucon Gate Entrance + 333 Black Town of Night and Lust,"figure 1156 (Burglar), Jack",after the fight ordered in 428.1,,1d6e = 2,music 59,3,,yes,sure
+429,1,scene,,"Dyvad, Jack, figure 2096",talk to Dyvad (170) (flag 11c8),later 429.2 (flag 11c9),"11c9, 1214, 1227","music 11, music 12",51,,yes,sure
+429,2,scene,1d3 Dwarf Tunnel,"Jack, figure 1149 (Earth Cell)",enter room 1d3 (Dwarf Tunnel) (flag 11c9),"fight (figure 1149), then 429.3",,music 13,2,,yes,sure
+429,3,scene,1d3 Dwarf Tunnel,"Jack, figure 2236",after the fight ordered in 429.2,later 429.4 (flag 11ca),11ca,,3,,yes,sure
+429,4,scene,,"Dyvad, Jack, figure 2236",talk to Dyvad (170) (flag 11ca),,1227,music 11,11,,yes,sure
+430,1,scene,141 Fort Helencia Shelter + 140 Fort Helencia Passage,"Jack, Zane, Ridley",enter room 141 (Fort Helencia Shelter) (flag 11c0),later 430.2 (flag 11c1),"11c1, 12ab",music 36,40,,yes,sure
+430,2,scene,,"JJ, Jack",talk to JJ (232) (flag 11c1),later 430.3 (flag 11c2),11c2,music 12,58,,yes,sure
+430,3,scene,76 Borgandiazo,"Galvados, Jack, Drago, Bull",door 1 of room 77 (Borgandiazo) (flag 11c2),"fight (Galvados), then 430.4",,,25,,yes,sure
+430,4,scene,76 Borgandiazo + 77 Borgandiazo,"Galvados, Jack, Drago, Bull",after the fight ordered in 430.3,later 430.5 (flag 11c3),11c3,,19,,yes,sure
+430,5,scene,,"JJ, Jack",talk to JJ (232) (flag 11c3),later 430.6 (flag 11c4),11c4,music 12,17,,yes,sure
+430,6,scene,141 Fort Helencia Shelter + 140 Fort Helencia Passage,"Zane, Jack, Ridley",enter room 141 (Fort Helencia Shelter) (flag 11c4),,"11c5, 12ab",music 36,11,,yes,sure
+431,1,scene,107 Forest Metropolis 1st Floor + 104 Cellar,"Ganz, Jack",talk to Ganz (2) (flag 11d1),431.2,126c,,33,,yes,sure
+431,2,scene,104 Cellar,"Chatt, Jack",follows 431.1,431.3,,,17,,yes,sure
+431,3,scene,104 Cellar + 107 Forest Metropolis 1st Floor,"Chatt, Jack",follows 431.2,431.4,11d2,,139,,yes,sure
+431,4,scene,107 Forest Metropolis 1st Floor,"Ganz, Jack",follows 431.3,,"1290 = 1, 124f, 1251, 1290 = 2, 1250, 1252, 126c",,15,,yes,sure
+432,1,scene,307 Club Vampire + 302 Beast Pit,"Nocturne, Jack, Elmo, Joaquel, figure 2072","enter room 307 (Club Vampire) (flag 12a8, flag 11da)",later 432.2 (flag 11db),11db,,32,,yes,sure
+432,2,scene,200 The Zweit Squad Locker Room + 1ff Theater Vancoor 3rd Floor + 1f8 Theater Vancoor 1st Floor,"Gerald, Jack, Thanos, figure 2072, figure 2205",enter room 200 (The Zweit Squad Locker Room) (flag 11db),432.3,,"music 67, music 48",7,,yes,sure
+432,3,scene,1f8 Theater Vancoor 1st Floor + 1f5 Yellow Town of the Sun and Glory,"Thanos, Jack",follows 432.2,432.4,,,8,,yes,sure
+432,4,scene,1f5 Yellow Town of the Sun and Glory + 2e4 Path of Swords and Wisdom,Jack,follows 432.3,later 432.5 (flag 11dc),11dc,,3,,yes,sure
+432,5,scene,307 Club Vampire + 302 Beast Pit,"Elmo, Jack, Joaquel",enter room 307 (Club Vampire) (flag 11dc),432.6,,,11,,yes,sure
+432,6,scene,302 Beast Pit,Jack,follows 432.5,later 432.7 (flag 11dd),11dd,,5,,yes,sure
+432,7,scene,202 Chief's Room,"Elwen, Jack",enter room 202 (Chief's Room) (flag 11dd),432.8,,music 58,13,,yes,sure
+432,8,scene,280 Path to the Beast Pit + 333 Black Town of Night and Lust,"Elwen, Jack",follows 432.7,later 432.9 (flag 11df),11df,,8,,yes,sure
+432,9,scene,44 Radiata Faucon Gate Entrance + 333 Black Town of Night and Lust,"Elwen, Nocturne, Gerald, Jack",enter room 44 (Radiata Faucon Gate Entrance) (flag 11df),,11e0,music 48,33,,yes,sure
+433,1,scene,13a Fort Helencia Entrance,"Jack, Franz, Gil",talk to Franz (193) (flag 1216),433.2 | later 421.1 (flag 115b),"115b, 1344",music 7,35,,yes,sure
+433,2,scene,13a Fort Helencia Entrance + 133 Fort Helencia Courtyard,"Jack, Gil, Franz",follows 433.1,later 421.1 (flag 115b),"115b, 1217, 1344","music 34, music 92",23,,yes,sure
+434,1,scene,f9 Elf Region,"Jarvis, Jack",enter room f9 (Elf Region) (flag 1275),,"1276, 1278, 1277",,21,,yes,sure
+434,2,scene,f9 Elf Region,"Jarvis, Jack","follows 800.4 (flags 1276 and 1277 on, travelled to the statue of room f9)",,118c,,3,,yes,sure
+434,3,scene,1f4 Radiata Lupus Gate Entrance,"Jarvis, Jack","follows 800.4 (flags 1276 and 1278 on, travelled to the statue of room 1f4)",,,,2,,yes,sure
+435,1,scene,13a Fort Helencia Entrance,"Jarvis, Jack, Daniel, Gawain, Ridley",enter room 13a (Fort Helencia Entrance) (flag 128a),"fight (Jarvis, Daniel), then 435.2",,music 57,33,,yes,sure
+435,2,scene,13a Fort Helencia Entrance,"Jarvis, Jack, Gawain, Ridley, Daniel",after the fight ordered in 435.1,435.3,,music 37,18,,yes,sure
+435,3,scene,13a Fort Helencia Entrance,"Jarvis, Jack, Daniel, Gawain, Ridley",instead of 435.2 when the fight was lost,,,music 37,22,,yes,sure
+436,1,scene,fe Dichett Region-Dorse Region,"Elwen, Jack",floor area 101 of room fe (Dichett Region-Dorse Region) (flag 1286),"fight (Elwen), then 436.2",,music 24,27,,yes,sure
+436,2,scene,fe Dichett Region-Dorse Region + dc Dichett Region,"Elwen, Jack",after the fight ordered in 436.1,436.3 | 755.1,1287,music 42,14,,yes,sure
+436,3,scene,dc Dichett Region,"Jack, Elwen",instead of 436.2 when the fight was lost,755.1,1287,music 42,16,,yes,sure
+437,1,scene,186 Dysett Region,"Gerald, Jack",floor area 102 of room 186 (Dysett Region) (flag 1288),"fight (Gerald), then 437.2",,,19,,yes,sure
+437,2,scene,186 Dysett Region + 187 Dysett Region,"Gerald, Jack",after the fight ordered in 437.1,437.3,1289,music 48,16,,yes,sure
+437,3,scene,187 Dysett Region,"Gerald, Jack",instead of 437.2 when the fight was lost,,1289,music 48,10,,yes,sure
+500,1,scene,180 Coliseum Locker Room,"Jack, figure 1064 (Heavy Guardsman), Star, Sebastian, Ridley, Daniel, Paul, Dan",new game (program) | follows 500.17,500.13 | 500.2,"79e, 701, 702, 706","film 7, music 4, music 114, music 95",13,,yes,sure
+500,2,scene,87 Coliseum,"Junzaburo, Jack, Ganz, Ridley, Larks",follows 500.1,"fight (Ridley), then 500.3",,music 4,10,,yes,sure
+500,3,scene,87 Coliseum + 180 Coliseum Locker Room,"Junzaburo, Jack, Larks, Sebastian, Ganz, figure 1064 (Heavy Guardsman), Ridley, Star",after the fight ordered in 500.2,500.4,,"music 106, music 3, music 113, music 110, music 126, music 38",48,,yes,sure
+500,4,scene,a5 Basement 1st Floor Hall,"Al, Jack, Leonard",follows 500.3,500.5,,music 112,25,,yes,sure
+500,5,scene,a3 Trainee's Room,"Leonard, Jack",follows 500.4,500.18 | later 500.7 (flag 6b),"118c, 6b, 7c2, 1261, 7be",music 103,7,,yes,sure
+500,6,scene,a3 Trainee's Room + 182 Radiata Castle 3rd Floor Hall,"Al, Jack",,500.7,,,6,,no start found,likely
+500,7,scene,b6 Knight Meeting Room,"Ganz, Jack, Ridley",door 2 of room 182 (Radiata Castle 3rd Floor Hall) (flag 6b),"fight (Ganz, figure 1139), then 500.8 | 500.8",,"music 87, music 101, music 38",54,,yes,sure
+500,8,scene,a0 Castle Gate,"Ganz, Jack, Jasne, Ridley",after the fight ordered in 500.7 | follows 500.7,500.10,,"music 81, music 35",35,,yes,sure
+500,9,scene,a9 Radiata Castle 4th Floor Hall,"Larks, Jasne, Natalie, Jack, Clive",follows 500.10,501.1,,"music 94, music 117, music 100",10,,yes,sure
+500,10,scene,1f5 Yellow Town of the Sun and Glory,"Ganz, Clive, Jack, Ridley",follows 500.8,500.9,,"music 103, music 101",23,,yes,sure
+500,11,remark,30b Void Community Basement,Jack,"room 30b (Void Community Basement), its script 100",,,,1,,yes,sure
+500,12,remark,,Jack,"room a5 (Basement 1st Floor Hall), its script 104 [nothing runs it] | room a6 (Radiata Castle Small Tower), its script 100 [nothing runs it] | room a6 (Radiata Castle Small Tower), its script 102 [nothing runs it] | +1 more",,,,1,,no start found,sure
+500,13,scene,6 Adele's Residence,"Adele, Jack",follows 500.1,500.14,3e8 (story mark),"music 95, music 35",12,,yes,sure
+500,14,scene,138 Solieu Village,"Jack, Adele, Sarval, Sora, Pommelie",follows 500.13,500.15,,,0,,yes,sure
+500,15,scene,6 Adele's Residence,"Adele, Jack, figure 2074",follows 500.14,500.16,,music 22,20,,yes,sure
+500,16,scene,136 Tria Region + 224 Radiata Echidna Gate Entrance,"Jack, figure 2074",follows 500.15,500.17,,,0,,yes,sure
+500,17,scene,a0 Castle Gate,"Jack, Ridley, Star, Sebastian, Daniel, Paul, Dan, Golye",follows 500.16,500.1,,,2,,yes,sure
+500,18,scene,a3 Trainee's Room,Jack,follows 500.5,,,,2,,yes,sure
+501,1,scene,1f4 Radiata Lupus Gate Entrance + 1f5 Yellow Town of the Sun and Glory,"Ganz, Jack, Ridley, Natalie, Clive, Leonard",follows 500.9,later 501.2 (flag f1) | later 501.3 (flag f2),"3e9 (story mark), 3ea (story mark), f1, f2, f9, 112, 1295, 11b4","music 67, music 84",31,,yes,sure
+501,2,scene,31 Dova Region,"Jack, Ridley, Clive, Ganz",floor area 100 of room 31 (Dova Region) (flag f1),,"11b4, 1292",music 16,5,,yes,sure
+501,3,scene,31 Dova Region + 14 Earth Valley,"Jack, Donovitch, Ganz, Clive, Ridley",floor area 101 of room 31 (Dova Region) (flag f2),later 501.21 (flag f0),"118c, f0, 11ba, 1292, f9, 112",,6,,yes,sure
+501,4,scene,16 Elder's Residence 2nd Floor + 14 Earth Valley,"Gonovitch, Ganz, Jack, Ridley, Clive, figure 2072",enter room 16 (Elder's Residence 2nd Floor) (flag f3),later 501.12 (flag fa) | later 501.14 (flag fa) | later 501.5 (flag 1150),"fa, 1150, 698 = 2 (days to wait), 1292, 110, 112, 121f = 2",,22,,yes,sure
+501,5,scene,31 Dova Region,"Ganz, Jack","story director: flag 1150, days (698) at 0 and 6:00-23:59, or after a night in bed: with 0 days at any hour, with 1 day left at 7:00-23:59",501.16 | later 501.12 (flag fa) | later 501.14 (flag fa),"fa, 112",,1,,yes,sure
+501,6,scene,29,"Ganz, Gob, Ridley, Jack, Monki, Aesop, Clive, Leonard",floor area 101 of room 29 (flag f5) | floor area 101 of room d (Dova Region) (flag f5),"fight (Gob, Aesop, Monki), then 501.7",,"music 81, music 14, music 102, music 114, music 88, music 35",73,,yes,sure
+501,7,scene,29 + d Dova Region,"Jack, Ridley, Ganz, Gob, Clive, Donovitch, Aesop, Monki",after the fight ordered in 501.6,later 501.8 (flag f6) | later 501.12 (flag fa) | later 501.14 (flag fa),"f6, fa, 112, 23c",music 90,9,,yes,sure
+501,8,scene,222 Radiata Heliforde Gate Entrance,"Jack, Ridley, Ganz, Donovitch, Clive, figure 1017 (Ivory Goat), figure 2083",enter room 222 (Radiata Heliforde Gate Entrance) (flag f6),501.9,,music 92,10,,yes,sure
+501,9,scene,a0 Castle Gate,"Ganz, Donovitch, Jack, Ridley, Heavy Guardsman, Clive, figure 1017 (Ivory Goat), figure 2083",follows 501.8,501.22,,"music 103, music 12",33,,yes,sure
+501,10,scene,ae Larks's Room + a9 Radiata Castle 4th Floor Hall,"Larks, Ganz, Jack, Ridley, Clive, figure 2072",follows 501.23,501.24,,,13,,yes,sure
+501,11,remark,,Jack,,,,,1,,no start found,sure
+501,12,remark,91 Information,"Ganz, Jack",door 3 of room 91 (Information) (flag fa),,,,1,,yes,sure
+501,13,remark,,"Ganz, Jack",,,,,1,,no start found,sure
+501,14,remark,96 Radiata Castle 2nd Floor Hall,"Ganz, Jack",door 1 of room 96 (Radiata Castle 2nd Floor Hall) (flag fa),,,,1,,yes,sure
+501,15,remark,,"Ganz, Jack",,,,,1,,no start found,sure
+501,16,scene,31 Dova Region,"Ganz, Donovitch, Jack, Ridley, Clive, figure 1017 (Ivory Goat), figure 2083",follows 501.5,later 501.6 (flag f5) | later 501.12 (flag fa) | later 501.14 (flag fa),"f5, fa, 112, 19e",music 93,12,,yes,sure
+501,17,remark,7 Dorse Region-Adien Region,"Ganz, Jack",,,,,2,,no start found,likely
+501,18,remark,,"Ganz, Jack",,,,,1,,no start found,sure
+501,19,remark,,"Ganz, Jack","room 1 (Nuevo Village), its script 100 [nothing runs it] | room 8 (Adien Region), its script 100 [nothing runs it]",,,,1,,no start found,sure
+501,20,remark,,Jack,"room 31 (Dova Region), its script 104 [nothing runs it] | door 1 of room bf (Radiata Castle 5th Floor Hall) (flag 7bb) [never] | door 8 of room bf (Radiata Castle 5th Floor Hall) (flag 7bb) [never]",,,,1,,no start found,sure
+501,21,scene,14 Earth Valley + 15 Elder's Residence 1st Floor,Jack,door 5 of room 14 (Earth Valley) (flag f0),later 501.4 (flag f3),"f3, f9, 112",,1,,yes,sure
+501,22,scene,ad Radiata Castle South Gate,"Jack, Ganz, Ridley, Clive",follows 501.9,later 501.23 (flag f8) | later 501.12 (flag fa) | later 501.14 (flag fa),"118c, f8, fa, 1262, 1263",,6,,yes,sure
+501,23,scene,a9 Radiata Castle 4th Floor Hall + ae Larks's Room,"Ganz, Jack, Ridley, Clive, Larks",floor area 100 of room a9 (Radiata Castle 4th Floor Hall) (flag f8),501.10,,,2,,yes,sure
+501,24,scene,a9 Radiata Castle 4th Floor Hall + a3 Trainee's Room,"Ganz, Jack, Clive, Ridley",follows 501.10,800.5 | later 502.1 (flag 1161),"3eb (story mark), 118c, 1161, 698 = 2 (days to wait)","music 95, music 91",28,,yes,sure
+502,1,scene,,"Jack, Al","enter room a3 (Trainee's Room) (flag f7) | story director: flag 1161, after a night in bed (days are not asked then), or 7:00-21:00 and days (698) counted down to 0",502.2,3ec (story mark),music 35,8,,yes,sure
+502,2,scene,182 Radiata Castle 3rd Floor Hall + b6 Knight Meeting Room + 333 Black Town of Night and Lust + 3c Cuatour Region,"Ganz, Jack, Ridley",follows 502.1,later 502.3 (flag 696),"3ec (story mark), 696, 118b, 11bd",,36,,yes,sure
+502,3,scene,13b Fort Helencia Courtyard,"Ganz, Jack, Ridley, figure 1064 (Heavy Guardsman)",floor area 104 of room 3c (Cuatour Region) (flag 696),502.4,,"music 97, music 57",10,,yes,sure
+502,4,scene,13a Fort Helencia Entrance + 37 Cuatour Region,"Natalie, Leonard, Ganz, Ridley, Jack, figure 2229",follows 502.3,later 502.5 (flag 1180),"1180, 11bd, 1188, 118b, 1234",,11,,yes,sure
+502,5,scene,f8 Elf Region,"Genius, Ganz, Jack, Ridley, figure 2211",floor area 103 of room f8 (Elf Region) (flag 1180),later 502.7 (flag 1181),"1181, 11bd, 118b",music 71,26,,yes,sure
+502,6,scene,11a Area 09 Forest,"Nogueira, figure 1131 (Blood Orc), Ganz, Genius, Jack",after the fight ordered in 502.30,502.15,,,5,,yes,sure
+502,7,scene,f9 Elf Region + f8 Elf Region,"Genius, Ganz, Jack, Shin, Ridley, Fan",floor area 105 of room f9 (Elf Region) (flag 1181),later 502.8 (flag 1182),"1182, 118c, 11be","music 98, music 105, music 71",51,,yes,sure
+502,8,scene,43 Elf Region-Cuatour Region,"Jack, Ganz, Ridley, Genius",enter room 43 (Elf Region-Cuatour Region) (flag 1182),later 502.9 (flag 1183),"1183, 118c, 11be, 118a",,7,,yes,sure
+502,9,scene,114 Nowem Region,"Ganz, Genius, Jack, Ridley",floor area 100 of room 114 (Nowem Region) (flag 1183),later 502.10 (flag 1184),"1184, 118c, 118a",,5,,yes,sure
+502,10,scene,106 Forest Metropolis 1st Floor,"Ridley, Genius, Mikey, Jack, Ganz","talk to Mikey (201) (flag 1184) | door 2 of room 116 (Nowem Region) (flag 1184, flag 118c)",later 502.11 (flag 1185),"118c, 1185",music 12,13,,yes,sure
+502,11,scene,111 Elder's Room,"Nogueira, Ganz, Genius, Ridley, Jack, figure 2072",enter room 110 (Forest Metropolis 3rd Floor) (flag 1185),later 431.1 (flag 11d1) | later 502.13 (flag 11e1),"118c, 11d1, 11e1, 698 = 0 (days to wait), 11b1","music 82, music 77, music 11",31,,yes,sure
+502,12,remark,116 Nowem Region,"Genius, Jack",door 2 of room 116 (Nowem Region) (flag 318) [never] | door 2 of room 116 (Nowem Region) (flag 31a) [never] | door 2 of room 116 (Nowem Region) (flag 104) [never],,,,1,,no start found,sure
+502,13,scene,106 Forest Metropolis 1st Floor,"Nogueira, Ganz, Clarence, Hyann, Jack, Ridley, Genius","story director: flag 11e1, after a night in bed or 12:00-23:59",502.14,,music 19,23,,yes,sure
+502,14,scene,114 Nowem Region,"Natalie, Jack, figure 1131 (Blood Orc), Leonard, Ganz, Ridley, Genius, Nogueira",follows 502.13,"fight (figure 1131), then 502.30",,music 30,23,,yes,sure
+502,15,scene,114 Nowem Region,"Jack, Nogueira, Ganz, Cross, Genius, Natalie, Ridley, Hap",follows 502.6,502.17,,"film 1, music 23, music 12",59,,yes,sure
+502,16,scene,a0 Castle Gate,"Ganz, Cross, figure 1064 (Heavy Guardsman), Ridley, Genius, Jack",,502.17,,,5,,no start found,sure
+502,17,scene,ad Radiata Castle South Gate,"Ganz, Genius, Jasne, Jack, Cross, Ridley",follows 502.15,later 503.1 (flag 1187) | later 503.2 (flag 1222),"3ed (story mark), 1187, 1222, 118c, 1223","music 113, music 121",23,,yes,sure
+502,18,remark,44 Radiata Faucon Gate Entrance,"Ganz, Jack","room 44 (Radiata Faucon Gate Entrance), its script 100 [nothing runs it]",,,,1,,no start found,sure
+502,19,remark,,"Ganz, Jack","room 36 (Cuatour Region), its script 100 [nothing runs it] | room 3d (Tria Village), its script 100 [nothing runs it] | door 1 of room f8 (Elf Region) (flag 101) [never] | +1 more",,,,1,,no start found,sure
+502,20,remark,,"Genius, Jack","door 1 of room 40 (Tria Village) (flag 236) [never] | door 2 of room f8 (Elf Region) (flag 103) [never] | room 113 (Nowem Region), its script 101 [nothing runs it] | +1 more",,,,1,,no start found,sure
+502,21,remark,,"Ganz, Jack",,,,,1,,no start found,sure
+502,22,remark,105 Forest Metropolis 1st Floor,"Genius, Ganz, Jack",door 1 of room 105 (Forest Metropolis 1st Floor) (flag 23a) [never],,,,2,,no start found,sure
+502,23,remark,,"Ganz, Jack","room 115 (Nowem Region), its script 105 [nothing runs it] | door 2 of room 116 (Nowem Region) (flag 10f) [never] | door 3 of room 116 (Nowem Region) (flag 10f) [never]",,,,1,,no start found,sure
+502,24,remark,116 Nowem Region,"Genius, Jack",door 3 of room 116 (Nowem Region) (flag 118c),,,,1,,yes,sure
+502,25,remark,f9 Elf Region,"Genius, Jack","room f9 (Elf Region), its script 101 [nothing runs it] | room f9 (Elf Region), its script 102 [nothing runs it]",,,,1,,no start found,sure
+502,26,remark,115 Nowem Region,"Genius, Jack",door 1 of room 115 (Nowem Region) (flag 23b),,,,1,,yes,sure
+502,27,scene,116 Nowem Region,"Genius, Ganz, Jack",door 2 of room 116 (Nowem Region) (flag 318) [never] | door 2 of room 116 (Nowem Region) (flag 31a) [never] | door 2 of room 116 (Nowem Region) (flag 104) [never],,,,10,,no start found,sure
+502,28,scene,,"Rocky, Ganz, Genius, Jack, Ridley",talk to Rocky (9) (flag 319) [never],"fight (Rocky), then 502.29",,,21,,no start found,sure
+502,29,scene,,"Jack, Rocky, Ridley, Genius, Ganz",after the fight ordered in 502.28,,,,20,,no start found,sure
+502,30,scene,11a Area 09 Forest,"Ganz, Jack, Ridley, Nogueira, Genius, figure 1131 (Blood Orc)",after the fight ordered in 502.14,"fight (figure 1131), then 502.6",,"music 102, music 19",11,,yes,sure
+503,1,scene,83 Dungeon Passage,"Jack, Patrick, Dynas, Al, Putt, Reynos, figure 2014",enter room 84 (Dungeon Stairs) (flag 1187),later 419.1 (flag 114) | later 554.1 (flag 7bd),"3ee (story mark), 3ef (story mark), 114, 118c, 7bd, 698 = 1 (days to wait), 1224, 304, +1 more","music 83, music 106, music 5",61,,yes,sure
+503,2,scene,a5 Basement 1st Floor Hall,"Jack, Al",door 1 of room a3 (Trainee's Room) (flag 1222),,,,3,,yes,sure
+504,1,scene,a3 Trainee's Room + a5 Basement 1st Floor Hall,"Al, Jack","story director: flag 22c, 12:00 on [old group] [never]",later 504.2 (flag 74) | later 504.4 (flag 74) | later 504.5 (flag 74),"3f0 (story mark), 74, 34a",,13,,no start found,sure
+504,2,remark,a5 Basement 1st Floor Hall,Jack,door 3 of room a5 (Basement 1st Floor Hall) (flag 74) [never],,,,1,,no start found,sure
+504,4,scene,d1 Storeroom + cf Basement 1st Floor Hall,"Jasne, Aphelion, Jack, figure 1051 (Tawny Rat)","enter room d1 (Storeroom) (flag 74) [never] | room d1 (Storeroom), its script 101 (flag ef) [nothing runs it] [never]",,"3f1 (story mark), 22d, 224 = 1",,55,,no start found,sure
+504,5,remark,,Jack,"door 1 of room 94 (Radiata Castle 1st Floor Hall) (flag 74) [never] | room cf (Basement 1st Floor Hall), its script 100 [nothing runs it] | room 182 (Radiata Castle 3rd Floor Hall), its script 103 [nothing runs it] | +2 more",,,,1,,no start found,sure
+504,6,remark,ac Radiata Castle 2nd Floor Hall,Jack,door 2 of room ac (Radiata Castle 2nd Floor Hall) (flag 74) [never],,,,1,,no start found,sure
+504,7,remark,ac Radiata Castle 2nd Floor Hall,Jack,door 3 of room ac (Radiata Castle 2nd Floor Hall) (flag 74) [never],,,,1,,no start found,sure
+504,8,remark,b4 Radiata Castle 3rd Floor Hall,Jack,,,,,1,,no start found,likely
+504,9,remark,b4 Radiata Castle 3rd Floor Hall,Jack,,,,,1,,no start found,likely
+504,10,remark,ce Basement 1st Floor Hall,"figure 1064 (Heavy Guardsman), Jack",door 7 of room ce (Basement 1st Floor Hall) (flag 74) [never],,,,2,,no start found,sure
+504,11,remark,182 Radiata Castle 3rd Floor Hall,Jack,,,,,1,,no start found,likely
+504,12,remark,182 Radiata Castle 3rd Floor Hall,Jack,,,,,1,,no start found,likely
+505,1,scene,1f5 Yellow Town of the Sun and Glory,"Ganz, Jack, figure 2222",follows 505.2 | follows 505.3,506.2,3f3 (story mark),music 95,32,,yes,sure
+505,2,scene,,"Jack, Ganz, figure 2205, figure 2222","story director: flag 67e, after a night in bed at 7:00-10:00 or 10:00-18:00 and no side story (1197)",505.1,3f2 (story mark),,3,,yes,sure
+505,3,scene,a3 Trainee's Room,"Jack, Ganz, figure 2205, figure 2222",enter room a3 (Trainee's Room) (flag 67d),505.1,3f2 (story mark),,3,,yes,sure
+506,2,scene,2a8 Vancoor Square,"Jack, Ganz, Jarvis, Giske",follows 505.1,"fight (Jarvis), then 506.12 | later 415.1 (flag 7b1)","3f4 (story mark), 7b1",music 60,21,,yes,sure
+506,3,scene,1f5 Yellow Town of the Sun and Glory + 1f8 Theater Vancoor 1st Floor + 1fb Theater Vancoor 2nd Floor,"Thanos, Jack, Ganz",talk to Ganz (2) (flags 116c-116e = 0),later 506.4 (flag 1146),"1146, 118c, 118d, 118e, 118f",music 106,16,,yes,sure
+506,4,scene,1fb Theater Vancoor 2nd Floor + 1fe The Quarto Squad Locker Room,"Caesar, Jack",door 4 of room 1fb (Theater Vancoor 2nd Floor) (flag 1146),later 506.5 (flag 1147),"1147, 118c, 118e, 118f",,23,,yes,sure
+506,5,scene,1ff Theater Vancoor 3rd Floor + 200 The Zweit Squad Locker Room,"Gerald, Jack",door 3 of room 1ff (Theater Vancoor 3rd Floor) (flag 1147),"fight (Gerald), then 506.13",,,18,,yes,sure
+506,6,scene,201 Theater Vancoor 4th Floor + 202 Chief's Room + 1f8 Theater Vancoor 1st Floor,"Jack, Elwen",door 2 of room 201 (Theater Vancoor 4th Floor) (flag 1148),506.7,,music 111,20,,yes,sure
+506,7,scene,1f8 Theater Vancoor 1st Floor + 1f5 Yellow Town of the Sun and Glory + 2e4 Path of Swords and Wisdom + a3 Trainee's Room,"Jack, Ganz, Thanos",follows 506.6,506.15,"19c, 1eb = 1","music 112, music 67, music 95, music 88, music 42, music 119",38,,yes,sure
+506,8,scene,1f8 Theater Vancoor 1st Floor,"Thanos, Jack",enter room 1f8 (Theater Vancoor 1st Floor) (flag 1155),later 506.9 (flag 1152),"1152, 118c, 79f",,4,,yes,sure
+506,9,scene,204 Theater Vancoor Basement 1st Floor + 206 The Hecton Squad Locker Room,"Jarvis, Jack",door 4 of room 204 (Theater Vancoor Basement 1st Floor) (flag 1152),later 506.10 (flag 116f),116f,"music 81, music 60",12,,yes,sure
+506,10,scene,1fc Training Facility,"Jack, Jarvis, Daniel",enter room 1fc (Training Facility) (flag 116f),"fight (Daniel), then 506.14",,music 60,21,,yes,sure
+506,11,remark,,"Ganz, Jack",door 2 of room a0 (Castle Gate) (flag d2) [never] | door 3 of room a0 (Castle Gate) (flag d2) [never] | door 4 of room a0 (Castle Gate) (flag d2) [never] | +12 more,,,,3,,no start found,sure
+506,12,scene,2a8 Vancoor Square + 2b1 Carl's Pub,"Jarvis, Jack, Ganz",after the fight ordered in 506.2,,"118c, 116c = 4",music 60,9,,yes,sure
+506,13,scene,1fc Training Facility + 1fb Theater Vancoor 2nd Floor,"Gerald, Jack, Elwen",after the fight ordered in 506.5,later 506.6 (flag 1148),"1148, 118c, 118f",music 110,10,,yes,sure
+506,14,scene,1fc Training Facility,"Jarvis, Jack, Daniel",after the fight ordered in 506.10,"fight (Jarvis, figure 1139), then 506.18",,music 38,25,,yes,sure
+506,15,scene,a3 Trainee's Room + bb Jasne's Room,"Ridley, Leonard, Jack, Jasne",follows 506.7,506.16,,,6,,yes,sure
+506,16,scene,bb Jasne's Room + ba Radiata Castle 4th Floor Hall + 2f2 Jack's Place,"Ridley, Jasne, Jack",follows 506.15,506.17,,music 125,11,,yes,sure
+506,17,scene,2f2 Jack's Place + 2e4 Path of Swords and Wisdom,Jack,follows 506.16,later 506.8 (flag 1155),"1155, 7c2, 79f, 1190",,2,,yes,sure
+506,18,scene,1fc Training Facility,Jack,after the fight ordered in 506.14,401.1,3f5 (story mark),,0,,yes,sure
+507,1,scene,2f2 Jack's Place + 2e4 Path of Swords and Wisdom + 2a8 Vancoor Square,"Jack, Yuri, Barbena","enter room 2f2 (Jack's Place) (flag 1167) | story director: flag 1166, after a night in bed at 7:00-20:00 or 9:00-20:00",507.2 | later 507.3 (flag 66) | later 507.7 (flag 66),"3f6 (story mark), 66, 6a","music 103, music 84",15,,yes,sure
+507,2,scene,2a8 Vancoor Square,"Yuri, Barbena, Jack",follows 507.1,later 507.3 (flag 1160),"1160, 118c",music 72,21,,yes,sure
+507,3,scene,2a8 Vancoor Square,"Jack, Sheila, figure 1063 (Light Guardsman)","door 15 of room 2a8 (Vancoor Square) (flag 1160, flag 66)",507.5,,"music 113, music 13",4,,yes,sure
+507,5,scene,2a8 Vancoor Square,"Jack, Sheila",follows 507.3,507.6,,"music 88, music 102",11,,yes,sure
+507,6,scene,2a8 Vancoor Square + ab Ridley's Room,"figure 1063 (Light Guardsman), Jack, Sheila, Ridley",follows 507.5,507.8,,music 118,13,,yes,sure
+507,7,remark,2a8 Vancoor Square,Jack,door 1 of room 2a8 (Vancoor Square) (flag 66) | door 2 of room 2a8 (Vancoor Square) (flag 66) | door 3 of room 2a8 (Vancoor Square) (flag 66) | +5 more,,,,2,,yes,sure
+507,8,scene,ab Ridley's Room + 2a8 Vancoor Square,"Ridley, Jack",follows 507.6,later 513.1 (flag 116a) | later 414.1 (flag 125a),"3f7 (story mark), 116a, 698 = 0 (days to wait), 125a, 1259, 1d4c = 1",music 105,8,,yes,sure
+508,1,scene,206 The Hecton Squad Locker Room + 1f8 Theater Vancoor 1st Floor,"Jarvis, Jack, Daniel","enter room 206 (The Hecton Squad Locker Room) (flag 1154, set by the story director when flag 1153 is on, days (698) are counted down to 0 and it is 7:00-23:59) | story director: after that, after a night in bed or 12:00-23:59",later 508.9 (flag 115d),"3f8 (story mark), 115d, 1228, 127a",music 7,28,,yes,sure
+508,2,scene,25c Mortal Tree Hallway + 254 Anastasia's Room + 1f5 Yellow Town of the Sun and Glory,"Anastasia, Jack, Elena, Jarvis, Daniel, figure 2208, figure 2018",door 2 of room 25c (Mortal Tree Hallway) (flag 115e),508.3,,"music 9, music 81, music 69, music 89, music 99, music 88, music 38",56,,yes,sure
+508,3,scene,1f5 Yellow Town of the Sun and Glory,"Daniel, Jarvis, Jack",follows 508.2,later 508.6 (flag 115f),"415 (story mark), 115f, 698 = 1 (days to wait), 122e, 1d66 = 1, 1d68 = 1, 1d4e = 1, 125b = 2","music 42, music 113, music 67",21,,yes,sure
+508,4,scene,,"Jarvis, Jack, figure 1018 (Crocogator)",after the fight ordered in 508.9,later 508.2 (flag 115e) | later 434.1 (flag 1275),"118c, 115e, 1275, 127c, 1267, 1228, 1229, 1232, +21 more",,4,,yes,sure
+508,6,scene,20c Yellow Town of the Sun and Glory + 333 Black Town of Night and Lust,"Ganz, Cody, Jack, figure 2001, figure 1029 (White Cat)","story director: flag 115f, after a night in bed or 16:00-23:59 and days (698) counted down to 0",800.5 | 508.7 | later 508.7 (flag 122a),"415 (story mark), 122a, 698 = 0 (days to wait)","music 119, music 101, music 38, music 93",24,,yes,sure
+508,7,scene,333 Black Town of Night and Lust + 30d Void Community Office,"Ganz, Cody, Rynka, Jack","story director: flag 122a, after a night in bed or 19:00-23:59 | follows 508.6",800.5 | 508.8 | later 508.8 (flag 122b),"415 (story mark), 122b, 698 = 0 (days to wait)","music 85, music 91",7,,yes,sure
+508,8,scene,30d Void Community Office,"Flau, Rynka, Ganz, Jack","story director: flag 122b, after a night in bed or 22:00-23:59 | follows 508.7",800.5 | later 507.1 (flag 1166),"3f9 (story mark), 1166, 698 = 1 (days to wait)",music 49,9,,yes,sure
+508,9,scene,fa Elf Region,"Jack, Jarvis, figure 1018 (Crocogator)",enter room fa (Elf Region) (flag 115d),"fight (figure 1018), then 508.4",3f8 (story mark),music 110,4,,yes,sure
+509,1,scene,25c Mortal Tree Hallway + 256 Dwight's Room,"Dwight, Grant, Jack, figure 2080, figure 2081, figure 2209, figure 2032","room 25c (Mortal Tree Hallway), its script 101 (flag 1e8)",later 509.2 (flag 1de) | later 509.3 (flag 1de),1de,,57,,yes,sure
+509,2,scene,25c Mortal Tree Hallway + 256 Dwight's Room,"Dwight, Grant, Jack, figure 2080, figure 2018, figure 2209, figure 2207","room 25c (Mortal Tree Hallway), its script 101 (flag 1e8, flag 1de)",,"1d4e = 2, 1e7",,15,,yes,sure
+509,3,scene,,Jack,"after a won fight with figure 1001 (Smilodon) (flag 1de, before flag 29c)",,"1df += 1, 29c",,3,,yes,sure
+509,4,remark,,Jack,,,,,3,,no start found,sure
+510,1,scene,293 Cafeteria,"Roche, Jack, Daniel, Sayna",talk to Roche (51),510.2,,,11,,yes,sure
+510,2,scene,293 Cafeteria,"Sayna, Jack, Roche, Daniel",follows 510.1,510.3,199,,13,,yes,sure
+510,3,scene,293 Cafeteria,"Daniel, Jack, figure 1051 (Tawny Rat)",follows 510.2,"fight (figure 1021, figure 1022), then 510.4",,music 109,9,,yes,sure
+510,4,scene,293 Cafeteria + 197 Path of the Spider,"Jack, Daniel, figure 1051 (Tawny Rat)",after the fight ordered in 510.3,"fight (figure 1051, figure 1021, figure 1022), then 510.5",,music 25,9,,yes,sure
+510,5,scene,197 Path of the Spider + 3db Vareth Magic Institute,"Jack, Daniel, Roche, figure 1051 (Tawny Rat)",after the fight ordered in 510.4,510.6,199,music 59,8,,yes,sure
+510,6,scene,3db Vareth Magic Institute + 3ac Blue Town of Water and Wisdom,"Jack, Daniel, Roche, figure 2018",follows 510.5,,1d4c = 2,,14,,yes,sure
+511,1,scene,2a8 Vancoor Square + 3ac Blue Town of Water and Wisdom,"Jack, Parsec, figure 2018","story director: flag 2be, 12:00 on [old group] [never]",511.2,3fa (story mark),,53,,no start found,sure
+511,2,scene,3ac Blue Town of Water and Wisdom + 24e Olacion Order Shrine,"Parsec, Jack",follows 511.1,511.3,,,9,,no start found,sure
+511,3,scene,24e Olacion Order Shrine + 1f5 Yellow Town of the Sun and Glory,"Parsec, Jack",follows 511.2,511.4,,,9,,no start found,sure
+511,4,scene,1f5 Yellow Town of the Sun and Glory,"Jack, Parsec, figure 2018",follows 511.3,,"3fb (story mark), 2a3 = 1, 2bf",,12,,no start found,sure
+512,1,scene,2f2 Jack's Place,"Leonard, Jack, figure 2220",enter room 2f2 (Jack's Place) (flag 7c8),512.2,412 (story mark),"music 120, music 78",19,,yes,sure
+512,2,scene,2f2 Jack's Place + a0 Castle Gate,"Jack, figure 2220",follows 512.1,512.3,,music 93,3,,yes,sure
+512,3,scene,a0 Castle Gate + ad Radiata Castle South Gate,"Jack, figure 1064 (Heavy Guardsman), figure 2220",follows 512.2,later 512.4 (flag 7cc),"412 (story mark), 7cc, 118c, 7cb, 1262, 1264",,4,,yes,sure
+512,4,scene,e1 Ballroom + a0 Castle Gate,"Jack, Ridley, Cross, Genius, figure 1062 (Male Knight), figure 1061 (Female Knight)",enter room e1 (Ballroom) (flag 7cc),later 512.5 (flag 7cd),"417 (story mark), 7cd, 698 = 0 (days to wait)","music 2, music 94",32,,yes,sure
+512,5,scene,f9 Elf Region + 121,"Genius, Ridley, Jack, Zane","story director: flag 7cd, after a night in bed or 15:00-23:59",512.6,412 (story mark),music 105,15,,yes,sure
+512,6,scene,121,"Zane, Genius, Ridley, Jack",follows 512.5,800.5,"413 (story mark), 1d58 = 1","music 40, music 108",29,,yes,sure
+513,1,scene,206 The Hecton Squad Locker Room + a0 Castle Gate,"Jarvis, Jack, Daniel, Thanos, Belflower, Raymond",talk to Thanos (32) (flag 116b),513.2,3fc (story mark),music 7,18,,yes,sure
+513,2,scene,a0 Castle Gate + 3aa Blue Town of Water and Wisdom,"Jarvis, Jack, Daniel, Raymond, Belflower",follows 513.1,513.3,,"music 99, music 84, music 35",23,,yes,sure
+513,3,scene,,"Jack, Daniel, Belflower, Jarvis, Nocturne, Elmo, Joaquel",follows 513.2,later 513.17 (flag 1179),"3fc (story mark), 1179, 698 = 0 (days to wait), 1178, 79f, 11b7, 11b8, 111, +1 more","music 85, music 35",17,,yes,sure
+513,4,scene,277 Abandoned Building Basement,"Nocturne, Joaquel, Elmo, Jarvis, Jack, Daniel, Belflower",enter room 277 (Abandoned Building Basement) (flag 117b),"fight (Elmo, Joaquel), then 513.16",3fc (story mark),"music 13, music 30",11,,yes,sure
+513,5,scene,277 Abandoned Building Basement + 1a1 Path of the Spider,"Jarvis, Elmo, Joaquel, Jack, Daniel",after the fight ordered in 513.16,later 513.6 (flag 117d),"3fc (story mark), 117d, 698 = 0 (days to wait), 7c2, 117c, 111",,6,,yes,sure
+513,6,scene,310 Void Community Torture Room + 277 Abandoned Building Basement + 1f5 Yellow Town of the Sun and Glory,"Daniel, Gerald, Jack, Eon, Jarvis, Solo, Elmo, Joaquel",enter room 310 (Void Community Torture Room) (flag 117d),513.7,3fc (story mark),"music 102, music 104, music 109",23,,yes,sure
+513,7,scene,310 Void Community Torture Room + 230 White Town of Stars and Faith,"Nocturne, Gerald, Joaquel, Jarvis, Belflower, Elmo, Jack, Solo",follows 513.6,513.18,,"music 113, music 58, music 116",31,,yes,sure
+513,8,scene,205 Infirmary + 1fc Training Facility,"Gerald, Elwen, Jack, Jarvis",follows 513.19,"fight (Gerald, Jarvis, Daniel, figure 1139), then 513.9",3fd (story mark),"music 85, music 67, music 77, music 38",45,,yes,sure
+513,9,scene,,Jack,after the fight ordered in 513.8,later 432.1 (flag 11da) | later 561.1 (flag 7c6),"3fd (story mark), 11da, 7c6, 698 = 0 (days to wait), 127d, 127e, 127f, 117e, +2 more",,0,,yes,sure
+513,10,remark,,"Jarvis, Jack",door 2 of room 3aa (Blue Town of Water and Wisdom) (flag 1da) [never] | door 2 of room 3aa (Blue Town of Water and Wisdom) (flag 1db) [never] | door 3 of room 3aa (Blue Town of Water and Wisdom) (flag 1da) [never] | +5 more,,,,1,,no start found,sure
+513,11,remark,,"Jarvis, Jack","door 2 of room 3aa (Blue Town of Water and Wisdom) (flag 1db, flag 1da) [never] | door 2 of room 3aa (Blue Town of Water and Wisdom) (flag 1db) [never] | door 3 of room 3aa (Blue Town of Water and Wisdom) (flag 1db, flag 1da) [never] | +5 more",,,,1,,no start found,sure
+513,12,remark,26c Path of Insanity and Fanaticism,"Jarvis, Jack",door 1 of room 26c (Path of Insanity and Fanaticism) (flag 1db) [never] | door 2 of room 26c (Path of Insanity and Fanaticism) (flag 1db) [never],,,,1,,no start found,sure
+513,13,remark,,Jack,door 1 of room 196 (Path of the Spider) (flag 1dc) [never] | door 11 of room 26c (Path of Insanity and Fanaticism) (flag 1db) [never] | door 12 of room 26c (Path of Insanity and Fanaticism) (flag 1db) [never] | +2 more,,,,1,,no start found,sure
+513,14,remark,1a1 Path of the Spider,"Jarvis, Jack","room 1a1 (Path of the Spider), its script 100 [nothing runs it]",,,,1,,no start found,sure
+513,15,remark,1a8 Path of the Spider,"Jarvis, Jack",floor area 100 of room 1a8 (Path of the Spider) (flag 1dc) [never],,,,1,,no start found,sure
+513,16,scene,1f0 Sewer (1st Floor: No water),"Daniel, Jack, Joaquel, Jarvis, Elmo",after the fight ordered in 513.4,"fight (Elmo, Joaquel), then 513.5",,,5,,yes,sure
+513,17,scene,3ac Blue Town of Water and Wisdom,"Jack, Jarvis, Daniel",enter room 3ac (Blue Town of Water and Wisdom) (flag 1179),later 513.4 (flag 117b),"3fc (story mark), 117b, 698 = 0 (days to wait), 117a, 111",,7,,yes,sure
+513,18,scene,230 White Town of Stars and Faith + 309 Club Vampire 2nd Floor,"figure 1063 (Light Guardsman), Rynka, Ganz, Flau, Jack, figure 2227",follows 513.7,513.19,,"music 86, music 89",8,,yes,sure
+513,19,scene,309 Club Vampire 2nd Floor,"Flau, Ganz, Rynka, Jack, figure 2227, figure 2228",follows 513.18,513.8,,music 108,20,,yes,sure
+514,1,scene,e Dova Region,"Cross, Jack, figure 1062 (Male Knight), figure 1063 (Light Guardsman), figure 1064 (Heavy Guardsman)",follows 514.4,800.5 | later 515.1 (flag 1133),"3ff (story mark), 1133, 698 = 0 (days to wait), 111","film 4, music 19",2,,yes,sure
+514,2,scene,c0 Conference Hall + bf Radiata Castle 5th Floor Hall,"Cross, Jasne, Larks, Aphelion, Dynas, Jack, Ridley, figure 2072",follows 408.4,514.3,3fe (story mark),music 3,35,,yes,sure
+514,3,scene,bf Radiata Castle 5th Floor Hall + 24e Olacion Order Shrine,"Ridley, Cross, Aphelion, Jack, Jasne, Larks, Dynas",follows 514.2,later 514.4 (flag 1131),"3fe (story mark), 1131, 698 = 1 (days to wait), 703, 12b7, 1d6e = 1",music 105,23,,yes,sure
+514,4,scene,14 Earth Valley + 16 Elder's Residence 2nd Floor,"Cross, Dynas, Gonovitch, Jack","story director: flag 1131, after a night in bed at 7:00-23:59 or 18:00-23:59 and days (698) counted down to 0",514.1,,music 13312 (no such piece; volume 0),28,,yes,sure
+515,1,scene,222 Radiata Heliforde Gate Entrance,"Donovitch, Jack","story director: flag 1133, after a night in bed and no side story (1197)",later 515.2 (flag 1136),"400 (story mark), 1136, 1135, 11b9","music 106, music 110, music 115, music 18",17,,yes,sure
+515,2,scene,31 Dova Region + e Dova Region,"Donovitch, Jack",enter room 31 (Dova Region) (flag 1136),515.3,,music 18,13,,yes,sure
+515,3,scene,,"Donovitch, Jack, Leonard, Baade",follows 515.2,515.4,,,20,,yes,sure
+515,4,scene,,"Baade, Leonard, Jack, figure 1062 (Male Knight), figure 1063 (Light Guardsman), figure 1064 (Heavy Guardsman)",follows 515.3,515.5,,music 58,5,,yes,sure
+515,5,scene,,"Jack, Donovitch, Dynas, Cross, Leonard, Baade, figure 1062 (Male Knight), figure 1063 (Light Guardsman)",follows 515.4,515.6,,,2,,yes,sure
+515,6,scene,,"Dynas, Cross, Baade, Leonard, Jack, figure 1062 (Male Knight), figure 1063 (Light Guardsman), figure 1064 (Heavy Guardsman)",follows 515.5,515.7,,"film 2, music 20, music 122",20,,yes,sure
+515,7,scene,31 Dova Region,"Donovitch, Jack",follows 515.6,later 516.3 (flag 1137),"401 (story mark), 1137, 698 = 1 (days to wait), 1d6c = 1, 703, 111",music 40,15,,yes,sure
+516,1,scene,2f2 Jack's Place,"Jack, Ridley","story director: flag 1164, after a night in bed at 7:00-18:59 or 19:00-23:59",516.5,402 (story mark),music 79,17,,yes,sure
+516,2,scene,2f2 Jack's Place,"Jack, Ridley",follows 516.6,516.4 | 750.1 | 650.1,"403 (story mark), 305 = 2 (side), 305 = 1 (side), 1d4e = 3","music 120, music 95",8,,yes,sure
+516,3,scene,2f2 Jack's Place,"Jack, figure 1064 (Heavy Guardsman)",enter room 2f2 (Jack's Place) (flag 1138),later 516.1 (flag 1164),"402 (story mark), 1164, 698 = 0 (days to wait), 1139",,8,,yes,sure
+516,4,scene,,,follows 516.2,,,,0,,yes,sure
+516,5,scene,2f2 Jack's Place,"Jack, Ridley",follows 516.1,516.6,,music 36,27,,yes,sure
+516,6,scene,2f2 Jack's Place,"Ridley, Jack",follows 516.5,516.2,,,14,,yes,sure
+554,1,scene,bb Jasne's Room + ae Larks's Room,"Jasne, Aphelion, Jack, Larks","story director: flag 7bd, after a night in bed and no side story (1197)",554.2,3f0 (story mark),"music 5, music 83, music 104",34,,yes,sure
+554,2,scene,ae Larks's Room,"Jasne, Larks, Jack",follows 554.1,800.5 | later 505.2 (flag 67e) | later 505.3 (flag 67e),"3f1 (story mark), 118c, 67e, 698 = 0 (days to wait)",,35,,yes,sure
+561,1,scene,2a8 Vancoor Square + 3ac Blue Town of Water and Wisdom,"Jack, Parsec, figure 2018",enter room 2a8 (Vancoor Square) (flag 7c6),561.2 | later 512.1 (flag 7c7),"3fa (story mark), 7c7",music 35,29,,yes,sure
+561,2,scene,3ac Blue Town of Water and Wisdom + 281 Olacion Order Shrine,"Jack, Parsec, Elwen",follows 561.1,561.3,,,7,,yes,sure
+561,3,scene,281 Olacion Order Shrine + 1f5 Yellow Town of the Sun and Glory,"Jack, Parsec, Elwen",follows 561.2,561.4,,music 7,8,,yes,sure
+561,4,scene,1f5 Yellow Town of the Sun and Glory + 201 Theater Vancoor 4th Floor,"Jack, Parsec, Elwen, figure 2018",follows 561.3,561.5,,music 91,11,,yes,sure
+561,5,scene,201 Theater Vancoor 4th Floor + 202 Chief's Room,"Parsec, Jack, Elwen",follows 561.4,561.6,,,1,,yes,sure
+561,6,scene,202 Chief's Room + 201 Theater Vancoor 4th Floor,"Elwen, Parsec, Jack",follows 561.5,561.7,,music 104,3,,yes,sure
+561,7,scene,201 Theater Vancoor 4th Floor + 202 Chief's Room,"Jack, Elwen, Parsec",follows 561.6,561.8,,music 109,6,,yes,sure
+561,8,scene,202 Chief's Room,"Elwen, Parsec, Jack",follows 561.7,800.5 | later 512.1 (flag 7c7),"3fb (story mark), 7c7, 698 = 3 (days to wait), 1d52 = 1, 1d5e = 1, 1d50 = 1, 1d62 = 1, 111, +1 more",music 108,15,,yes,sure
+600,1,scene,2f2 Jack's Place + ad Radiata Castle South Gate,"figure 1064 (Heavy Guardsman), Jack, Al","story director: flag 2d6, 12:00 on [old group] [never]",600.3 | later 600.11 (flag 1fa),"404 (story mark), 1fa",,8,,no start found,sure
+600,2,scene,2f2 Jack's Place + 2e4 Path of Swords and Wisdom,"Jack, Al",,,1cd = 1,,0,,no start found,likely
+600,3,scene,ad Radiata Castle South Gate + be Radiata Castle 5th Floor Hall,"Al, Jack, Kain, Ortoroz, Jiorus",follows 600.1,600.4,,,8,,no start found,sure
+600,4,scene,be Radiata Castle 5th Floor Hall + bf Radiata Castle 5th Floor Hall,"Al, Jack, Larks, Aphelion, Ray C. Ross, Cross, Dynas",follows 600.3,600.5,,,10,,no start found,sure
+600,5,scene,bf Radiata Castle 5th Floor Hall + c0 Conference Hall,"Larks, Aphelion, Cross, Jiorus, Dynas, Al, Jack, Ray C. Ross",follows 600.4,600.6,,,26,,no start found,sure
+600,6,scene,c0 Conference Hall,"Aphelion, Jiorus, Larks, Cross, Ray C. Ross",follows 600.5,600.7,,,26,,no start found,sure
+600,7,scene,c0 Conference Hall,"Cross, Aphelion, Larks, Jiorus, Dynas",follows 600.6,600.8,,,27,,no start found,sure
+600,8,scene,c0 Conference Hall,"Larks, Jiorus, Aphelion, Jack, Elwen, Kain, Ortoroz",follows 600.7,600.9,,,30,,no start found,sure
+600,9,scene,c0 Conference Hall + bf Radiata Castle 5th Floor Hall,"Larks, Jack, Cross, Dynas",follows 600.8,600.10,,,46,,no start found,sure
+600,10,scene,bf Radiata Castle 5th Floor Hall,"Al, Jack",follows 600.9,later 600.13 (flag 1f7),"1f7, 1f6",,13,,no start found,sure
+600,11,scene,2e4 Path of Swords and Wisdom + 113 Nowem Region,"Ganz, Jack, Natalie, Leonard",enter room 2e4 (Path of Swords and Wisdom) (flag 1fa) [never],600.12,,,35,,no start found,sure
+600,12,scene,113 Nowem Region + 2e4 Path of Swords and Wisdom,"Natalie, Leonard, Jack",follows 600.11,,"405 (story mark), 1f8, 2b2 = 1, 2d7",,5,,no start found,sure
+600,13,scene,96 Radiata Castle 2nd Floor Hall,"Jasne, Jack",door 7 of room 96 (Radiata Castle 2nd Floor Hall) (flag 1f7) [never],later 600.11 (flag 1fa),"1fa, 1f7, 1f9",,8,,no start found,sure
+601,1,scene,2f2 Jack's Place,"Al, Jack","story director: flag 2d7, 12:00 on [old group] [never]",,"406 (story mark), 1cd = 1, 33d",,15,,no start found,sure
+601,2,scene,11d Wind Valley,"Jack, Gil, Dynas, Cross, Cepheid",,"fight (Cepheid), then 601.15 | later 601.14 (flag 1cd)",1cd = 3,,33,,no start found,likely
+601,3,scene,b8 Radiata Castle 4th Floor Hall + 11d Wind Valley + 114 Nowem Region,"Gil, Dynas, Charlie, Aphelion, Jack, Cross, Ganz, Rynka",after the fight ordered in 601.15,601.4 | later 601.14 (flag 1cd),1cd = 3,,16,,no start found,sure
+601,4,scene,114 Nowem Region + 113 Nowem Region,"Ganz, Flau, Rynka, Jack, Dynas, Cross, Charlie",follows 601.3,601.5,,,26,,no start found,sure
+601,5,scene,113 Nowem Region,"Dynas, Jack, Charlie, Cross, figure 1062 (Male Knight), figure 1064 (Heavy Guardsman), figure 1063 (Light Guardsman)",follows 601.4,,"34e, 33d, 34f",,18,,no start found,sure
+601,6,scene,137 Tria Region,"Jack, Dynas, Gawain, Ridley, figure 1062 (Male Knight), figure 1064 (Heavy Guardsman), figure 1063 (Light Guardsman)",,"fight (Gawain), then 601.7",1cd = 4,,15,,no start found,likely
+601,7,scene,137 Tria Region + 139 Tria Region,"Ridley, Jack, Dynas, Gawain, figure 1062 (Male Knight), figure 1064 (Heavy Guardsman), figure 1063 (Light Guardsman)",after the fight ordered in 601.6,,1cd = 4,,23,,no start found,likely
+601,8,scene,a0 Castle Gate + ad Radiata Castle South Gate,"Dynas, Jack",,later 601.13 (flag 1cd),1cd = 5,,3,,no start found,likely
+601,9,scene,a9 Radiata Castle 4th Floor Hall + ae Larks's Room,"Dynas, Jack, Larks, Ridley, Pinta",,601.10,,,13,,no start found,likely
+601,10,scene,ae Larks's Room + 189 Gold Dragon Castle,"Larks, Jack",follows 601.9,601.11,33b,,22,,no start found,sure
+601,11,scene,189 Gold Dragon Castle + a0 Castle Gate,"Jack, Ridley, Pinta",follows 601.10,,"407 (story mark), 1d0, 2b5 = 1, 2f2",,0,,no start found,sure
+601,12,remark,11c Wind Valley,Jack,door 1 of room 11c (Wind Valley) (flags 1cd-1cf = 2) [never],,,,2,,no start found,sure
+601,13,remark,,Jack,"door 3 of room 91 (Information) (flags 1cd-1cf = 5) [never] | door 1 of room 95 (Radiata Castle North Gate) (flags 1cd-1cf = 5) [never] | room ad (Radiata Castle South Gate), its script 101 [nothing runs it]",,,,1,,no start found,sure
+601,14,remark,,Jack,"door 1 of room 113 (Nowem Region) (flags 1cd-1cf = 3) [never] | room 115 (Nowem Region), its script 100 [nothing runs it] | room 139 (Tria Region), its script 100 [nothing runs it]",,,,1,,no start found,sure
+601,15,scene,11d Wind Valley,"Cepheid, Jack",after the fight ordered in 601.2,"fight (Cepheid), then 601.3 | later 601.14 (flag 1cd)",1cd = 3,,0,,no start found,likely
+602,1,scene,2f2 Jack's Place + a0 Castle Gate,"Jack, Parsec, figure 2018","story director: flag 2f2, 12:00 on [old group] [never]",602.2,"408 (story mark), 33b, 33d",,38,,no start found,sure
+602,2,scene,a0 Castle Gate + 90 Radiata Castle 1st Floor Hall,"figure 1064 (Heavy Guardsman), Jack, Parsec",follows 602.1,602.3,,,9,,no start found,sure
+602,3,scene,90 Radiata Castle 1st Floor Hall + ae Larks's Room,"Jack, Parsec, figure 2018",follows 602.2,602.4,,,6,,no start found,sure
+602,4,scene,ae Larks's Room + a9 Radiata Castle 4th Floor Hall + b3 Lucian's Room,"Larks, Jack",follows 602.3,602.5,,,25,,no start found,sure
+602,5,scene,b3 Lucian's Room + a9 Radiata Castle 4th Floor Hall,"Aphelion, Parsec, Jack",follows 602.4,602.6,,,14,,no start found,sure
+602,6,scene,a9 Radiata Castle 4th Floor Hall + b3 Lucian's Room,"Genius, Jack, Toma, Jorn, Nuse, Testa",follows 602.5,602.7,,,52,,no start found,sure
+602,7,scene,b3 Lucian's Room + a6 Radiata Castle Small Tower,"Aphelion, Parsec, Jack",follows 602.6,602.8,,,14,,no start found,sure
+602,8,scene,a6 Radiata Castle Small Tower + a0 Castle Gate,"Jasne, Jack",follows 602.7,602.9,,,5,,no start found,sure
+602,9,scene,a0 Castle Gate + b8 Radiata Castle 4th Floor Hall,"Parsec, Jack, figure 1064 (Heavy Guardsman)",follows 602.8,602.10,,,12,,no start found,sure
+602,10,scene,b8 Radiata Castle 4th Floor Hall + 1f4 Radiata Lupus Gate Entrance,"Aphelion, Dynas, Jack, figure 1062 (Male Knight)",follows 602.9,602.11,,,6,,no start found,sure
+602,11,scene,1f4 Radiata Lupus Gate Entrance + b3 Lucian's Room,"Parsec, Dynas, Jack, figure 1062 (Male Knight), figure 2044, figure 2206",follows 602.10,602.12,,,20,,no start found,sure
+602,12,scene,b3 Lucian's Room + a9 Radiata Castle 4th Floor Hall,"Aphelion, Jack",follows 602.11,602.13,,,2,,no start found,sure
+602,13,scene,a9 Radiata Castle 4th Floor Hall + 137 Tria Region,"Larks, Jack, Dynas, figure 1063 (Light Guardsman)",follows 602.12,602.14,,,23,,no start found,sure
+602,14,scene,137 Tria Region + 1f5 Yellow Town of the Sun and Glory,"Natalie, Leonard, Jack, figure 1140 (Dwarf), figure 1142 (Dark Elf)",follows 602.13,602.15,,,10,,no start found,sure
+602,15,scene,1f5 Yellow Town of the Sun and Glory + 1f4 Radiata Lupus Gate Entrance,"figure 1062 (Male Knight), Jack",follows 602.14,,217,,8,,no start found,sure
+602,16,scene,dc Dichett Region,Jack,,later 602.17 (flag 218),218,,1,,no start found,likely
+602,17,scene,dd Fire Mountain + de Parsec's Chamber,Jack,floor area 100 of room dd (Fire Mountain) (flag 218) [never],602.18,,,3,,no start found,sure
+602,18,scene,de Parsec's Chamber,"Parsec, Jack",follows 602.17,"fight (Parsec), then 602.19",,music 28,8,,no start found,sure
+602,19,scene,de Parsec's Chamber + b3 Lucian's Room,Jack,after the fight ordered in 602.18,602.20,,,2,,no start found,sure
+602,20,scene,b3 Lucian's Room + dd Fire Mountain,"Aphelion, Jack",follows 602.19,later 413.2 (flag 335),"409 (story mark), 335, 34e, 2b8 = 1, 2f7",,2,,no start found,sure
+603,1,scene,2e4 Path of Swords and Wisdom + 2f2 Jack's Place,"Al, Jack, figure 2205","story director: flag 2f7, 12:00 on [old group] [never]",later 603.2 (flag 285),"40a (story mark), 285",,37,,no start found,sure
+603,2,scene,19b Path of the Spider + 1b3 Path of the Spider Hidden Room,"Jack, Genius, figure 1096 (Mud Dile)",floor area 100 of room 19b (Path of the Spider) (flag 285) [never],603.3,,,25,,no start found,sure
+603,3,scene,1b3 Path of the Spider Hidden Room,"Genius, Jack, Morgan, Coco",follows 603.2,603.4,,,34,,no start found,sure
+603,4,scene,1b3 Path of the Spider Hidden Room + 19b Path of the Spider + 138 Solieu Village,"Genius, Jack",follows 603.3,603.5,,,32,,no start found,sure
+603,5,scene,138 Solieu Village,"Morgan, Coco, Jack, figure 2031",follows 603.4,603.6,,,30,,no start found,sure
+603,6,scene,138 Solieu Village + a0 Castle Gate,"Morgan, Coco",follows 603.5,603.7,,,29,,no start found,sure
+603,7,scene,a0 Castle Gate + 1f5 Yellow Town of the Sun and Glory,Jack,follows 603.6,,"40b (story mark), 34e, 2bb = 1, 2f8",,5,,no start found,sure
+604,1,scene,2f2 Jack's Place,"Ridley, Jack, Gawain, Natalie, Leonard","story director: flag 2f8, 19:00 on [old group] [never]",604.2,40c (story mark),,32,,no start found,sure
+604,2,scene,2f2 Jack's Place + 2e4 Path of Swords and Wisdom,"Ridley, Jack",follows 604.1,604.3,,,32,,no start found,sure
+604,3,scene,2e4 Path of Swords and Wisdom + 2f2 Jack's Place,"Gawain, Jack, Natalie, Ridley, Leonard",follows 604.2,,"40d (story mark), 20a, 34e, 2c2 = 1, 2f9",,17,,no start found,sure
+605,1,scene,2f2 Jack's Place + 2e4 Path of Swords and Wisdom,"Jack, Ganz, Heavy Guardsman, figure 2072, figure 2205","story director: flag 2f9, 12:00 on [old group] [never]",605.2,40e (story mark),music 38,7,,no start found,sure
+605,2,scene,d2 Basement 1st Floor Hall + 8c Radiata Castle 1st Floor Hall + a9 Radiata Castle 4th Floor Hall,"Ganz, figure 1064 (Heavy Guardsman), Jack, Genius",follows 605.1,605.3,,,26,,no start found,sure
+605,3,scene,2f2 Jack's Place,"Jack, Genius, Ganz, Heavy Guardsman, Rynka, Flau, figure 2072, figure 2205",follows 605.2,605.4,,,21,,no start found,sure
+605,4,scene,194 Path of the Spider + 2f2 Jack's Place,"Jack, Rynka, Flau, Genius",follows 605.3,later 605.6 (flag 2d2),"2d2, 2cf, 8e",,37,,no start found,sure
+605,5,scene,a0 Castle Gate + 90 Radiata Castle 1st Floor Hall + 8c Radiata Castle 1st Floor Hall,"Al, Jack, Heavy Guardsman, figure 1064 (Heavy Guardsman)",,,,,22,,no start found,likely
+605,6,scene,84 Dungeon Stairs + 83 Dungeon Passage,"Patrick, Jack, Ganz, Cross, Dynas",enter room 84 (Dungeon Stairs) (flag 2d2) [never],605.7,,,10,,no start found,sure
+605,7,scene,83 Dungeon Passage,"Jack, Cross, Ganz, Patrick, Dynas, figure 1064 (Heavy Guardsman)",follows 605.6,605.8,,,67,,no start found,sure
+605,8,scene,83 Dungeon Passage,"Dynas, Jack, Ganz",follows 605.7,606.1,40f (story mark),,4,,no start found,sure
+606,1,scene,1f4 Radiata Lupus Gate Entrance,"Dynas, Cross, Jack, Quasar",follows 605.8,"fight (Quasar), then 606.2",410 (story mark),,23,,no start found,sure
+606,2,scene,1f4 Radiata Lupus Gate Entrance + 2 Septem Region-Adien Region,"Zane, Genius, Larks, Jack, Cross, Ganz, Quasar, Dynas",after the fight ordered in 606.1,606.3 | later 606.4 (flag 238),238,,95,,no start found,sure
+606,3,scene,2 Septem Region-Adien Region + 1f4 Radiata Lupus Gate Entrance,"Aphelion, Jack",follows 606.2,,,,0,,no start found,sure
+606,4,scene,186 Dysett Region,Jack,floor area 100 of room 186 (Dysett Region) (flag 238) [never],fight (Cross),"239, 33f",,16,,no start found,sure
+606,5,scene,18c Dysett Region,"Zane, Jack, Shin, Albert, Vladimir, Clarence, Chatt, figure 1128 (Green Orc)",,"fight (Zane, figure 1129), then 606.6",,,13,,no start found,likely
+606,6,scene,18c Dysett Region,Jack,after the fight ordered in 606.5,,"411 (story mark), 34e, 336",,0,,no start found,likely
+650,1,scene,ad Radiata Castle South Gate + 90 Radiata Castle 1st Floor Hall,"Al, Jack, figure 1064 (Heavy Guardsman)",follows 516.2,later 402.1 (flag 309) | later 650.2 (flag 686),"305 = 1 (side), 404 (story mark), 118c, 309, 686, 1262, 1264, 1d6c = 3",music 65,9,,yes,sure
+650,2,scene,be Radiata Castle 5th Floor Hall + bf Radiata Castle 5th Floor Hall,"Al, Jack, Jiorus, Larks, Aphelion, Dynas, Cross, Curtis",enter room be (Radiata Castle 5th Floor Hall) (flag 686),650.3,,,6,,yes,sure
+650,3,scene,bf Radiata Castle 5th Floor Hall + c0 Conference Hall,"Larks, Dynas, Cross, Jiorus, Al, Aphelion, Curtis, Kain",follows 650.2,650.4,,music 83,21,,yes,sure
+650,4,scene,c0 Conference Hall,"Larks, Aphelion, Cross, Dynas, Jiorus",follows 650.3,650.5,,"music 3, music 110",22,,yes,sure
+650,5,scene,c0 Conference Hall,"Larks, Jiorus, Dynas, Cross",follows 650.4,650.6,,music 18,15,,yes,sure
+650,6,scene,c0 Conference Hall + ae Larks's Room,"Larks, Jack, Cross, Jiorus, Kain, Ortoroz, Aphelion, Curtis",follows 650.5,650.7,,,5,,yes,sure
+650,7,scene,ae Larks's Room + a0 Castle Gate,"Larks, Jack",follows 650.6,,"305 = 1 (side), 418 (story mark), 12a2, 1255, 1257","music 13, music 93",17,,yes,sure
+650,8,scene,42 Nowem Region-Cuatour Region,"Ganz, Rynka, Flau, Cross, Jack, figure 1062 (Male Knight)","story director: flag 119e, after a night in bed",650.9,"305 = 1 (side), 404 (story mark)",music 86,3,,yes,sure
+650,9,scene,42 Nowem Region-Cuatour Region,"Cross, figure 1062 (Male Knight), Ganz, Rynka, Flau",follows 650.8,650.10,,music 104,5,,yes,sure
+650,10,scene,42 Nowem Region-Cuatour Region,"Ganz, Flau, Rynka",follows 650.9,651.1,,,4,,yes,sure
+650,11,remark,,"Al, Jack",,,,,1,,no start found,sure
+650,12,remark,,"Al, Jack",,,,,1,,no start found,sure
+650,13,remark,,Jack,,,,,1,,no start found,sure
+651,1,scene,2e4 Path of Swords and Wisdom + 2f2 Jack's Place,"Al, Jack",follows 650.10,later 651.2 (flag 700),"305 = 1 (side), 405 (story mark), 406 (story mark), 700, 1233, 1234, 1235, 1236, +5 more","music 95, music 67, music 110",17,,yes,sure
+651,2,scene,11d Wind Valley,"Gil, Cross, Jack, Dynas, Cepheid, figure 2239",enter room 11d (Wind Valley) (flag 700),"fight (Cepheid), then 651.6",,"music 24, music 20",49,,yes,sure
+651,3,scene,11d Wind Valley,"Gil, Jack, Dynas, Cross, Aphelion",after the fight ordered in 651.6,651.4,,music 108,11,,yes,sure
+651,4,scene,b3 Lucian's Room,"Aphelion, Jack, Charlie, figure 2015, figure 2002, figure 2030, figure 1063 (Light Guardsman)",follows 651.3,651.5,,,3,,yes,sure
+651,5,scene,11d Wind Valley + 42 Nowem Region-Cuatour Region,"Dynas, Charlie, Jack, Cross, figure 1063 (Light Guardsman)",follows 651.4,652.1,,"music 115, music 93",16,,yes,sure
+651,6,scene,11d Wind Valley,"Jack, Dynas, Cepheid, Gil",after the fight ordered in 651.2,"fight (Cepheid, Gil), then 651.3",,music 31,5,,yes,sure
+651,7,remark,,Jack,,,,,1,,no start found,sure
+651,8,remark,,Jack,,,,,1,,no start found,sure
+652,1,scene,42 Nowem Region-Cuatour Region + 13a Fort Helencia Entrance,"Dynas, Jack, figure 1062 (Male Knight)",follows 651.5,652.2,"305 = 1 (side), 414 (story mark)",music 106,23,,yes,sure
+652,2,scene,13a Fort Helencia Entrance,"Jack, Gawain, Dynas, Ridley, figure 1062 (Male Knight), figure 1141 (Light Elf)",follows 652.1,"fight (Gawain), then 652.3",,"music 83, music 24",40,,yes,sure
+652,3,scene,13a Fort Helencia Entrance + ae Larks's Room,"Gawain, Jack, Dynas, Ridley, Larks",after the fight ordered in 652.2,652.4,"305 = 1 (side), 414 (story mark)","music 78, music 37",23,,yes,sure
+652,4,scene,ae Larks's Room + 17f Infirmary,"Larks, Dynas, Jack, Al, Cross",follows 652.3,652.5,,,9,,yes,sure
+652,5,scene,17f Infirmary + 9e Radiata Castle 3rd Floor Hall + 384 Beast Pit,"Jack, Al, Cross, Ganz, Rynka, Cody",follows 652.4,652.6,,music 67,15,,yes,sure
+652,6,scene,384 Beast Pit + a0 Castle Gate,"Ganz, Cody, Jack, Rynka",follows 652.5,later 653.1 (flag 119c),"305 = 1 (side), 407 (story mark), 119c, 698 = 1 (days to wait), 11cc, 1d56 = 1, 1d64 = 1, 1234, +1 more",music 53,23,,yes,sure
+653,1,scene,2e4 Path of Swords and Wisdom + 2f2 Jack's Place,"Jack, Al, Parsec, figure 2018","story director: flag 119c, after a night in bed and days (698) counted down to 0",653.2,"305 = 1 (side), 408 (story mark)","music 95, music 67",12,,yes,sure
+653,2,scene,2f2 Jack's Place,"Jack, Parsec, figure 2018",follows 653.1,653.3,,music 35,17,,yes,sure
+653,3,scene,2f2 Jack's Place + a0 Castle Gate,"Parsec, Jack",follows 653.2,653.4,,music 117,13,,yes,sure
+653,4,scene,a0 Castle Gate + 90 Radiata Castle 1st Floor Hall,"Jack, figure 1064 (Heavy Guardsman), Parsec",follows 653.3,653.5,,,15,,yes,sure
+653,5,scene,90 Radiata Castle 1st Floor Hall,"Parsec, Jack, figure 2018",follows 653.4,later 653.6 (flag 681),"681, 118c, 11cc, 1262, 1263","music 67, music 117, music 118",11,,yes,sure
+653,6,scene,a9 Radiata Castle 4th Floor Hall + b7 Dynas's Room,"Jack, Dynas, Jasne, Larks",door 6 of room a9 (Radiata Castle 4th Floor Hall) (flag 681),653.7,,,22,,yes,sure
+653,7,scene,b7 Dynas's Room + bb Jasne's Room,"Dynas, Jack, Jasne, Larks",follows 653.6,653.8,,music 65,23,,yes,sure
+653,8,scene,bb Jasne's Room + b3 Lucian's Room,"Jasne, Larks, Jack, Aphelion, Parsec, figure 1062 (Male Knight)",follows 653.7,653.9,,music 5,9,,yes,sure
+653,9,scene,b3 Lucian's Room + a0 Castle Gate,"Aphelion, Parsec, Jack",follows 653.8,653.10,,music 23,27,,yes,sure
+653,10,scene,a0 Castle Gate + 20c Yellow Town of the Sun and Glory,"Jack, figure 1064 (Heavy Guardsman), figure 1036 (Sparrow)",follows 653.9,later 654.1 (flag 685),"305 = 1 (side), 42c (story mark), 685, 698 = 1 (days to wait), 11cc",,1,,yes,sure
+653,11,scene,2e4 Path of Swords and Wisdom + 1f5 Yellow Town of the Sun and Glory,"Jack, Parsec",floor area 134 of room 2e4 (Path of Swords and Wisdom) (flag 684) [never],later 653.4 (flag 682),682,,2,,no start found,sure
+654,1,scene,13a Fort Helencia Entrance,"Natalie, Leonard, figure 1062 (Male Knight), Jack, Al, figure 2229","story director: flag 685, after a night in bed and days (698) counted down to 0",654.2,"305 = 1 (side), 42c (story mark)",music 14,12,,yes,sure
+654,2,scene,2e4 Path of Swords and Wisdom + 2f2 Jack's Place,"Jack, Al",follows 654.1,later 654.3 (flag 69d),"69d, 698 = 1 (days to wait), 11cc","music 95, music 67",15,,yes,sure
+654,3,scene,3aa Blue Town of Water and Wisdom + 333 Black Town of Night and Lust,"Jack, Dynas, Cross, Parsec","story director: flag 69d, after a night in bed (days are not asked then), or 1:00-23:59 and days (698) counted down to 0",654.4,,music 96,3,,yes,sure
+654,4,scene,44 Radiata Faucon Gate Entrance,"Jack, Cross, Dynas, Parsec, Aphelion, Larks, figure 1062 (Male Knight)",follows 654.3,654.5,,"music 20, music 116, music 123",16,,yes,sure
+654,5,scene,ae Larks's Room,"Larks, Cross, Jack, Aphelion, figure 1063 (Light Guardsman), figure 2246",follows 654.4,654.6,,music 3,26,,yes,sure
+654,6,scene,a0 Castle Gate + 20c Yellow Town of the Sun and Glory,"figure 1064 (Heavy Guardsman), Jack",follows 654.5,later 654.7 (flag 6fe),"6fe, 11cc",,11,,yes,sure
+654,7,scene,dc Dichett Region,Jack,enter room dc (Dichett Region) (flag 6fe),later 654.8 (flag 6ff),6ff,,3,,yes,sure
+654,8,scene,dd Fire Mountain,"Jack, Parsec",floor area 105 of room dd (Fire Mountain) (flag 6ff),654.9,,,2,,yes,sure
+654,9,scene,de Parsec's Chamber,"Parsec, Jack, figure 2044",follows 654.8,"fight (Parsec), then 654.10",,music 25,12,,yes,sure
+654,10,scene,de Parsec's Chamber,"Jack, Cross, Parsec, Aphelion, figure 2221, figure 2246",after the fight ordered in 654.9,654.11,,"music 119, music 122",6,,yes,sure
+654,11,scene,b3 Lucian's Room,"Aphelion, Jack",follows 654.10,800.5,"305 = 1 (side), 409 (story mark), 11cc, 1d6a = 1",music 24,5,,yes,sure
+655,1,scene,19b Path of the Spider,"Jack, Genius",enter room 19b (Path of the Spider) (flag 1198),655.2,"305 = 1 (side), 40a (story mark)",music 5,25,,yes,sure
+655,2,scene,1b3 Path of the Spider Hidden Room + 19b Path of the Spider,"Genius, Jack",follows 655.1,later 656.1 (flag 119a),"305 = 1 (side), 40b (story mark), 119a, 698 = 1 (days to wait), 1d6a = 2","music 105, music 23, music 41",79,,yes,sure
+656,1,scene,2f2 Jack's Place,"Jack, Ganz, Rynka, Flau, Golye, figure 2072, figure 2205",enter room 2f2 (Jack's Place) (flag 687),656.2,"305 = 1 (side), 40e (story mark)",music 38,6,,yes,sure
+656,2,scene,30d Void Community Office + 280 Path to the Beast Pit + 333 Black Town of Night and Lust + 309 Club Vampire 2nd Floor + 3 more,"Ganz, Jack, Golye, Rynka, Flau, Gawain, Cody, Thyme",follows 656.1,656.3,,music 42,24,,yes,sure
+656,3,scene,2f2 Jack's Place,"Jack, Natalie, Leonard, figure 2205",follows 656.2,656.4,,,3,,yes,sure
+656,4,scene,13a Fort Helencia Entrance,"Natalie, Leonard, Gawain, Ridley, Zane, Jack, figure 2229",follows 656.3,656.5,,"music 14, music 105, music 83, music 73",37,,yes,sure
+656,5,scene,13a Fort Helencia Entrance + 2f2 Jack's Place,"Natalie, Gawain, Leonard, Jack",follows 656.4,later 407.1 (flag 308) | later 657.1 (flag 688),"305 = 1 (side), 40f (story mark), 308, 688, 698 = 1 (days to wait), 11cc",,3,,yes,sure
+657,1,scene,2e4 Path of Swords and Wisdom + 2f2 Jack's Place,"Jack, Ridley, Gawain","story director: flag 688, after a night in bed and days (698) counted down to 0 and no side story (1197)",657.2,"305 = 1 (side), 40c (story mark)","music 78, music 79, music 80, music 37, music 105, music 53",64,,yes,sure
+657,2,scene,2e4 Path of Swords and Wisdom + 1f4 Radiata Lupus Gate Entrance,"Jack, Gawain, Ridley",follows 657.1,658.1,"305 = 1 (side), 40d (story mark)",music 24,16,,yes,sure
+658,1,scene,ae Larks's Room + 1f4 Radiata Lupus Gate Entrance,"Larks, Cross, Jack, Bligh, Stefan, Howard, figure 1063 (Light Guardsman), figure 1064 (Heavy Guardsman)",follows 657.2,658.2,"305 = 1 (side), 410 (story mark)",,19,,yes,sure
+658,2,scene,1f4 Radiata Lupus Gate Entrance + ae Larks's Room,"Cross, Jack, Bligh, Stefan, Howard, Larks, Aphelion, figure 1063 (Light Guardsman)",follows 658.1,658.3,,music 25,8,,yes,sure
+658,3,scene,ae Larks's Room + 1f4 Radiata Lupus Gate Entrance,"Larks, Aphelion, figure 1062 (Male Knight), Jack, Cross",follows 658.2,658.4,,music 25,17,,yes,sure
+658,4,scene,1f4 Radiata Lupus Gate Entrance,"Cross, Jack, Galvados, Rolec, Carlos, Alvin, figure 1062 (Male Knight), figure 1130 (Green Orc)",follows 658.3,"fight (Galvados, Drago, Bull), then 658.5",19b,,11,,yes,sure
+658,5,scene,1f4 Radiata Lupus Gate Entrance,"Zane, Jack, Galvados, Carlos, Alvin, Rolec, figure 1140 (Dwarf), figure 1062 (Male Knight)",after the fight ordered in 658.4,"fight (Zane, figure 1141), then 658.6","19b, 1b4",music 51,12,,yes,sure
+658,6,scene,1f4 Radiata Lupus Gate Entrance + 1f3,"Zane, Jack, Cross, Hap, Aphelion, figure 1141 (Light Elf), figure 1062 (Male Knight), figure 1063 (Light Guardsman)",after the fight ordered in 658.5,658.7,1b4,"music 41, music 24",9,,yes,sure
+658,7,scene,1f4 Radiata Lupus Gate Entrance + 8 Adien Region (human side); 44 Radiata Faucon Gate Entrance (nonhuman side: started by 759.3),"Jack, Cross, Larks, Aphelion, figure 1063 (Light Guardsman), figure 1062 (Male Knight)",follows 658.6 | follows 759.3,759.3 | later 659.1 (flag 68f),"305 = 1 (side), 42d (story mark), 68f, 1b4",,8,,yes,sure
+659,1,scene,187 Dysett Region,"Jack, Gawain",enter room 187 (Dysett Region) (flag 68f),"fight (Gawain), then 659.2","305 = 1 (side), 42d (story mark)",,11,,yes,sure
+659,2,scene,187 Dysett Region,"Gawain, Jack, Aphelion",after the fight ordered in 659.1,later 660.1 (flag 691),"305 = 1 (side), 411 (story mark), 691",music 40,18,,yes,sure
+660,1,scene,18c Dysett Region + 18a City of White Nights,"Cross, Jack, figure 1062 (Male Knight)",enter room 18c (Dysett Region) (flag 691),later 660.2 (flag 693),"305 = 1 (side), 411 (story mark), 693, 12aa",,15,,yes,sure
+660,2,scene,189 Gold Dragon Castle,"Aphelion, Jack",enter room 189 (Gold Dragon Castle) (flag 693),later 660.3 (flag 695),695,,17,,yes,sure
+660,3,scene,189 Gold Dragon Castle,"Jack, Aphelion, Ridley, Cross, Quasar",floor area 100 of room 189 (Gold Dragon Castle) (flag 695),"fight (Aphelion), then 660.4",,"music 102, music 85, music 42, music 33",46,,yes,sure
+660,4,scene,1b6,"Aphelion, Jack, Ridley, figure 2245",after the fight ordered in 660.3,660.6,,"film 3, music 42",17,,yes,sure
+660,5,scene,189 Gold Dragon Castle,,,660.6,,film 3,0,,no start found,likely
+660,6,scene,b8 Radiata Castle 4th Floor Hall + 3 Dova Region-Adien Region,"Larks, Jack",follows 660.4,660.7,,,0,,yes,sure
+660,7,scene,2e4 Path of Swords and Wisdom + 1f5 Yellow Town of the Sun and Glory + 1f4 Radiata Lupus Gate Entrance + 3 Dova Region-Adien Region,"Jack, Kira, Nick, Cody, Reynos, Barbena, Sheila, Elef",follows 660.6,808.1,,"film 8, music 43",0,,yes,sure
+660,8,scene,1f4 Radiata Lupus Gate Entrance,,,808.1,,film 8,0,,no start found,sure
+700,1,scene,ae Larks's Room + a9 Radiata Castle 4th Floor Hall + 2e4 Path of Swords and Wisdom,"Larks, Cross, Dynas, Aphelion, Jack, Ridley","story director: flag 2c8, 12:00 on [old group] [never]",700.2,41a (story mark),,17,,no start found,sure
+700,2,scene,2f2 Jack's Place + 2e4 Path of Swords and Wisdom,"Ridley, Jack, Charlie",follows 700.1,700.3,,,47,,no start found,sure
+700,3,scene,333 Black Town of Night and Lust + 44 Radiata Faucon Gate Entrance + 3c Cuatour Region,"Ridley, Jack, Charlie",follows 700.2,later 700.4 (flag 310) | later 700.9 (flag 310),310,,39,,no start found,sure
+700,4,scene,f9 Elf Region + f0 City of Flowers + f6 Elder's Residence,"Ridley, Zane, Shin, Jack, Fan",floor area 103 of room f9 (Elf Region) (flag 310) [never],700.5,,,35,,no start found,sure
+700,5,scene,f9 Elf Region + f6 Elder's Residence,"Jack, Fan, Zane, Keane, Ridley, Shin, Jasne, Natalie",follows 700.4,700.6 | 701.3,,,28,,no start found,sure
+700,6,scene,bb Jasne's Room,"Jasne, Natalie, Leonard, Jack, Ridley, Shin, Fan, Row",follows 700.5,700.7,,,18,,no start found,sure
+700,7,scene,f9 Elf Region,"Zane, Jack, Fan, Ridley, Shin, Row, figure 2216",follows 700.6,later 701.1 (flag 2fc),"41b (story mark), 2fc",,21,,no start found,sure
+700,8,remark,3c Cuatour Region,"Ridley, Jack","room 3c (Cuatour Region), its script 101 [nothing runs it]",,,,2,,no start found,sure
+700,9,remark,40 Tria Village,"Ridley, Jack",door 2 of room 40 (Tria Village) (flag 310) [never],,,,1,,no start found,sure
+701,1,scene,141 Fort Helencia Shelter,"Natalie, Jack, Leonard","enter room 141 (Fort Helencia Shelter) (flag 2fc) [never] | story director: flag 2fc, 12:00 on [old group] [never]","fight (Natalie, Leonard), then 701.2",41c (story mark),,22,,no start found,sure
+701,2,scene,141 Fort Helencia Shelter + 137 Tria Region,"Jack, Natalie, figure 1062 (Male Knight), Leonard, Ridley, Zane, Shin, Fan",after the fight ordered in 701.1,"fight (figure 1062, figure 1061, figure 1063), then 701.3",,,30,,no start found,sure
+701,3,scene,,"Jack, Ridley, Natalie, Gonovitch, Oleg, Shin, Fan, Row",follows 700.5 | after the fight ordered in 701.2,701.4,,,21,,no start found,sure
+701,4,scene,137 Tria Region,"Ridley, Zane, Jack, Jasne, Natalie, Aphelion",follows 701.3,701.5,,,41,,no start found,sure
+701,5,scene,bb Jasne's Room,"Jasne, Aphelion, Natalie, Row, Shin, Fan",follows 701.4,701.6,,,12,,no start found,sure
+701,6,scene,133 Fort Helencia Courtyard,"Ridley, Jack, Row, Shin, Fan",follows 701.5,,"41d (story mark), 347, 34e, 2dd = 1, 2fd",,5,,no start found,sure
+702,1,scene,148 Fort Helencia Jack's Room + 130 Fort Helencia Anteroom,"Jack, Parsec, Zane, Oleg, Ridley, Larks, Ganz","story director: flag 2fd, 12:00 on [old group] [never]",702.2,41e (story mark),,50,,no start found,sure
+702,2,scene,ae Larks's Room,"Larks, Ganz, Jack",follows 702.1,702.3,,,9,,no start found,sure
+702,3,scene,130 Fort Helencia Anteroom + 141 Fort Helencia Shelter,"Parsec, Zane, Jack, Ridley, Oleg, figure 2020",follows 702.2,702.4,,,73,,no start found,sure
+702,4,scene,148 Fort Helencia Jack's Room + 13f Fort Helencia Anteroom,"Coco, Jack",follows 702.3,,"41f (story mark), 350, 2fe, 345",,5,,no start found,sure
+703,1,scene,122 Goblin Haven + 129 Goblin Haven,"Coco, Jack, Ricky, Drew, Pietro, Jan, Gawain, figure 2056","story director: flag 2fe, 12:00 on [old group] [never]",703.2,"420 (story mark), 29f, 231, 29d",,16,,no start found,sure
+703,2,scene,129 Goblin Haven,"Gawain, Jack, Coco",follows 703.1,"fight (Gawain), then 703.3",,,20,,no start found,sure
+703,3,scene,122 Goblin Haven + 137 Tria Region,"Jack, Gawain, Coco",after the fight ordered in 703.2,703.4,237,,21,,no start found,sure
+703,4,scene,137 Tria Region + 122 Goblin Haven,"figure 1062 (Male Knight), Jack",follows 703.3,,,,6,,no start found,sure
+703,5,scene,129 Goblin Haven,"Gawain, Jack, Zane",,703.6,,,12,,no start found,likely
+703,6,scene,129 Goblin Haven,"Gawain, Jack, Zane, Ganz",follows 703.5,703.7,,,105,,no start found,likely
+703,7,scene,129 Goblin Haven + 126 Sediche Region,"Ganz, Gawain, Jack",follows 703.6,later 703.8 (flag 233) | later 703.11 (flag 233),233,,6,,no start found,likely
+703,8,scene,137 Tria Region + 133 Fort Helencia Courtyard,"Zane, Jack, Few",floor area 101 of room 137 (Tria Region) (flag 233) [never],,"421 (story mark), 2e3 = 1, 2ff",,6,,no start found,sure
+703,9,remark,,Jack,"room 7a (Shangri La), its script 100 [nothing runs it] | room 7a (Shangri La), its script 101 [nothing runs it] | room 122 (Goblin Haven), its script 100 [nothing runs it]",,,,1,,no start found,sure
+703,10,remark,115 Nowem Region,"Zane, Jack","room 115 (Nowem Region), its script 104 [nothing runs it]",,,,1,,no start found,sure
+703,11,remark,115 Nowem Region,"Zane, Jack",door 1 of room 115 (Nowem Region) (flag 233) [never],,,,1,,no start found,sure
+703,12,remark,139 Tria Region,"Zane, Jack","room 139 (Tria Region), its script 101 [nothing runs it]",,,,1,,no start found,sure
+704,1,scene,130 Fort Helencia Anteroom,"Jack, Fan, Coco, Row, Zane, Oleg, Ridley, Shin","story director: flag 2ff, 12:00 on [old group] [never]",704.2,"422 (story mark), 3e8 (story mark), 3e9 (story mark), 3ea (story mark), 3eb (story mark), 3ec (story mark), 3ed (story mark), 3ee (story mark), +25 more",,16,,no start found,sure
+704,2,scene,b3 Lucian's Room + b6 Knight Meeting Room + 173 Cell,"Aphelion, Cross, Parsec, figure 1062 (Male Knight), Adele, Jack, Ridley, Zane",follows 704.1,704.3,,,26,,no start found,sure
+704,3,scene,141 Fort Helencia Shelter,"Zane, Jack, Ridley, Aphelion, Parsec",follows 704.2,704.4,,,29,,no start found,sure
+704,4,scene,b3 Lucian's Room + 141 Fort Helencia Shelter,"Aphelion, Jack, Parsec, Dynas, Ridley, Zane, Few, figure 1062 (Male Knight)",follows 704.3,704.5,,,24,,no start found,sure
+704,5,scene,141 Fort Helencia Shelter + 140 Fort Helencia Passage,"Jack, Zane, Ridley, Few",follows 704.4,,346,,16,,no start found,sure
+704,6,scene,dc Dichett Region,Jack,,later 704.8 (flag 21a) | later 704.13 (flag 230),"21a, 230",,1,,no start found,likely
+704,7,scene,dd Fire Mountain,"Jack, figure 1062 (Male Knight), figure 1063 (Light Guardsman)",,later 704.8 (flag 21a) | later 704.13 (flag 230),"21a, 230",,1,,no start found,sure
+704,8,scene,dd Fire Mountain,"Natalie, Jack",floor area 101 of room dd (Fire Mountain) (flag 21a) [never],"fight (Natalie, figure 1061, figure 1063), then 704.9",,,4,,no start found,sure
+704,9,scene,dd Fire Mountain + de Parsec's Chamber,"Natalie, Jack, Parsec, Cross, Dynas, Zane",after the fight ordered in 704.8,"fight (Cross, figure 1063, figure 1064), then 704.10",,,2,,no start found,sure
+704,10,scene,de Parsec's Chamber,"Cross, Jack, Parsec, Zane, Dynas, Aphelion, figure 1062 (Male Knight), figure 1063 (Light Guardsman)",after the fight ordered in 704.9,704.11,,,27,,no start found,sure
+704,11,scene,b3 Lucian's Room,"Aphelion, Jack, Ridley, Zane, Gawain",follows 704.10,704.12,,,2,,no start found,sure
+704,12,scene,133 Fort Helencia Courtyard + b3 Lucian's Room,"Zane, Ridley, Jack, Gawain, Aphelion",follows 704.11,,"423 (story mark), 2e6 = 1, 300",,33,,no start found,sure
+704,13,remark,dd Fire Mountain,Jack,"room dd (Fire Mountain), its script 102 [nothing runs it] | door 2 of room dd (Fire Mountain) (flag 230) [never]",,,,1,,no start found,sure
+705,1,scene,130 Fort Helencia Anteroom + 141 Fort Helencia Shelter,"Jack, Fan, Oleg, Ridley, Gawain, Gonovitch, Zane","story director: flag 300, 12:00 on [old group] [never]",705.2,424 (story mark),,11,,no start found,sure
+705,2,scene,141 Fort Helencia Shelter + 82 Dungeon Passage,"Zane, Ridley, Gonovitch, Gawain, Jack, Cross, Dynas",follows 705.1,705.3,,,19,,no start found,sure
+705,3,scene,82 Dungeon Passage + 141 Fort Helencia Shelter,"Dynas, Cross, Ridley, Gawain, Gonovitch, Zane, Jack",follows 705.2,705.4,,,16,,no start found,sure
+705,4,scene,141 Fort Helencia Shelter + a0 Castle Gate,"Ridley, Zane, Jack, Gawain, Gonovitch, Aphelion, Morgan",follows 705.3,705.5,,,38,,no start found,sure
+705,5,scene,a0 Castle Gate + 141 Fort Helencia Shelter,"Aphelion, Morgan, Jack",follows 705.4,705.6,,,16,,no start found,sure
+705,6,scene,141 Fort Helencia Shelter + b2 Cross's Room,"Ridley, Zane, Jack, Cross, Gawain, Gonovitch",follows 705.5,705.7,,,18,,no start found,sure
+705,7,scene,b2 Cross's Room + 141 Fort Helencia Shelter,"Cross, figure 1062 (Male Knight), Gawain, Zane, Jack, figure 1061 (Female Knight)",follows 705.6,705.8,,,16,,no start found,sure
+705,8,scene,141 Fort Helencia Shelter + 139 Tria Region,"Gawain, Zane, Cross, Jack",follows 705.7,705.9,,,5,,no start found,sure
+705,9,scene,139 Tria Region + 1b3 Path of the Spider Hidden Room,"Ridley, Jack, Cross, figure 1062 (Male Knight), figure 1061 (Female Knight), figure 1064 (Heavy Guardsman), figure 1063 (Light Guardsman)",follows 705.8,705.10,,,0,,no start found,sure
+705,10,scene,1b3 Path of the Spider Hidden Room + 130 Fort Helencia Anteroom,"Ridley, Jack",follows 705.9,705.12,,,0,,no start found,sure
+705,11,scene,130 Fort Helencia Anteroom + 133 Fort Helencia Courtyard,"Fan, Jack, Gawain",follows 705.12,,"425 (story mark), 34e, 2e9 = 1, 301",,8,,no start found,sure
+705,12,scene,130 Fort Helencia Anteroom,"Jack, Fan, Gawain",follows 705.10,705.11,,,2,,no start found,sure
+706,1,scene,13a Fort Helencia Entrance + 130 Fort Helencia Anteroom,"Gawain, Serva, Santos, Chatt, Jack, Alan, Keane, Albert","story director: flag 301, 3:00 on [old group] [never]",706.2,426 (story mark),,0,,no start found,sure
+706,2,scene,130 Fort Helencia Anteroom + 141 Fort Helencia Shelter,"Jack, Oleg",follows 706.1,706.3,,,10,,no start found,sure
+706,3,scene,141 Fort Helencia Shelter + 12f,"Zane, Ridley, Coco, Jack",follows 706.2,706.4,,,34,,no start found,sure
+706,4,scene,12f,"Ridley, Jack, Gawain, Zane, figure 1141 (Light Elf), figure 1140 (Dwarf), figure 1142 (Dark Elf), figure 1143 (Green Goblin)",follows 706.3,"fight (figure 1062, figure 1061, figure 1064, figure 1063), then 706.9",,,18,,no start found,sure
+706,5,scene,12f + b3 Lucian's Room,"Jack, Ganz, Cross, Ridley",after the fight ordered in 706.9,706.6,,,22,,no start found,sure
+706,6,scene,b3 Lucian's Room + a0 Castle Gate,"Aphelion, Jack",follows 706.5,706.7,,,2,,no start found,sure
+706,7,scene,a0 Castle Gate + 12f,"Cross, Dynas, Jack, figure 1064 (Heavy Guardsman)",follows 706.6,706.8,,,15,,no start found,sure
+706,8,scene,12f + 148 Fort Helencia Jack's Room,"Ridley, Gawain, Jack, figure 1140 (Dwarf), figure 1141 (Light Elf), figure 1143 (Green Goblin), figure 1062 (Male Knight), figure 1063 (Light Guardsman)",follows 706.7,,"427 (story mark), 2ec = 1, 302",,19,,no start found,sure
+706,9,scene,12f,"Cross, Jack",after the fight ordered in 706.4,"fight (Cross, figure 1064, figure 1063), then 706.5",,,7,,no start found,sure
+707,1,scene,137 Tria Region + ae Larks's Room + 133 Fort Helencia Courtyard,"Ridley, Jack, Larks, Cross","story director: flag 302, 18:00 on [old group] [never]",,"428 (story mark), 429 (story mark), 303, 349",,40,,no start found,sure
+708,1,scene,18c Dysett Region,"Jack, Ridley, Zane",talk to Zane (177) (flag 303) [never],708.2,"42a (story mark), 349, 33f",,22,,no start found,sure
+708,2,scene,12f,"Cross, Aphelion, Jack, figure 1141 (Light Elf), figure 1140 (Dwarf), figure 1143 (Green Goblin), figure 1062 (Male Knight), figure 1063 (Light Guardsman)",follows 708.1,708.3,,,3,,no start found,sure
+708,3,scene,189 Gold Dragon Castle + 187 Dysett Region,"Quasar, Ridley, Jack, Aphelion, Ganz, Gawain",follows 708.2,708.4,,,29,,no start found,sure
+708,4,scene,186 Dysett Region + 189 Gold Dragon Castle,"Ridley, Quasar, Ganz, Gawain, Jack, figure 1128 (Green Orc), figure 1129 (Green Orc), figure 1130 (Green Orc)",follows 708.3,708.9 | 708.5,,,28,,no start found,sure
+708,5,scene,18c Dysett Region + 18a City of White Nights,"Jack, Zane, Aphelion",follows 708.4,,336,,3,,no start found,sure
+708,6,scene,18c Dysett Region + 18a City of White Nights,Jack,,,,,0,,no start found,sure
+708,7,scene,189 Gold Dragon Castle,"Aphelion, Quasar, Jack, Ridley",,"fight (Aphelion), then 708.8",,,45,,no start found,likely
+708,8,scene,189 Gold Dragon Castle,"Jack, Ridley, Aphelion",after the fight ordered in 708.7,708.10,,film 3,2,,no start found,likely
+708,9,scene,189 Gold Dragon Castle,,follows 708.4,,,,0,,no start found,sure
+708,10,scene,2a8 Vancoor Square + 2e4 Path of Swords and Wisdom + 230 White Town of Stars and Faith + 3 Dova Region-Adien Region,"Jack, Kira, Rabi, Nick, Yuri, Louis, Silvia, Freija",follows 708.8,,,,0,,no start found,sure
+750,1,scene,224 Radiata Echidna Gate Entrance + 139 Tria Region,"Jack, Ridley, Charlie",follows 516.2,later 750.2 (flag 665),"305 = 2 (side), 41a (story mark), 665, 1265, 11ce, 669",music 43,15,,yes,sure
+750,2,scene,131 Nowem Region-Tria Region + ae Larks's Room,"Larks, Cross, Dynas, Jack",door 2 of room 131 (Nowem Region-Tria Region) (flag 665),750.3,,music 18,19,,yes,sure
+750,3,scene,ae Larks's Room + 120 Nowem Region,"Larks, Cross, Dynas, Jack",follows 750.2,later 750.4 (flag 666),"666, 1265, 11ce, 669",,19,,yes,sure
+750,4,scene,42 Nowem Region-Cuatour Region + b3 Lucian's Room + 36 Cuatour Region,"Jasne, Aphelion, Jack, figure 2030",door 1 of room 42 (Nowem Region-Cuatour Region) (flag 666),later 750.5 (flag 667),"667, 1265, 11ce, 1233, 1236, 123a, 123c, 669",music 108,15,,yes,sure
+750,5,scene,f9 Elf Region,"Jack, Ridley, Zane, Shin, Fan, figure 2225",floor area 105 of room f9 (Elf Region) (flag 667),750.6,,"music 98, music 102, music 105",15,,yes,sure
+750,6,scene,f9 Elf Region,"Ridley, Zane, Jack, Fan, Shin",follows 750.5,750.7,,,16,,yes,sure
+750,7,scene,f9 Elf Region + 42 Nowem Region-Cuatour Region,"Jack, Zane, Ridley, Shin, Fan, Ganz, Rynka, Flau",follows 750.6,750.8,,music 118,16,,yes,sure
+750,8,scene,42 Nowem Region-Cuatour Region,"Ganz, Rynka, Cross, Jack, Flau, figure 1062 (Male Knight)",follows 750.7,750.9,,music 86,3,,yes,sure
+750,9,scene,42 Nowem Region-Cuatour Region,"Cross, figure 1062 (Male Knight), Ganz, Rynka, Flau",follows 750.8,750.10,,music 104,5,,yes,sure
+750,10,scene,42 Nowem Region-Cuatour Region + f9 Elf Region,"Ganz, Flau, Rynka, Jack",follows 750.9,later 751.1 (flag 668),"305 = 2 (side), 41b (story mark), 668, 11ce, 1236, 123a, 123c, 66a",,5,,yes,sure
+750,11,remark,139 Tria Region,"Ridley, Jack","room 139 (Tria Region), its script 102 [nothing runs it]",,,,1,,no start found,sure
+750,12,remark,,"Ridley, Jack","room 36 (Cuatour Region), its script 103 [nothing runs it] | room 113 (Nowem Region), its script 102 [nothing runs it] | room 120 (Nowem Region), its script 100 [nothing runs it] | +2 more",,,,1,,no start found,sure
+750,13,remark,,"Ridley, Jack",,,,,1,,no start found,sure
+750,14,remark,,Jack,"room f9 (Elf Region), its script 106 [nothing runs it] | room 113 (Nowem Region), its script 103 [nothing runs it] | room 115 (Nowem Region), its script 107 [nothing runs it]",,,,1,,no start found,sure
+751,1,scene,13a Fort Helencia Entrance + 141 Fort Helencia Shelter,"Jack, figure 1064 (Heavy Guardsman), Leonard, Natalie",floor area 102 of room 13a (Fort Helencia Entrance) (flag 668),751.2,"305 = 2 (side), 41c (story mark), 1232, 1233, 1234, 1235, 1236, 1238, +17 more",music 35,23,,yes,sure
+751,2,scene,141 Fort Helencia Shelter,"Natalie, Jack, Leonard",follows 751.1,751.3,,"music 85, music 114, music 67",15,,yes,sure
+751,3,scene,141 Fort Helencia Shelter,"Jack, Leonard, Natalie",follows 751.2,"fight (Natalie, Leonard), then 751.4",,music 67,12,,yes,sure
+751,4,scene,141 Fort Helencia Shelter,"Natalie, Jack, Leonard, figure 1062 (Male Knight)",after the fight ordered in 751.3,751.5,,"music 35, music 117",20,,yes,sure
+751,5,scene,141 Fort Helencia Shelter + 13a Fort Helencia Entrance,"Jack, figure 1062 (Male Knight), Natalie, Gil, Row, Pitt, Leonard",follows 751.4,751.6,,music 77,17,,yes,sure
+751,6,scene,13a Fort Helencia Entrance,"Jack, Gil, Row, Pitt, Natalie, Leonard, figure 1064 (Heavy Guardsman)",follows 751.5,"fight (Natalie, Leonard, figure 1064), then 751.7",,"music 82, music 58",10,,yes,sure
+751,7,scene,13a Fort Helencia Entrance + f9 Elf Region,"Jack, Natalie, Leonard, Pitt, Row, Gil, figure 1064 (Heavy Guardsman)",after the fight ordered in 751.6,751.8,,music 116,10,,yes,sure
+751,8,scene,f9 Elf Region + f0 City of Flowers,"Shin, Fan, Jack",follows 751.7,later 751.9 (flag 66e) | later 751.12 (flag 670),"305 = 2 (side), 419 (story mark), 118c, 66e, 670, 11b2",,4,,yes,sure
+751,9,scene,f6 Elder's Residence,"Zane, Coco, Jack, Ridley, Few, Alan, Jasne, Natalie",enter room f6 (Elder's Residence) (flag 66e),751.10,,"music 118, music 13",18,,yes,sure
+751,10,scene,bb Jasne's Room + 148 Fort Helencia Jack's Room,"Jasne, Natalie, Aphelion, Jack",follows 751.9,752.1,,music 109,11,,yes,sure
+751,11,remark,,Jack,,,,,1,,no start found,sure
+751,12,remark,f0 City of Flowers,Jack,door 8 of room f0 (City of Flowers) (flag 670) | door 9 of room f0 (City of Flowers) (flag 670),,,,1,,yes,sure
+752,1,scene,148 Fort Helencia Jack's Room + 141 Fort Helencia Shelter,"Jack, Ridley, Zane, Gil, Shin, Row, Coco, Clarence",follows 751.10,752.2,,music 12,22,,yes,sure
+752,2,scene,141 Fort Helencia Shelter,"Zane, Parsec, Jack, Ridley, Gil, Shin, Row, Coco",follows 752.1,752.3,,"music 81, music 83",24,,yes,sure
+752,3,scene,141 Fort Helencia Shelter,"Parsec, Ridley, Jack, Zane, Hyann, Coco",follows 752.2,752.4,,music 23,21,,yes,sure
+752,4,scene,141 Fort Helencia Shelter,"Parsec, Zane, Jack, Ridley, Coco, Hyann, Clarence",follows 752.3,752.5,,,19,,yes,sure
+752,5,scene,141 Fort Helencia Shelter,"Parsec, Jack, Zane, Coco, Hyann",follows 752.4,752.6,,music 72,21,,yes,sure
+752,6,scene,141 Fort Helencia Shelter,"Parsec, Jack, Zane, Ridley, Gil, Coco, Hyann",follows 752.5,later 426.4 (flag 11a1) | later 426.1 (flag 11a2),"305 = 2 (side), 41d (story mark), 41e (story mark), 41f (story mark), 11a1, 11a2, 671, 7b4, +2 more","music 110, music 93",24,,yes,sure
+752,7,remark,,"Coco, Jack","room 113 (Nowem Region), its script 105 [nothing runs it] | room 133 (Fort Helencia Courtyard), its script 103 [nothing runs it]",,,,1,,no start found,sure
+752,8,scene,13a Fort Helencia Entrance,Jack,"talk to Coco (197) | Coco (197), script 2.100",later 753.1 (flag 672),"416 (story mark), 672, 1232, 1233, 1234, 1235, 1236, 1238, +22 more",,0,,yes,sure
+752,9,remark,,Jack,"room 133 (Fort Helencia Courtyard), its script 105 [nothing runs it] | room 13d (Fort Helencia Entrance), its script 101 [nothing runs it]",,,,1,,no start found,sure
+753,1,scene,126 Sediche Region,"Coco, Jack, Ridley",floor area 101 of room 126 (Sediche Region) (flag 672),later 753.2 (flag 679),"305 = 2 (side), 420 (story mark), 679, 1294, 7a8",music 98,8,,yes,sure
+753,2,scene,129 Goblin Haven,"Jack, Gawain, Ridley",enter room 129 (Goblin Haven) (flag 679),"fight (Gawain), then 753.3","7aa, 7a9","music 106, music 110, music 115",20,,yes,sure
+753,3,scene,129 Goblin Haven,"Gawain, Ridley, Jack",after the fight ordered in 753.2,,"118c, 7aa, 7a9","music 21, music 112",23,,yes,sure
+753,4,scene,129 Goblin Haven + 128 Sediche Region,"Gawain, Jack, Ridley",after a fight with Gawain (10),later 753.8 (flag 124c) | later 424.1 (flag 1171) | later 435.1 (flag 128a),"305 = 2 (side), 421 (story mark), 124c, 1171, 128a, 1236, 1239, 123a, +5 more","music 119, music 40, music 53, music 58",60,,yes,sure
+753,5,remark,,"Ridley, Jack",,,,,1,,no start found,sure
+753,7,remark,,Jack,,,,,1,,no start found,sure
+753,8,scene,13d Fort Helencia Entrance,"Gawain, Jack",enter room 13d (Fort Helencia Entrance) (flag 124c),,,,2,,yes,sure
+754,1,scene,133 Fort Helencia Courtyard + b2 Cross's Room,"Jack, Fan, Ridley, Gawain, Zane, Shin, Hyann, figure 2230","story director: flag 7ad, after a night in bed and no side story (1197)",754.2,"305 = 2 (side), 422 (story mark)","music 103, music 104, music 18",7,,yes,sure
+754,2,scene,b2 Cross's Room + 173 Cell,"figure 1063 (Light Guardsman), Cross, Adele, Ridley, Gawain, Zane, Jack",follows 754.1,754.3,,,6,,yes,sure
+754,3,scene,173 Cell + 141 Fort Helencia Shelter,"Adele, Ridley, Gawain, Zane, Jack",follows 754.2,754.4,,,1,,yes,sure
+754,4,scene,141 Fort Helencia Shelter + b3 Lucian's Room,"Jack, Zane, Ridley, Gawain, Aphelion, Parsec, Dynas",follows 754.3,754.5,,,16,,yes,sure
+754,5,scene,b3 Lucian's Room + 141 Fort Helencia Shelter,"Aphelion, Parsec, Dynas, Jack",follows 754.4,754.6,,"music 23, music 108",35,,yes,sure
+754,6,scene,141 Fort Helencia Shelter + 140 Fort Helencia Passage,"Jack, Ridley, Shin",follows 754.5,later 436.1 (flag 1286),"1286, 1225, 706",music 108,27,,yes,sure
+755,1,scene,dc Dichett Region,Jack,follows 436.2 | follows 436.3,later 755.2 (flag 66c),"305 = 2 (side), 422 (story mark), 66c",,1,,yes,sure
+755,2,scene,dd Fire Mountain,"Jack, figure 1062 (Male Knight), figure 1079 (Round Knight)",floor area 104 of room dd (Fire Mountain) (flag 66c),"fight (figure 1062, figure 1061, figure 1079), then 755.3",324,,1,,yes,sure
+755,3,scene,de Parsec's Chamber,"Cross, Jack, Parsec, Dynas, figure 2044",after the fight ordered in 755.2,"fight (Cross, figure 1062), then 755.4",,music 20,7,,yes,sure
+755,4,scene,de Parsec's Chamber,"Cross, Jack, Gawain, Dynas, Parsec, figure 2239, figure 2166",after the fight ordered in 755.3,755.5,,"music 19, music 102, music 83, music 106, music 125",30,,yes,sure
+755,5,scene,b3 Lucian's Room + 13a Fort Helencia Entrance,"Aphelion, Jack",follows 755.4,756.1,"305 = 2 (side), 423 (story mark)",music 24,3,,yes,sure
+756,1,scene,13a Fort Helencia Entrance + b7 Dynas's Room,"Jack, Dynas, Cross, Ridley, Gawain, Zane, figure 1124 (Butterfly)",follows 755.5,756.2,"305 = 2 (side), 424 (story mark)",,5,,yes,sure
+756,2,scene,b7 Dynas's Room + 141 Fort Helencia Shelter,"Dynas, Cross, Jack",follows 756.1,756.3,,,14,,yes,sure
+756,3,scene,141 Fort Helencia Shelter + b2 Cross's Room,"Zane, Ridley, Gawain, Jack, Ganz, Rynka",follows 756.2,756.4,,,33,,yes,sure
+756,4,scene,b2 Cross's Room + 13a Fort Helencia Entrance,"Cross, figure 1064 (Heavy Guardsman), Jack, Flau, Adele",follows 756.3,756.5,,music 63,13,,yes,sure
+756,5,scene,13a Fort Helencia Entrance + 280 Path to the Beast Pit,"Jack, Ganz, Adele, Rynka, Flau",follows 756.4,756.6,,music 38,13,,yes,sure
+756,6,scene,280 Path to the Beast Pit + 333 Black Town of Night and Lust + 42 Nowem Region-Cuatour Region,"Ganz, Jack, Rynka, Flau, Cross, Adele, figure 2227, figure 2228",follows 756.5,756.7,,,4,,yes,sure
+756,7,scene,42 Nowem Region-Cuatour Region + a5 Basement 1st Floor Hall,"Ganz, Jack, Rynka, Flau, Cross, Adele, figure 1062 (Male Knight)",follows 756.6,756.8,,,7,,yes,sure
+756,8,scene,a5 Basement 1st Floor Hall + 173 Cell + 83 Dungeon Passage + 13a Fort Helencia Entrance,"Ganz, Jack, Rynka, Flau, Adele, Putt, Gawain, figure 1064 (Heavy Guardsman)",follows 756.7,756.9,,,4,,yes,sure
+756,9,scene,13a Fort Helencia Entrance + 141 Fort Helencia Shelter,"Ganz, Jack, Gawain, Rynka, Flau, Adele",follows 756.8,756.10,,music 40,7,,yes,sure
+756,10,scene,141 Fort Helencia Shelter + 148 Fort Helencia Jack's Room,"Gawain, Ganz, Jack",follows 756.9,later 417.1 (flag 1169),"305 = 2 (side), 425 (story mark), 1169, 1189",,2,,yes,sure
+757,1,scene,130 Fort Helencia Anteroom,Jack,"story director: flag 7ac, after a night in bed and no side story (1197)",later 757.2 (flag 66d),"305 = 2 (side), 425 (story mark), 66d, 1232, 1233, 1236, 123a, 123c, +2 more",,1,,yes,sure
+757,2,scene,3c Cuatour Region + 12f,"Jack, Ganz, Gawain, figure 1141 (Light Elf), figure 1062 (Male Knight), figure 1142 (Dark Elf), figure 1140 (Dwarf), figure 1064 (Heavy Guardsman)",enter room 3c (Cuatour Region) (flag 66d),"fight (figure 1061, figure 1080), then 757.3","305 = 2 (side), 426 (story mark)",music 25,3,,yes,sure
+757,3,scene,12f,"Cross, Jack, figure 1080 (Round Knight), figure 1063 (Light Guardsman), figure 1064 (Heavy Guardsman), figure 1062 (Male Knight), figure 1140 (Dwarf), figure 1142 (Dark Elf)",after the fight ordered in 757.2,"fight (Cross, figure 1062), then 757.4",,,7,,yes,sure
+757,4,scene,12f + b3 Lucian's Room,"Jack, Dynas, Gawain, Cross, Ridley, Aphelion, figure 1141 (Light Elf), figure 1142 (Dark Elf)",after the fight ordered in 757.3,757.5,,"music 102, music 115, music 119",20,,yes,sure
+757,5,scene,b3 Lucian's Room + 133 Fort Helencia Courtyard,"Aphelion, Jack",follows 757.4,later 757.6 (flag 7ae),"7ae, 698 = 0 (days to wait), 7c2, 7b5 = 13, 7af, 7b0",,1,,yes,sure
+757,6,scene,3c Cuatour Region + 44 Radiata Faucon Gate Entrance,"Ridley, Natalie, Gawain, Leonard, Jack, Dynas, Cross, figure 1141 (Light Elf)","story director: flag 7ae, as soon as the 13 talks are done (flags 7b5-7b8 = 0)",757.7,"305 = 2 (side), 426 (story mark)",,8,,yes,sure
+757,7,scene,44 Radiata Faucon Gate Entrance + 1b3 Path of the Spider Hidden Room,"Dynas, Cross, Jack, Genius, figure 1064 (Heavy Guardsman)",follows 757.6,757.8,,music 116,10,,yes,sure
+757,8,scene,1b3 Path of the Spider Hidden Room + 148 Fort Helencia Jack's Room,"Genius, Jack",follows 757.7,758.1,"305 = 2 (side), 427 (story mark)",music 105,4,,yes,sure
+758,1,scene,148 Fort Helencia Jack's Room,"Jack, figure 2248",enter room 148 (Fort Helencia Jack's Room) (flag 678) | follows 757.8,later 758.5 (flag 680) | later 758.6 (flag 680),"305 = 2 (side), 428 (story mark), 680, 698 = 0 (days to wait)",,3,,yes,sure
+758,2,scene,ae Larks's Room,"Ridley, Jack, Larks, Aphelion, Cross",follows 758.5 | follows 758.6,758.3,,,25,,yes,sure
+758,3,scene,ae Larks's Room + bb Jasne's Room,"Larks, Aphelion, Cross, Jack, Jasne, Natalie",follows 758.2,758.4,,,21,,yes,sure
+758,4,scene,bb Jasne's Room + 3f Cuatour Region,"Jasne, Natalie, Jack",follows 758.3,later 759.1 (flag 69f),"305 = 2 (side), 429 (story mark), 69f, 675",music 40,7,,yes,sure
+758,5,scene,3f Cuatour Region,"Ridley, Jack","story director: flag 680, after a night in bed at 7:00-23:59 or 20:00-23:59",758.2,"305 = 2 (side), 428 (story mark)",music 53,6,,yes,sure
+758,6,scene,3f Cuatour Region,"Jack, Ridley","story director: flag 680, after a night in bed at 7:00-23:59 or 20:00-23:59",758.2,"305 = 2 (side), 428 (story mark)",music 53,5,,yes,sure
+759,1,scene,133 Fort Helencia Courtyard,"Jack, Zane","story director: flag 69f, after a night in bed",759.2,"305 = 2 (side), 42a (story mark)",,1,,yes,sure
+759,2,scene,133 Fort Helencia Courtyard + 44 Radiata Faucon Gate Entrance,"Jack, Zane, Cross, figure 1036 (Sparrow)",follows 759.1,759.3,,,4,,yes,sure
+759,3,scene,1f3 + b8 Radiata Castle 4th Floor Hall,"Cross, figure 1062 (Male Knight), Jack, Aphelion, Larks, Zane, figure 1064 (Heavy Guardsman)",follows 658.7 | follows 759.2,658.7 | 759.4,,music 24,7,,yes,sure
+759,4,scene,b8 Radiata Castle 4th Floor Hall + 133 Fort Helencia Courtyard,"Larks, Jack, Zane",follows 759.3,759.5,,,1,,yes,sure
+759,5,scene,133 Fort Helencia Courtyard + 13a Fort Helencia Entrance,"Jack, Zane, Ganz",follows 759.4,759.6,,,6,,yes,sure
+759,6,scene,13a Fort Helencia Entrance + 36 Cuatour Region,"Ganz, Jack",follows 759.5,later 759.7 (flag 674) | later 437.1 (flag 1288),"305 = 2 (side), 42a (story mark), 674, 1288, 6a1",music 38,6,,yes,sure
+759,7,scene,18c Dysett Region,"Cross, Jack, Ganz, figure 1062 (Male Knight)",enter room 18c (Dysett Region) (flag 674),"fight (Cross, figure 1062), then 759.8",,"music 115, music 32",11,,yes,sure
+759,8,scene,18c Dysett Region,"Cross, Jack, Aphelion, Ganz",after the fight ordered in 759.7,later 760.1 (flag 67a),"305 = 2 (side), 42a (story mark), 67a, 676",music 51,10,,yes,sure
+760,1,scene,18a City of White Nights,"Jack, Ganz",enter room 18a (City of White Nights) (flag 67a),later 760.2 (flag 67b),"67b, 12aa, 6d3",,3,,yes,sure
+760,2,scene,189 Gold Dragon Castle,"Jack, Aphelion, Ganz",enter room 189 (Gold Dragon Castle) (flag 67b),later 760.3 (flag 67c),"67c, 6d4",,8,,yes,sure
+760,3,scene,189 Gold Dragon Castle,"Jack, Ridley, Ganz, Aphelion, Gawain, Quasar",floor area 100 of room 189 (Gold Dragon Castle) (flag 67c),760.10,,music 93,7,,yes,sure
+760,4,scene,1b6,"Aphelion, Jack, Ganz, Gawain, Ridley, Quasar, figure 2245",after the fight ordered in 760.11,760.8 | 760.9 | 760.5,,"film 3, music 41",10,,yes,sure
+760,5,scene,1b6,"Jack, Ganz, Ridley, Gawain",follows 760.4,760.6,,,0,,yes,sure
+760,6,scene,133 Fort Helencia Courtyard,Zane,follows 760.5,760.7,,,1,,yes,sure
+760,7,scene,1f3,"Jack, Ridley",follows 760.6,808.1,,film 9,2,,yes,sure
+760,8,scene,,,follows 760.4,,,,0,,yes,sure
+760,9,scene,,,follows 760.4,,,,0,,yes,sure
+760,10,scene,189 Gold Dragon Castle,"Ganz, Aphelion",follows 760.3,760.11,,music 32,7,,yes,sure
+760,11,scene,189 Gold Dragon Castle,"Aphelion, Ganz, Jack, Gawain, Ridley, Quasar",follows 760.10,"fight (Aphelion), then 760.4",,music 41,11,,yes,sure
+800,1,service,,,"every night, the picture of going to bed (program)",,,,0,,yes,sure
+800,2,service,,,"new game, before 500.1 (program)",,"96 = 1, 9a = 15, 9e = 15, a2 = 15, aa = 1, ae = 15, b2 = 15, b6 = 15, +24 more",,0,,yes,sure
+800,3,service,,,floor area 100 of room 1fc (Training Facility) | floor area 101 of room 1fc (Training Facility) | floor area 202 of room 1fc (Training Facility) | +5 more,"fight (figure 1139), then 800.7 | fight (figure 1079, figure 1080, figure 1072), then 800.7 | fight (figure 1062, figure 1088, figure 1129), then 800.7 | fight (figure 1064, figure 1084), then 800.7 | fight (figure 1131, figure 1129), then 800.7 | fight (figure 1138, figure 1088, figure 1040), then 800.7 | +50 more","44c = 2, 44e = 2, 450 = 2, 452 = 2, 454 = 2, 456 = 2, 458 = 2, 45a = 2, +72 more",,0,,yes,sure
+800,4,service,"any room with a travel statue, then one of 14: 126 Sediche Region, 116 Nowem Region, 13a Fort Helencia Entrance, f9 Elf Region, 136 Tria Region, 31 Dova Region, 2f9 Dragon Lair Cave, ed Ocho Region, 71 Desneuf Region, 50 Septem Region, 78 Dorse Region, dc Dichett Region, 187 Dysett Region, 1f4 Radiata Lupus Gate Entrance",Jack,"floor area 100 of room 2f9 (Dragon Lair Cave) | figure 2215, script 2.2 | script of figure 2215",434.3 | 434.2,"640, 641, 642, 643, 644, 645, 646, 647, +17 more",,0,,yes,sure
+800,5,service,,Jack,floor area 102 of room 1a1 (Path of the Spider) | floor area 102 of room 2b1 (Carl's Pub) | floor area 113 of room 2a8 (Vancoor Square) | +29 more,,,,0,,yes,sure
+800,6,service,1f8 Theater Vancoor 1st Floor,Jack,,,"1d4c = 1, 1d4e = 1, 1d50 = 1, 1d52 = 1, 1d54 = 1, 1d56 = 1, 1d58 = 1, 1d5a = 1, +9 more",,3,,developer,sure
+800,7,service,,,after the fight ordered in 800.3,,"340, 341, 342, 343",,0,,yes,sure
+800,8,service,,,,,,,0,,no start found,sure
+801,2,test,,"Cross, Jack, figure 1062 (Male Knight), figure 1063 (Light Guardsman), figure 1064 (Heavy Guardsman)",,,1f86,,0,,developer,sure
+801,3,test,14 Earth Valley,"Dynas, Albert, Yevgeni, Oleg, Grigory, Dyvad, Naom, figure 1063 (Light Guardsman)",,,1f86,,0,,developer,likely
+802,1,test,,,,,,,0,,developer,sure
+802,2,test,,,,,,,0,,developer,sure
+802,3,test,,,,,,,0,,developer,sure
+802,4,test,,,,,,,0,,developer,sure
+802,5,test,,,,,,,0,,developer,sure
+802,6,test,,,,,,,0,,developer,sure
+802,7,test,,,,,,,0,,developer,sure
+802,8,test,,,,,,,0,,developer,sure
+802,9,test,,,,,,,0,,developer,sure
+802,10,test,,,,,,,0,,developer,sure
+802,11,test,,,,,,,0,,developer,sure
+802,12,test,,,,,,,0,,developer,sure
+802,13,test,,,,,,,0,,developer,sure
+802,14,test,,,,,,,0,,developer,sure
+802,15,test,,,,,,,0,,developer,sure
+802,16,test,,,,,,,0,,developer,sure
+802,17,test,,,,,,,0,,developer,sure
+802,18,test,,,,,,,0,,developer,sure
+802,19,test,,,,,,,0,,developer,sure
+802,21,test,,,,,,,0,,developer,sure
+802,22,test,,,,,,,0,,developer,sure
+802,23,test,,,,,,,0,,developer,sure
+802,24,test,,,,,,,0,,developer,sure
+802,25,test,,,,,,,0,,developer,sure
+802,26,test,,,,,,,0,,developer,sure
+802,27,test,,,,,,,0,,developer,sure
+802,28,test,,,,,,,0,,developer,sure
+802,29,test,,,,,,,0,,developer,sure
+803,1,test,114 Nowem Region,"Ganz, Ridley, Genius, Nogueira, Hap, Cross, Jack, figure 1131 (Blood Orc)",,,1f86,,0,,developer,likely
+804,1,scene,e Dova Region,"Leonard, Baade, Dynas, Cross, Jack, figure 1062 (Male Knight), figure 1063 (Light Guardsman), figure 1064 (Heavy Guardsman)",,,1f86,,0,,no start found,likely
+804,2,scene,e Dova Region,"Dynas, Cross, Leonard, Baade, Jack, figure 1062 (Male Knight), figure 1063 (Light Guardsman), figure 1064 (Heavy Guardsman)",,,1f86,,2,,no start found,likely
+805,1,service,,Jack,after a fight with Rocky (9) | after a fight with Walter (19) | after a fight with Carlos (29) | +267 more,,,,3,,yes,sure
+806,1,scene,189 Gold Dragon Castle,Aphelion,,,1f86,,0,,no start found,likely
+807,1,remark,,Jack,"door 3 of room 91 (Information) (flag 296) [never] | room ad (Radiata Castle South Gate), its script 102 [nothing runs it]",,,,1,,no start found,sure
+807,2,remark,86 Radiata Castle Big Tower,Jack,door 5 of room 86 (Radiata Castle Big Tower) (flag 296) [never] | door 6 of room 86 (Radiata Castle Big Tower) (flag 296) [never],,,,1,,no start found,sure
+807,3,remark,,"Ridley, Jack",,,,,2,,no start found,sure
+807,4,remark,,"Ridley, Jack",,,,,1,,no start found,sure
+807,5,remark,133 Fort Helencia Courtyard,Jack,"room 133 (Fort Helencia Courtyard), its script 102 [nothing runs it]",,,,2,,no start found,sure
+807,6,remark,116 Nowem Region,Jack,door 2 of room 116 (Nowem Region) (flag 405),,,,1,,yes,sure
+807,7,remark,,Jack,"room 44 (Radiata Faucon Gate Entrance), its script 102 [nothing runs it] | room 1f4 (Radiata Lupus Gate Entrance), its script 103 [nothing runs it] | room 222 (Radiata Heliforde Gate Entrance), its script 103 [nothing runs it] | +1 more",,,,1,,no start found,sure
+807,8,scene,1e9,"Jack, figure 1034 (Pigeon Crow)",,,1f86,,0,,no start found,likely
+807,9,scene,,,,,,,0,,no start found,sure
+807,10,remark,,Jack,floor area 133 of room 2e4 (Path of Swords and Wisdom) (flag 2cf) [never] | door 1 of room 1f5 (Yellow Town of the Sun and Glory) (flag 2cf) [never] | door 4 of room 20c (Yellow Town of the Sun and Glory) (flag 2cf) [never] | +1 more,,,,1,,no start found,sure
+808,1,scene,2f2 Jack's Place + 148 Fort Helencia Jack's Room,Jack,follows 660.7 | follows 760.7,later 416.1 (flag 393) | later 760.3 (flag 67c) | later 660.1 (flag 691),"305 = 2 (side), 305 = 1 (side), 393, 67c, 691, 5ea, 646, 6d4, +3 more",,0,,yes,sure
+809,1,remark,,Jack,door 3 of room 50 (Septem Region) (flag 701) | door 1 of room 59 (Septem Region) (flag 701) | door 4 of room ed (Ocho Region) (flag 706) | +6 more,,,,1,,yes,sure
+809,2,remark,,Jack,door 1 of room 91 (Information) (flag 7a2) | door 2 of room a0 (Castle Gate) (flag 7a2),,,,1,,yes,sure
+809,3,remark,f9 Elf Region,Jack,door 4 of room f9 (Elf Region) (flag 705),,,,1,,yes,sure
+809,4,remark,,"figure 1063 (Light Guardsman), Jack",door 2 of room 3c (Cuatour Region) (flag 7a0) | door 1 of room 13a (Fort Helencia Entrance) (flag 7a0),,,,1,,yes,sure
+809,5,remark,,Jack,,,,,1,,no start found,sure
+809,6,remark,fe Dichett Region-Dorse Region,Jack,door 2 of room fe (Dichett Region-Dorse Region) (flag 7a6),,,,1,,yes,sure
+809,7,remark,60 Septem Region,Jack,door 2 of room 60 (Septem Region) (flag 702),,,,1,,yes,sure
+809,8,remark,,Jack,,,,,1,,no start found,sure
+809,9,remark,,Jack,door 1 of room 1f4 (Radiata Lupus Gate Entrance) (flag 704) | door 1 of room 222 (Radiata Heliforde Gate Entrance) (flag 704) | door 1 of room 224 (Radiata Echidna Gate Entrance) (flag 704) | +1 more,,,,1,,yes,sure
+809,10,remark,182 Radiata Castle 3rd Floor Hall,"figure 1064 (Heavy Guardsman), Jack",door 5 of room 182 (Radiata Castle 3rd Floor Hall) (flag 1261),,,,1,,yes,sure
+809,11,remark,116 Nowem Region,"Mikey, Jack",door 2 of room 116 (Nowem Region) (flag 7a5),,,,1,,yes,sure
+809,12,remark,,Jack,door 3 of room cb (Basement 1st Floor Hall) (flag 1261) | door 3 of room 181 (Radiata Castle 2nd Floor Hall) (flag 1261) | door 3 of room 183 (Radiata Castle 3rd Floor Hall) (flag 1261),,,,1,,yes,sure
+809,13,remark,,Jack,door 1 of room 1f5 (Yellow Town of the Sun and Glory) (flag 79f) | door 2 of room 1f5 (Yellow Town of the Sun and Glory) (flag 1190) | door 2 of room 2e4 (Path of Swords and Wisdom) (flag 1190) | +4 more,,,,1,,yes,sure
+809,14,remark,31 Dova Region,Jack,"door 3 of room 31 (Dova Region) (flag 401, flag 703)",,,,1,,yes,sure
+809,15,remark,2b1 Carl's Pub,Jack,door 1 of room 2b1 (Carl's Pub) (flag 1144),,,,1,,yes,sure
+809,16,remark,,Jack,,,,,1,,no start found,sure
+809,17,remark,,Jack,door 3 of room 91 (Information) (flag 7a3) | door 1 of room ad (Radiata Castle South Gate) (flag 7a3),,,,1,,yes,sure
+809,18,remark,,Jack,,,,,1,,no start found,sure
+809,19,remark,,"Ganz, Jack","door 1 of room 44 (Radiata Faucon Gate Entrance) (flag 696, flag 704) | door 1 of room 1f4 (Radiata Lupus Gate Entrance) (flag f9, flag 11b4)",,,,1,,yes,sure
+809,20,remark,,"Ganz, Jack","door 2 of room 31 (Dova Region) (flag f9, flag 11b4) | door 2 of room a (Adien Region) (flag 11b4) | door 6 of room a (Adien Region) (flag 11b4) | +1 more",,,,1,,yes,sure
+809,22,remark,14 Earth Valley,"Ridley, Jack",door 1 of room 14 (Earth Valley) (flag 1292) | door 17 of room 14 (Earth Valley) (flag 11ba),,,,1,,yes,sure
+809,23,remark,14 Earth Valley,Jack,"door 1 of room 14 (Earth Valley) (flag fa, flag 1292)",,,,1,,yes,sure
+809,24,remark,,"Ganz, Jack",door 3 of room 9c (Radiata Castle 2nd Floor Hall) (flag 1262) | door 4 of room 9c (Radiata Castle 2nd Floor Hall) (flag 1262) | door 3 of room a2 (Radiata Castle 3rd Floor Hall) (flag 1262) | +4 more,,,,1,,yes,sure
+809,25,remark,,"Ganz, Jack",door 4 of room a9 (Radiata Castle 4th Floor Hall) (flag 1263) | door 2 of room a9 (Radiata Castle 4th Floor Hall) (flag 1263) | door 3 of room a9 (Radiata Castle 4th Floor Hall) (flag 1263) | +5 more,,,,1,,yes,sure
+809,26,remark,be Radiata Castle 5th Floor Hall,Jack,door 6 of room be (Radiata Castle 5th Floor Hall) (flag 1266) | door 8 of room be (Radiata Castle 5th Floor Hall) (flag 1266),,,,1,,yes,sure
+809,27,remark,,Jack,,,,,1,,no start found,sure
+809,28,remark,3c Cuatour Region,"Ganz, Jack","room 3c (Cuatour Region), its script 105 (flag 118b) [nothing runs it]",,,,1,,no start found,sure
+809,29,remark,13a Fort Helencia Entrance,"Ganz, Jack","door 2 of room 13a (Fort Helencia Entrance) (flag 11bd) | door 1 of room 13a (Fort Helencia Entrance) (flag 1180, flag 11bd)",,,,1,,yes,sure
+809,30,remark,13a Fort Helencia Entrance,"Genius, Jack","door 2 of room 13a (Fort Helencia Entrance) (flag 1181, flag 11bd) | door 1 of room 13a (Fort Helencia Entrance) (flag 11bd)",,,,1,,yes,sure
+809,31,remark,,"Genius, Jack",door 2 of room f8 (Elf Region) (flag 11be) | door 4 of room 115 (Nowem Region) (flag 11be) | door 1 of room 13a (Fort Helencia Entrance) (flag 11be) | +1 more,,,,1,,yes,sure
+809,32,remark,105 Forest Metropolis 1st Floor,"Genius, Jack","door 1 of room 105 (Forest Metropolis 1st Floor) (flag 1185, flag 7a3)",,,,1,,yes,sure
+809,33,remark,105 Forest Metropolis 1st Floor,Jack,door 1 of room 105 (Forest Metropolis 1st Floor) (flag 7a3),,,,1,,yes,sure
+809,34,remark,,Jack,"door 6 of room 1fb (Theater Vancoor 2nd Floor) (flag 116f, flag 1145) | door 1 of room 1f8 (Theater Vancoor 1st Floor) (flag 116f, flag 1145)",,,,1,,yes,sure
+809,35,remark,,Jack,"door 6 of room 1fb (Theater Vancoor 2nd Floor) (flag 1152, flag 1145) | door 1 of room 1f8 (Theater Vancoor 1st Floor) (flag 1152, flag 1145)",,,,1,,yes,sure
+809,36,remark,,Jack,"door 2 of room 1fb (Theater Vancoor 2nd Floor) (flag 118d) | door 5 of room 1f8 (Theater Vancoor 1st Floor) (flag 1146, flag 118f)",,,,1,,yes,sure
+809,37,remark,,Jack,"door 2 of room 1ff (Theater Vancoor 3rd Floor) (flag 118e) | door 5 of room 1f8 (Theater Vancoor 1st Floor) (flag 1147, flag 118f)",,,,1,,yes,sure
+809,38,remark,1f8 Theater Vancoor 1st Floor,Jack,door 5 of room 1f8 (Theater Vancoor 1st Floor) (flag 118f),,,,1,,yes,sure
+809,39,remark,1fb Theater Vancoor 2nd Floor,Jack,door 6 of room 1fb (Theater Vancoor 2nd Floor) (flag 1145),,,,1,,yes,sure
+809,40,remark,1f8 Theater Vancoor 1st Floor,Jack,door 2 of room 1f8 (Theater Vancoor 1st Floor) (flag 118f),,,,1,,yes,sure
+809,41,remark,fe Dichett Region-Dorse Region,"Jarvis, Jack","door 2 of room fe (Dichett Region-Dorse Region) (flag 115d, flag 7a6)",,,,1,,yes,sure
+809,42,remark,,"Jarvis, Jack","door 1 of room 91 (Information) (flag 115d, flag 7a2) | door 2 of room a0 (Castle Gate) (flag 115d, flag 7a2)",,,,1,,yes,sure
+809,43,remark,,"Jarvis, Jack","door 4 of room f9 (Elf Region) (flag 115e, flag 705) | door 2 of room fe (Dichett Region-Dorse Region) (flag 115e, flag 7a6)",,,,1,,yes,sure
+809,44,remark,,"Jarvis, Jack","door 1 of room 91 (Information) (flag 115e, flag 7a2) | door 2 of room a0 (Castle Gate) (flag 115e, flag 7a2)",,,,1,,yes,sure
+809,45,remark,,Jack,,,,,1,,no start found,sure
+809,46,remark,,Jack,,,,,1,,no start found,sure
+809,47,remark,,Jack,door 2 of room 3aa (Blue Town of Water and Wisdom) (flag 11b7) | door 3 of room 3aa (Blue Town of Water and Wisdom) (flag 11b7) | door 2 of room 3ac (Blue Town of Water and Wisdom) (flag 11b7) | +3 more,,,,1,,yes,sure
+809,48,remark,,Jack,door 13 of room 3aa (Blue Town of Water and Wisdom) (flag 11b7) | door 16 of room 3aa (Blue Town of Water and Wisdom) (flag 11b7) | door 6 of room 3ac (Blue Town of Water and Wisdom) (flag 11b7) | +8 more,,,,1,,yes,sure
+809,49,remark,26c Path of Insanity and Fanaticism,Jack,door 1 of room 26c (Path of Insanity and Fanaticism) (flag 11b7) | door 2 of room 26c (Path of Insanity and Fanaticism) (flag 11b7),,,,1,,yes,sure
+809,50,remark,26c Path of Insanity and Fanaticism,Jack,door 11 of room 26c (Path of Insanity and Fanaticism) (flag 11b7) | door 12 of room 26c (Path of Insanity and Fanaticism) (flag 11b7) | door 14 of room 26c (Path of Insanity and Fanaticism) (flag 11b7) | +1 more,,,,1,,yes,sure
+809,51,remark,1a1 Path of the Spider,"Jarvis, Jack",door 2 of room 1a1 (Path of the Spider) (flag 11b7),,,,1,,yes,sure
+809,52,remark,,Jack,"door 4 of room f9 (Elf Region) (flag 66d, flag 705) | door 2 of room 36 (Cuatour Region) (flag 66d)",,,,1,,yes,sure
+809,53,remark,,Jack,"door 3 of room 91 (Information) (flag 412, flag 7a3) | door 1 of room ad (Radiata Castle South Gate) (flag 412, flag 7a3)",,,,1,,yes,sure
+809,54,remark,,Jack,"door 3 of room 9c (Radiata Castle 2nd Floor Hall) (flag 7cc, flag 1262) | door 4 of room 9c (Radiata Castle 2nd Floor Hall) (flag 7cc, flag 1262) | door 3 of room a2 (Radiata Castle 3rd Floor Hall) (flag 7cc, flag 1262) | +3 more",,,,1,,yes,sure
+809,55,remark,,"Donovitch, Jack",door 1 of room 222 (Radiata Heliforde Gate Entrance) (flag 11b9) | door 1 of room 223 (Radiata Heliforde Gate Entrance) (flag 11b9),,,,1,,yes,sure
+809,56,remark,,"Al, Jack","door 3 of room 91 (Information) (flag 404, flag 7a3) | door 4 of room 8c (Radiata Castle 1st Floor Hall) (flag 686, flag 1262) | door 1 of room ad (Radiata Castle South Gate) (flag 404, flag 7a3) | +1 more",,,,1,,yes,sure
+809,57,remark,120 Nowem Region,"Gawain, Jack",door 1 of room 120 (Nowem Region) (flag 7a4),,,,1,,yes,sure
+809,58,remark,,Jack,door 1 of room 113 (Nowem Region) (flag 119f) | door 2 of room 139 (Tria Region) (flag 119f) | door 2 of room 115 (Nowem Region) (flag 1265),,,,1,,yes,sure
+809,59,remark,,Jack,door 1 of room 1f5 (Yellow Town of the Sun and Glory) (flag 119f) | door 1 of room 230 (White Town of Stars and Faith) (flag 119f) | door 1 of room 333 (Black Town of Night and Lust) (flag 119f),,,,1,,yes,sure
+809,60,remark,,Jack,"door 3 of room 91 (Information) (flag 408, flag 7a3) | door 4 of room a9 (Radiata Castle 4th Floor Hall) (flag 681, flag 1263) | door 4 of room 8c (Radiata Castle 1st Floor Hall) (flag 681, flag 1262) | +3 more",,,,1,,yes,sure
+809,61,remark,,Jack,,,,,1,,no start found,sure
+809,62,remark,139 Tria Region,"Ridley, Jack",door 1 of room 139 (Tria Region) (flag 11ce),,,,1,,yes,sure
+809,63,remark,,"Ridley, Jack","door 2 of room 115 (Nowem Region) (flag 11ce, flag 1265) | door 2 of room 139 (Tria Region) (flag 11ce)",,,,1,,yes,sure
+809,64,remark,139 Tria Region,Jack,"door 1 of room 139 (Tria Region) (flag 668, flag 11ce)",,,,1,,yes,sure
+809,65,remark,f9 Elf Region,Jack,"door 4 of room f9 (Elf Region) (flag 668, flag 705)",,,,1,,yes,sure
+809,66,remark,133 Fort Helencia Courtyard,Jack,"door 1 of room 133 (Fort Helencia Courtyard) (flag 7b4, flag 7b0)",,,,1,,yes,sure
+809,67,remark,,"Coco, Jack",door 4 of room 115 (Nowem Region) (flag 11d0) | door 4 of room 123 (Sediche Region) (flag 11d0) | door 4 of room 125 (Sediche Region) (flag 11d0) | +3 more,,,,1,,yes,sure
+809,68,remark,126 Sediche Region,"Ridley, Jack",door 1 of room 126 (Sediche Region) (flag 1294),,,,1,,yes,sure
+809,69,remark,,Jack,door 1 of room 122 (Goblin Haven) (flag 7a3) | door 2 of room 129 (Goblin Haven) (flag 7a3),,,,1,,yes,sure
+809,70,remark,,Jack,door 1 of room 133 (Fort Helencia Courtyard) (flag 7b0) | door 1 of room 13d (Fort Helencia Entrance) (flag 7af),,,,1,,yes,sure
+809,71,remark,,"Ganz, Jack","door 1 of room 1f4 (Radiata Lupus Gate Entrance) (flag 674, flag 704) | door 1 of room 222 (Radiata Heliforde Gate Entrance) (flag 674, flag 704) | door 1 of room 224 (Radiata Echidna Gate Entrance) (flag 674, flag 704) | +1 more",,,,1,,yes,sure
+809,72,remark,,"Ganz, Jack","door 1 of room 1f4 (Radiata Lupus Gate Entrance) (flag 67a, flag 704) | door 1 of room 222 (Radiata Heliforde Gate Entrance) (flag 67a, flag 704) | door 1 of room 224 (Radiata Echidna Gate Entrance) (flag 67a, flag 704) | +1 more",,,,1,,yes,sure
+809,73,remark,31 Dova Region,"figure 1063 (Light Guardsman), Jack",door 3 of room 31 (Dova Region) (flag 703),,,,1,,yes,sure
+809,74,remark,,Jack,door 1 of room 113 (Nowem Region) (flag 11cc) | door 1 of room 333 (Black Town of Night and Lust) (flag 11cc),,,,1,,yes,sure
+809,75,remark,f9 Elf Region,"Jarvis, Jack",door 1 of room f9 (Elf Region) (flag 7a3),,,,2,,yes,sure
+809,76,remark,f9 Elf Region,"Jarvis, Jack","door 4 of room f9 (Elf Region) (flag 115d, flag 705)",,,,1,,yes,sure
+809,77,remark,1fc Training Facility,Gareth,floor area 100 of room 1fc (Training Facility) | floor area 101 of room 1fc (Training Facility) | floor area 202 of room 1fc (Training Facility) | +1 more,,,,1,,yes,sure
+809,78,remark,a6 Radiata Castle Small Tower,Jack,door 3 of room a6 (Radiata Castle Small Tower) (flag 1261),,,,1,,yes,sure
+809,79,remark,15 Elder's Residence 1st Floor,"Ganz, Jack",door 1 of room 15 (Elder's Residence 1st Floor) (flag 11b5),,,,1,,yes,sure
+809,80,remark,8e Radiata Castle 1st Floor Hall,"figure 1064 (Heavy Guardsman), Jack",door 1 of room 8e (Radiata Castle 1st Floor Hall) (flag 1262),,,,1,,yes,sure
+809,81,remark,,"Ganz, Jack","door 4 of room 8c (Radiata Castle 1st Floor Hall) (flag 1262) | door 1 of room ad (Radiata Castle South Gate) (flag f8, flag 7a3) | door 8 of room b8 (Radiata Castle 4th Floor Hall) (flag 1263) | +1 more",,,,1,,yes,sure
+809,82,remark,8c Radiata Castle 1st Floor Hall,"Ganz, Jack",door 2 of room 8c (Radiata Castle 1st Floor Hall) (flag 1262),,,,1,,yes,sure
+809,83,remark,44 Radiata Faucon Gate Entrance,"Ganz, Jack",door 1 of room 44 (Radiata Faucon Gate Entrance) (flag 11bd),,,,1,,yes,sure
+809,84,remark,1f8 Theater Vancoor 1st Floor,"Thanos, Jack",door 1 of room 1f8 (Theater Vancoor 1st Floor) (flag 1145),,,,2,,yes,sure
+809,85,remark,113 Nowem Region,"figure 1141 (Light Elf), Jack",door 3 of room 113 (Nowem Region) (flag 7a1),,,,1,,yes,sure
+809,86,remark,,Jack,"door 3 of room 8c (Radiata Castle 1st Floor Hall) (flag 7cc, flag 1262) | door 5 of room 8c (Radiata Castle 1st Floor Hall) (flag 7cc, flag 1262) | door 2 of room 90 (Radiata Castle 1st Floor Hall) (flag 7cc, flag 1262)",,,,1,,yes,sure
+809,87,remark,,"Jarvis, Jack",door 2 of room 1f4 (Radiata Lupus Gate Entrance) (flag 127c) | door 1 of room 230 (White Town of Stars and Faith) (flag 127c),,,,1,,yes,sure
+809,88,remark,,"Jarvis, Jack",door 1 of room 1f5 (Yellow Town of the Sun and Glory) (flag 127a) | door 1 of room 230 (White Town of Stars and Faith) (flag 127a),,,,1,,yes,sure
+809,89,remark,f9 Elf Region,"Jarvis, Jack","door 4 of room f9 (Elf Region) (flag 1276, flag 705)",,,,1,,yes,sure
+809,90,remark,8e Radiata Castle 1st Floor Hall,"figure 1064 (Heavy Guardsman), Jack","door 1 of room 8e (Radiata Castle 1st Floor Hall) (flag 7cc, flag 1262)",,,,1,,yes,sure
+809,91,remark,,"figure 1064 (Heavy Guardsman), Jack","door 2 of room 8c (Radiata Castle 1st Floor Hall) (flag 7cc, flag 1262) | door 6 of room be (Radiata Castle 5th Floor Hall) (flag 7cb, flag 1266) | door 3 of room b8 (Radiata Castle 4th Floor Hall) (flag 1264)",,,,1,,yes,sure
+809,92,remark,,"figure 1064 (Heavy Guardsman), Jack","door 8 of room be (Radiata Castle 5th Floor Hall) (flag 7cb, flag 1266) | door 1 of room b8 (Radiata Castle 4th Floor Hall) (flag 1264)",,,,1,,yes,sure
+809,93,remark,,"Al, Jack","door 3 of room 9c (Radiata Castle 2nd Floor Hall) (flag 686, flag 1262) | door 4 of room 9c (Radiata Castle 2nd Floor Hall) (flag 686, flag 1262) | door 3 of room a2 (Radiata Castle 3rd Floor Hall) (flag 686, flag 1262) | +5 more",,,,1,,yes,sure
+809,94,remark,8c Radiata Castle 1st Floor Hall,"Al, Jack","door 2 of room 8c (Radiata Castle 1st Floor Hall) (flag 686, flag 1262)",,,,1,,yes,sure
+809,95,remark,8e Radiata Castle 1st Floor Hall,"figure 1064 (Heavy Guardsman), Jack","door 1 of room 8e (Radiata Castle 1st Floor Hall) (flag 686, flag 1262)",,,,1,,yes,sure
+809,96,remark,f0 City of Flowers,Jack,door 1 of room f0 (City of Flowers) (flag 7a3),,,,1,,yes,sure
+809,97,remark,,Jack,"door 1 of room 91 (Information) (flag 700, flag 7a2) | door 2 of room a0 (Castle Gate) (flag 700, flag 7a2)",,,,1,,yes,sure
+809,98,remark,,Jack,"door 1 of room 1f5 (Yellow Town of the Sun and Glory) (flag 1293, flag 119f) | door 1 of room 230 (White Town of Stars and Faith) (flag 1293, flag 119f) | door 1 of room 333 (Black Town of Night and Lust) (flag 1293, flag 119f)",,,,1,,yes,sure
+809,99,scene,de Parsec's Chamber + dd Fire Mountain,Jack,door 3 of room dd (Fire Mountain) | door 1 of room de (Parsec's Chamber),,,,0,,yes,sure
+810,1,remark,,Jack,"door 3 of room 9c (Radiata Castle 2nd Floor Hall) (flag 681, flag 1262) | door 4 of room 9c (Radiata Castle 2nd Floor Hall) (flag 681, flag 1262) | door 3 of room a2 (Radiata Castle 3rd Floor Hall) (flag 681, flag 1262) | +4 more",,,,1,,yes,sure
+810,2,remark,a9 Radiata Castle 4th Floor Hall,Jack,"door 2 of room a9 (Radiata Castle 4th Floor Hall) (flag 681, flag 1263) | door 3 of room a9 (Radiata Castle 4th Floor Hall) (flag 681, flag 1263) | door 5 of room a9 (Radiata Castle 4th Floor Hall) (flag 681, flag 1263) | +2 more",,,,1,,yes,sure
+810,3,remark,8e Radiata Castle 1st Floor Hall,"figure 1064 (Heavy Guardsman), Jack","door 1 of room 8e (Radiata Castle 1st Floor Hall) (flag 681, flag 1262)",,,,1,,yes,sure
+810,4,remark,8c Radiata Castle 1st Floor Hall,"figure 1064 (Heavy Guardsman), Jack","door 2 of room 8c (Radiata Castle 1st Floor Hall) (flag 681, flag 1262)",,,,2,,yes,sure
+810,5,remark,b8 Radiata Castle 4th Floor Hall,"figure 1064 (Heavy Guardsman), Jack","door 1 of room b8 (Radiata Castle 4th Floor Hall) (flag 681, flag 1263)",,,,1,,yes,sure
+810,6,remark,a9 Radiata Castle 4th Floor Hall,"figure 1062 (Male Knight), Jack","door 12 of room a9 (Radiata Castle 4th Floor Hall) (flag 681, flag 1263)",,,,1,,yes,sure
+810,7,remark,,Jack,door 2 of room bc (Royal Family Elevator Hall) | door 3 of room 180 (Coliseum Locker Room) | door 2 of room 238 (The Last Word Book Store Vault Room) | +17 more,,,,1,,yes,sure
+810,8,remark,139 Tria Region,Jack,"door 2 of room 139 (Tria Region) (flag 41b, flag 11ce)",,,,1,,yes,sure
+810,9,remark,,Jack,"door 1 of room 1f4 (Radiata Lupus Gate Entrance) (flag 42a, flag 704) | door 1 of room 222 (Radiata Heliforde Gate Entrance) (flag 42a, flag 704) | door 1 of room 224 (Radiata Echidna Gate Entrance) (flag 42a, flag 704) | +1 more",,,,1,,yes,sure
+810,10,remark,,Jack,"room a5 (Basement 1st Floor Hall), its script 102 | room 219 (Tigers Apartments 1st Floor), its script 100 | room 219 (Tigers Apartments 1st Floor), its script 101 | +99 more",,,,1,,yes,sure
+810,11,remark,d0 Training Facility,Jack,floor area 108 of room d0 (Training Facility) | floor area 212 of room d0 (Training Facility),,,,1,,yes,sure
+810,12,remark,,Jack,"door 1 of room 113 (Nowem Region) (flag 1293, flag 119f) | door 2 of room 139 (Tria Region) (flag 1293, flag 119f) | door 2 of room 115 (Nowem Region) (flag 1293, flag 1265)",,,,1,,yes,sure
+810,13,remark,78 Dorse Region,"figure 1143 (Green Goblin), Jack",door 3 of room 78 (Dorse Region) (flag 12a2),,,,1,,yes,sure
+810,14,remark,ef Ocho Region,"figure 1064 (Heavy Guardsman), Jack",door 2 of room ef (Ocho Region) (flag 12b7),,,,1,,yes,sure
+810,15,remark,63 Algandars Castle,Jack,door 5 of room 63 (Algandars Castle),,,,1,,yes,sure
+811,1,test,6f Algandars Castle,"figure 1017 (Ivory Goat), Jack",,500.7,"1bf = 2, 1c1 = 2, 20b, 20c, 20d, 20e, 6a5, 6a4, +66 more",music 14,25,,developer,sure
+811,2,test,ea Summoning Room,"Jack, figure 1089 (Archdemon)",enter room ea (Summoning Room) (flag 1297),"fight (figure 1089, figure 1152), then 811.3",,,5,,developer,sure
+811,3,test,6f Algandars Castle,"Quasar, figure 1017 (Ivory Goat), figure 1068 (Mountain Goat), Jack, figure 1167 (Flash Monkey)",after the fight ordered in 811.2,811.6,,"music 14, music 61, music 99, music 91",18,,developer,sure
+811,4,test,6f Algandars Castle,"figure 1017 (Ivory Goat), Jack, Ganz, Ridley",follows 500.10,811.6,,"music 14, music 111, music 95",10,,developer,sure
+811,5,test,6f Algandars Castle,"Genius, figure 1017 (Ivory Goat), Jack",after a fight with figure 1017,811.6,,music 123,7,,developer,sure
+811,6,test,6f Algandars Castle,,follows 811.3 | follows 811.4 | follows 811.5,,,,0,,developer,sure
+811,7,test,324 Red Lotus Metropolis Party Room,"Jack, Cornelia, Ernest, Franklin, Ridley, Belflower, Raymond, Kain",,,,music 133,0,,developer,sure

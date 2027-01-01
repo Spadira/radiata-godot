@@ -186,6 +186,7 @@ A script is a list of whole numbers, the words of the game's script language. "R
 | `voices/`, `voices2/KEY.ogg` | shouts, KEY = number x 10000 + person | export_sound | sound |
 | `noises/*.ogg`, `noises.json` | steps, doors, weapons; which set has which, how loud, where it repeats | export_sound with noises | sound |
 | `sound.json` | length and loop of the music; length, loudness and mouth of the voices | export_sound | sound |
+| `japanese/`, `japanese.json` | the Japanese voices that differ, under the same numbers, with length, loudness, mouth, places and limits; only with a Japanese disc as well | export_voices_japan | sound, settings |
 
 ## Lists for people
 

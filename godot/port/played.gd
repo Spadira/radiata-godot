@@ -240,6 +240,7 @@ func _jacks_brain(f: PortFight.Fighter) -> PortBrain:
 	var b := PortBrain.open(_data.path_join("battle/scripts/%s.bin" % name), f.actor, _fight.everybody, _fight._ground, _fight._percents.get(str(from), [])) if name else null
 	if b:
 		b.style = STYLES[sort]
+		b.eager = PortAutoMind.open(b)
 	return b
 
 

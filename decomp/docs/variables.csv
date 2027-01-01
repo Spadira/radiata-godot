@@ -1,0 +1,71 @@
+variable,set,asked,scripts,developer_uses,program,first_set,asked_by,meaning,sure
+V00,0,0,0,0,set Time_Step + set Script_SetVar + ask Script_GetVar + set Script_GetVar + ask Message_GetName + 1 more,,,a new random number at each reading,sure
+V01,34293,21380,8645,213,,scene 404 script 3 + 7867 more,scene 404 script 3 + scene 405 script 1 + scene 406 script 2 + 8245 more,scratch,sure
+V03,339,531,517,304,,scene 401 script 1 + 251 more,daily script + plan chooser of Gawain + plan chooser of Al + 255 more,"set of day plans in use; 0 = everyday. Below 1000 nobody is given a new everyday plan while it is on (a scene has them), from 1000 on everyday plans go on",sure
+V07,39,13,26,0,,room 11c (Wind Valley) script 200 + 12 more,room 11c (Wind Valley) script 100 + room 11c (Wind Valley) script 101 + room 11c (Wind Valley) script 103 + 10 more,scratch; wind trap of room 11c,sure
+V09,0,0,0,0,,,,scratch,sure
+V13,2,5,1,0,,room 8a (Guards' Room) script 101,room 8a (Guards' Room) script 101,random draw 0-4 in room 8a,sure
+V17,0,2128,1298,1,set Cmd19_Items,,scene 800 script 7 + room 1 (Nuevo Village) script 213 + room 1 (Nuevo Village) script 228 + 1185 more,result of a command: actor made or found,sure
+V18,0,2645,687,18,ask Fight_Enter + ask Cmd8a_BlackBars + ask Message_Update + set NamePlate_AskState + set NamePlate_AnswerState + 20 more,,scene 401 script 1 + scene 408 script 2 + scene 408 script 4 + 670 more,answer of a window; -1 = closed,sure
+V19,31,120,38,111,set JobList_WatchQuestions + ask 0038f280,scene 404 script 3 + 22 more,scene 404 script 3 + scene 405 script 1 + scene 406 script 2 + 35 more,number of the guild job that was taken; 0 = none,sure
+V20,33,6,28,1,,scene 404 script 3 + 24 more,plan chooser of Roche + person Thanos (32) script 2.5 + person Thanos (32) script 2.7 + 2 more,number of the guild job that waits to be reported to Thanos,sure
+V21,33,5,27,1,,scene 404 script 3 + 24 more,person Thanos (32) script 2.5 + person Thanos (32) script 2.8 + person Thanos (32) script 4 + 1 more,"number of the guild job that was given up or failed; 0 = none, Thanos and Blackjack speak of it and clear it",sure
+V22,1,10,2,141,,scene 811 script 1,scene 800 script 3,practice with weapon kind 1: one point for each opponent the leader himself defeats with it; 11 limits (table 0DTH) open combo moves and the last one the second volty attack (flag 20b),sure
+V23,1,10,2,141,,scene 811 script 1,scene 800 script 3,practice with weapon kind 2: one point for each opponent the leader himself defeats with it; 11 limits (table 0DTH) open combo moves and the last one the second volty attack (flag 20c),sure
+V24,1,10,2,141,,scene 811 script 1,scene 800 script 3,practice with weapon kind 3: one point for each opponent the leader himself defeats with it; 11 limits (table 0DTH) open combo moves and the last one the second volty attack (flag 20d),sure
+V25,1,10,2,141,,scene 811 script 1,scene 800 script 3,practice with weapon kind 4: one point for each opponent the leader himself defeats with it; 11 limits (table 0DTH) open combo moves and the last one the second volty attack (flag 20e),sure
+V26,1,6,3,0,set Phonograph_Do + addr Phonograph_Do + ask Phonograph_Do,room 2f2 (Jack's Place) script 0,room 148 (Fort Helencia Jack's Room) script 101 + room 2f2 (Jack's Place) script 103,number of the piece of music the record on the phonograph plays,sure
+V29,12,202,4,0,,scene 800 script 3 + 2 more,scene 800 script 3 + fight scene 1.2.0,"practice fights: number of the chosen fight, 1 to 50; 0 = none",sure
+V30,1,4,4,0,,fight scene 1.1.0,fight scene 0.1.0 + fight scene 1.1.0 + fight scene 4.1.0 + 1 more,time LEFT in a fight with a time limit in 1/60 s: EndByTime_Set writes the limit and EndByTime_Test the rest each round; 0 = no limit; fight scenes read it,sure
+V32,2,0,2,0,,scene 801 script 2 + 1 more,,switched to 1 at the start of the test scenes 801.2 and 801.3; nothing reads it,likely
+V34,17,2,10,0,,scene 509 script 2 + 9 more,person 2090 script 4,number that the open message shows (item or price or how many),sure
+V35,466,0,466,1,set Field_Step + ask MapMenu_Open + ask MapMenu_Begin + ask MenuMapHere_Build + ask MenuMap_Build,room 1 (Nuevo Village) script 0 + 465 more,,number of the place for the map menu: set by every room script,sure
+V37,1,1,1,0,,daily script,daily script,day of the last daily script,sure
+V52,0,0,0,0,addr EffectOf_WalkSpeed_Start + ask EffectOf_WalkSpeed_Start + addr EffectOf_WalkSpeed_Undo + ask EffectOf_WalkSpeed_Undo + ask Field_Step,,,walking pace of Jack in percent (0 = 120; at most 150 counts); raised by effect 57; saved as 0,sure
+V53,5,0,5,2,,scene 501 script 16 + 4 more,,"test: percent of the way an invited walker (person 1017) has gone, first way; nothing reads it",likely
+V54,7,0,7,2,,scene 501 script 16 + 5 more,,"test: as V53, second way",likely
+V55,1,0,1,0,,person 1017 script 5,,"test: as V53, third way",likely
+V56,5,2,1,0,,room dc (Dichett Region) script 256,room dc (Dichett Region) script 256,"room dc (Dichett Region): how long the leader has been OFF floor kind 100 there, in rounds of the script; from 300 on the floor part EVA_ground01 moves and flag 246 changes",sure
+V57,5,2,1,0,,room dc (Dichett Region) script 257,room dc (Dichett Region) script 257,"as V56, second place of room dc (floor kind 101, not 100)",sure
+V58,5,2,1,0,,room dc (Dichett Region) script 258,room dc (Dichett Region) script 258,"as V56, third place (floor kind 102, not 100)",sure
+V59,5,2,1,0,,room dc (Dichett Region) script 259,room dc (Dichett Region) script 259,"as V56, fourth place (floor kind 103, not 100)",sure
+V60,30,0,3,0,,scene 800 script 5 + 2 more,,"name of the place where one saves, 1 to 21 (title in the list of saves); 0 = not at a save point",sure
+V61,21,2,17,1,,scene 404 script 3 + 16 more,person Thanos (32) script 2.7,pay of the guild job; Thanos gives it out,sure
+V62,137,302,35,6,,scene 504 script 1 + 33 more,scene 504 script 1 + scene 504 script 4 + scene 511 script 1 + 32 more,growth of all people: stage 1-100 times 5184000; script 999 works out HP EVA LUK from it,sure
+V63,2,2,1,0,,person 1064 script 5,person 1064 script 5,"how often Jack kicked the Heavy Guardsman (person 1064) who drops money: 1 dagol each time, 100 for kick number 301, then nothing",sure
+V64,0,0,0,0,ask PauseMenu_RunLoad + set PauseMenu_RunLoad,,,checksum of the save that was loaded or written last; the list of saves marks that one,sure
+V65,628,11189,4394,0,,scene 805 script 1 + 356 more,scene 805 script 1 + person Ganz (2) script 0.1 + person Ganz (2) script 0.10 + 3887 more,person that is talked to now; 0 = nobody,sure
+V66,1,31,1,0,,person Ernest (48) script 4,person Ernest (48) script 4,Ernest: the record (item) that was shown to him to play as fight music,sure
+V67,12,1,1,0,,person Donkey (215) script 4,person Donkey (215) script 4,Donkey: 12 bits for items 759 on that were seen; 4095 = all; then he joins,sure
+V68,10,0,3,0,ask MenuItemList_Collect,fight scene 6.5.0 + 2 more,,"the only thing that can be used in the item list: item number, -1 = none, 0 = no limit",sure
+V69,2,1,2,0,,person Keane (186) script 4,person Keane (186) script 4,money Jack has spent at the shop of Keane; from 10000 on (and flag 416) he can be won,sure
+V70,2,1,2,0,,person Marsha (195) script 4,person Marsha (195) script 4,money Jack has spent at the shop of Marsha; from 10000 on (and flag 416) she can be won,sure
+V71,1,1,2,0,,person Fan (181) script 4,person Fan (181) script 5,Fan: moment (clock) at which he set off to show that he can fly; script 5 waits until enough time has passed,sure
+V72,732,2627,352,0,,person Ganz (2) script 4 + 269 more,person Ganz (2) script 4 + person Ridley (3) script 4 + person Ridley (3) script 5 + 250 more,"what the person spoken to is doing (his value 11), kept for the choice of his answer; -1 = he only turns round, no answer",sure
+V73,69,75,110,110,ask MenuMap_Build,scene 500 script 5 + 67 more,scene 407 script 2 + scene 501 script 24 + scene 508 script 6 + 48 more,room to sleep in: 754 = Jack's Place,sure
+V74,127,0,123,0,,person Ganz (2) script 2.299 + 116 more,,how far a person was on his way (percent) when Jack challenged him to a duel; 0 afterwards. Nothing reads it,likely
+V75,72,6,51,0,,scene 800 script 4 + 44 more,scene 407 script 2 + scene 508 script 6 + scene 508 script 7 + 3 more,x to come back to,sure
+V76,72,6,51,0,,scene 800 script 4 + 44 more,scene 407 script 2 + scene 508 script 6 + scene 508 script 7 + 3 more,height to come back to,sure
+V77,72,6,51,0,,scene 800 script 4 + 44 more,scene 407 script 2 + scene 508 script 6 + scene 508 script 7 + 3 more,z to come back to,sure
+V78,65,6,44,0,,scene 800 script 4 + 37 more,scene 407 script 2 + scene 508 script 6 + scene 508 script 7 + 3 more,"turn to come back to, x part (place 1013, ""own place back"")",sure
+V79,65,6,44,0,,scene 800 script 4 + 37 more,scene 407 script 2 + scene 508 script 6 + scene 508 script 7 + 3 more,"turn to come back to, y part",sure
+V80,65,6,44,0,,scene 800 script 4 + 37 more,scene 407 script 2 + scene 508 script 6 + scene 508 script 7 + 3 more,"turn to come back to, z part",sure
+V81,65,9,46,2,,scene 800 script 4 + 37 more,scene 407 script 2 + scene 508 script 6 + scene 508 script 7 + 5 more,room to come back to,sure
+V82,6,5,7,0,,scene 427 script 1 + 5 more,scene 427 script 5 + person Thanos (32) script 2.7,guild job 17 (trials of Olacion): how many of the 4 trials are won; 4 = full pay,sure
+V83,437,437,437,0,,person Ganz (2) script 5 + 343 more,person Ganz (2) script 5 + person Ganz (2) script 4 + person Ridley (3) script 313 + 341 more,person talked to last,sure
+V84,437,437,437,0,,person Ganz (2) script 5 + 343 more,person Ganz (2) script 5 + person Ganz (2) script 4 + person Ridley (3) script 313 + 341 more,time of the last talk,sure
+V85,1,1,2,0,,scene 418 script 2,scene 418 script 3,"old duels with Elwen (scene 418): weapon Jack wore, to put it on again afterwards",sure
+V86,3,7,5,3,,scene 656 script 5 + 1 more,scene 407 script 2 + scene 660 script 7 + room 2e4 (Path of Swords and Wisdom) script 112,"human side: the person who likes Jack best, chosen from a fixed list in scene 656 script 5 for the evening of the fireworks (407) and used again near the end (660 script 7); 0 = nobody (affection below 200) or the evening was not seen",sure
+V87,2,0,1,0,,scene 509 script 2,,pay for smilodon fangs (500 each) split for the text: thousands,sure
+V89,39,0,39,56,ask MenuMap_Build,scene 424 script 1 + 38 more,,"goal mark of the main story on the maps: room number, 0 = none",sure
+V90,45,0,30,1,ask MenuMap_Build,scene 403 script 1 + 29 more,,"goal mark of the guild job on the maps: room number, 0 = none",sure
+V91,0,0,0,0,addr 00392200 + ask 00392200,,,games on the four reels: how many were begun,sure
+V92,0,0,0,0,addr 00391e90 + ask 00391e90,,,games on the four reels: how many were won,sure
+V93,3,0,1,0,,scene 509 script 2,,pay for smilodon fangs (500 each) split for the text: hundreds,sure
+V94,2,0,2,0,ask MenuMap_Build,scene 660 script 1 + 1 more,,"goal mark for the last way on the maps: room 188 hex, both sides",sure
+V95,4,2,3,0,,plan chooser of Fan + 2 more,plan chooser of Fan,Fan: day of his last talk; the same day he keeps his special plan; -1 = none,sure
+V247,0,0,0,1,,,,test room 3e2 only: x of a place to jump to,sure
+V248,0,0,0,1,,,,test room 3e2 only: height of a place to jump to,sure
+V249,0,0,0,1,,,,test room 3e2 only: z of a place to jump to,sure
+V250,0,0,0,1,,,,test room 3e2 only: room to jump to,sure
+V255,0,4,1,0,,,plan chooser of Blackjack,"Blackjack: would force one of four day plans (1 to 4); nothing sets it, so he always gets none from here",likely

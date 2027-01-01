@@ -40,6 +40,16 @@ def left_out():
     out = []
     if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
         out.append('ffmpeg and ffprobe are not in the PATH (ffmpeg.org): music, voices, noises and films are left out.')
+    japan = os.environ.get('RADIATA_ISO_JAPAN', '')
+    if japan:
+        try:
+            from export_voices_japan import wrong_disc                         # only now: it needs numpy, and the lack of that is told already
+            if wrong_disc(japan):
+                out.append('Japanese voices: ' + wrong_disc(japan))
+        except ImportError:
+            pass
+        except OSError as e:
+            out.append('Japanese voices: %s' % e)
     return out
 
 

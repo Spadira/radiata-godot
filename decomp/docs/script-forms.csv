@@ -1,0 +1,1532 @@
+kind,form,name,meaning,uses,scripts,developers,test_rooms,unreachable,example
+command,00,end,Ends the script.,18948,15608,102,145,653,"room 16, script 2.0, word 19"
+command,01 /01 w0=0,become_if,Turns into another script: a script of the scene.,267,266,0,1,0,"scene 406, script 1.0, word 665"
+command,01 /01 w0=1000000,become_if,Turns into another script: a script of the scene if a condition holds.,7,7,0,0,0,"scene 414, script 2.0, word 197"
+command,01 /02 w0=0,become_if,Turns into another script: a script of the actor.,0,0,0,0,0,
+command,01 /03 w0=0,become_if,Turns into another script: a script of the room.,0,0,0,0,0,
+command,01 /04 w0=0,become_if,Turns into another script: a script of the actor that belongs to the day plan.,0,0,0,0,0,
+command,01 /0b w0=0,become_if,Turns into another script: a script shared by all.,0,0,0,0,0,
+command,01 /0c w0=0,become_if,Turns into another script: a person's own script (c).,0,0,0,0,0,
+command,01 /0d w0=0,become_if,Turns into another script: a person's own script (d).,0,0,0,0,0,
+command,01 /0f w0=0,become_if,Turns into another script: the running part of a day plan.,0,0,0,0,0,
+command,01 /10 w0=0,become_if,Turns into another script: (that actor is named).,0,0,0,0,0,
+command,02 w0=0,jump,Jumps.,43158,8345,5230,288,3376,"room 16, script 2.0, word 66"
+command,02 w0=1000000,jump,Jumps if a condition holds.,162634,14121,9197,514,9363,"room 16, script 2.0, word 3"
+command,03 w0=1,wait,Waits for so many 1/60 seconds.,9631,2787,2,54,14,"room 16, script 2.0, word 157"
+command,03 w0=2,wait,Waits for files to be loaded.,4831,2247,1231,62,2,"room 16, script 2.0, word 15"
+command,03 w0=3,wait,Waits for a fade of the screen.,2331,1416,18,42,3,"room 46, script 2.1, word 388"
+command,03 w0=4,wait,Waits for a message.,10390,1817,7,89,72,"room 1f8, script 2.100, word 107"
+command,03 w0=5,wait,Waits for the camera.,596,316,1,0,3,"room 1f8, script 2.109, word 102"
+command,03 w0=6,wait,Waits for something an actor does.,18512,9026,3,38,466,"room 16, script 2.205, word 165"
+command,03 w0=7,wait,Waits for another script.,909,389,565,2,6,"room 1f8, script 2.111, word 122"
+command,03 w0=8,wait,Waits for the vibration of the controller.,16,3,0,0,0,"room 292, script 2.101, word 280"
+command,03 w0=9,wait,Waits for a change of room or the night.,0,0,0,0,0,
+command,03 w0=a,wait,Waits for a part of the room.,3388,1814,0,3,0,"room 16, script 2.202, word 100"
+command,03 w0=b,wait,Waits for a film.,29,12,0,0,0,"scene 500, script 1.0, word 396"
+command,03 w0=c,wait,Waits for the movement of sprites.,26,13,0,0,0,"person 122 part 1098, script 4, word 725"
+command,03 w0=d,wait,Waits for the music.,29,21,0,0,0,"scene 411, script 2.0, word 1028"
+command,03 /40 w0=1,wait,"Notes a wait that does not hold the script up, for so many 1/60 seconds.",1134,304,0,0,3,"file 3962, script 0_70010fdc.2.1, word 27"
+command,03 /40 w0=2,wait,"Notes a wait that does not hold the script up, for files to be loaded.",2,2,0,0,0,"room 8f, script 2.100, word 486"
+command,03 /40 w0=6,wait,"Notes a wait that does not hold the script up, for something an actor does.",70,66,0,0,0,"person 4022 part 17, script 2.1, word 16"
+command,03 /80 w0=3,wait,"Only asks whether it would have to wait (answer in variable 44d), for a fade of the screen.",20,19,0,0,0,"person 265 part 15, script 2.2, word 105"
+command,03 /80 w0=4,wait,"Only asks whether it would have to wait (answer in variable 44d), for a message.",3302,1606,0,39,522,"room 46, script 2.1, word 38"
+command,03 /80 w0=5,wait,"Only asks whether it would have to wait (answer in variable 44d), for the camera.",4,4,0,0,0,"file 187, script 1.0, word 452"
+command,03 /80 w0=6,wait,"Only asks whether it would have to wait (answer in variable 44d), for something an actor does.",1082,342,0,0,180,"room 241, script 2.100, word 128"
+command,03 /80 w0=a,wait,"Only asks whether it would have to wait (answer in variable 44d), for a part of the room.",56,32,0,0,0,"room 2a1, script 2.100, word 33"
+command,03 /c0 w0=1,wait,Drops all waits of this script for so many 1/60 seconds.,1110,298,0,0,3,"scene 400, script 1.0, word 1418"
+command,03 /c0 w0=a,wait,Drops all waits of this script for a part of the room.,1,1,0,0,0,"room 3de, script 2.257, word 168"
+command,04 /01 w0=0,start,Starts another script: a script of the scene.,927,770,0,31,0,"room 16, script 2.0, word 17"
+command,04 /01 w0=1000000,start,Starts another script: a script of the scene if a condition holds.,4,4,0,0,0,"room 1fc, script 2.100, word 82"
+command,04 /02 w0=0,start,Starts another script: a script of the actor.,4852,904,0,4,48,"room 2e, script 2.99, word 517"
+command,04 /02 w0=1000000,start,Starts another script: a script of the actor if a condition holds.,699,77,0,0,593,"person 96 part 2162, script 2.1, word 668"
+command,04 /03 w0=0,start,Starts another script: a script of the room.,646,498,1,2,1,"room 16, script 2.0, word 64"
+command,04 /03 w0=1000000,start,Starts another script: a script of the room if a condition holds.,1280,986,21,1,2,"room 16, script 2.0, word 143"
+command,04 /04 w0=0,start,Starts another script: a script of the actor that belongs to the day plan.,3579,260,0,0,0,"file 185 part 1, script 0, word 39"
+command,04 /0b w0=0,start,Starts another script: a script shared by all.,0,0,0,0,0,
+command,04 /0c w0=0,start,Starts another script: a person's own script (c).,0,0,0,0,0,
+command,04 /0d w0=0,start,Starts another script: a person's own script (d).,0,0,0,0,0,
+command,04 /0f w0=0,start,Starts another script: the running part of a day plan.,0,0,0,0,0,
+command,04 /12 w0=0,start,Starts another script: a script of the actor (that actor is named).,402,199,0,0,0,"person 24 part 603, script 55, word 76"
+command,04 /12 w0=1000000,start,Starts another script: a script of the actor (that actor is named) if a condition holds.,56,28,0,0,0,"person 264 part 1121, script 2.15, word 33"
+command,04 /81 w0=0,start,Starts another script: a script of the scene and waits until it is done.,315,193,0,30,0,"room 8e, script 2.100, word 111"
+command,04 /82 w0=0,start,Starts another script: a script of the actor and waits until it is done.,238,130,0,0,5,"person 24 part 875, script 5, word 104"
+command,04 /83 w0=0,start,Starts another script: a script of the room and waits until it is done.,3149,2209,0,41,2,"room 16, script 2.0, word 105"
+command,04 /83 w0=1000000,start,Starts another script: a script of the room if a condition holds and waits until it is done.,460,460,0,1,0,"room 16, script 2.0, word 147"
+command,04 /84 w0=0,start,Starts another script: a script of the actor that belongs to the day plan and waits until it is done.,1,1,0,0,0,"person 278 part 171, script 2.1, word 85"
+command,04 /92 w0=0,start,Starts another script: a script of the actor (that actor is named) and waits until it is done.,11,8,0,0,0,"room 17f, script 2.209, word 99"
+command,05,end_if,Ends the script if a condition holds.,11558,3488,0,133,603,"room 16, script 2.202, word 3"
+command,06,scene,Orders the file of a scene.,730,567,0,61,0,"room 16, script 2.0, word 11"
+command,06 /01,scene,"Orders the file of a scene, into the second place for scenes.",0,0,0,0,0,
+command,0a /01,begin,Goes back to the field at the end of a fight.,11,11,0,0,0,"room 5f, script 2.300, word 41"
+command,0a /02,begin,Begins the fight that was described.,647,562,0,14,1,"person 24 part 875, script 2.300, word 57"
+command,0a /03,begin,Begins the pause menu.,0,0,0,0,0,
+command,0a /04,begin,Begins the map menu.,0,0,0,0,0,
+command,0a /05,begin,Goes back to the title.,3,3,0,0,0,"scene 808, script 1.0, word 1286"
+command,0a /06,begin,"Begins the fight that was described, without the zoom.",3,3,0,3,0,"scene 500, script 7.0, word 4816"
+command,0b /01 w0=0,stop,Stops another script: a script of the scene.,91,66,0,0,0,"person 265 part 6, script 2.2, word 107"
+command,0b /02 w0=0,stop,Stops another script: a script of the actor.,5,4,0,0,0,"person 1008 part 110, script 2.1, word 25"
+command,0b /03 w0=0,stop,Stops another script: a script of the room.,1395,1114,21,0,3,"room 46, script 2.1, word 382"
+command,0b /03 w0=1000000,stop,Stops another script: a script of the room if a condition holds.,14,14,1,0,0,"scene 401, script 1.0, word 239"
+command,0b /04 w0=0,stop,Stops another script: a script of the actor that belongs to the day plan.,0,0,0,0,0,
+command,0b /0b w0=0,stop,Stops another script: a script shared by all.,0,0,0,0,0,
+command,0b /0c w0=0,stop,Stops another script: a person's own script (c).,0,0,0,0,0,
+command,0b /0d w0=0,stop,Stops another script: a person's own script (d).,0,0,0,0,0,
+command,0b /0f w0=0,stop,Stops another script: the running part of a day plan.,0,0,0,0,0,
+command,0b /12 w0=0,stop,Stops another script: a script of the actor (that actor is named).,2,1,0,0,0,"scene 658, script 5.0, word 4055"
+command,0d,jump_table,"Jumps to a label by a plain number, or to the last one below (labels for tables).",0,0,0,0,0,
+command,0d /01,jump_table,"Jumps to a label by flags read as a number, or to the last one below (labels for tables).",0,0,0,0,0,
+command,0d /02,jump_table,"Jumps to a label by a variable, or to the last one below (labels for tables).",153,73,0,0,0,"person 264 part 1121, script 2.9, word 66"
+command,0d /0a,jump_table,"Jumps to a label by a variable, only to the exact one (labels for tables).",302,300,0,0,3,"room 136, script 2.200, word 29"
+command,0d /23,jump_table,"Jumps to a label by the second of the day, or to the last one below (labels for seconds of the day).",36,36,0,1,0,"room 2e, script 2.256, word 15"
+command,0d /40,jump_table,"Jumps to a label by a plain number, or to the last one below (labels for parts of the day plan).",0,0,0,0,0,
+command,0d /60,jump_table,"Jumps to a label by a plain number, or to the last one below (labels for moments of a motion).",0,0,0,0,0,
+command,0d /e0,jump_table,"Jumps to a label by a plain number, or to the last one below (labels for a stop).",0,0,0,0,0,
+command,0e,event,Tells the one who listens to the script a number; nobody ever listens.,0,0,0,0,0,
+command,0f,pause,"Does nothing; without bit 31 the script stops here until its waits are over, at least until the next picture.",61880,12821,2911,175,2635,"room 16, script 2.0, word 20"
+command,10,flags,Sets or clears one flag.,33411,4329,15173,300,25,"room 16, script 2.0, word 13"
+command,10 /01,flags,Sets or clears one flag and the next 1 as one number.,2148,1180,174,1,321,"room 16, script 2.205, word 116"
+command,10 /02,flags,Sets or clears one flag and the next 2 as one number.,170,126,161,6,0,"room 8e, script 2.7, word 3"
+command,10 /05,flags,Sets or clears one flag and the next 5 as one number.,194,97,0,0,0,"room 77, script 2.1, word 76"
+command,10 /07,flags,Sets or clears one flag and the next 7 as one number.,2,2,0,3,1,"scene 509, script 2.0, word 3299"
+command,11,screen_state,Notes the state of the picture and may change it.,60,32,0,0,0,"person 264 part 1121, script 2.15, word 3"
+command,11 /01,screen_state,Puts the noted state of the picture back.,32,32,0,0,0,"person 264 part 1121, script 2.15, word 553"
+command,14 w0=0,set,Sets a value.,98171,13749,25614,2129,7162,"room 16, script 2.0, word 87"
+command,14 w0=1,set,Adds to a value.,3436,916,290,94,365,"room 136, script 2.200, word 21"
+command,14 w0=2,set,Takes away from a value.,3822,1411,0,3,191,"room 2e, script 2.99, word 165"
+command,14 w0=3,set,Multiplies a value.,1036,56,0,0,0,"person 72 part 1685, script 4, word 490"
+command,14 w0=4,set,Divides a value (by 0 gives 0).,2938,266,0,2,291,"person 24 part 875, script 4, word 280"
+command,14 w0=5,set,Keeps the rest of a division (by 0 gives 0).,2907,785,758,42,366,"room 16, script 2.205, word 108"
+command,14 w0=6,set,"Joins a value by ""and"".",12598,7645,1,32,575,"room 16, script 2.202, word 10"
+command,14 w0=7,set,"Joins a value by ""or"".",3540,932,1692,0,8,"room 1f8, script 2.108, word 103"
+command,15 /01,own,Changes the actor the script belongs to (does nothing in a script of an actor).,2857,611,510,4,47,"room 16, script 2.99, word 22"
+command,15 /02,own,Changes the part the script belongs to.,1174,1170,0,1,1,"room 16, script 2.0, word 151"
+command,15 /81,own,Changes the actor the script belongs to (does nothing in a script of an actor) (his number comes from a variable).,3,3,0,0,0,"scene 407, script 2.0, word 224"
+command,16,fight_setup,Begins the description of a fight.,829,565,0,17,9,"person 24 part 875, script 2.300, word 27"
+command,17,fight_member,"Adds a fighter to the fight, of either side.",4348,565,0,75,190,"person 24 part 875, script 2.300, word 36"
+command,18,party,Takes somebody out of the party.,6,4,0,0,0,"scene 601, script 11.0, word 410"
+command,18 /01,party,Takes somebody into the party.,36,32,262,26,0,"scene 500, script 1.0, word 218"
+command,18 /02,party,Makes somebody the leader.,26,26,106,20,0,"scene 500, script 1.0, word 220"
+command,18 /03,party,"Gives somebody the sign on his card in the pause menu, and takes it from the others.",34,28,247,25,0,"scene 500, script 1.0, word 222"
+command,18 /80,party,Takes somebody out of the party even if he must stay.,415,25,424,80,0,"scene 500, script 1.0, word 210"
+command,18 /81,party,Takes somebody into the party who then must stay.,22,6,88,19,0,"scene 502, script 13.0, word 415"
+command,19,items,Gives a thing.,1851,110,4374,86,0,"person 264 part 1110, script 4, word 87"
+command,19 /02,items,Takes a thing away.,813,154,949,8,0,"person 72 part 1685, script 4, word 472"
+command,19 /06,items,Takes all things away.,12,2,0,0,0,"person 264 part 1110, script 4, word 86"
+command,19 /20,items,Gives a thing with one more word: its bit 0 = not for sale and may be left behind.,246,1,0,0,0,"scene 800, script 2.0, word 380"
+command,19 /42,items,"Takes a thing away, the number of the thing comes from a variable.",4,4,0,0,0,"person 264 part 1121, script 2.8, word 7"
+command,19 /82,items,"Takes a thing away, the count comes from a variable.",0,0,0,0,0,
+command,19 /84,items,"Puts the number of the n-th thing somebody has into a variable (n counts from 0), n comes from a variable.",2,2,0,0,1,"person 198 part 615, script 4, word 413"
+command,1a /02,wear,Treats what is worn: puts a thing in or out of use.,1217,104,3375,12,0,"person 1056 part 150, script 2.10, word 11"
+command,1a /40,wear,"Treats what is worn: takes the figures off (for a person those of all he has in use in the group, for others only that of this thing).",390,346,0,1,4,"room 1f8, script 2.100, word 713"
+command,1a /80,wear,"Treats what is worn: shows the figures (for a person those of all he has in use in the group, for others only that of this thing).",123,75,6,0,0,"person 96 part 2162, script 2.1, word 3"
+command,1a /82,wear,"Treats what is worn: puts a thing in or out of use, shows the figures (for a person those of all he has in use in the group, for others only that of this thing).",9,7,0,7,0,"scene 604, script 3.0, word 420"
+command,1a /c0,wear,"Treats what is worn: hides the figures (for a person those of all he has in use in the group, for others only that of this thing).",25,22,0,0,0,"person 123 part 588, script 2.1, word 37"
+command,1a /c2,wear,"Treats what is worn: puts a thing in or out of use, hides the figures (for a person those of all he has in use in the group, for others only that of this thing).",1,1,0,0,0,"scene 704, script 10.0, word 926"
+command,1c /02,come_back,Notes for the way back: the way in.,484,367,158,11,0,"person 278 part 171, script 2.1, word 158"
+command,1c /03,come_back,"Notes for the way back: the room, the way in.",39,34,0,0,0,"room 8f, script 2.100, word 445"
+command,1c /04,come_back,Notes for the way back: the exact place.,7,7,0,0,0,"room 123, script 2.256, word 253"
+command,1c /0d,come_back,"Notes for the way back: the room, the exact place, the turn.",1,1,0,0,0,"scene 706, script 8.0, word 1367"
+command,1d,game_speed,Sets the speed of the whole game.,37,32,0,0,0,"person 264 part 1034, script 3, word 1761"
+command,1e /11,bundle,Drops the bundle of files in place 1.,341,341,0,1,0,"room 16, script 2.99, word 18"
+command,1f,standstill,The whole game stands still for so many 1/60 seconds.,0,0,0,0,0,
+command,20,actor,"Makes an actor if it is not there yet, and loads what the word names, also for one who was there.",7326,2499,938,20,72,"room 16, script 2.0, word 95"
+command,20 /40,actor,"Makes a new copy of an actor, with what the word names.",2100,1298,0,1,1,"room 16, script 2.205, word 133"
+command,20 /80,actor,Orders or gives back files of an actor and makes nobody.,557,172,0,0,0,"person 24 part 890, script 2.1, word 3"
+command,21 w0=0,actor_away,"Gives back the model, the scripts or the motions of an actor.",542,403,0,1,4,"room 1f8, script 2.100, word 733"
+command,21 w0=1,actor_away,Takes an actor away.,1966,664,0,4,2,"room 241, script 2.100, word 285"
+command,21 /80 w0=1,actor_away,Takes an actor away with all that hangs on it.,159,83,0,0,0,"person 264 part 1121, script 2.15, word 525"
+command,22,model,Shows an actor (a model he has not got yet is made).,11609,7282,280,14,125,"room 16, script 2.202, word 29"
+command,22 /04,model,"Shows an actor (a model he has not got yet is made), the way in his motion does not move him.",113,50,46,0,2,"scene 502, script 17.0, word 1561"
+command,22 /06,model,"Shows an actor (a model he has not got yet is made), he rests while he is out of the picture, the way in his motion does not move him.",1,1,0,0,0,"scene 603, script 2.0, word 242"
+command,22 /40,model,Shows an actor (a model he has not got yet is made) with all that hangs on it.,14621,4228,307,7,45,"room 16, script 2.99, word 24"
+command,22 /42,model,"Shows an actor (a model he has not got yet is made) with all that hangs on it, he rests while he is out of the picture.",1,1,1,0,0,"scene 502, script 8.0, word 1340"
+command,22 /44,model,"Shows an actor (a model he has not got yet is made) with all that hangs on it, the way in his motion does not move him.",10,2,2,0,0,"scene 602, script 11.0, word 866"
+command,22 /80,model,"Hides an actor (a model he has not got yet is made, hidden).",1306,406,39,1,26,"person 24 part 875, script 2.5, word 112"
+command,22 /84,model,"Hides an actor (a model he has not got yet is made, hidden), the way in his motion does not move him.",96,50,0,0,0,"scene 418, script 3.0, word 1566"
+command,22 /c0,model,"Hides an actor (a model he has not got yet is made, hidden) with all that hangs on it.",322,224,0,0,0,"room 106, script 2.99, word 118"
+command,22 /c4,model,"Hides an actor (a model he has not got yet is made, hidden) with all that hangs on it, the way in his motion does not move him.",12,6,0,0,0,"scene 602, script 11.0, word 529"
+command,23 w1=0,motion,"Changes the usual motion (stand, walk).",13014,4696,229,75,578,"room 16, script 2.205, word 122"
+command,23 w1=1000000,motion,Plays a motion.,6005,3692,2,2,47,"room 16, script 2.202, word 48"
+command,23 /02 w1=0,motion,"Changes the usual motion (stand, walk), blending over a given time.",3100,2171,1,74,66,"room 46, script 2.1, word 140"
+command,23 /02 w1=1000000,motion,"Plays a motion, blending over a given time.",5461,2702,1,0,131,"room 46, script 2.1, word 209"
+command,23 /04 w1=1000000,motion,Plays a motion from a given moment on.,191,97,0,0,0,"person 151 part 840, script 2.100, word 119"
+command,23 /08 w1=1000000,motion,"Plays a motion, up to a given moment.",148,72,0,0,0,"file 2831, script 0_70010442.2.1, word 10"
+command,23 /0a w1=1000000,motion,"Plays a motion, blending over a given time, up to a given moment.",51,38,0,0,0,"scene 400, script 1.0, word 2126"
+command,23 /0c w1=1000000,motion,"Plays a motion from a given moment on, up to a given moment.",54,30,0,0,0,"scene 410, script 1.0, word 2765"
+command,23 /10 w1=0,motion,"Changes the usual motion (stand, walk) at a given speed.",625,213,0,0,246,"person 96 part 2162, script 2.1, word 26"
+command,23 /10 w1=1000000,motion,Plays a motion at a given speed.,401,216,0,0,12,"room 1e0, script 2.1, word 83"
+command,23 /12 w1=0,motion,"Changes the usual motion (stand, walk), blending over a given time at a given speed.",968,841,0,0,60,"room 46, script 2.1, word 260"
+command,23 /12 w1=1000000,motion,"Plays a motion, blending over a given time at a given speed.",369,211,0,0,0,"room 1e0, script 2.1, word 240"
+command,23 /14 w1=1000000,motion,Plays a motion from a given moment on at a given speed.,37,20,0,0,0,"scene 400, script 1.0, word 2145"
+command,23 /18 w1=1000000,motion,"Plays a motion, up to a given moment at a given speed.",16,11,0,0,0,"scene 416, script 16.0, word 3114"
+command,23 /1a w1=1000000,motion,"Plays a motion, blending over a given time, up to a given moment at a given speed.",11,9,0,0,0,"scene 423, script 1.0, word 783"
+command,23 /1c w1=1000000,motion,"Plays a motion from a given moment on, up to a given moment at a given speed.",53,20,0,0,0,"scene 416, script 23.0, word 2873"
+command,23 /20 w1=1000000,motion,Plays a motion and repeats it so many times.,5527,2804,102,0,64,"room 46, script 2.1, word 337"
+command,23 /22 w1=1000000,motion,"Plays a motion, blending over a given time and repeats it so many times.",844,370,2,0,3,"file 2582, script 0_700a0428.2.2, word 26"
+command,23 /24 w1=1000000,motion,Plays a motion from a given moment on and repeats it so many times.,11,6,0,0,0,"file 3496, script 5_70140047.2.3, word 44"
+command,23 /28 w1=1000000,motion,"Plays a motion, up to a given moment and repeats it so many times.",1,1,0,0,0,"scene 757, script 3.0, word 2614"
+command,23 /2a w1=1000000,motion,"Plays a motion, blending over a given time, up to a given moment and repeats it so many times.",154,27,0,0,0,"person 4135 part 2, script 3, word 6"
+command,23 /30 w1=1000000,motion,Plays a motion at a given speed and repeats it so many times.,1331,788,3,0,2,"person 24 part 603, script 51, word 63"
+command,23 /32 w1=1000000,motion,"Plays a motion, blending over a given time at a given speed and repeats it so many times.",26,20,0,0,0,"scene 409, script 1.0, word 4185"
+command,23 /34 w1=1000000,motion,Plays a motion from a given moment on at a given speed and repeats it so many times.,0,0,1,0,0,"scene 516, script 2.0, word 562"
+command,23 /38 w1=1000000,motion,"Plays a motion, up to a given moment at a given speed and repeats it so many times.",1,1,0,0,0,"scene 708, script 8.0, word 757"
+command,23 /3c w1=1000000,motion,"Plays a motion from a given moment on, up to a given moment at a given speed and repeats it so many times.",1,1,0,0,0,"scene 703, script 2.0, word 363"
+command,23 /40 w1=1000000,motion,"Plays a motion, as a second motion laid over the running one.",93,59,0,0,0,"person 192 part 447, script 51, word 169"
+command,23 /60 w1=1000000,motion,"Plays a motion, as a second motion laid over the running one and repeats it so many times.",21,8,0,0,0,"person 1152 part 55, script 2.2, word 7"
+command,24 w0=1,motion_values,Changes the running motion: its speed.,4,2,0,0,0,"scene 654, script 4.0, word 2954"
+command,24 w0=2,motion_values,"Changes the running motion: the length of its step, so that it runs as fast as he gets on.",7,7,0,0,0,"file 2474, script 27_700403f9.2.1, word 283"
+command,24 w0=4,motion_values,Changes the running motion: the moment it is at.,461,280,0,0,0,"room 1e0, script 2.1, word 196"
+command,24 w0=8,motion_values,Changes the running motion: its way does not move him.,5003,4822,133,10,159,"room 46, script 2.1, word 307"
+command,24 w0=11,motion_values,"Changes the running motion: its speed, its way moves him.",3,1,0,0,0,"scene 502, script 3.0, word 2342"
+command,24 w0=20,motion_values,Changes the running motion: its turn does not turn him.,0,0,0,0,0,
+command,24 w0=50,motion_values,"Changes the running motion: its way moves him, its turn turns him.",3,3,0,0,0,"file 187 part 17, script 5.0, word 3"
+command,24 /40 w0=0,motion_values,"Changes the running motion: the speed is meant for the motion laid over, a moment is not set then, all else still counts for the running one.",0,0,0,0,0,
+command,25,motion_stop,Stops a motion.,2092,485,171,0,1,"person 1008 part 110, script 2.1, word 28"
+command,25 /40,motion_stop,"Stops a motion, but only the one laid over.",3,2,0,0,0,"person 1129 part 732, script 2.1, word 31"
+command,26,attach,Hangs an actor on the own actor.,1,1,0,0,0,"person 1017 part 359, script 2.1, word 280"
+command,26 /02,attach,Hangs an actor on an actor who is named.,44,30,0,0,0,"file 2474, script 27_700403f9.2.1, word 125"
+command,26 /04,attach,Hangs an actor on the own actor at a part given by name.,944,536,0,0,0,"person 24 part 875, script 2.3, word 94"
+command,26 /06,attach,Hangs an actor on an actor who is named at a part given by name.,341,178,8,0,0,"person 24 part 875, script 2.4, word 173"
+command,26 /08,attach,Hangs an actor on the own actor at the part the script belongs to.,0,0,0,0,0,
+command,26 /14,attach,Hangs an actor on a part of the room at a part given by name.,110,67,0,0,0,"person 24 part 875, script 2.33, word 105"
+command,26 /20,attach,"Hangs an actor on the own actor, so that it keeps its place.",1,1,0,0,0,"person 45 part 2507, script 2.35, word 70"
+command,26 /22,attach,"Hangs an actor on an actor who is named, so that it keeps its place.",13,10,0,0,0,"scene 500, script 1.0, word 3891"
+command,26 /24,attach,"Hangs an actor on the own actor at a part given by name, so that it keeps its place.",102,61,0,0,0,"person 49 part 1416, script 2.4, word 71"
+command,26 /26,attach,"Hangs an actor on an actor who is named at a part given by name, so that it keeps its place.",43,31,0,0,2,"person 24 part 875, script 2.4, word 95"
+command,26 /34,attach,"Hangs an actor on a part of the room at a part given by name, so that it keeps its place.",1262,927,0,0,0,"room 16, script 2.99, word 40"
+command,26 /40,attach,"Hangs an actor on the own actor, without tying its node.",0,0,0,0,0,
+command,26 /80,attach,"Hangs an actor on the own actor, without tying its model.",0,0,0,0,0,
+command,27,detach,Takes an actor off what it hangs on.,4075,1098,652,1,0,"person 24 part 875, script 2.2, word 59"
+command,27 /10,detach,"Takes an actor off what it hangs on, so that it keeps its place.",1191,619,0,0,1,"person 24 part 875, script 2.3, word 14"
+command,27 /40,detach,"Takes an actor off what it hangs on, the node stays tied.",0,0,0,0,0,
+command,27 /80,detach,"Takes an actor off what it hangs on, the model stays tied.",0,0,0,0,0,
+command,28,route,Gives an actor a route.,79,24,0,0,0,"person 98 part 231, script 2.3, word 69"
+command,28 /02,route,"Gives an actor a route, distances without the height.",5869,4548,0,0,14,"person 24 part 875, script 0.1, word 18"
+command,28 /04,route,"Gives an actor a route, he does not turn on the way.",1,1,0,0,0,"scene 416, script 12.0, word 1651"
+command,28 /06,route,"Gives an actor a route, distances without the height, he does not turn on the way.",6,6,0,0,1,"scene 500, script 3.0, word 6103"
+command,28 /08,route,"Gives an actor a route, the speeds of the points count, not the way in the motion.",6,3,0,0,0,"scene 658, script 7.0, word 1710"
+command,28 /0a,route,"Gives an actor a route, distances without the height, the speeds of the points count, not the way in the motion.",34,25,0,0,0,"scene 416, script 16.0, word 3839"
+command,28 /0c,route,"Gives an actor a route, he does not turn on the way, the speeds of the points count, not the way in the motion.",9,6,0,0,0,"scene 501, script 6.0, word 1990"
+command,28 /0e,route,"Gives an actor a route, distances without the height, he does not turn on the way, the speeds of the points count, not the way in the motion.",32,16,0,0,2,"scene 403, script 2.0, word 1380"
+command,28 /10,route,"Gives an actor a route, he also tilts up and down.",139,48,0,0,256,"person 1032 part 81, script 2.1, word 156"
+command,28 /12,route,"Gives an actor a route, distances without the height, he also tilts up and down.",1,1,0,0,0,"person 1013 part 247, script 2.1, word 12"
+command,29,route_stop,Lets the movement go on.,4251,4131,0,0,1,"person 24 part 875, script 0.1, word 71"
+command,29 /02,route_stop,Holds the movement.,4338,4130,0,0,0,"person 24 part 875, script 0.1, word 51"
+command,29 /04,route_stop,Ends the movement.,2696,680,170,1,4,"room 8e, script 2.7, word 158"
+command,2a w0=0,move,Walks the route from so many percent on.,2103,600,0,0,273,"person 72 part 1685, script 2.4, word 72"
+command,2a w0=1,move,Walks the route from as many percent on as a variable says.,10,7,0,0,0,"file 2474, script 27_700403f9.2.1, word 257"
+command,2a w0=2,move,Walks the route from where the day plan says.,4028,4012,0,0,0,"person 24 part 875, script 0.1, word 28"
+command,2a /20,move,Swings an actor.,0,0,0,0,0,
+command,2a /30,move,"Throws an actor the way he looks, with speed, angle, gravity and bounce.",85,21,0,0,0,"file 3621, script 2_70010fac.2.5, word 3"
+command,2a /40 w0=0,move,Ends the following.,564,496,0,0,0,"person 24 part 603, script 51, word 121"
+command,2a /40 w0=1,move,Follows at a fixed distance.,1109,757,0,0,1,"person 24 part 603, script 51, word 46"
+command,2a /40 w0=2,move,Follows and stays at most so far away.,3,3,0,0,0,"scene 501, script 6.0, word 1904"
+command,2a /40 w0=3,move,Follows as on a spring.,0,0,0,0,0,
+command,2a /40 w0=4,move,Follows by a part of the way each time.,10,7,0,0,0,"person 4049 part 22, script 2.1, word 96"
+command,2a /40 w0=ff,move,Changes only the values of the following.,20,4,0,0,0,"file 3496, script 8_30010047.33, word 28"
+command,2a /50,move,Pushes an actor.,92,66,0,0,0,"person 4022 part 17, script 2.1, word 6"
+command,2a /60,move,Throws an actor so that he lands at a place.,61,33,0,0,0,"room 18a, script 2.32, word 201"
+command,2a /70,move,Adds a throw to the movement.,52,26,0,0,0,"person 4135 part 2, script 3, word 146"
+command,2a /80,move,Moves an actor towards the camera or away from it.,1,1,0,0,0,"person 1 part 46121, script 2.8, word 683"
+command,2b,motion_place,Frees the motions of one of the eight places.,15,7,0,0,0,"scene 406, script 1.0, word 393"
+command,2b /40,motion_place,"Makes the motions of one of the eight places ready, their curves are read when needed.",12265,8121,227,1,1,"room 16, script 2.205, word 146"
+command,2b /80,motion_place,Makes the motions of one of the eight places ready and reads every curve.,0,0,0,0,0,
+command,2c,alpha_mark,Drawing with the alpha mark of the graphics chip on.,0,0,0,0,0,
+command,2c /40,alpha_mark,"Drawing with the alpha mark of the graphics chip on, also for all that hangs on him.",0,0,0,0,0,
+command,2c /80,alpha_mark,Drawing with the alpha mark of the graphics chip off.,0,0,0,0,0,
+command,2d w0=0,look_at,Ends the turning of the body.,818,544,0,0,154,"person 24 part 603, script 51, word 124"
+command,2d w0=200,look_at,Ends the looking of the head.,7,6,0,0,0,"room 16b, script 2.101, word 122"
+command,2d w0=10000,look_at,Turns the body to a place given as three numbers at once and keeps to it for a time.,2,1,0,0,0,"scene 509, script 1.0, word 1772"
+command,2d w0=10001,look_at,Turns the body to somebody at once and keeps to it for a time.,268,144,2,0,0,"person 24 part 875, script 2.299, word 24"
+command,2d w0=10003,look_at,Turns the body to a place given by its number at once and keeps to it for a time.,111,111,0,0,0,"room 241, script 2.100, word 80"
+command,2d w0=10008,look_at,Turns the body to fixed angles at once and keeps to it for a time.,14647,4317,307,6,44,"room 16, script 2.99, word 32"
+command,2d w0=10009,look_at,Turns the body to the way somebody else looks at once and keeps to it for a time.,3622,1852,0,1,26,"room 16, script 2.202, word 42"
+command,2d w0=1000b,look_at,Turns the body to the way a place lies at once and keeps to it for a time.,758,730,1,0,1,"room 46, script 2.1, word 246"
+command,2d w0=1000f,look_at,Turns the body to the turn he has and the given angles on top (without angles only a running turn ends) at once and keeps to it for a time.,9,7,0,0,0,"file 3461, script 2_70010fbe.2.1, word 16"
+command,2d w0=10010,look_at,"Turns the body to a place given as three numbers, little by little and keeps to it for a time.",120,118,0,0,0,"room 1f8, script 2.108, word 145"
+command,2d w0=10011,look_at,"Turns the body to somebody, little by little and keeps to it for a time.",764,399,2,0,72,"room 1f8, script 2.108, word 123"
+command,2d w0=10012,look_at,"Turns the body to a part of the room, little by little and keeps to it for a time.",1,1,0,0,0,"room cf, script 2.101, word 45"
+command,2d w0=10013,look_at,"Turns the body to a place given by its number, little by little and keeps to it for a time.",2670,1068,0,0,314,"room 46, script 2.1, word 150"
+command,2d w0=10017,look_at,"Turns the body to the way he goes, little by little and keeps to it for a time.",62,20,0,0,0,"room 8e, script 2.7, word 83"
+command,2d w0=10018,look_at,"Turns the body to fixed angles, little by little and keeps to it for a time.",1794,1411,0,37,3,"room 1f8, script 2.112, word 74"
+command,2d w0=10019,look_at,"Turns the body to the way somebody else looks, little by little and keeps to it for a time.",678,667,0,0,1,"room 46, script 2.1, word 82"
+command,2d w0=1001b,look_at,"Turns the body to the way a place lies, little by little and keeps to it for a time.",2482,1006,0,0,159,"room 46, script 2.1, word 164"
+command,2d w0=1001f,look_at,"Turns the body to the turn he has and the given angles on top (without angles only a running turn ends), little by little and keeps to it for a time.",1702,109,0,0,62,"person 96 part 2162, script 2.1, word 252"
+command,2d w0=10020,look_at,"Turns the body to a place given as three numbers, evenly in so many 1/60 seconds.",1,1,0,0,0,"scene 507, script 5.0, word 1464"
+command,2d w0=10021,look_at,"Turns the body to somebody, evenly in so many 1/60 seconds.",15,13,0,0,0,"file 2663, script 17_70010421.2.4, word 79"
+command,2d w0=10023,look_at,"Turns the body to a place given by its number, evenly in so many 1/60 seconds.",12,12,0,0,0,"person 1056 part 150, script 2.2, word 275"
+command,2d w0=10028,look_at,"Turns the body to fixed angles, evenly in so many 1/60 seconds.",96,58,0,0,0,"scene 400, script 1.0, word 1291"
+command,2d w0=1002f,look_at,"Turns the body to the turn he has and the given angles on top (without angles only a running turn ends), evenly in so many 1/60 seconds.",224,13,0,0,0,"person 1056 part 150, script 2.2, word 32"
+command,2d w0=10033,look_at,Turns the body to a place given by its number along a smooth curve in so many 1/60 seconds.,108,107,0,0,0,"room 77, script 2.1, word 189"
+command,2d w0=10038,look_at,Turns the body to fixed angles along a smooth curve in so many 1/60 seconds.,1,1,0,0,0,"scene 760, script 5.0, word 2681"
+command,2d w0=1003b,look_at,Turns the body to the way a place lies along a smooth curve in so many 1/60 seconds.,108,107,0,0,0,"room 77, script 2.1, word 193"
+command,2d w0=10200,look_at,Turns the head to a place given as three numbers at once.,9,5,0,0,0,"scene 503, script 1.0, word 4513"
+command,2d w0=10201,look_at,Turns the head to somebody at once.,158,60,0,0,1,"file 2663, script 17_70010421.2.4, word 10"
+command,2d w0=10208,look_at,Turns the head to fixed angles at once.,2338,549,167,1,2,"room 1f8, script 2.100, word 719"
+command,2d w0=1020f,look_at,Turns the head to straight ahead.,157,83,0,0,0,"file 2582, script 0_700a0428.5, word 19"
+command,2d w0=10210,look_at,Turns the head to a place given as three numbers by gliding there.,127,117,0,0,0,"room 1f8, script 2.108, word 156"
+command,2d w0=10211,look_at,Turns the head to somebody by gliding there.,1911,459,30,0,13,"room 1f8, script 2.108, word 97"
+command,2d w0=10212,look_at,Turns the head to a part of the room by gliding there.,2,2,0,0,0,"room 211, script 2.100, word 53"
+command,2d w0=10218,look_at,Turns the head to fixed angles by gliding there.,2401,785,4,0,45,"room 1f8, script 2.108, word 116"
+command,2e,nothing,Does nothing.,0,0,0,0,0,
+command,2f,body_bits,"Changes bits of the body, his height counts from the ground of the room.",16649,9281,270,1,111,"room 2e, script 2.99, word 514"
+command,2f /02,body_bits,"Changes bits of the body, his height no longer counts from the ground of the room.",1171,399,24,0,28,"room 2e, script 2.99, word 594"
+command,30 w0=0,place,Puts an actor to where the own actor is.,186,124,0,0,0,"person 168 part 698, script 57, word 33"
+command,30 /02 w0=0,place,Puts an actor to where the own actor is at a part given by name.,186,79,0,0,0,"person 24 part 603, script 55, word 37"
+command,30 /04 w0=0,place,Puts an actor to where the own actor is at the part the script belongs to.,0,0,0,0,0,
+command,30 /08 w0=0,place,Puts an actor to where the own actor is with an offset along the axes.,1,1,0,0,0,"file 3425, script 40_70011026.2.1, word 193"
+command,30 /08 w0=1,place,Lets an actor glide to where the own actor is with an offset along the axes.,4,1,0,0,0,"person 2103 part 12, script 2.2, word 40"
+command,30 /0a w0=0,place,Puts an actor to where the own actor is at a part given by name with an offset along the axes.,1,1,0,0,0,"file 4110, script 18_3001046d.57, word 138"
+command,30 /10 w0=0,place,Puts an actor to where the own actor is with an offset turned with it.,919,658,0,0,0,"person 24 part 603, script 51, word 32"
+command,30 /10 w0=1,place,Lets an actor glide to where the own actor is with an offset turned with it.,4,2,0,0,0,"room 29d, script 2.100, word 23"
+command,30 /12 w0=0,place,Puts an actor to where the own actor is at a part given by name with an offset turned with it.,9,7,0,0,0,"person 241 part 432, script 51, word 32"
+command,30 /20 w0=0,place,Puts an actor to where an actor is who is named.,103,96,0,0,0,"person 192 part 447, script 53, word 240"
+command,30 /22 w0=0,place,Puts an actor to where an actor is who is named at a part given by name.,188,44,0,0,1,"file 3461, script 7_30010024.29, word 74"
+command,30 /28 w0=0,place,Puts an actor to where an actor is who is named with an offset along the axes.,1,1,0,0,0,"file 3965, script 9_70010fca.2.1, word 11"
+command,30 /30 w0=0,place,Puts an actor to where an actor is who is named with an offset turned with it.,412,375,0,1,0,"room 16, script 2.205, word 154"
+command,30 /30 w0=1,place,Lets an actor glide to where an actor is who is named with an offset turned with it.,107,107,0,0,0,"room 241, script 2.100, word 116"
+command,30 /32 w0=0,place,Puts an actor to where an actor is who is named at a part given by name with an offset turned with it.,984,913,0,1,24,"room 16, script 2.202, word 31"
+command,30 /52 w0=1,place,Lets an actor glide to a part of the room at a part given by name with an offset turned with it.,13,13,0,0,0,"room 11c, script 2.100, word 39"
+command,30 /60 w0=0,place,Puts an actor to a place given by its number.,1651,927,1,3,101,"room 46, script 2.1, word 135"
+command,30 /60 w0=1,place,Lets an actor glide to a place given by its number.,2649,882,0,0,197,"room 46, script 2.1, word 144"
+command,30 /68 w0=0,place,Puts an actor to a place given by its number with an offset along the axes.,6,2,0,0,0,"file 187 part 6, script 2.0, word 96"
+command,30 /70 w0=0,place,Puts an actor to a place given by its number with an offset turned with it.,129,129,0,0,0,"room 197, script 2.1, word 12"
+command,30 /70 w0=1,place,Lets an actor glide to a place given by its number with an offset turned with it.,223,115,0,0,0,"room 8e, script 2.7, word 77"
+command,30 /80 w0=0,place,Puts an actor to a point given as three numbers.,14834,4351,307,6,44,"room 16, script 2.99, word 27"
+command,30 /80 w0=1,place,Lets an actor glide to a point given as three numbers.,88,64,0,0,0,"room 2a1, script 2.101, word 179"
+command,31,figure_values,Changes values of the figure.,1893,1215,72,2,9,"room 1f8, script 2.100, word 674"
+command,32,colour,"Fades an actor: colour, opacity or size (a time below 0 ends such fades).",4944,1882,174,6,6,"room 136, script 2.213, word 27"
+command,32 /02,colour,"Fades an actor: colour, opacity or size (a time below 0 ends such fades) for a part given by name.",5208,1684,239,1,6,"room 1f8, script 2.100, word 736"
+command,32 /04,colour,"Fades an actor: colour, opacity or size (a time below 0 ends such fades) for the part the script belongs to.",0,0,0,0,0,
+command,32 /0a,colour,"Fades an actor: colour, opacity or size (a time below 0 ends such fades) for a part given by name (turned round: for all but that one).",14,12,0,0,0,"person 264 part 722, script 51, word 84"
+command,32 /12,colour,"Fades an actor: colour, opacity or size (a time below 0 ends such fades) for a part given by name, the time comes from a variable.",46,24,0,0,0,"person 48 part 775, script 27, word 88"
+command,33 /02,eyes,Changes the eyes: which picture they show.,22,12,0,0,0,"scene 416, script 1.0, word 1247"
+command,33 /04,eyes,Changes the eyes: how they look.,5800,660,388,2,8,"room 1f8, script 2.100, word 726"
+command,33 /06,eyes,"Changes the eyes: which picture they show, how they look.",7,3,0,0,0,"scene 415, script 1.0, word 1357"
+command,34,face,"Changes the expression, the lids and the mouth.",10451,3280,179,76,129,"room 16, script 2.205, word 129"
+command,35,leave_when,"Lets an actor go away by itself, when one condition is met.",895,739,0,5,0,"room 1f8, script 2.100, word 380"
+command,35 /10,leave_when,"Lets an actor go away by itself, when all conditions are met.",2713,1713,0,2,25,"room 16, script 2.202, word 52"
+command,36,actor_value,Asks a value of an actor and puts it into the variable.,500,231,0,0,0,"person 24 part 875, script 2.299, word 18"
+command,36 /02,actor_value,Asks a value of an actor for a part given by name and puts it into the variable.,533,402,0,0,1,"person 24 part 875, script 2.3, word 57"
+command,36 /04,actor_value,Asks a value of an actor for the part the script belongs to and adds it to the variable.,0,0,0,0,0,
+command,36 /08,actor_value,Asks a value of an actor and takes it away from the variable.,0,0,0,0,0,
+command,36 /0c,actor_value,Asks a value of an actor for the part the script belongs to and multiplies the variable by it.,0,0,0,0,0,
+command,36 /10,actor_value,Asks a value of an actor and divides the variable by it.,0,0,0,0,0,
+command,36 /14,actor_value,Asks a value of an actor for the part the script belongs to and keeps the rest of the variable divided by it.,0,0,0,0,0,
+command,36 /18,actor_value,"Asks a value of an actor and joins it with the variable by ""and"".",0,0,0,0,0,
+command,36 /1c,actor_value,"Asks a value of an actor for the part the script belongs to and joins it with the variable by ""or"".",0,0,0,0,0,
+command,37 w0=10000,actor_effect,Changes a trail between two parts.,0,0,0,0,0,
+command,37 w0=20000,actor_effect,Changes a flat patch on a part.,0,0,0,0,0,
+command,37 w0=1ff0000,actor_effect,Switches the footsteps on.,2,2,0,0,0,"person 1127 part 253, script 37, word 31"
+command,37 w0=2010000,actor_effect,Removes a trail.,2,1,0,0,0,"file 3866, script 16_70010fe5.2.1, word 66"
+command,37 w0=2ff0000,actor_effect,Switches the footsteps off.,1,1,0,0,0,"person 1127 part 253, script 33, word 23"
+command,37 w0=3010000,actor_effect,Begins a trail anew where he is now.,0,0,0,0,0,
+command,37 /20 w0=1010000,actor_effect,Begins a trail between two parts with two more values.,24,9,0,0,0,"file 3866, script 6_7001100e.2.1, word 12"
+command,38,actor_emitter,Lets a named source in the model give off particles.,0,0,0,0,0,
+command,39,actor_list,Puts actors on the list of those on stage; all others are hidden.,2066,482,186,0,0,"person 1129 part 732, script 2.1, word 3"
+command,39 /20,actor_list,"Puts actors on the list of those on stage; all others are hidden, the change comes at once.",124,94,6,0,0,"scene 402, script 1.0, word 290"
+command,39 /40,actor_list,"Puts actors on the list of those on stage; all others are hidden, the change comes by fading.",3,3,0,0,0,"scene 501, script 3.0, word 1298"
+command,39 /80,actor_list,Takes actors off the list of those on stage; without any the list is dropped.,72,70,0,0,0,"room 90, script 2.101, word 27"
+command,39 /a0,actor_list,"Takes actors off the list of those on stage; without any the list is dropped, the change comes at once.",43,38,0,0,0,"scene 402, script 1.0, word 468"
+command,3a /08,actor_tie,"Ties an actor or a part of it (or ends the tie, when the second byte of the first word is 1) to an actor who is named.",0,0,0,0,0,
+command,3a /10,actor_tie,"Ties an actor or a part of it (or ends the tie, when the second byte of the first word is 1) to the own actor at a part given by name.",4,4,0,0,0,"file 2474, script 27_700403f9.2.1, word 52"
+command,3a /20,actor_tie,"Ties an actor or a part of it (or ends the tie, when the second byte of the first word is 1) to the own actor at the part the script belongs to.",0,0,0,0,0,
+command,3b,hair_damping,Damps hair and cloth for a time.,15418,4292,363,6,45,"room 16, script 2.99, word 25"
+command,40,room_order,Orders the file of a room for place 0.,27,27,382,0,0,"scene 506, script 3.0, word 220"
+command,40 /01,room_order,Orders the file of a room for place 1.,597,412,204,10,0,"room 8f, script 2.100, word 447"
+command,40 /81,room_order,"Orders the file of a room for place 1, its number comes from a variable.",21,11,1,1,0,"scene 407, script 2.0, word 897"
+command,41,people_enter,Lets the people of this room come in.,468,468,0,1,0,"room 16, script 2.0, word 138"
+command,42 /02,room_start,"Starts the room, its first script starts and is waited for.",30,30,14,0,0,"scene 412, script 4.0, word 203"
+command,42 /03,room_start,"Starts the room, the leader goes to the way in, its first script starts and is waited for.",151,150,37,0,0,"scene 402, script 1.0, word 289"
+command,42 /0b,room_start,"Starts the room, the leader goes to the way in, its first script starts and is waited for, only if it was not started yet.",4,4,0,0,0,"room 8f, script 2.100, word 8"
+command,43,room_drop,Drops the room in place 0.,6,6,1,0,0,"scene 508, script 4.0, word 2075"
+command,43 /01,room_drop,Drops the room in place 1.,4,4,0,0,0,"scene 418, script 4.0, word 2013"
+command,44 /03,room_switch,"Changes to the room ordered into place 1 and waits until that is done, the old one is dropped, actors from number 1000 on and copies go too, unless they hang on something.",2,1,0,0,0,"scene 808, script 1.0, word 1215"
+command,44 /23,room_switch,"Changes to the room ordered into place 1 and waits until that is done, the old one is dropped, actors from number 1000 on and copies go too, unless they hang on something, its first script starts.",16,15,0,0,0,"scene 407, script 2.0, word 1044"
+command,44 /30,room_switch,"Changes to the room ordered into place 1 and waits until that is done, the leader goes to the way in, its first script starts.",2,2,0,0,0,"room 8f, script 2.100, word 526"
+command,44 /31,room_switch,"Changes to the room ordered into place 1 and waits until that is done, the old one is dropped, the leader goes to the way in, its first script starts.",1,1,0,0,0,"scene 704, script 5.0, word 214"
+command,44 /33,room_switch,"Changes to the room ordered into place 1 and waits until that is done, the old one is dropped, actors from number 1000 on and copies go too, unless they hang on something, the leader goes to the way in, its first script starts.",1155,1028,130,10,1,"room 46, script 2.1, word 390"
+command,44 /37,room_switch,"Changes to the room ordered into place 1 and waits until that is done, the old one is dropped, actors from number 1000 on and copies go too, unless they hang on something, after a fade to black, the leader goes to the way in, its first script starts.",2,1,0,1,0,"scene 660, script 7.0, word 1452"
+command,44 /80,room_switch,"Changes to the room ordered into place 1 and waits until that is done, only if it was not started yet.",0,0,0,0,0,
+command,45,room_motion,Moves the whole room (only its moment is set; an end or a speed is not looked at).,1,1,0,0,0,"room 3de, script 2.256, word 43"
+command,45 /03,room_motion,"Moves the whole room (only its moment is set; an end or a speed is not looked at) from a given moment on, up to a given moment.",1,1,0,0,0,"room 3de, script 2.256, word 124"
+command,45 /08,room_motion,Moves a part of the room given by name.,43,33,0,0,0,"room 1fe, script 2.202, word 84"
+command,45 /0b,room_motion,"Moves a part of the room given by name from a given moment on, up to a given moment.",3079,1197,3,4,0,"room 16, script 2.202, word 84"
+command,45 /0c,room_motion,Moves a part of the room given by name at a given speed or as an actor moves.,1,1,0,0,0,"scene 602, script 13.0, word 390"
+command,45 /0f,room_motion,"Moves a part of the room given by name from a given moment on, up to a given moment at a given speed or as an actor moves.",772,736,0,0,1,"room 46, script 2.1, word 354"
+command,45 /13,room_motion,"Moves the part of the room the script belongs to from a given moment on, up to a given moment.",221,108,0,0,0,"room 241, script 2.100, word 106"
+command,45 /17,room_motion,"Moves the part of the room the script belongs to from a given moment on, up to a given moment at a given speed or as an actor moves.",7,7,0,0,0,"room 136, script 2.200, word 8"
+command,46,room_part_stop,Ends the movement of the whole room.,0,0,0,0,0,
+command,46 /01,room_part_stop,Ends the movement of a part of the room given by name.,5,5,1,0,0,"room dc, script 2.256, word 109"
+command,46 /02,room_part_stop,Ends the movement of the part of the room the script belongs to.,0,0,0,0,0,
+command,46 /21,room_part_stop,Ends the movement of a part of the room given by name and of all below it.,9,3,0,0,0,"scene 503, script 1.0, word 1492"
+command,47,room_hide,Shows the whole room.,481,480,138,3,0,"room 16, script 2.0, word 156"
+command,47 /01,room_hide,Hides the whole room.,40,38,138,1,0,"person 264 part 1121, script 2.15, word 186"
+command,47 /20,room_hide,"Shows the whole room, its shadows go on.",0,0,0,0,0,
+command,47 /40,room_hide,Shows a part of the room given by name.,61,23,0,0,30,"room 2f2, script 2.0, word 310"
+command,47 /41,room_hide,Hides a part of the room given by name.,81,28,6,0,30,"room 277, script 2.0, word 94"
+command,47 /42,room_hide,Shows a part of the room given by name with all below it.,476,191,65,0,0,"room 1b5, script 2.0, word 91"
+command,47 /43,room_hide,Hides a part of the room given by name with all below it.,628,254,14,0,0,"room 16, script 2.0, word 117"
+command,47 /53,room_hide,"Hides a part of the room given by name with all below it, its shadows go off.",3,3,0,0,0,"scene 414, script 1.0, word 556"
+command,47 /80,room_hide,Shows the part of the room the script belongs to.,0,0,0,0,0,
+command,47 /82,room_hide,Shows the part of the room the script belongs to with all below it.,0,0,0,0,0,
+command,48,floor,Switches a piece of the floor and the object that belongs to it on in layer 0.,155,38,0,2,0,"room 2a1, script 2.100, word 64"
+command,48 /01,floor,Switches a piece of the floor and the object that belongs to it on in layer 1.,21,11,0,0,0,"room 123, script 2.256, word 9"
+command,48 /80,floor,Switches a piece of the floor and the object that belongs to it off in layer 0.,136,54,0,1,0,"room 1c8, script 2.0, word 84"
+command,48 /81,floor,Switches a piece of the floor and the object that belongs to it off in layer 1.,19,14,0,0,0,"room 123, script 2.256, word 92"
+command,49,floor_move,Moves a piece of the floor in layer 0.,0,0,0,0,0,
+command,4a w0=0,room_shake,Ends the swinging of the room.,1,1,0,0,0,"file 3425, script 43_70011028.2.1, word 34"
+command,4a w0=1,room_shake,Lets the whole room swing.,4,3,0,0,0,"file 3425, script 43_70011028.2.1, word 13"
+command,4b,room_speed,Sets the speed of the movement of the whole room.,0,0,0,0,0,
+command,4b /01,room_speed,Sets the speed of the movement of a part of the room given by name.,0,0,0,0,0,
+command,4b /22,room_speed,Sets the speed of the movement of the part of the room the script belongs to and of all below it.,42,7,0,0,0,"room 136, script 2.200, word 32"
+command,4c w0=0,room_values,Does nothing.,0,0,0,0,0,
+command,4c w0=1,room_values,Does nothing (left over).,468,468,0,1,0,"room 16, script 2.0, word 53"
+command,4c w0=2,room_values,Sets the 64 bits for the doors of the room.,0,0,0,0,0,
+command,4c w0=4,room_values,"Chooses which set of light and colours by the hour the room uses, 0 = the first.",476,470,0,1,0,"room 16, script 2.0, word 76"
+command,4c w0=8,room_values,Sets the room to be used for fights.,468,468,0,2,0,"room 16, script 2.0, word 79"
+command,4d,object_fade,"Fades a thing of the room: colour, opacity or size (a time below 0 ends such fades of all things).",63,32,0,0,0,"person 264 part 1121, script 2.15, word 175"
+command,4d /02,object_fade,"Fades a thing of the room: colour, opacity or size (a time below 0 ends such fades of all things) for a part given by name.",37,14,0,0,0,"room 2e, script 2.256, word 25"
+command,4d /04,object_fade,"Fades a thing of the room: colour, opacity or size (a time below 0 ends such fades of all things) for the part the script belongs to.",0,0,0,0,0,
+command,4d /08,object_fade,"Fades a thing of the room: colour, opacity or size (a time below 0 ends such fades of all things) (turned round: for all but that one).",0,0,0,0,0,
+command,4d /10,object_fade,"Fades a thing of the room: colour, opacity or size (a time below 0 ends such fades of all things), the time comes from a variable.",0,0,0,0,0,
+command,4e /01,room_ask,Asks a value of a part of the room and adds it to the variable.,0,0,0,0,0,
+command,4e /02,room_ask,Asks a value of a part of the room and takes it away from the variable.,0,0,0,0,0,
+command,4e /03,room_ask,Asks a value of a part of the room and multiplies the variable by it.,0,0,0,0,0,
+command,4e /04,room_ask,Asks a value of a part of the room and divides the variable by it.,0,0,0,0,0,
+command,4e /05,room_ask,Asks a value of a part of the room and keeps the rest of the variable divided by it.,0,0,0,0,0,
+command,4e /06,room_ask,"Asks a value of a part of the room and joins it with the variable by ""and"".",0,0,0,0,0,
+command,4e /07,room_ask,"Asks a value of a part of the room and joins it with the variable by ""or"".",0,0,0,0,0,
+command,4e /08,room_ask,Asks a value of a part of the room for a part given by name and puts it into the variable.,4,1,0,0,0,"room 3de, script 2.256, word 48"
+command,4e /10,room_ask,Asks a value of a part of the room for the part the script belongs to and puts it into the variable.,0,0,0,0,0,
+command,4f,fade_walls_for,Lets walls between camera and actor go clear (a slip takes person 2).,0,0,0,0,0,
+command,4f /20,fade_walls_for,Lets walls round a point beside the camera go clear.,50,50,0,0,0,"room 16, script 2.0, word 204"
+command,4f /a0,fade_walls_for,No wall goes clear any more.,0,0,0,0,0,
+command,4f /c0,fade_walls_for,Walls may go clear again.,7,7,0,0,0,"file 187, script 1.0, word 260"
+command,4f /e0,fade_walls_for,Ends that walls go clear.,0,0,0,0,0,
+command,50,camera_use,"Chooses the camera and the target of the room (number ffff leaves one as it is): camera moved by a motion (AnimCam), target moved by a motion (AnimCam).",4459,595,40,1,0,"room 24d, script 2.100, word 78"
+command,50 /03,camera_use,"Chooses the camera and the target of the room (number ffff leaves one as it is): camera of the mirror (MirrCam), target moved by a motion (AnimCam).",0,0,0,0,0,
+command,50 /05,camera_use,"Chooses the camera and the target of the room (number ffff leaves one as it is): camera on rails (RailCam), target on rails (RailCam).",400,325,100,1,4,"room 1f8, script 2.100, word 768"
+command,50 /0a,camera_use,"Chooses the camera and the target of the room (number ffff leaves one as it is): camera of the fights (BttlCam), target of the fights (BttlCam).",34,34,0,0,0,"person 264 part 1121, script 2.15, word 124"
+command,50 /0c,camera_use,"Chooses the camera and the target of the room (number ffff leaves one as it is): camera moved by a motion (AnimCam), target of the mirror (MirrCam).",0,0,0,0,0,
+command,51,camera_mode,Nobody leads the camera.,4604,613,40,1,2,"room 90, script 2.101, word 109"
+command,51 /01,camera_mode,The camera of the fights leads.,61,61,0,0,0,"person 264 part 1121, script 2.15, word 133"
+command,51 /02,camera_mode,Is refused.,0,0,0,0,0,
+command,51 /03,camera_mode,The rails of the room lead the camera.,1,1,0,0,0,"scene 811, script 2.0, word 210"
+command,51 /04,camera_mode,Is refused.,0,0,0,0,0,
+command,51 /05,camera_mode,The camera is fastened to what it follows.,0,0,0,0,0,
+command,51 /06,camera_mode,Leaves the lead of the camera as it is.,0,0,0,0,0,
+command,51 /0e,camera_mode,The camera hangs on its target.,32,5,0,0,0,"room 81, script 2.350, word 41"
+command,51 /0f,camera_mode,The camera no longer hangs on its target.,0,0,0,0,0,
+command,51 /11,camera_mode,"The camera of the fights leads, its height counts from the root of the room.",1,1,0,0,0,"scene 655, script 2.0, word 1900"
+command,51 /13,camera_mode,The rails of the room lead the camera and its target.,445,376,100,4,8,"room 1f8, script 2.100, word 770"
+command,51 /31,camera_mode,"The camera of the fights leads, its height counts from the root of the room, it comes closer at walls.",6,6,0,0,0,"file 187, script 1.0, word 253"
+command,51 /41,camera_mode,"The camera of the fights leads, the stick turns it.",0,0,0,0,0,
+command,51 /81,camera_mode,"The camera of the fights leads, angle, distance and height stay as they were.",1,1,0,0,0,"file 187, script 10.0, word 72"
+command,51 /b1,camera_mode,"The camera of the fights leads, its height counts from the root of the room, it comes closer at walls, angle, distance and height stay as they were.",1,1,0,0,0,"file 187 part 6, script 10.0, word 255"
+command,52 /02,camera_place,"Puts the camera round its target (angle, distance, height: those the first word names).",66,38,0,0,0,"person 264 part 1121, script 2.15, word 145"
+command,52 /04,camera_place,Puts the target to a point.,32,5,0,0,0,"room 81, script 2.350, word 42"
+command,52 /05,camera_place,"Puts the camera to a point, the target to a point.",6742,584,37,1,9,"room 24d, script 2.100, word 84"
+command,52 /0d,camera_place,"Puts the camera to a point, the target to a point and says how much lower it gets at walls.",79,9,0,0,0,"scene 500, script 7.0, word 1697"
+command,52 /12,camera_place,"Puts the camera round its target (angle, distance, height: those the first word names) and sets its greatest turning speeds.",1,1,0,0,0,"file 187, script 10.0, word 73"
+command,52 /15,camera_place,"Puts the camera to a point, the target to a point and sets its greatest turning speeds.",1,1,0,0,0,"scene 655, script 2.0, word 1890"
+command,52 /16,camera_place,"Puts the camera round its target (angle, distance, height: those the first word names), the target to a point and sets its greatest turning speeds.",28,28,0,0,0,"person 264 part 1121, script 2.15, word 134"
+command,53 /01,camera_motion,Plays the room's own camera motion from a given moment on.,0,0,0,0,0,
+command,53 /02,camera_motion,"Plays the room's own camera motion, up to a given moment.",0,0,0,0,0,
+command,53 /04,camera_motion,Plays the room's own camera motion at a given speed.,0,0,0,0,0,
+command,53 /20,camera_motion,Plays the room's own camera motion over and over again.,0,0,0,0,0,
+command,53 /c0,camera_motion,Plays the room's own camera motion (for the camera) (for its target).,13,13,0,0,0,"room 11c, script 2.100, word 62"
+command,54 /04,camera_move,"Moves the camera to where a camera of the room stands, smoothly with an offset along the axes.",1,1,0,0,0,"scene 708, script 1.0, word 477"
+command,54 /05,camera_move,"Moves the target to where a camera of the room stands, smoothly with an offset along the axes.",1,1,0,0,0,"scene 708, script 1.0, word 483"
+command,54 /08,camera_move,"Moves the camera to where a camera of the room stands, smoothly with an offset turned with it.",0,0,0,0,0,
+command,54 /20,camera_move,"Moves the camera to where a target of the room stands, smoothly.",0,0,0,0,0,
+command,54 /40,camera_move,"Moves the camera to a point given as three numbers, smoothly.",391,219,0,0,2,"room 90, script 2.101, word 110"
+command,54 /41,camera_move,"Moves the target to a point given as three numbers, smoothly.",412,225,0,0,2,"room 90, script 2.101, word 115"
+command,54 /42,camera_move,"Moves the camera to a point given as three numbers, evenly.",6,5,0,0,0,"room 24d, script 2.100, word 122"
+command,54 /43,camera_move,"Moves the target to a point given as three numbers, evenly.",6,5,0,0,0,"room 24d, script 2.100, word 127"
+command,54 /44,camera_move,"Moves the camera to a point given as three numbers, smoothly with an offset along the axes.",8,7,0,0,0,"scene 407, script 2.0, word 725"
+command,54 /45,camera_move,"Moves the target to a point given as three numbers, smoothly with an offset along the axes.",8,5,0,0,0,"scene 407, script 2.0, word 717"
+command,54 /64,camera_move,"Moves the camera to an actor, smoothly with an offset along the axes.",4,4,0,0,0,"scene 407, script 2.0, word 623"
+command,54 /65,camera_move,"Moves the target to an actor, smoothly with an offset along the axes.",5,5,0,0,0,"scene 407, script 2.0, word 613"
+command,54 /80,camera_move,"Moves the camera to a part of the room, smoothly.",0,0,0,0,0,
+command,54 /a0,camera_move,"Moves the camera to a place given by its number, smoothly.",0,0,0,0,0,
+command,55,camera_look,"Lets the target of the camera follow somebody, or changes how it does.",614,412,100,1,6,"room 1f8, script 2.100, word 772"
+command,55 /02,camera_look,"Lets the target of the camera follow somebody, or changes how it does (a part of him given by name).",0,0,0,0,0,
+command,55 /04,camera_look,"Lets the target of the camera follow somebody, or changes how it does (the part of him the script belongs to).",0,0,0,0,0,
+command,55 /20,camera_look,"Lets the target of the camera follow somebody, or changes how it does, the added turn comes before his own.",0,0,0,0,0,
+command,56,camera_path,"Leads along a list of keys: the place of the camera, smoothly.",305,144,0,0,0,"person 264 part 1121, script 2.15, word 307"
+command,56 /02,camera_path,"Leads along a list of keys: the place of the camera, straight from key to key.",21,20,0,0,0,"room 1f8, script 2.109, word 96"
+command,56 /04,camera_path,"Leads along a list of keys: the place of the camera, smoothly, no gentle start.",1,1,0,0,0,"scene 811, script 7.0, word 937"
+command,56 /08,camera_path,"Leads along a list of keys: the place of the camera, smoothly, no gentle end.",3,2,0,0,0,"scene 500, script 3.0, word 854"
+command,56 /0c,camera_path,"Leads along a list of keys: the place of the camera, smoothly, no gentle start, no gentle end.",64,40,1,0,0,"scene 509, script 1.0, word 3802"
+command,56 /10,camera_path,"Leads along a list of keys: the place of the target of the camera, smoothly.",297,144,0,0,0,"person 264 part 1121, script 2.15, word 380"
+command,56 /12,camera_path,"Leads along a list of keys: the place of the target of the camera, straight from key to key.",20,19,0,0,0,"room 1f8, script 2.109, word 99"
+command,56 /14,camera_path,"Leads along a list of keys: the place of the target of the camera, smoothly, no gentle start.",1,1,0,0,0,"scene 654, script 4.0, word 2758"
+command,56 /18,camera_path,"Leads along a list of keys: the place of the target of the camera, smoothly, no gentle end.",4,2,0,0,0,"scene 500, script 3.0, word 859"
+command,56 /1c,camera_path,"Leads along a list of keys: the place of the target of the camera, smoothly, no gentle start, no gentle end.",68,45,1,0,0,"scene 501, script 1.0, word 719"
+command,56 /20,camera_path,"Leads along a list of keys: the second factor of the zoom (+258), smoothly.",0,0,0,0,0,
+command,56 /30,camera_path,"Leads along a list of keys: the zoom (+254), smoothly.",0,0,0,0,0,
+command,56 /40,camera_path,"Leads along a list of keys: the roll, smoothly.",17,17,0,0,0,"person 264 part 1121, script 2.15, word 451"
+command,56 /42,camera_path,"Leads along a list of keys: the roll, straight from key to key.",11,11,0,0,0,"file 3687, script 0_70140106.2.15, word 367"
+command,56 /50,camera_path,"Leads along a list of keys: the angle of view, smoothly.",19,19,0,0,0,"file 3437, script 0_7014000c.2.15, word 384"
+command,56 /52,camera_path,"Leads along a list of keys: the angle of view, straight from key to key.",3,3,0,0,0,"person 218 part 541, script 2.15, word 375"
+command,56 /60,camera_path,"Leads along a list of keys: the opening of the lens, smoothly.",0,0,0,0,0,
+command,56 /70,camera_path,"Leads along a list of keys: the distance of focus, smoothly.",0,0,0,0,0,
+command,57 /01,camera_shake,Shakes the camera.,16,3,0,0,0,"room 292, script 2.101, word 261"
+command,57 /02,camera_shake,Shakes the target of the camera.,11,9,1,0,0,"scene 432, script 9.0, word 1735"
+command,57 /03,camera_shake,Shakes the camera and its target.,41,21,0,0,0,"person 1083 part 3756, script 55, word 9"
+command,58 /01,camera_shake_end,Ends the shaking of the camera.,0,0,0,0,0,
+command,58 /02,camera_shake_end,Ends the shaking of the target of the camera.,1,1,0,0,0,"scene 760, script 5.0, word 3538"
+command,58 /03,camera_shake_end,Ends the shaking of the camera and its target.,14,12,0,0,0,"file 3425, script 43_70011028.2.1, word 36"
+command,59,camera_track,Changes the place of the camera.,3,3,0,0,0,"room 16b, script 2.101, word 133"
+command,59 /02,camera_track,"Changes the place of the camera, evenly.",0,0,0,0,0,
+command,59 /04,camera_track,"Changes the place of the camera, no gentle start.",0,0,0,0,0,
+command,59 /10,camera_track,Changes the place of the target of the camera.,0,0,0,0,0,
+command,59 /20,camera_track,Changes the second factor of the zoom (+258).,4822,638,140,1,4,"room 1f8, script 2.100, word 761"
+command,59 /30,camera_track,Changes the zoom (+254).,5862,620,131,1,8,"room 1f8, script 2.100, word 747"
+command,59 /38,camera_track,Changes the zoom (+254) from a given value.,21,15,0,0,0,"scene 400, script 1.0, word 1389"
+command,59 /40,camera_track,Changes the roll.,5700,602,130,1,6,"room 1f8, script 2.100, word 750"
+command,59 /48,camera_track,Changes the roll from a given value.,1,1,0,0,0,"scene 502, script 14.0, word 1797"
+command,59 /50,camera_track,Changes the angle of view.,0,0,0,0,0,
+command,59 /60,camera_track,Changes the opening of the lens.,5186,434,30,0,0,"scene 400, script 1.0, word 960"
+command,59 /70,camera_track,Changes the distance of focus.,5229,430,30,0,0,"scene 400, script 1.0, word 963"
+command,59 /78,camera_track,Changes the distance of focus from a given value.,8,4,0,0,0,"file 187, script 1.0, word 484"
+command,59 /e0,camera_track,Changes the colour of the sky.,95,47,0,0,0,"person 264 part 1121, script 2.15, word 181"
+command,59 /f0,camera_track,Changes the colour of the light all round.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 550"
+command,5a,camera_focus,Blur by distance off.,1861,516,121,1,6,"room 1f8, script 2.100, word 746"
+command,5a /01,camera_focus,Blur by distance on.,370,116,0,0,0,"scene 414, script 2.0, word 1086"
+command,5a /02,camera_focus,"Blur by distance off, the stronger kind.",2,2,0,0,0,"scene 501, script 9.0, word 2077"
+command,5a /03,camera_focus,"Blur by distance on, the stronger kind.",3351,279,9,0,0,"scene 409, script 1.0, word 3039"
+command,5a /04,camera_focus,"Blur by distance off, the focus follows the target.",4,4,0,0,0,"scene 504, script 4.0, word 427"
+command,5a /05,camera_focus,"Blur by distance on, the focus follows the target.",1,1,0,0,0,"scene 811, script 7.0, word 1292"
+command,5a /06,camera_focus,"Blur by distance off, the stronger kind, the focus follows the target.",1,1,0,0,0,"scene 656, script 2.0, word 4301"
+command,5a /07,camera_focus,"Blur by distance on, the stronger kind, the focus follows the target.",9,6,0,0,0,"scene 500, script 3.0, word 964"
+command,60 /05,picture_load,Orders a flat picture (number 0 only frees the place) in place 5.,22,13,0,0,0,"scene 501, script 5.0, word 452"
+command,60 /06,picture_load,Orders a flat picture (number 0 only frees the place) in place 6.,18,11,0,0,0,"scene 505, script 1.0, word 1725"
+command,60 /07,picture_load,Orders a flat picture (number 0 only frees the place) in place 7.,18,11,0,0,0,"scene 505, script 1.0, word 1727"
+command,61 /05,picture_order,Orders a file of flat animations (number 0 only frees the place) in place 5.,4,2,0,0,0,"scene 501, script 5.0, word 454"
+command,62,sprite,Sets a sprite in layer 0.,42,27,0,0,0,"person 122 part 1098, script 4, word 703"
+command,62 /01,sprite,Sets a sprite in layer 1.,20,12,0,78,0,"file 3038, script 0_700108ab.2.1, word 82"
+command,62 /02,sprite,Sets a sprite in layer 2.,19,11,4333,0,0,"scene 505, script 1.0, word 2794"
+command,63,sprite_clear,Hides a run of sprites in layer 0.,21,15,8,0,0,"person 291 part 439, script 4, word 323"
+command,63 /01,sprite_clear,Hides a run of sprites in layer 1.,0,0,0,41,0,"scene 802, script 1.0, word 51"
+command,63 /02,sprite_clear,Hides a run of sprites in layer 2.,0,0,765,0,102,"scene 400, script 1.0, word 501"
+command,63 /40,sprite_clear,Hides a run of sprites in layer 0 and stops their animations.,4,1,0,0,0,"scene 753, script 4.0, word 2621"
+command,63 /41,sprite_clear,Hides a run of sprites in layer 1 and stops their animations.,6,2,0,0,0,"file 3038, script 0_700108ab.2.1, word 168"
+command,63 /42,sprite_clear,Hides a run of sprites in layer 2 and stops their animations.,4,1,0,0,0,"scene 753, script 4.0, word 2625"
+command,63 /80,sprite_clear,Hides all sprites in layer 0.,8,4,0,0,0,"scene 501, script 5.0, word 492"
+command,63 /81,sprite_clear,Hides all sprites in layer 1.,6,2,0,0,0,"scene 603, script 3.0, word 601"
+command,63 /82,sprite_clear,Hides all sprites in layer 2.,6,2,0,0,0,"scene 603, script 3.0, word 602"
+command,63 /c0,sprite_clear,Hides all sprites in layer 0 and stops their animations.,10,10,0,0,0,"person 48 part 1053, script 4, word 406"
+command,63 /c1,sprite_clear,Hides all sprites in layer 1 and stops their animations.,8,8,0,0,0,"scene 505, script 1.0, word 3129"
+command,63 /c2,sprite_clear,Hides all sprites in layer 2 and stops their animations.,8,8,0,0,0,"scene 505, script 1.0, word 3130"
+command,64 /14,flat_animation,Starts a flat animation in layer 0 from the file in place 5.,8,2,0,0,0,"scene 501, script 5.0, word 467"
+command,64 /80,flat_animation,"Starts a flat animation in layer 0 from the file in place 0, shifted.",0,0,0,0,0,
+command,65,flat_animation_stop,Stops a flat animation (number 0 or one that is not found: all of every file) from the file in place 0.,4,2,0,0,0,"scene 501, script 5.0, word 481"
+command,66,layer_order,Sets the order of drawing in layer 0.,14,9,0,0,0,"person 122 part 1098, script 4, word 716"
+command,66 /01,layer_order,Sets the order of drawing in layer 1.,1,1,0,0,0,"scene 811, script 6.0, word 16"
+command,66 /02,layer_order,Sets the order of drawing in layer 2.,1,1,0,0,0,"scene 811, script 6.0, word 18"
+command,67 w0=0,fade,Fades the screen in.,1602,1210,267,9,2,"room 16, script 2.0, word 184"
+command,67 w0=10000,fade,Fades the screen out and it is bright again at once.,11,8,2,0,0,"person 291 part 439, script 4, word 291"
+command,67 w0=30000,fade,Fades the screen out and the colour stays.,2067,1439,180,44,1,"room 46, script 2.1, word 384"
+command,67 w0=70000,fade,"Fades the screen out and the colour stays, the colour is given in a word of its own.",4,4,0,0,0,"file 187, script 1.0, word 523"
+command,67 /10 w0=10000,fade,"Crosses over from the old picture, after a wait.",84,63,0,0,0,"person 264 part 1121, script 2.15, word 10"
+command,67 /20,fade,Zooms into the old picture (begins it or lets it end).,5,5,0,0,0,"room 81, script 2.350, word 144"
+command,68 /01,screen_look,"Sets how much the new picture counts when the last one is mixed into it (1 = only the new one, 0 = off).",55,14,0,0,0,"person 247 part 1409, script 3, word 82"
+command,68 /02,screen_look,Sets the after-image.,35,35,0,0,0,"person 264 part 1121, script 2.15, word 534"
+command,69 /28,layer_mode,Sets where the sprites take their picture from: the texture place 5 in layer 0.,20,13,0,0,0,"scene 501, script 5.0, word 458"
+command,69 /31,layer_mode,Sets where the sprites take their picture from: the texture place 6 in layer 1.,18,11,0,0,0,"scene 505, script 1.0, word 2764"
+command,69 /3a,layer_mode,Sets where the sprites take their picture from: the texture place 7 in layer 2.,18,11,0,0,0,"scene 505, script 1.0, word 2765"
+command,6a,sprite_move,Changes a sprite over a time: the place in the picture in layer 0.,0,0,0,0,0,
+command,6a /10,sprite_move,Changes a sprite over a time: the colour in layer 0.,59,22,0,0,0,"person 122 part 1098, script 4, word 718"
+command,6a /11,sprite_move,Changes a sprite over a time: the colour in layer 1.,37,13,0,0,0,"file 3038, script 0_700108ab.2.1, word 96"
+command,6a /12,sprite_move,Changes a sprite over a time: the colour in layer 2.,35,12,0,0,0,"scene 505, script 1.0, word 2840"
+command,6a /21,sprite_move,Changes a sprite over a time: the place in layer 1.,0,0,0,8,0,"room 3e2, script 2.100, word 42"
+command,6a /31,sprite_move,Changes a sprite over a time: the scale in layer 1.,0,0,0,16,0,"room 3e2, script 2.100, word 32"
+command,6a /40,sprite_move,Changes a sprite over a time: the turn in layer 0.,0,0,0,0,0,
+command,70,music,Plays music in place 0 (room).,491,483,0,10,0,"room 16, script 2.0, word 68"
+command,70 /01,music,Plays music in place 1 (fight).,6,6,0,0,0,"scene 420, script 2.0, word 1201"
+command,70 /02,music,Plays music in place 2 (scene).,810,342,149,0,0,"scene 400, script 1.0, word 581"
+command,70 /42,music,Plays music in place 2 (scene) from memory.,3,3,0,0,0,"scene 514, script 1.0, word 1160"
+command,70 /80,music,"Plays music in place 0 (room), the piece goes with the time of day.",16,8,0,0,0,"room 106, script 2.297, word 21"
+command,71,music_back_to,Goes back to the music that was noted in place 0 (room).,899,816,2,10,2,"room 16, script 2.0, word 71"
+command,71 /01,music_back_to,Goes back to the music that was noted in place 1 (fight).,3,3,0,0,0,"scene 420, script 2.0, word 1204"
+command,71 /02,music_back_to,Goes back to the music that was noted in place 2 (scene).,813,342,149,0,0,"scene 400, script 1.0, word 584"
+command,72,music_clear,Ends the music in place 0 (room).,11,10,0,4,0,"scene 506, script 14.0, word 213"
+command,72 /01,music_clear,Ends the music in place 1 (fight).,7,6,0,0,0,"scene 753, script 3.0, word 1865"
+command,72 /02,music_clear,Ends the music in place 2 (scene).,1241,723,17,0,3,"room 1f8, script 2.108, word 180"
+command,72 /80,music_clear,Ends the music in place 0 (room) and notes the piece.,0,0,0,0,0,
+command,73,music_volume,Changes the volume of the music in place 0 (room).,11,6,0,9,0,"scene 416, script 14.0, word 2792"
+command,73 /01,music_volume,Changes the volume of the music in place 1 (fight).,0,0,0,0,0,
+command,73 /02,music_volume,Changes the volume of the music in place 2 (scene).,77,66,0,0,0,"scene 402, script 1.0, word 616"
+command,74,sound_set,Does nothing.,0,0,0,0,0,
+command,74 /07,sound_set,Loads a set of sounds into place 7.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 86"
+command,74 /09,sound_set,Loads the set of sounds for all.,231,230,18,0,0,"scene 400, script 1.0, word 721"
+command,74 /1f,sound_set,Notes which scene is meant for speech.,461,256,21,0,0,"scene 416, script 23.0, word 2089"
+command,75,sound,"Plays a sound, flat.",4017,943,1,1,0,"room 16, script 2.298, word 3"
+command,75 /40,sound,Plays a sound at an actor.,5055,1317,0,0,14,"room 1f8, script 2.108, word 107"
+command,75 /42,sound,Plays a sound at an actor (at a part of him given by name).,3163,1693,0,2,0,"room 16, script 2.202, word 61"
+command,75 /44,sound,Plays a sound at an actor (at the part of him the script belongs to).,0,0,0,0,0,
+command,75 /80,sound,Plays a sound at a part of the room (its root).,0,0,0,0,0,
+command,75 /82,sound,"Plays a sound at a part of the room, given by name.",1052,885,0,1,1,"room 46, script 2.1, word 346"
+command,75 /84,sound,"Plays a sound at a part of the room, namely the one the script belongs to.",0,0,0,0,0,
+command,76 /10 w0=1000000,sound_stop,Stops the sounds of scripts: those of the script named.,0,0,0,0,0,
+command,76 /10 w0=2000000,sound_stop,Stops the sounds of scripts: its own.,194,143,0,0,30,"person 48 part 775, script 27, word 189"
+command,76 /11 w0=2000000,sound_stop,"Stops the sounds of scripts: its own, only those with the number given.",1,1,0,0,0,"room 292, script 2.101, word 596"
+command,76 /30 w0=1000000,sound_stop,Stops the sounds of actors: those of the actor named.,0,0,0,0,0,
+command,76 /30 w0=2000000,sound_stop,Stops the sounds of actors: its own.,88,46,0,0,0,"file 3486, script 0_50010fde.3, word 10"
+command,76 /31 w0=0,sound_stop,"Stops the sounds of actors: all, only those with the number given.",97,40,0,0,0,"file 3842, script 0_5001101a.3, word 49"
+command,76 /40,sound_stop,Stops the noises of the room and of steps (kind 4).,1388,1119,21,0,3,"room 46, script 2.1, word 386"
+command,76 /41,sound_stop,"Stops the noises of the room and of steps (kind 4), only those with the number given.",441,85,0,0,1,"room 8f, script 2.100, word 488"
+command,76 /50,sound_stop,Stops the sounds of kind 5.,0,0,0,0,0,
+command,76 /f0,sound_stop,Stops all sounds.,9,8,0,0,0,"scene 429, script 1.0, word 520"
+command,78,echo,Sets the echo of the room to row 0 of the table.,593,448,0,1,0,"room 16, script 2.0, word 212"
+command,78 /02,echo,Sets the echo of the room to row 2 of the table.,104,104,0,1,0,"room 16, script 2.0, word 82"
+command,78 /03,echo,Sets the echo of the room to row 3 of the table.,93,93,0,0,0,"room 8e, script 2.0, word 40"
+command,78 /04,echo,Sets the echo of the room to row 4 of the table.,44,43,0,0,0,"room a6, script 2.0, word 40"
+command,78 /05,echo,Sets the echo of the room to row 5 of the table.,55,55,0,0,0,"room 1af, script 2.0, word 40"
+command,78 /06,echo,Sets the echo of the room to row 6 of the table.,39,39,0,0,0,"room 76, script 2.0, word 42"
+command,79,listener,"Sounds are heard from where they were heard before, the place is followed.",0,0,0,0,0,
+command,79 /01,listener,"Sounds are heard from the own actor, the place is followed.",0,0,0,0,0,
+command,79 /02,listener,"Sounds are heard from an actor, the place is followed.",1,1,0,0,0,"scene 502, script 14.0, word 1491"
+command,79 /03,listener,"Sounds are heard from a part of the room, the place is followed.",0,0,0,0,0,
+command,79 /04,listener,"Sounds are heard from the camera, the place is followed.",391,346,0,0,4,"room 1f8, script 2.108, word 183"
+command,79 /05,listener,"Sounds are heard from a point, the place is followed.",3,3,0,0,0,"scene 415, script 1.0, word 818"
+command,79 /08,listener,"Sounds are heard from where they were heard before (the part given by name), the place is followed.",0,0,0,0,0,
+command,79 /10,listener,"Sounds are heard from where they were heard before (the part the script belongs to), the place is followed.",0,0,0,0,0,
+command,79 /20,listener,"Sounds are heard from where they were heard before with the distance of the ear and the reach given, the place is followed.",0,0,0,0,0,
+command,79 /42,listener,"Sounds are heard from an actor, the place is taken once.",2,1,0,0,0,"scene 502, script 15.0, word 1459"
+command,79 /44,listener,"Sounds are heard from the camera, the place is taken once.",456,351,21,0,0,"scene 400, script 1.0, word 974"
+command,79 /45,listener,"Sounds are heard from a point, the place is taken once.",8,8,0,0,0,"scene 409, script 1.0, word 2469"
+command,7a,sound_mute,Mutes all sounds that play.,29,29,0,0,0,"person 264 part 1121, script 2.15, word 15"
+command,7a /01,sound_mute,Sounds that were muted are heard again.,29,29,0,0,0,"person 264 part 1121, script 2.15, word 563"
+command,7c,film,Plays a film as a flat picture.,12,12,0,0,0,"scene 500, script 1.0, word 392"
+command,7d,film_end,Ends the film.,2,2,0,0,0,"scene 502, script 15.0, word 5339"
+command,80,vibration_load,Orders a file of vibrations.,0,0,0,0,0,
+command,81,vibration_play,Plays an entry of a list of vibrations of the actor.,0,0,0,0,0,
+command,81 /01,vibration_play,Plays an entry of a list of vibrations of the room.,0,0,0,0,0,
+command,81 /02,vibration_play,Plays an entry of a list of vibrations of the script.,0,0,0,0,0,
+command,81 /03,vibration_play,Plays an entry of a list of vibrations of the ordered file.,0,0,0,0,0,
+command,82,vibration_stop,Stops the vibration.,5,4,0,0,0,"scene 429, script 2.0, word 676"
+command,83,vibrate,Lets the controller vibrate.,1119,967,0,1,0,"room 16, script 2.202, word 82"
+command,88,message_load,Orders a text file into place 1.,0,0,0,0,0,
+command,89,message,Starts a message from the usual text file.,0,0,0,0,0,
+command,89 /02,message,Starts a message from the text file of the actor.,1001,215,0,0,2,"room 241, script 2.100, word 199"
+command,89 /04,message,Starts a message from the packs of the scene.,7496,652,7,79,15,"scene 400, script 1.0, word 1014"
+command,89 /06,message,Starts a message from the text file of the room.,201,75,0,10,40,"room 1f8, script 2.100, word 105"
+command,89 /42,message,"Starts a message from the text file of the actor, the black bars come in.",481,210,0,0,3,"person 24 part 875, script 4, word 303"
+command,89 /44,message,"Starts a message from the packs of the scene, the black bars come in.",3,2,0,0,0,"scene 501, script 5.0, word 787"
+command,89 /46,message,"Starts a message from the text file of the room, the black bars come in.",46,37,0,0,9,"room 1f8, script 2.108, word 112"
+command,89 /82,message,"Starts a message from the text file of the actor, the bars go out when it ends.",31,19,0,0,0,"person 217 part 497, script 4, word 326"
+command,89 /86,message,"Starts a message from the text file of the room, the bars go out when it ends.",102,100,0,0,0,"room 1f8, script 2.112, word 89"
+command,89 /c2,message,"Starts a message from the text file of the actor, the black bars come in, the bars go out when it ends.",5709,685,0,0,9,"person 24 part 875, script 2.299, word 232"
+command,89 /c4,message,"Starts a message from the packs of the scene, the black bars come in, the bars go out when it ends.",6,4,0,0,0,"scene 423, script 2.0, word 972"
+command,89 /c6,message,"Starts a message from the text file of the room, the black bars come in, the bars go out when it ends.",125,98,0,0,0,"room 328, script 2.104, word 96"
+command,8a,black_bars,Black bars slide out.,1676,1403,0,48,7,"room 16, script 2.205, word 231"
+command,8a /01,black_bars,Black bars slide in.,1348,1101,63,32,3,"room 16, script 2.205, word 128"
+command,8a /02,black_bars,Black bars the other way round than now.,0,0,0,0,0,
+command,8a /80,black_bars,Black bars slide out at once.,144,137,0,5,0,"scene 401, script 1.0, word 1910"
+command,8a /81,black_bars,Black bars slide in at once.,285,280,145,0,0,"scene 400, script 1.0, word 808"
+command,8b,portrait,Hides the live portrait.,103,103,0,0,0,"room 241, script 2.100, word 262"
+command,8b /40,portrait,Shows the live portrait of an actor in place 0 with camera 0 of his file.,2,2,0,0,1,"room 2f2, script 2.103, word 78"
+command,8b /80,portrait,Lets the live portrait leave.,2,1,0,0,0,"scene 516, script 2.0, word 855"
+command,8b /84,portrait,Lets the live portrait leave over a given time.,3,3,0,0,0,"room 2f2, script 2.102, word 751"
+command,8e,text_place,"Sets place, colour and order for text on the screen.",196,30,8410,24,792,"person 264 part 1116, script 5, word 37"
+command,8f,text,Writes a text straight on the screen.,195,30,8410,57,792,"person 264 part 1116, script 5, word 41"
+command,8f /20,text,Writes a variable as a number on the screen.,1,1,0,0,0,"person 265 part 15, script 2.15, word 911"
+command,8f /e0,text,Removes the text on the screen.,73,31,1857,8,366,"person 264 part 1116, script 4, word 113"
+command,a0 /01,actor_order,The throw that was set begins.,221,221,0,0,0,"person 24 part 603, script 33, word 5"
+command,a0 /03,actor_order,"The next blow of a chain begins if it was asked for, else the chain is over.",539,178,0,0,0,"person 24 part 603, script 51, word 136"
+command,a0 /04,actor_order,The own actor is held in the air.,8,8,0,0,0,"person 1032, script 4_0.23, word 4"
+command,a0 /05,actor_order,The own actor is let down.,14,14,0,0,0,"person 1032, script 4_0.323, word 4"
+command,a0 /07,actor_order,The foot of the kick is no longer there.,1,1,0,0,0,"person 264, script 4_0.17, word 7"
+command,a0 /08,actor_order,One can talk to the own actor again.,1391,696,0,0,1,"room 46, script 2.1, word 125"
+command,a0 /09,actor_order,One can kick the own actor again.,127,127,0,0,0,"room 77, script 2.1, word 330"
+command,a0 /0b w0=0,actor_order,A blow begins.,730,632,0,0,1,"person 24 part 603, script 51, word 102"
+command,a0 /0b w0=1,actor_order,A blow ends.,1356,637,0,0,0,"person 24 part 603, script 51, word 132"
+command,a0 /0b w0=4000000,actor_order,"Somebody is hit at once, without a blow.",164,32,0,0,0,"person 264 part 1034, script 3, word 231"
+command,a0 /0c,actor_order,Blows hit the own actor again.,264,261,0,0,0,"person 24 part 603, script 21, word 20"
+command,a0 /0d,actor_order,The time for preparing the big spell begins.,72,24,0,0,0,"person 48 part 775, script 27, word 10"
+command,a0 /87,actor_order,The foot of the kick is there.,1,1,0,0,0,"person 264, script 4_0.17, word 4"
+command,a0 /88,actor_order,Nobody can talk to the own actor; a person cannot be kicked then either.,695,695,0,0,1,"room 46, script 2.1, word 91"
+command,a0 /89,actor_order,Nobody can kick the own actor; one cannot talk to a person then either.,128,127,0,0,0,"room 77, script 2.1, word 78"
+command,a0 /8c,actor_order,Blows go through the own actor.,261,261,0,0,0,"person 24 part 603, script 21, word 8"
+command,a1,nothing,Does nothing.,0,0,0,0,0,
+command,c0,plan,Gives a person another day plan.,2294,813,769,25,2,"room 1f8, script 2.100, word 368"
+command,c1 /02,room_of,Notes the room a person is in.,3254,483,509,19,1,"person 73 part 780, script 4, word 121"
+command,c1 /06,room_of,"Notes the room a person is in, its number comes from a variable.",0,0,0,0,0,
+command,c1 /80,room_of,"Notes that a person is in room 0, the leader really goes there; anybody else gets no room, he comes along into every room Jack enters.",1,1,0,0,0,"file 185 part 252, script 0, word 28"
+command,c1 /82,room_of,"Notes the room a person is in, the leader really goes there; anybody else gets no room, he comes along into every room Jack enters.",1,1,0,0,0,"file 185 part 251, script 0, word 64"
+command,c2,nothing,Does nothing.,0,0,0,0,0,
+command,c3 /04,reaction,"When he is kicked or spoken to he stops and turns round, takes the first mark off.",8,5,0,0,0,"person 51 part 715, script 0.1, word 7"
+command,c3 /08,reaction,"When he is kicked or spoken to he stops and turns round, sets the first mark (his part of the day is broken off when its time is over).",11,6,0,0,0,"person 177 part 1399, script 2.1, word 8"
+command,c3 /14,reaction,"When he is kicked or spoken to he stops and turns round, takes the first mark off, takes the second mark off.",212,160,0,0,0,"person 74 part 1762, script 0.13, word 11"
+command,c3 /18,reaction,"When he is kicked or spoken to he stops and turns round, sets the first mark (his part of the day is broken off when its time is over), takes the second mark off.",4,2,0,0,0,"person 98 part 231, script 2.3, word 44"
+command,c3 /24,reaction,"When he is kicked or spoken to he stops and turns round, takes the first mark off, sets the second mark.",4375,4247,0,0,0,"person 24 part 875, script 0.1, word 7"
+command,c3 /28,reaction,"When he is kicked or spoken to he stops and turns round, sets the first mark (his part of the day is broken off when its time is over), sets the second mark.",27,14,0,0,0,"person 193 part 1118, script 2.32, word 37"
+command,c3 /40,reaction,When he is kicked or spoken to he only looks.,2,2,0,0,0,"person 1061 part 1637, script 2.1, word 3"
+command,c3 /44,reaction,"When he is kicked or spoken to he only looks, takes the first mark off.",29,29,0,0,0,"person 168 part 1261, script 2.1, word 8"
+command,c3 /48,reaction,"When he is kicked or spoken to he only looks, sets the first mark (his part of the day is broken off when its time is over).",4,2,0,0,0,"person 51 part 715, script 2.2, word 8"
+command,c3 /50,reaction,"When he is kicked or spoken to he only looks, takes the second mark off.",1,1,0,0,0,"person 186 part 939, script 2.1, word 8"
+command,c3 /54,reaction,"When he is kicked or spoken to he only looks, takes the first mark off, takes the second mark off.",10,9,0,0,0,"person 201 part 1098, script 2.1, word 8"
+command,c3 /64,reaction,"When he is kicked or spoken to he only looks, takes the first mark off, sets the second mark.",810,733,0,0,0,"person 24 part 875, script 2.2, word 54"
+command,c3 /68,reaction,"When he is kicked or spoken to he only looks, sets the first mark (his part of the day is broken off when its time is over), sets the second mark.",24,24,0,0,0,"person 33 part 1291, script 2.3, word 99"
+command,c3 /80,reaction,When he is kicked or spoken to he takes no notice.,18,4,0,0,0,"person 273 part 171, script 4, word 21"
+command,c3 /84,reaction,"When he is kicked or spoken to he takes no notice, takes the first mark off.",14,13,0,0,0,"person 72 part 1685, script 2.12, word 43"
+command,c3 /88,reaction,"When he is kicked or spoken to he takes no notice, sets the first mark (his part of the day is broken off when its time is over).",17,16,0,0,0,"person 4 part 2166, script 2.1, word 8"
+command,c3 /94,reaction,"When he is kicked or spoken to he takes no notice, takes the first mark off, takes the second mark off.",23,6,0,0,0,"person 292 part 408, script 2.2, word 8"
+command,c3 /98,reaction,"When he is kicked or spoken to he takes no notice, sets the first mark (his part of the day is broken off when its time is over), takes the second mark off.",25,13,0,0,0,"person 169 part 944, script 2.9, word 190"
+command,c3 /a4,reaction,"When he is kicked or spoken to he takes no notice, takes the first mark off, sets the second mark.",1602,1255,0,0,0,"person 24 part 875, script 2.3, word 132"
+command,c3 /a8,reaction,"When he is kicked or spoken to he takes no notice, sets the first mark (his part of the day is broken off when its time is over), sets the second mark.",99,86,0,0,0,"person 96 part 2134, script 2.3, word 180"
+command,c3 /c4,reaction,"When he is kicked or spoken to he does not answer, takes the first mark off.",10,10,0,0,0,"person 72 part 1685, script 2.8, word 8"
+command,c3 /c8,reaction,"When he is kicked or spoken to he does not answer, sets the first mark (his part of the day is broken off when its time is over).",17,11,0,0,0,"person 4 part 2166, script 2.2, word 8"
+command,c3 /d4,reaction,"When he is kicked or spoken to he does not answer, takes the first mark off, takes the second mark off.",782,782,0,0,1,"room 46, script 2.1, word 96"
+command,c3 /e4,reaction,"When he is kicked or spoken to he does not answer, takes the first mark off, sets the second mark.",3194,3008,0,0,0,"person 24 part 875, script 0.5, word 118"
+command,c3 /e8,reaction,"When he is kicked or spoken to he does not answer, sets the first mark (his part of the day is broken off when its time is over), sets the second mark.",1,1,0,0,0,"person 118 part 723, script 2.3, word 139"
+command,c4,motion_packs,Sets the clothes and motions a person has when he next comes in.,1121,406,0,9,1,"room 1f8, script 2.100, word 596"
+command,c4 /80,motion_packs,"Sets the clothes and motions a person has when he next comes in, his model is not loaded.",1,1,0,0,0,"file 185 part 252, script 0, word 25"
+command,c5,wake_up,"The night passes and Jack wakes at the time given, without the scene of going to bed and waking.",363,281,589,38,0,"scene 401, script 1.0, word 1779"
+command,c5 /01,wake_up,"The night passes and Jack wakes at the time given with the scene of going to bed and waking, the screen fades before and after it.",1,1,0,0,0,"person 265 part 6, script 2.35, word 108"
+command,c5 /02,wake_up,"The night passes and Jack wakes at the time given with the scene of going to bed and waking, no fade.",1,1,0,0,0,"scene 800, script 5.0, word 1083"
+command,c6,follow,One person follows another.,0,0,0,0,0,
+command,c6 /02,follow,One person follows another (he is named).,0,0,0,0,0,
+command,c6 /04,follow,A person follows nobody any more.,0,0,0,0,0,
+command,c7,companion,Takes away the figure that goes with a person in place 0.,72,59,0,0,18,"file 185 part 5, script 0, word 176"
+command,c7 /02,companion,Gives a person a figure that goes with him in place 0.,92,73,0,0,0,"file 185 part 5, script 0, word 162"
+command,c7 /40,companion,Takes away the figure that goes with a person in place 1.,5,4,0,0,6,"file 185 part 23, script 0, word 119"
+command,c7 /42,companion,Gives a person a figure that goes with him in place 1.,11,10,0,0,0,"file 185 part 23, script 0, word 83"
+command,d0,fighter,Makes an actor a fighter or changes one.,600,275,0,0,0,"person 48 part 775, script 29, word 91"
+command,d0 /02,fighter,"Makes an actor a fighter or changes one, he belongs to the one named.",4,4,0,0,0,"file 3715, script 4_7014043c.2.3, word 11"
+command,d0 /04,fighter,"Makes an actor a fighter or changes one, the number of the blow struck now is added.",16,6,0,0,0,"file 3462, script 2_70010fd9.2.1, word 100"
+command,d0 /08,fighter,Makes an actor a fighter or changes one with a target.,64,51,0,0,0,"person 24 part 603, script 55, word 67"
+command,d0 /0c,fighter,"Makes an actor a fighter or changes one, the number of the blow struck now is added with a target.",6,6,0,0,0,"file 3489, script 2_70010fda.2.1, word 83"
+command,d0 /10,fighter,"Makes an actor a fighter or changes one with side, leader and marks.",16,5,0,0,0,"file 3938, script 5_30010427.55, word 155"
+command,d1,part_scale,Fits a whole actor to the size of the own actor.,4,4,0,0,0,"file 4039, script 2_300103ed.53, word 99"
+command,d1 /02,part_scale,Fits a part given by name to the size of the own actor.,0,0,0,0,0,
+command,d1 /04,part_scale,Fits the part of the script itself to the size of the own actor.,0,0,0,0,0,
+command,d1 /08,part_scale,Fits a whole actor to the size of another actor.,27,21,0,0,0,"person 241 part 432, script 57, word 310"
+command,d2,fighter_list,Makes a list of fighters and says how many.,83,73,0,0,0,"person 24 part 603, script 55, word 9"
+command,d2 /04,fighter_list,Gives an entry of the list of fighters.,46,46,0,0,0,"person 24 part 603, script 55, word 15"
+command,d2 /06,fighter_list,"Gives an entry of the list of fighters, a variable says which.",19,15,0,0,0,"person 264 part 1121, script 2.8, word 19"
+command,d2 /08,fighter_list,Looks for one free place for a fighter and says whether there is one.,20,15,0,0,0,"person 288 part 429, script 53, word 125"
+command,d2 /0c,fighter_list,Gives the free place that was found.,20,15,0,0,0,"person 288 part 429, script 53, word 128"
+command,d2 /10,fighter_list,Makes a list of what hangs on him and says how many.,0,0,0,0,0,
+command,d2 /14,fighter_list,Gives an entry of the list of what hangs on him.,0,0,0,0,0,
+command,d3,actor_copy,Makes a copy of an actor.,56,28,0,0,0,"person 264 part 1121, script 2.15, word 19"
+command,d4 /03,gap_to_place,"Works out how far apart two actors must stand so that their bodies are the given distance apart, and puts it into z of the script's own place (the first is named) (the second is named).",28,28,0,0,0,"person 264 part 1121, script 2.15, word 259"
+command,d5,effect,Starts an effect by the own actor on the own actor.,197,188,0,0,0,"person 24 part 875, script 4, word 328"
+command,d5 /02,effect,Starts an effect by the own actor on the actor named.,4,4,0,0,0,"person 1 part 46121, script 2.8, word 712"
+command,d5 /03,effect,Starts an effect by the actor named on the actor named.,440,310,793,32,0,"person 24 part 875, script 2.300, word 21"
+command,d5 /80,effect,Ends an effect of the own actor.,13,10,0,0,0,"file 3715, script 9_30010122.55, word 58"
+command,d5 /81,effect,Ends an effect of the actor named.,0,0,0,0,0,
+command,d5 /82,effect,Ends an effect of the own actor (a second actor is named but not looked at).,0,0,0,0,0,
+command,d6,brain_order,Tells the brain of a fighter something.,91,11,0,0,0,"file 187 part 6, script 1.0, word 41"
+command,d6 /80,brain_order,"Tells the brain of a fighter something, only the part in use.",0,0,0,0,0,
+command,e0,actor_note,Notes for an actor the number of the flag that says he stands there.,1491,224,0,0,27,"room 2e, script 2.99, word 551"
+command,e1,flag_group_ask,Asks how many flags a group has.,1,1,0,0,0,"person 2090 part 4, script 4, word 70"
+command,e1 /01,flag_group_ask,Asks how many flags of a group are on.,169,2,0,0,0,"file 184, script 1000, word 17"
+command,e1 /02,flag_group_ask,Asks how many flags of a group are on at the start.,167,1,0,0,0,"file 184, script 1000, word 19"
+command,e2,flag_group_set,Switches flags of a group at random until as many are on as a variable says.,168,1,0,0,0,"file 184, script 1000, word 25"
+command,f0 kind=0,label,Label for a table of jumps.,2738,305,0,0,0,"room 136, script 2.200, word 31"
+command,f0 kind=1,label,Label for a second of the day.,6886,444,0,9,0,"room 2e, script 2.256, word 16"
+command,f0 kind=2,label,Label for how much of a part of the day plan is over.,8212,4127,0,0,0,"person 24 part 875, script 0.2, word 3"
+command,f0 kind=3,label,Label for a moment of a motion.,14070,1713,0,0,0,"person 24 part 603, script 3, word 3"
+command,f0 kind=7,label,Label where the script goes when it is stopped.,2818,2818,0,3,0,"room 46, script 2.1, word 392"
+command,ff,nothing,Does nothing.,0,0,0,0,0,
+bits of a word,04 w0 & 10000,start,Hands over the actor.,10545,2560,0,4,54,"room 2e, script 2.99, word 517"
+bits of a word,04 w0 & 20000,start,Hands over the part.,10426,2493,0,4,54,"room 2e, script 2.99, word 517"
+bits of a word,04 w0 & 40000,start,Hands over the variables.,11531,2808,0,4,647,"room 2e, script 2.99, word 517"
+bits of a word,04 w0 & 80000,start,Hands over the place.,10427,2494,0,4,54,"room 2e, script 2.99, word 517"
+bits of a word,11 w0 & 1,screen_state,Switches and clocks.,62,31,0,0,0,"person 264 part 1121, script 2.15, word 16"
+bits of a word,11 w0 & 2,screen_state,Drawing groups of the room and stop mark of the camera.,62,31,0,0,0,"person 264 part 1121, script 2.15, word 16"
+bits of a word,11 w0 & 4,screen_state,Colour of the room.,62,31,0,0,0,"person 264 part 1121, script 2.15, word 16"
+bits of a word,11 w0 & 8,screen_state,Glow.,64,32,0,0,0,"person 264 part 1121, script 2.15, word 16"
+bits of a word,11 w0 & 10,screen_state,Groups of the actors.,64,32,0,0,0,"person 264 part 1121, script 2.15, word 3"
+bits of a word,11 w0 & 20,screen_state,Hidden actors.,64,32,0,0,0,"person 264 part 1121, script 2.15, word 16"
+bits of a word,11 w0 & 40,screen_state,Whether the room is hidden.,64,32,0,0,0,"person 264 part 1121, script 2.15, word 16"
+bits of a word,11 w0 & 80,screen_state,The camera.,62,31,0,0,0,"person 264 part 1121, script 2.15, word 16"
+bits of a word,11 w0 & 100,screen_state,The windows.,56,28,0,0,0,"person 264 part 1121, script 2.15, word 16"
+bits of a word,16 w1 & 1,fight_setup,Surprise attack.,172,164,0,0,6,"person 96 part 2162, script 2.10, word 12"
+bits of a word,16 w1 & 2,fight_setup,A lesson: a win makes Jack master of his kind of weapon.,4,1,0,0,0,"scene 800, script 3.0, word 1550"
+bits of a word,17 w2 & f = 0,fight_member,Side of the party.,1749,565,0,51,0,"person 24 part 875, script 2.300, word 36"
+bits of a word,17 w2 & f = 1,fight_member,Side 1.,2599,563,0,24,190,"person 24 part 875, script 2.300, word 50"
+bits of a word,17 w2 & f = 2,fight_member,Side 2.,0,0,0,0,0,
+bits of a word,17 w2 & f = 3,fight_member,Side 3.,0,0,0,0,0,
+bits of a word,17 w2 & f = f,fight_member,Nobody's side.,0,0,0,0,0,
+bits of a word,17 w2 & f0 = 10,fight_member,Is a leader.,1123,558,0,30,190,"person 24 part 875, script 2.300, word 36"
+bits of a word,17 w2 & f00 = 100,fight_member,Brings ailment 1 along.,5,2,0,0,0,"file 2862, script 2_70010451.2.10, word 78"
+bits of a word,17 w2 & f00 = 600,fight_member,Brings ailment 6 along.,1,1,0,0,0,"file 2663, script 25_700103ed.2.10, word 62"
+bits of a word,17 w2 & f00 = f00,fight_member,No ailment takes hold.,12,4,0,11,0,"person 1017 part 363, script 5, word 70"
+bits of a word,17 w2 & 400000,fight_member,The two motion sets change places.,1,1,0,0,0,"scene 708, script 7.0, word 2634"
+bits of a word,17 w2 & 800000,fight_member,Cannot be hurt.,43,15,0,19,0,"scene 418, script 1.0, word 2076"
+bits of a word,17 w2 & 1000000,fight_member,Its voices are loaded.,900,366,0,0,190,"person 24 part 875, script 2.300, word 50"
+bits of a word,17 w2 & 2000000,fight_member,Its blows never miss by chance.,11,3,0,11,0,"scene 500, script 7.0, word 4801"
+bits of a word,17 w2 & 4000000,fight_member,The fight has no consequences for this person.,27,1,0,0,0,"scene 800, script 3.0, word 1726"
+bits of a word,17 w2 & 8000000,fight_member,Full HP at the start.,908,418,0,3,4,"person 24 part 875, script 2.300, word 50"
+bits of a word,1a w0 & ff0000 = 0,wear,Out of use.,342,94,909,0,0,"scene 417, script 2.0, word 2499"
+bits of a word,1a w0 & ff0000 = 10000,wear,"In use, what was in use of the group is taken off.",863,111,2466,18,0,"person 1056 part 150, script 2.10, word 11"
+bits of a word,1a w0 & ff0000 = 20000,wear,"In use, nothing is taken off.",22,2,0,1,0,"scene 800, script 2.0, word 27"
+bits of a word,20 w0 & 1,actor,The model.,8937,3070,938,19,73,"room 16, script 2.99, word 12"
+bits of a word,20 w0 & 2,actor,The file with scripts.,2397,680,0,4,47,"room 2e, script 2.99, word 26"
+bits of a word,20 w0 & 4,actor,Motions for place 0.,686,239,14,0,0,"room 2e, script 2.99, word 185"
+bits of a word,20 w0 & 8,actor,Motions for place 1.,1157,576,1,2,1,"room 16, script 2.0, word 95"
+bits of a word,20 w0 & 10,actor,Motions for place 2.,1903,944,0,0,1,"person 24 part 603, script 51, word 13"
+bits of a word,20 w0 & 20,actor,Motions for place 3.,3430,1443,389,2,24,"room 16, script 2.202, word 24"
+bits of a word,20 w0 & 40,actor,Motions for place 4.,16,9,0,0,0,"scene 417, script 1.0, word 1203"
+bits of a word,20 w0 & 80,actor,Motions for place 5.,0,0,0,0,0,
+bits of a word,20 w0 & 100,actor,Motions for place 6.,0,0,0,0,0,
+bits of a word,20 w0 & 200,actor,Motions for place 7.,0,0,0,0,0,
+bits of a word,20 w0 & 400,actor,The brain.,13,11,0,0,0,"person 288 part 772, script 2.1, word 8"
+bits of a word,21 w0 & 2,actor_away,Gives the model back.,33,24,0,0,0,"person 96 part 2134, script 4, word 446"
+bits of a word,21 w0 & 4,actor_away,Gives the file with scripts back.,27,22,0,0,0,"person 96 part 2134, script 4, word 446"
+bits of a word,21 w0 & 8,actor_away,Gives the motions of place 0 back.,2,2,0,0,0,"person 76 part 3184, script 2.299, word 293"
+bits of a word,21 w0 & 10,actor_away,Gives the motions of place 1 back.,3,3,0,0,0,"person 76 part 3184, script 2.299, word 293"
+bits of a word,21 w0 & 20,actor_away,Gives the motions of place 2 back.,2,2,0,0,0,"person 76 part 3184, script 2.299, word 293"
+bits of a word,21 w0 & 40,actor_away,Gives the motions of place 3 back.,501,376,0,1,4,"room 1f8, script 2.100, word 733"
+bits of a word,21 w0 & 80,actor_away,Gives the motions of place 4 back.,7,5,0,0,0,"person 76 part 3184, script 2.299, word 293"
+bits of a word,21 w0 & 100,actor_away,Gives the motions of place 5 back.,2,2,0,0,0,"person 76 part 3184, script 2.299, word 293"
+bits of a word,21 w0 & 200,actor_away,Gives the motions of place 6 back.,2,2,0,0,0,"person 76 part 3184, script 2.299, word 293"
+bits of a word,21 w0 & 400,actor_away,Gives the motions of place 7 back.,4,4,0,0,0,"person 76 part 3184, script 2.299, word 293"
+bits of a word,23 w0 & 1,motion,At once.,25848,7964,336,91,340,"room 16, script 2.202, word 48"
+bits of a word,23 w0 & 2,motion,The way in the motion moves him.,19662,6532,156,80,601,"room 16, script 2.202, word 48"
+bits of a word,23 w0 & 4,motion,The turn in the motion turns him.,25226,6558,156,80,924,"room 16, script 2.202, word 48"
+bits of a word,23 w0 & 8,motion,Not a second time.,48,10,0,0,0,"room 1e7, script 2.1, word 136"
+bits of a word,23 w0 & 20,motion,Without the script of the motion.,364,60,0,0,0,"person 196 part 899, script 0.6, word 44"
+bits of a word,23 w0 & 20000,motion,Hands the part to the script of the motion.,421,187,0,0,0,"room 1e0, script 2.1, word 143"
+bits of a word,23 w0 & 40000,motion,Hands the variables to it.,271,143,0,0,0,"person 192 part 447, script 53, word 273"
+bits of a word,23 w0 & 80000,motion,Hands the place to it.,271,143,0,0,0,"person 192 part 447, script 53, word 273"
+bits of a word,2d w0 & 40,look_at,An angle up and down is given (without this bit the body does not turn that way).,24381,6513,504,8,103,"room 16, script 2.99, word 32"
+bits of a word,2d w0 & 80,look_at,An angle sideways is given (without this bit the body does not turn that way).,36769,8581,513,45,834,"room 16, script 2.99, word 32"
+bits of a word,2d w0 & 100,look_at,An angle of roll is given.,18501,6304,308,7,73,"room 16, script 2.99, word 32"
+bits of a word,2d w0 & 400,look_at,An offset follows.,108,108,0,0,0,"room 241, script 2.100, word 90"
+bits of a word,2d w0 & 800,look_at,The offset is turned with the target (for the head a slip leaves it out).,107,107,0,0,0,"room 241, script 2.100, word 90"
+bits of a word,2d w0 & 1000,look_at,Its speed and the time in which the speed changes are given.,5005,1252,0,0,338,"room 8e, script 2.100, word 97"
+bits of a word,2d w0 & 2000,look_at,The given angles come before the turn that was found.,2850,1036,0,0,6,"room 8e, script 2.100, word 97"
+bits of a word,2f w0 & 1,body_bits,Bumps into others.,9376,3402,231,1,127,"room 2e, script 2.99, word 514"
+bits of a word,2f w0 & 2,body_bits,Is held by the ground.,2949,1264,150,1,35,"room 2e, script 2.99, word 514"
+bits of a word,2f w0 & 4,body_bits,Is held by walls.,14368,8764,292,1,132,"room 2e, script 2.99, word 514"
+bits of a word,2f w0 & 8,body_bits,Starts events.,1778,678,225,1,4,"room ee, script 2.99, word 379"
+bits of a word,30 w0 & 10000,place,At the height of the ground.,10836,4145,229,6,31,"room 2e, script 2.99, word 501"
+bits of a word,30 w0 & 20000,place,Along a curve.,6,4,0,0,0,"scene 757, script 6.0, word 2464"
+bits of a word,30 w0 & 40000,place,"The number is the time, not the speed.",58,51,0,0,0,"room 18a, script 2.151, word 54"
+bits of a word,31 w0 & 1,figure_values,The shares of the neck bones.,1422,1164,72,1,5,"room 1f8, script 2.100, word 674"
+bits of a word,31 w0 & 2,figure_values,How far the head turns up.,388,346,0,1,4,"room 1f8, script 2.100, word 674"
+bits of a word,31 w0 & 4,figure_values,How far the head turns down.,384,342,0,1,4,"room 1f8, script 2.100, word 674"
+bits of a word,31 w0 & 8,figure_values,How far the head turns sideways.,418,348,64,1,4,"room 1f8, script 2.100, word 674"
+bits of a word,31 w0 & 10,figure_values,A value nobody reads.,0,0,0,0,0,
+bits of a word,31 w0 & 20,figure_values,The speed of turning.,384,342,0,1,4,"room 1f8, script 2.100, word 674"
+bits of a word,31 w0 & 40,figure_values,No walking while so much of the turn is left.,384,342,0,1,4,"room 1f8, script 2.100, word 674"
+bits of a word,31 w0 & 80,figure_values,The shortest pause between two blinks.,0,0,0,0,0,
+bits of a word,31 w0 & 100,figure_values,A word that is skipped.,0,0,0,0,0,
+bits of a word,31 w0 & 200,figure_values,From where one can talk to him.,445,397,0,1,4,"room 1f8, script 2.100, word 674"
+bits of a word,31 w0 & c00 = 400,figure_values,Footsteps are heard.,391,344,0,1,4,"room 1f8, script 2.100, word 716"
+bits of a word,31 w0 & c00 = 800,figure_values,Footsteps are silent.,25,5,0,0,0,"scene 407, script 2.0, word 3"
+bits of a word,31 w0 & 1000,figure_values,The size of the body.,4,4,0,0,0,"person 96 part 2134, script 0.1, word 18"
+bits of a word,32 w0 & 1,colour,The colour to begin with is given.,8,5,0,0,0,"person 1 part 12318, script 3, word 119"
+bits of a word,32 w0 & 2,colour,A colour follows.,2525,671,171,1,4,"room 136, script 2.213, word 27"
+bits of a word,32 w0 & 4,colour,The colour changes along a smooth curve.,6,5,0,0,0,"person 1017 part 363, script 2.1, word 27"
+bits of a word,32 w0 & 20,colour,The opacity to begin with is given.,103,57,1,0,0,"room 197, script 2.1, word 25"
+bits of a word,32 w0 & 40,colour,An opacity in the colour follows.,3723,1371,174,6,6,"room 197, script 2.1, word 25"
+bits of a word,32 w0 & 80,colour,The opacity changes along a smooth curve.,4,3,0,0,0,"person 1 part 12318, script 3, word 356"
+bits of a word,32 w0 & 400,colour,The size to begin with is given.,73,27,0,0,0,"person 48 part 775, script 27, word 88"
+bits of a word,32 w0 & 800,colour,A size follows.,1736,921,0,0,1,"person 24 part 603, script 51, word 69"
+bits of a word,32 w0 & 1000,colour,The size changes along a smooth curve.,1,1,0,0,0,"person 1 part 46121, script 2.8, word 673"
+bits of a word,32 w0 & 2000,colour,The share of the palettes to begin with is given.,1,1,0,0,0,"scene 416, script 16.0, word 3774"
+bits of a word,32 w0 & 4000,colour,A share of a blend of palettes follows.,894,470,0,0,0,"person 24 part 875, script 4, word 55"
+bits of a word,32 w0 & 8000,colour,The share changes along a smooth curve.,0,0,0,0,0,
+bits of a word,32 w0 & 10000,colour,The opacity of the whole to begin with is given.,9,6,0,0,0,"file 3866, script 6_7001100e.2.1, word 26"
+bits of a word,32 w0 & 20000,colour,An opacity of the whole follows.,3609,825,239,1,5,"room 1f8, script 2.100, word 736"
+bits of a word,32 w0 & 40000,colour,It changes along a smooth curve.,0,0,0,0,0,
+bits of a word,32 w0 & 10000000,colour,Again and again.,0,0,0,0,0,
+bits of a word,32 w0 & 20000000,colour,Also all that hangs on him.,8193,1693,413,2,10,"room 136, script 2.213, word 27"
+bits of a word,32 w0 & 40000000,colour,Also all below the part.,2583,695,174,6,4,"room 1f8, script 2.100, word 375"
+bits of a word,32 w0 & 80000000,colour,Also his copies.,6360,1695,242,2,10,"room 136, script 2.213, word 27"
+bits of a word,33 w0 & ff00 = 0,eyes,Still.,11,6,0,0,0,"scene 500, script 8.0, word 3557"
+bits of a word,33 w0 & ff00 = 100,eyes,Wander.,0,0,0,0,0,
+bits of a word,33 w0 & ff00 = 200,eyes,Dart.,2,2,0,0,0,"scene 502, script 14.0, word 2601"
+bits of a word,33 w0 & ff00 = 300,eyes,Look at a point.,3004,651,167,1,4,"room 1f8, script 2.100, word 729"
+bits of a word,33 w0 & ff00 = 400,eyes,Go with the head.,260,110,54,0,0,"person 197 part 1232, script 2.100, word 29"
+bits of a word,33 w0 & ff00 = 500,eyes,As before.,2530,639,167,1,4,"room 1f8, script 2.100, word 726"
+bits of a word,35 w0 & 1,leave_when,After a time.,3,2,0,0,0,"person 1152 part 48, script 39, word 74"
+bits of a word,35 w0 & 2,leave_when,When a motion is over.,2774,1747,0,2,25,"room 16, script 2.202, word 52"
+bits of a word,35 w0 & 4,leave_when,When a fade of the colour is over.,3,1,0,0,0,"person 9 part 943, script 2.100, word 152"
+bits of a word,35 w0 & 8,leave_when,When a fade of the opacity is over.,828,678,0,5,0,"room 1f8, script 2.100, word 380"
+bits of a word,35 w0 & 10,leave_when,When the particles are gone.,2709,1714,0,2,25,"room 16, script 2.202, word 52"
+bits of a word,36 w0 & ff0000 = 0,actor_value,Whether it is hidden.,1,1,0,0,0,"file 2819, script 4_7001047f.2.1, word 3"
+bits of a word,36 w0 & ff0000 = 10000,actor_value,X in the world.,150,123,0,0,0,"person 96 part 2162, script 2.1, word 7"
+bits of a word,36 w0 & ff0000 = 20000,actor_value,Y in the world.,0,0,0,0,0,
+bits of a word,36 w0 & ff0000 = 30000,actor_value,Z in the world.,0,0,0,0,0,
+bits of a word,36 w0 & ff0000 = 40000,actor_value,Own x.,0,0,0,0,0,
+bits of a word,36 w0 & ff0000 = 50000,actor_value,Own y.,0,0,0,0,0,
+bits of a word,36 w0 & ff0000 = 60000,actor_value,Own z.,0,0,0,0,0,
+bits of a word,36 w0 & ff0000 = 70000,actor_value,Turn up and down in the world.,65,38,0,0,0,"person 265 part 15, script 2.2, word 203"
+bits of a word,36 w0 & ff0000 = 80000,actor_value,Turn sideways in the world.,214,107,0,0,0,"person 24 part 875, script 2.299, word 18"
+bits of a word,36 w0 & ff0000 = 90000,actor_value,Roll in the world.,0,0,0,0,0,
+bits of a word,36 w0 & ff0000 = a0000,actor_value,Own turn up and down.,0,0,0,0,0,
+bits of a word,36 w0 & ff0000 = b0000,actor_value,Own turn sideways.,70,70,0,0,0,"person 96 part 2162, script 2.1, word 9"
+bits of a word,36 w0 & ff0000 = c0000,actor_value,Own roll.,0,0,0,0,0,
+bits of a word,36 w0 & ff0000 = e0000,actor_value,The number its motion holds for scripts now.,533,402,0,0,1,"person 24 part 875, script 2.3, word 57"
+bits of a word,45 w0 & 2,room_motion,Also all below the part.,1490,936,0,0,1,"room 2e, script 2.0, word 151"
+bits of a word,45 w0 & 4,room_motion,Those below use the times found for this part.,296,87,0,0,0,"room 2e, script 2.256, word 7"
+bits of a word,45 w0 & 8,room_motion,Begins again when it already moves.,355,126,2,0,0,"room 2e, script 2.202, word 84"
+bits of a word,45 w0 & 10,room_motion,"The numbers are marks in the curve, not times.",2964,1112,1,4,0,"room 16, script 2.202, word 84"
+bits of a word,45 w0 & 8000,room_motion,An actor drives it.,661,661,0,0,1,"room 46, script 2.1, word 354"
+bits of a word,45 w0 & ffff0000 = 0,room_motion,Once.,3912,1992,3,4,1,"room 16, script 2.202, word 84"
+bits of a word,45 w0 & ffff0000 = 10000,room_motion,More than once.,1,1,0,0,0,"scene 503, script 1.0, word 2066"
+bits of a word,45 w0 & ffff0000 = 20000,room_motion,More than once.,16,14,0,0,0,"scene 503, script 1.0, word 3348"
+bits of a word,45 w0 & ffff0000 = 30000,room_motion,More than once.,2,1,0,0,0,"scene 503, script 1.0, word 1383"
+bits of a word,45 w0 & ffff0000 = a0000,room_motion,More than once.,24,24,0,0,0,"room 18a, script 2.150, word 89"
+bits of a word,45 w0 & ffff0000 = ffff0000,room_motion,For ever.,170,67,0,0,0,"room 2e, script 2.0, word 151"
+bits of a word,4d w0 & 1,object_fade,The colour to begin with is given.,2,1,0,0,0,"scene 516, script 2.0, word 790"
+bits of a word,4d w0 & 2,object_fade,A colour follows.,65,33,0,0,0,"person 264 part 1121, script 2.15, word 175"
+bits of a word,4d w0 & 4,object_fade,The colour changes along a smooth curve.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 175"
+bits of a word,4d w0 & 20,object_fade,The opacity to begin with is given.,3,1,0,0,0,"scene 708, script 7.0, word 2232"
+bits of a word,4d w0 & 40,object_fade,An opacity in the colour follows.,33,13,0,0,0,"room 2e, script 2.256, word 25"
+bits of a word,4d w0 & 80,object_fade,The opacity changes along a smooth curve.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 519"
+bits of a word,4d w0 & 400,object_fade,The size to begin with is given.,1,1,0,0,0,"scene 708, script 7.0, word 2485"
+bits of a word,4d w0 & 800,object_fade,A size follows.,1,1,0,0,0,"scene 708, script 7.0, word 2485"
+bits of a word,4d w0 & 1000,object_fade,The size changes along a smooth curve.,0,0,0,0,0,
+bits of a word,4d w0 & 2000,object_fade,The share of the palettes to begin with is given.,0,0,0,0,0,
+bits of a word,4d w0 & 4000,object_fade,A share of a blend of palettes follows.,0,0,0,0,0,
+bits of a word,4d w0 & 8000,object_fade,The share changes along a smooth curve.,0,0,0,0,0,
+bits of a word,4d w0 & 10000,object_fade,The opacity of the whole to begin with is given.,0,0,0,0,0,
+bits of a word,4d w0 & 20000,object_fade,An opacity of the whole follows.,2,1,0,0,0,"room 3de, script 2.256, word 132"
+bits of a word,4d w0 & 40000,object_fade,It changes along a smooth curve.,0,0,0,0,0,
+bits of a word,4d w0 & 10000000,object_fade,Again and again.,0,0,0,0,0,
+bits of a word,4d w0 & 40000000,object_fade,Also all below the part.,17,9,0,0,0,"room 2e, script 2.256, word 25"
+bits of a word,4e w0 & ff0000 = 0,room_ask,Whether it is hidden.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = 10000,room_ask,X in the room.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = 20000,room_ask,Y in the room.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = 30000,room_ask,Z in the room.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = 40000,room_ask,Own x.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = 50000,room_ask,Own y.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = 60000,room_ask,Own z.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = 70000,room_ask,Turn up and down in the room.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = 80000,room_ask,Turn sideways in the room.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = 90000,room_ask,Roll in the room.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = a0000,room_ask,Own turn up and down.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = b0000,room_ask,Own turn sideways.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = c0000,room_ask,Own roll.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = d0000,room_ask,The time its motion is at.,0,0,0,0,0,
+bits of a word,4e w0 & ff0000 = e0000,room_ask,The number its motion holds for scripts now.,4,1,0,0,0,"room 3de, script 2.256, word 48"
+bits of a word,52 w0 & 1,camera_place,The angle.,67,38,0,0,0,"person 264 part 1121, script 2.15, word 134"
+bits of a word,52 w0 & 2,camera_place,The angle counts from where the target looks.,37,37,0,0,0,"person 264 part 1121, script 2.15, word 134"
+bits of a word,52 w0 & 4,camera_place,The distance.,29,29,0,0,0,"person 264 part 1121, script 2.15, word 134"
+bits of a word,52 w0 & 8,camera_place,The height.,29,29,0,0,0,"person 264 part 1121, script 2.15, word 134"
+bits of a word,52 w0 & 10,camera_place,The whole distance.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 148"
+bits of a word,55 w0 & 1,camera_look,Who is followed stays.,75,71,0,0,0,"person 264 part 1121, script 2.15, word 305"
+bits of a word,55 w0 & 1 = 0,camera_look,"Who is followed, and how long.",539,410,100,1,6,"room 1f8, script 2.100, word 772"
+bits of a word,55 w0 & 2,camera_look,An offset.,103,72,0,0,0,"person 264 part 1121, script 2.15, word 126"
+bits of a word,55 w0 & 4,camera_look,The offset turns with him.,67,39,0,0,0,"room 81, script 2.350, word 27"
+bits of a word,55 w0 & 8,camera_look,A turn.,32,5,0,0,0,"room 81, script 2.350, word 27"
+bits of a word,55 w0 & 10,camera_look,How much he counts.,115,43,0,0,0,"room 81, script 2.350, word 27"
+bits of a word,55 w0 & 20,camera_look,Smallest and largest height of the target.,48,10,0,0,0,"room 81, script 2.350, word 27"
+bits of a word,57 w0 & 1,camera_shake,Swings along x.,6,5,1,0,0,"scene 653, script 2.0, word 698"
+bits of a word,57 w0 & 2,camera_shake,Swings along y.,65,29,1,0,0,"person 1083 part 3756, script 55, word 9"
+bits of a word,57 w0 & 4,camera_shake,Swings along z.,7,6,1,0,0,"scene 403, script 3.0, word 604"
+bits of a word,57 w0 & 8,camera_shake,Half waves.,29,13,0,0,0,"room 292, script 2.101, word 261"
+bits of a word,57 w0 & 10,camera_shake,The speed changes only once a wave.,37,9,0,0,0,"person 7 part 574, script 3, word 264"
+bits of a word,57 w0 & 20,camera_shake,The size changes only once a wave.,22,8,0,0,0,"room 292, script 2.101, word 261"
+bits of a word,57 w0 & 40,camera_shake,Ends when the size changes its sign.,36,8,0,0,0,"person 7 part 574, script 3, word 264"
+bits of a word,57 w0 & 80,camera_shake,Begins at the full swing.,2,2,0,0,0,"scene 429, script 2.0, word 605"
+bits of a word,57 w0 & 300 = 0,camera_shake,Lasts a time in 1/60 s.,6,5,0,0,0,"file 3425, script 43_70011028.2.2, word 30"
+bits of a word,57 w0 & 300 = 100,camera_shake,Lasts a number of waves.,37,18,0,0,0,"person 1083 part 3756, script 55, word 9"
+bits of a word,57 w0 & 300 = 200,camera_shake,Lasts without end.,25,11,1,0,0,"room 292, script 2.101, word 261"
+bits of a word,57 w0 & 300 = 300,camera_shake,Lasts without end.,0,0,0,0,0,
+bits of a word,62 w0 & 1,sprite,The switches of the sprite.,81,28,4333,78,0,"person 122 part 1098, script 4, word 703"
+bits of a word,62 w0 & 2,sprite,Its order of drawing.,80,28,4333,78,0,"person 122 part 1098, script 4, word 703"
+bits of a word,62 w0 & 4,sprite,Its place.,80,28,4333,78,0,"person 122 part 1098, script 4, word 703"
+bits of a word,62 w0 & 8,sprite,The colours of its picture.,65,16,0,0,0,"file 3038, script 0_700108ab.2.1, word 82"
+bits of a word,62 w0 & 10,sprite,Its place in the picture.,66,17,0,78,0,"person 122 part 1098, script 4, word 703"
+bits of a word,62 w0 & 20,sprite,Its middle.,80,28,0,78,0,"person 122 part 1098, script 4, word 703"
+bits of a word,62 w0 & 40,sprite,Its size.,80,28,4333,78,0,"person 122 part 1098, script 4, word 703"
+bits of a word,62 w0 & 80,sprite,Its colour.,80,28,4333,78,0,"person 122 part 1098, script 4, word 703"
+bits of a word,62 w0 & 100,sprite,Its scale.,80,28,0,78,0,"person 122 part 1098, script 4, word 703"
+bits of a word,62 w0 & 200,sprite,Its turn.,80,28,619,78,0,"person 122 part 1098, script 4, word 703"
+bits of a word,62 w0 & 400,sprite,How it is blended.,58,22,0,0,0,"person 122 part 1098, script 4, word 703"
+bits of a word,62 w0 & 800,sprite,Whether it is smoothed.,58,22,0,0,0,"person 122 part 1098, script 4, word 703"
+bits of a word,68 w0 & 100,screen_look,Its opacity.,35,35,0,0,0,"person 264 part 1121, script 2.15, word 534"
+bits of a word,68 w0 & 200,screen_look,The share that is kept.,35,35,0,0,0,"person 264 part 1121, script 2.15, word 534"
+bits of a word,68 w0 & 400,screen_look,A colour for the new picture.,35,35,0,0,0,"person 264 part 1121, script 2.15, word 534"
+bits of a word,68 w0 & 800,screen_look,A colour for the old picture.,35,35,0,0,0,"person 264 part 1121, script 2.15, word 534"
+bits of a word,68 w0 & 1000,screen_look,The movement of the four edges.,35,35,0,0,0,"person 264 part 1121, script 2.15, word 534"
+bits of a word,6a w0 & 10000000,sprite_move,Along a smooth curve.,0,0,0,0,0,
+bits of a word,6a w0 & 20000000,sprite_move,Backwards.,0,0,0,0,0,
+bits of a word,6a w0 & c0000000 = 0,sprite_move,Stops at the end.,0,0,0,0,0,
+bits of a word,6a w0 & c0000000 = 40000000,sprite_move,Begins again at the end.,131,23,0,24,0,"person 122 part 1098, script 4, word 718"
+bits of a word,6a w0 & c0000000 = 80000000,sprite_move,Goes back and forth.,0,0,0,0,0,
+bits of a word,75 w0 & 1f0000 = 70000,sound,Set of sounds 7.,82,59,0,0,0,"person 264 part 1034, script 3, word 87"
+bits of a word,75 w0 & 1f0000 = 80000,sound,Set of sounds 8.,2069,942,0,1,1,"room 16, script 2.298, word 3"
+bits of a word,75 w0 & 1f0000 = 90000,sound,Set of sounds 9.,1294,245,1,0,0,"scene 400, script 1.0, word 1224"
+bits of a word,75 w0 & 1f0000 = f0000,sound,The person's own set.,909,769,0,0,0,"person 24 part 603, script 33, word 16"
+bits of a word,75 w0 & 1f0000 = 1d0000,sound,Speech of the scene (1d).,4479,819,0,0,12,"room 1f8, script 2.108, word 107"
+bits of a word,75 w0 & 1f0000 = 1e0000,sound,Speech of the scene (1e).,541,215,0,0,0,"person 24 part 875, script 2.299, word 219"
+bits of a word,75 w0 & 1f0000 = 1f0000,sound,Speech (1f).,1,1,0,0,0,"scene 416, script 23.0, word 2809"
+bits of a word,75 w0 & e00000 = 200000,sound,Is one of the script's sounds.,6553,1261,1,0,12,"room 1f8, script 2.108, word 107"
+bits of a word,75 w0 & e00000 = 400000,sound,Is speech (kind 2).,31,1,0,0,0,"person 289 part 634, script 4, word 9"
+bits of a word,75 w0 & e00000 = 600000,sound,Is one of the actor's sounds.,2711,1446,0,2,0,"room 16, script 2.202, word 61"
+bits of a word,75 w0 & e00000 = 800000,sound,Is a noise of the room or of steps (kind 4).,2249,1159,0,1,2,"room 16, script 2.298, word 3"
+bits of a word,75 w0 & e00000 = a00000,sound,Is one of the sounds of kind 5.,1,1,0,0,0,"file 3030, script 1_7001084e.2.2, word 13"
+bits of a word,a0 w0 & 1000000,actor_order,Somebody else than the own actor strikes.,164,32,0,0,0,"person 264 part 1034, script 3, word 231"
+bits of a word,a0 w0 & 2000000,actor_order,The one who is hit is named.,164,32,0,0,0,"person 264 part 1034, script 3, word 231"
+window order,1b window 1 order 1,window,Window 1 (Client List of the guild) opens.,2,2,0,0,1,"person 264 part 1116, script 4, word 65"
+window order,1b window 1 order 2,window,Window 1 (Client List of the guild) closes.,6,2,0,0,0,"person 264 part 1116, script 4, word 92"
+window order,1b window 1 order 3,window,Window 1 (Client List of the guild) is shown.,1,1,0,0,0,"person 264 part 1116, script 4, word 83"
+window order,1b window 1 order 5,window,Window 1 (Client List of the guild) tells its answer.,5,2,0,0,0,"person 264 part 1116, script 4, word 86"
+window order,1b window 1 order 6,window,Window 1 (Client List of the guild) tells a second number.,2,2,0,0,1,"person 264 part 1116, script 4, word 67"
+window order,1b window 1 order b,window,Window 1 (Client List of the guild) comes in.,1,1,0,0,0,"person 32 part 1197, script 2.5, word 43"
+window order,1b window 1 order c,window,Window 1 (Client List of the guild) goes out.,3,1,0,0,0,"person 32 part 1197, script 2.5, word 70"
+window order,1b window 2 order 1,window,Window 2 (the leader's money) opens.,49,27,0,0,0,"person 72 part 1685, script 4, word 565"
+window order,1b window 2 order 2,window,Window 2 (the leader's money) closes.,37,28,0,0,0,"person 72 part 1685, script 4, word 603"
+window order,1b window 2 order 5,window,Window 2 (the leader's money) tells its answer.,120,26,0,0,0,"person 72 part 1685, script 4, word 570"
+window order,1b window 2 order b,window,Window 2 (the leader's money) comes in.,39,27,0,0,0,"person 72 part 1685, script 4, word 567"
+window order,1b window 2 order c,window,Window 2 (the leader's money) goes out.,45,25,0,0,0,"person 72 part 1685, script 4, word 594"
+window order,1b window 3 order 1,window,Window 3 (what a battle brought) opens.,5,5,0,0,0,"file 187, script 1.0, word 470"
+window order,1b window 3 order 2,window,Window 3 (what a battle brought) closes.,4,4,0,0,0,"file 187, script 1.0, word 513"
+window order,1b window 3 order 3,window,Window 3 (what a battle brought) is shown.,2,2,0,0,0,"room 5f, script 2.300, word 23"
+window order,1b window 3 order 5,window,Window 3 (what a battle brought) tells its answer.,11,7,0,0,0,"room 5f, script 2.300, word 26"
+window order,1b window 3 order b,window,Window 3 (what a battle brought) comes in.,5,5,0,0,0,"file 187, script 1.0, word 504"
+window order,1b window 4 order 1,window,Window 4 (data of an enemy) opens.,1,1,0,0,0,"room 2b, script 2.300, word 34"
+window order,1b window 4 order 3,window,Window 4 (data of an enemy) is shown.,2,2,0,0,0,"room 5f, script 2.300, word 32"
+window order,1b window 4 order 5,window,Window 4 (data of an enemy) tells its answer.,3,3,0,0,0,"room 5f, script 2.300, word 35"
+window order,1b window 4 order b,window,Window 4 (data of an enemy) comes in.,1,1,0,0,0,"room 2b, script 2.300, word 36"
+window order,1b window 5 order 2,window,Window 5 (name of the place) closes.,1,1,0,0,0,"scene 800, script 4.0, word 6"
+window order,1b window 5 order 3,window,Window 5 (name of the place) is shown.,2,2,0,0,0,"room 14e, script 2.0, word 67"
+window order,1b window 5 order 7 /1,window,"Window 5 (name of the place) gets new contents, which follow in the command.",615,609,0,1,3,"room 16, script 2.0, word 175"
+window order,1b window 6,window,Window 6 (what is said): no order from any script.,0,0,0,0,0,
+window order,1b window 7 order 1,window,Window 7 (shop) opens.,99,37,0,0,1,"person 48 part 1053, script 4, word 318"
+window order,1b window 7 order 2,window,Window 7 (shop) closes.,55,38,0,0,0,"person 48 part 1053, script 4, word 365"
+window order,1b window 7 order 5,window,Window 7 (shop) tells its answer.,104,37,0,0,2,"person 48 part 1053, script 4, word 327"
+window order,1b window 7 order 7 /1,window,"Window 7 (shop) gets new contents, which follow in the command.",103,37,0,0,2,"person 48 part 1053, script 4, word 320"
+window order,1b window 7 order b,window,Window 7 (shop) comes in.,99,37,0,0,1,"person 48 part 1053, script 4, word 325"
+window order,1b window 7 order c,window,Window 7 (shop) goes out.,52,37,0,0,1,"person 48 part 1053, script 4, word 355"
+window order,1b window 7 order 3e8,window,Window 7 (shop) tells its number +1c.,2,2,0,0,0,"person 48 part 1053, script 4, word 349"
+window order,1b window 7 order 3e9,window,Window 7 (shop) tells its number +20.,2,2,0,0,0,"person 48 part 1053, script 4, word 343"
+window order,1b window 8 order 2,window,Window 8 (HP of the player) closes.,3,3,0,0,0,"file 187 part 6, script 1.0, word 348"
+window order,1b window 8 order a,window,Window 8 (HP of the player) makes room for the menu of the battle.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 555"
+window order,1b window 8 order b,window,Window 8 (HP of the player) comes in.,42,38,0,0,0,"person 264 part 1121, script 2.15, word 566"
+window order,1b window 8 order c,window,Window 8 (HP of the player) goes out.,22,9,0,0,0,"file 187 part 6, script 1.0, word 325"
+window order,1b window 9 order 1,window,Window 9 (question with answers) opens.,9,5,0,1,0,"file 187 part 6, script 1.0, word 150"
+window order,1b window 9 order 2,window,Window 9 (question with answers) closes.,39,22,0,3,0,"person 264 part 1110, script 4, word 34"
+window order,1b window 9 order 5,window,Window 9 (question with answers) tells its answer.,39,22,0,6,0,"person 264 part 1110, script 4, word 28"
+window order,1b window 9 order 7 /1,window,"Window 9 (question with answers) gets new contents, which follow in the command.",43,22,0,6,0,"person 264 part 1110, script 4, word 17"
+window order,1b window 10 order 1,window,Window 10 (a thing or money is found) opens.,45,45,0,0,0,"room 47, script 2.202, word 126"
+window order,1b window 10 order 5,window,Window 10 (a thing or money is found) tells its answer.,86,45,0,0,716,"room 47, script 2.202, word 172"
+window order,1b window 10 order 7 /1,window,"Window 10 (a thing or money is found) gets new contents, which follow in the command.",45,45,0,0,0,"room 47, script 2.202, word 168"
+window order,1b window 12 order 1,window,Window 12 (game with four reels) opens.,4,4,0,0,0,"person 132 part 345, script 4, word 164"
+window order,1b window 12 order 2,window,Window 12 (game with four reels) closes.,4,4,0,0,0,"person 132 part 345, script 4, word 201"
+window order,1b window 12 order 5,window,Window 12 (game with four reels) tells its answer.,8,4,0,0,0,"person 132 part 345, script 4, word 169"
+window order,1b window 12 order b,window,Window 12 (game with four reels) comes in.,4,4,0,0,0,"person 132 part 345, script 4, word 166"
+window order,1b window 13 order 1,window,Window 13 (List of Friends) opens.,4,4,0,1,0,"room 1f8, script 2.100, word 82"
+window order,1b window 13 order 2,window,Window 13 (List of Friends) closes.,4,4,0,1,0,"room 1f8, script 2.100, word 290"
+window order,1b window 13 order 5,window,Window 13 (List of Friends) tells its answer.,8,4,0,2,0,"room 1f8, script 2.100, word 111"
+window order,1b window 13 order b,window,Window 13 (List of Friends) comes in.,4,4,0,1,0,"room 1f8, script 2.100, word 109"
+window order,1b window 13 order c,window,Window 13 (List of Friends) goes out.,4,4,0,1,0,"room 1f8, script 2.100, word 282"
+window order,1b window 14 order 2,window,Window 14 (numbers over the fighters) closes.,3,3,0,0,0,"file 187 part 6, script 1.0, word 327"
+window order,1b window 14 order 7 /1,window,"Window 14 (numbers over the fighters) gets new contents, which follow in the command.",328,32,0,0,0,"person 264 part 1034, script 3, word 239"
+window order,1b window 14 order a,window,Window 14 (numbers over the fighters) makes room for the menu of the battle.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 80"
+window order,1b window 14 order b,window,Window 14 (numbers over the fighters) comes in.,7,7,0,0,0,"file 187, script 1.0, word 275"
+window order,1b window 15 order 1,window,Window 15 (a figure in the scene) opens.,1,1,0,0,0,"file 187 part 1, script 1.0, word 244"
+window order,1b window 15 order 7,window,Window 15 (a figure in the scene) gets new contents.,1,1,0,0,0,"file 187 part 1, script 1.0, word 246"
+window order,1b window 15 order 8,window,Window 15 (a figure in the scene) is held.,1,1,0,0,0,"file 187 part 1, script 1.0, word 308"
+window order,1b window 15 order b,window,Window 15 (a figure in the scene) comes in.,4,4,0,0,0,"file 187, script 1.0, word 285"
+window order,1b window 16 order 2,window,Window 16 (effects of commands and links) closes.,3,3,0,0,0,"file 187 part 6, script 1.0, word 350"
+window order,1b window 16 order a,window,Window 16 (effects of commands and links) makes room for the menu of the battle.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 557"
+window order,1b window 16 order b,window,Window 16 (effects of commands and links) comes in.,35,35,0,0,0,"person 264 part 1121, script 2.15, word 568"
+window order,1b window 16 order c,window,Window 16 (effects of commands and links) goes out.,3,3,0,0,0,"file 187 part 6, script 1.0, word 329"
+window order,1b window 17 order 1,window,Window 17 (the 20 lessons) opens.,1,1,0,0,0,"scene 800, script 3.0, word 1189"
+window order,1b window 17 order 2,window,Window 17 (the 20 lessons) closes.,1,1,0,0,0,"scene 800, script 3.0, word 1237"
+window order,1b window 17 order 5,window,Window 17 (the 20 lessons) tells its answer.,2,1,0,0,0,"scene 800, script 3.0, word 1194"
+window order,1b window 17 order b,window,Window 17 (the 20 lessons) comes in.,1,1,0,0,0,"scene 800, script 3.0, word 1191"
+window order,1b window 17 order c,window,Window 17 (the 20 lessons) goes out.,1,1,0,0,0,"scene 800, script 3.0, word 1228"
+window order,1b window 18 order 1,window,Window 18 (world map) opens.,2,2,0,0,0,"file 2538, script 0_700108a7.2.2, word 20"
+window order,1b window 18 order 2,window,Window 18 (world map) closes.,1,1,0,0,0,"scene 800, script 4.0, word 383"
+window order,1b window 18 order 5,window,Window 18 (world map) tells its answer.,3,1,0,0,0,"scene 800, script 4.0, word 326"
+window order,1b window 18 order 7 /1,window,"Window 18 (world map) gets new contents, which follow in the command.",24,1,0,0,0,"scene 800, script 4.0, word 12"
+window order,1b window 18 order b,window,Window 18 (world map) comes in.,1,1,0,0,0,"scene 800, script 4.0, word 332"
+window order,1b window 18 order c,window,Window 18 (world map) goes out.,1,1,0,0,0,"scene 800, script 4.0, word 374"
+window order,1b window 19 order 1,window,Window 19 (save or load) opens.,3,3,0,0,0,"file 3030, script 1_7001084e.2.2, word 23"
+window order,1b window 19 order 2,window,Window 19 (save or load) closes.,3,3,0,0,0,"file 3030, script 1_7001084e.2.2, word 41"
+window order,1b window 19 order 5,window,Window 19 (save or load) tells its answer.,6,3,0,0,0,"file 3030, script 1_7001084e.2.2, word 26"
+window order,1b window 20 order 1,window,Window 20 (somebody leaves the party) opens.,65,30,0,0,0,"scene 424, script 1.0, word 3606"
+window order,1b window 20 order 2,window,Window 20 (somebody leaves the party) closes.,30,30,0,0,0,"scene 424, script 1.0, word 3651"
+window order,1b window 20 order 5,window,Window 20 (somebody leaves the party) tells its answer.,82,30,0,0,0,"scene 424, script 1.0, word 3636"
+window order,1b window 20 order 7 /1,window,"Window 20 (somebody leaves the party) gets new contents, which follow in the command.",41,30,0,0,0,"scene 424, script 1.0, word 3630"
+window order,1b window 20 order b,window,Window 20 (somebody leaves the party) comes in.,41,30,0,0,0,"scene 424, script 1.0, word 3633"
+window order,1b window 20 order c,window,Window 20 (somebody leaves the party) goes out.,41,30,0,0,0,"scene 424, script 1.0, word 3642"
+window order,1b window 21 order 1,window,"Window 21 (HP, gauge and portraits) opens.",3,3,0,0,0,"file 187 part 6, script 3.0, word 5"
+window order,1b window 21 order 2,window,"Window 21 (HP, gauge and portraits) closes.",6,6,0,0,0,"file 187 part 6, script 1.0, word 352"
+window order,1b window 21 order 5,window,"Window 21 (HP, gauge and portraits) tells its answer.",3,3,0,0,0,"file 187 part 6, script 3.0, word 24"
+window order,1b window 21 order a,window,"Window 21 (HP, gauge and portraits) makes room for the menu of the battle.",28,28,0,0,0,"person 264 part 1121, script 2.15, word 559"
+window order,1b window 21 order b,window,"Window 21 (HP, gauge and portraits) comes in.",38,37,0,0,0,"person 264 part 1121, script 2.15, word 570"
+window order,1b window 21 order c,window,"Window 21 (HP, gauge and portraits) goes out.",17,7,0,0,0,"file 187 part 6, script 1.0, word 331"
+window order,1b window 22,window,Window 22 (the friends' book): no order from any script.,0,0,0,0,0,
+window order,1b window 23 order 2,window,Window 23 (added to Friend List) closes.,184,177,0,0,0,"person 24 part 875, script 4, word 342"
+window order,1b window 23 order 5,window,Window 23 (added to Friend List) tells its answer.,184,177,0,0,0,"person 24 part 875, script 4, word 336"
+window order,1b window 23 order 7 /1,window,"Window 23 (added to Friend List) gets new contents, which follow in the command.",184,177,0,0,0,"person 24 part 875, script 4, word 332"
+window order,1b window 24 order 1,window,Window 24 (Obtained) opens.,761,375,0,2,0,"room 16, script 2.205, word 126"
+window order,1b window 24 order 2,window,Window 24 (Obtained) closes.,401,375,0,1,0,"room 16, script 2.205, word 198"
+window order,1b window 24 order 5,window,Window 24 (Obtained) tells its answer.,1200,375,0,3,0,"room 16, script 2.205, word 174"
+window order,1b window 24 order 7 /1,window,"Window 24 (Obtained) gets new contents, which follow in the command.",400,375,0,1,0,"room 16, script 2.205, word 170"
+window order,1b window 24 order b,window,Window 24 (Obtained) comes in.,400,375,0,1,0,"room 16, script 2.205, word 180"
+window order,1b window 24 order c,window,Window 24 (Obtained) goes out.,400,375,0,1,0,"room 16, script 2.205, word 189"
+window order,1b window 25,window,Window 25 (black bars): no order from any script.,0,0,0,0,0,
+window order,1b window 26,window,Window 26 (the clock): no order from any script.,0,0,0,0,0,
+window order,1b window 27 order 1,window,Window 27 (sum of the damage) opens.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 82"
+window order,1b window 27 order 2,window,Window 27 (sum of the damage) closes.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 564"
+window order,1b window 27 order 7 /1,window,"Window 27 (sum of the damage) gets new contents, which follow in the command.",328,32,0,0,0,"person 264 part 1034, script 3, word 243"
+window order,1b window 27 order b,window,Window 27 (sum of the damage) comes in.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 84"
+window text,5 from 3,text file,The text of window 5 comes from the text file of the room.,615,609,0,1,3,"room 16, script 2.0, word 175"
+window text,9 from 1,text file,The text of window 9 comes from the text file of the actor.,4,4,0,0,0,"person 264 part 1110, script 4, word 17"
+window text,9 from 2,text file,The text of window 9 comes from the packs of the scene.,31,15,0,0,0,"scene 416, script 26.0, word 629"
+window text,9 from 3,text file,The text of window 9 comes from the text file of the room.,8,3,0,6,0,"room 8f, script 2.100, word 127"
+clock,12,clock,Sets the clock in use.,23,20,26,0,0,"person 265 part 15, script 2.6, word 278"
+clock,12 /01,clock,Sets clock 0.,0,0,0,0,0,
+clock,12 /02,clock,Sets clock 1.,0,0,0,0,0,
+clock,12 /04,clock,Puts into a variable the clock in use.,2049,549,5,0,291,"room 106, script 2.297, word 3"
+clock,12 /08,clock,Sets from a variable the clock in use.,7,7,0,0,0,"scene 600, script 12.0, word 622"
+clock,12 /10,clock,Sets the clock in use and the day plans of the people follow.,35,35,0,0,0,"person 265 part 6, script 2.2, word 103"
+clock,12 /18,clock,Sets from a variable the clock in use and the day plans of the people follow.,12,11,0,0,0,"scene 502, script 2.0, word 449"
+clock,13,clock_switch,Leaves going or standing as it is: the clock in use.,0,0,0,0,0,
+clock,13 /01,clock_switch,Leaves going or standing as it is: clock 0.,0,0,0,0,0,
+clock,13 /02,clock_switch,Leaves going or standing as it is: clock 1.,0,0,0,0,0,
+clock,13 /20,clock_switch,Leaves going or standing as it is: the clock in use and uses this clock from now on.,0,0,0,0,0,
+clock,13 /40,clock_switch,Stops the clock in use.,36,36,5,0,0,"person 265 part 28, script 2.7, word 6"
+clock,13 /80,clock_switch,Lets run the clock in use.,26,26,0,0,0,"person 264 part 1110, script 4, word 1019"
+clock asked,4,calendar,"The calendar is compared: hour, as one number in 1/60 seconds.",83,57,0,0,0,"person 265 part 6, script 2.2, word 17"
+clock asked,6,calendar,"The calendar is compared: minute hour, as one number in 1/60 seconds.",631,164,0,0,0,"room 136, script 2.213, word 14"
+clock asked,7,calendar,"The calendar is compared: second minute hour, as one number in 1/60 seconds.",81,39,0,0,0,"person 265 part 6, script 2.3, word 13"
+condition,0,always,Always holds.,0,0,0,0,0,
+condition,1 one,flags,One flag.,31507,5039,0,48,1736,"room 16, script 2.0, word 3"
+condition,1 several,flags,Several neighbouring flags as one number.,3723,1814,788,4,194,"room 16, script 2.202, word 57"
+condition,2,variable,Asks a variable.,55865,10740,4583,293,5532,"room 16, script 2.0, word 91"
+condition,3 all held,buttons,All the buttons are held.,3,2,0,0,0,"scene 811, script 1.0, word 629"
+condition,3 all pressed,buttons,All the buttons were just pressed.,813,809,0,0,1,"room 46, script 2.1, word 19"
+condition,3 any held,buttons,One of the buttons is held.,0,0,0,4,0,"room 3e2, script 2.120, word 75"
+condition,3 any pressed,buttons,One of the buttons was just pressed.,366,340,284,75,1,"room 8e, script 2.100, word 82"
+condition,4,clock,Asks the calendar.,795,242,0,0,0,"room 136, script 2.213, word 14"
+condition,5 answer,answer,"The answer picked in a choice (1 = the first, 0 = left or time over).",305,125,7,52,2,"person 120 part 397, script 4, word 82"
+condition,5 time,answer,"How long the text has stood still for the choice or the wait, in 1/60 s.",0,0,0,0,0,
+condition,6 actor,near,An actor is within a distance of another one.,607,170,0,0,148,"person 96 part 2162, script 2.1, word 98"
+condition,6 place,near,An actor is within a distance of a place.,2520,960,0,0,292,"room 2e, script 2.99, word 492"
+condition,6 actor flat,near,"An actor is within a distance of another one, the height does not count.",39,30,0,0,0,"person 1008 part 115, script 2.1, word 47"
+condition,6 place flat,near,"An actor is within a distance of a place, the height does not count.",25,16,0,0,0,"person 1056 part 150, script 2.2, word 271"
+condition,7,actor value,Asks a value of an actor.,14986,2745,389,46,637,"room 2e, script 2.99, word 122"
+condition,8 0,group,Somebody leads the party.,9103,2525,0,37,11,"room 16, script 2.202, word 3"
+condition,8 1,group,Somebody is in the party.,699,375,0,14,0,"room 1f8, script 2.100, word 292"
+condition,8 2,group,Somebody is a person.,0,0,0,0,0,
+condition,8 3,group,Somebody is a creature (number 1001 to 1176).,0,0,0,0,0,
+condition,8 4,group,Somebody is a thing (number 2001 to 2250).,0,0,0,0,0,
+condition,8 5,group,Somebody is a weapon or something worn (number 3001 to 3186).,0,0,0,0,0,
+condition,8 6,group,Somebody is an effect (number 4001 to 4299).,0,0,0,0,0,
+condition,8 7,group,Somebody takes part in the fight.,2,2,0,0,0,"person 1012 part 89, script 33, word 14"
+condition,9 actor,facing,Somebody looks towards an actor.,500,237,0,0,148,"person 96 part 2162, script 2.1, word 102"
+condition,9 direction,facing,Somebody looks in a direction.,270,264,0,1,1,"room 1f8, script 2.100, word 9"
+condition,9 place,facing,Somebody looks towards a place.,1430,768,0,0,2,"room 46, script 2.1, word 265"
+condition,9 actor same way,facing,Somebody looks the same way as an actor.,0,0,0,0,0,
+condition,9 place same way,facing,Somebody looks the way a place is turned.,791,769,0,0,1,"room 46, script 2.1, word 16"
+condition,a exists,script,A script exists.,2186,979,21,3,2,"room 16, script 2.0, word 60"
+condition,a runs,script,A script runs.,4450,1379,1,6,1038,"room 46, script 2.1, word 56"
+condition,"a exists, of an actor",script,A script of a certain actor exists.,56,28,0,0,0,"person 264 part 1121, script 2.15, word 33"
+condition,"a runs, of an actor",script,A script of a certain actor runs.,29881,4161,0,0,536,"person 24 part 875, script 0.1, word 30"
+condition,"a runs, number in a variable",script,The script whose number is in a variable runs.,2,1,0,0,0,"room f9, script 2.256, word 134"
+condition,b 0,ground,Under an actor: first number of the ground.,1,1,0,0,0,"room 254, script 2.256, word 75"
+condition,b 0 anybody,ground,Under any actor at all: first number of the ground.,0,0,0,0,0,
+condition,b 1,ground,Under an actor: second number of the ground.,2,1,0,0,0,"person 1017 part 359, script 2.3, word 6"
+condition,b 1 anybody,ground,Under any actor at all: second number of the ground.,0,0,0,0,0,
+condition,b 2,ground,Under an actor: door number of the ground.,17,8,0,0,0,"room 2a1, script 2.100, word 52"
+condition,b 2 anybody,ground,Under any actor at all: door number of the ground.,0,0,0,0,0,
+condition,b 3,ground,Under an actor: first event number.,66,43,0,0,0,"room 1f8, script 2.111, word 125"
+condition,b 3 anybody,ground,Under any actor at all: first event number.,21,21,0,0,0,"room f0, script 2.200, word 39"
+condition,b 4,ground,Under an actor: second event number.,30,29,0,0,0,"room 136, script 2.213, word 53"
+condition,b 4 anybody,ground,Under any actor at all: second event number.,0,0,0,0,0,
+condition,b 5,ground,Under an actor: third event number.,39,35,0,1,0,"room 1f8, script 2.111, word 133"
+condition,b 5 anybody,ground,Under any actor at all: third event number.,0,0,0,0,0,
+condition,b 6,ground,Under an actor: camera area.,0,0,0,0,0,
+condition,b 6 anybody,ground,Under any actor at all: camera area.,0,0,0,0,0,
+condition,c person,room,Somebody is in a room by his record.,175,130,0,0,0,"room 241, script 2.100, word 12"
+condition,c loaded 0,room,A certain room is loaded in place 0.,28,14,0,0,0,"person 1056 part 162, script 4, word 124"
+condition,c loaded 1,room,A certain room is loaded in place 1.,0,0,0,0,0,
+condition,c loaded 2,room,A certain room is loaded in place 2.,0,0,0,0,0,
+condition,c loaded 3,room,A certain room is loaded in place 3.,0,0,0,0,0,
+condition,d today,day plan,Which day plan somebody has.,409,247,0,5,0,"room 1f8, script 2.100, word 364"
+condition,d day before,day plan,Which day plan somebody had the day before.,0,0,0,0,0,
+condition,e,has a model,"Somebody is there, has his model and is not hidden.",14040,9828,0,6,124,"room 16, script 2.202, word 20"
+condition,f,last fight,Asks how the last fight went.,57,30,0,0,0,"room 5f, script 2.300, word 11"
+condition,10 all,things,How many places are taken in both lists of things.,1,1,0,0,0,"scene 418, script 2.0, word 1989"
+condition,10 one,things,How many of a thing somebody has.,397,124,3146,54,0,"person 72 part 1685, script 4, word 434"
+condition,"10 one, in a variable",things,How many somebody has of the thing whose number is in a variable.,26,2,0,0,0,"person 136 part 435, script 4, word 773"
+condition,11 actor,wall,A wall lies between two actors.,128,48,0,0,93,"person 96 part 2162, script 2.1, word 2960"
+condition,11 point,wall,A wall lies between an actor and a point so far away in a direction.,199,91,0,0,62,"person 96 part 2162, script 2.1, word 935"
+condition,12 actor,height,How high an actor is over the floor.,65,63,0,0,0,"person 4022 part 17, script 2.1, word 24"
+condition,12 place,height,How high a place is over the floor.,0,0,0,0,0,
+condition,13 all,hits landed,"How many hits of his present attack have landed, guarded ones too.",87,84,0,0,0,"person 1128 part 981, script 53, word 95"
+condition,13 not guarded,hits landed,"How many hits of his present attack have landed, without guarded ones.",0,0,0,0,0,
+comparison,0,equal to,The value is equal to a number.,54720,6430,5147,280,3574,"room 16, script 2.0, word 3"
+comparison,0 turned,not equal to,The value is not equal to a number.,31000,9001,3239,189,4125,"room 16, script 2.0, word 7"
+comparison,0 turned with a variable,not equal to,The value is not equal to a variable.,5054,4045,0,0,0,"room 1f8, script 2.111, word 10"
+comparison,0 with a variable,equal to,The value is equal to a variable.,1830,1467,136,25,1,"room 1f8, script 2.100, word 332"
+comparison,not 3,not,The answer of condition 3 (buttons) is turned round.,1171,1145,146,34,2,"room 46, script 2.1, word 19"
+comparison,not 6,not,The answer of condition 6 (near) is turned round.,2073,392,0,0,346,"room 2e, script 2.99, word 492"
+comparison,not 8,not,The answer of condition 8 (group) is turned round.,6759,2280,0,41,8,"room 16, script 2.202, word 3"
+comparison,not 9,not,The answer of condition 9 (facing) is turned round.,1654,1372,0,1,150,"room 46, script 2.1, word 16"
+comparison,not a,not,The answer of condition a (script) is turned round.,1229,581,0,1,528,"room 16, script 2.0, word 60"
+comparison,not c,not,The answer of condition c (room) is turned round.,125,122,0,0,0,"room 241, script 2.100, word 12"
+comparison,not d,not,The answer of condition d (day plan) is turned round.,235,106,0,0,0,"room 1f8, script 2.108, word 3"
+comparison,not e,not,The answer of condition e (has a model) is turned round.,2324,1043,0,5,0,"room 136, script 2.213, word 20"
+comparison,not f,not,The answer of condition f (last fight) is turned round.,15,12,0,0,0,"room 5f, script 2.300, word 19"
+comparison,not 11,not,The answer of condition 11 (wall) is turned round.,106,49,0,0,62,"person 96 part 2162, script 2.1, word 2960"
+comparison,1,never,"Never holds, whatever is compared.",0,0,0,0,0,
+comparison,1 turned,never,"Never holds, whatever is compared.",0,0,0,0,0,
+comparison,1 turned with a variable,never,"Never holds, whatever is compared.",0,0,0,0,0,
+comparison,1 with a variable,never,"Never holds, whatever is compared.",0,0,0,0,0,
+comparison,2,at least,The value is at least a number.,4038,1287,169,2,99,"room 241, script 2.100, word 40"
+comparison,2 turned,less than,The value is less than a number.,3141,1809,62,0,111,"room 46, script 2.1, word 342"
+comparison,2 turned with a variable,less than,The value is less than a variable.,289,195,0,0,0,"person 24 part 875, script 4, word 119"
+comparison,2 with a variable,at least,The value is at least a variable.,3,3,0,0,0,"person 24 part 875, script 4, word 284"
+comparison,3,greater than,The value is greater than a number.,6235,1218,0,1,190,"room 16, script 2.205, word 96"
+comparison,3 turned,at most,The value is at most a number.,1282,1243,0,1,1,"room 16, script 2.205, word 112"
+comparison,3 turned with a variable,at most,The value is at most a variable.,337,55,160,0,0,"person 9 part 943, script 2.300, word 30"
+comparison,3 with a variable,greater than,The value is greater than a variable.,4,4,0,0,0,"person 265 part 15, script 2.15, word 237"
+wait,1.0,time,So many 1/60 seconds are over.,11875,2789,2,54,20,"room 16, script 2.0, word 157"
+wait,2.1,loading,Loaded: The file of vibrations.,473,469,0,1,0,"room 16, script 2.0, word 160"
+wait,2.2,loading,Loaded: The pictures of the message.,685,643,186,1,0,"room 16, script 2.0, word 160"
+wait,2.4,loading,Loaded: Textures.,495,484,0,1,0,"room 16, script 2.0, word 160"
+wait,2.8,loading,Loaded: Models.,2954,2146,457,16,2,"room 16, script 2.0, word 160"
+wait,2.10,loading,Loaded: Motions.,2952,2150,464,15,2,"room 16, script 2.0, word 160"
+wait,2.20,loading,Loaded: The room.,1287,870,530,9,0,"room 16, script 2.0, word 160"
+wait,2.40,loading,Loaded: Sounds.,1442,826,206,2,0,"room 16, script 2.0, word 132"
+wait,2.80,loading,Loaded: Files of persons.,1514,1312,187,2,0,"room 16, script 2.0, word 160"
+wait,2.100,loading,Loaded: The file of the scene.,783,659,0,1,0,"room 16, script 2.0, word 15"
+wait,2.200,loading,Loaded: Flat animations.,475,471,0,1,0,"room 16, script 2.0, word 160"
+wait,2.400,loading,Loaded: Day plans.,831,722,451,39,0,"room 16, script 2.0, word 160"
+wait,2.8000,loading,The queue of the disc is empty.,20,20,0,0,0,"scene 500, script 1.0, word 388"
+wait,3.0,fade,The fade is over.,2268,1414,18,42,3,"room 46, script 2.1, word 388"
+wait,3.1,fade,The old picture has been caught.,83,62,0,0,0,"person 264 part 1121, script 2.15, word 13"
+wait,4.0,message,The message is closed.,13558,2872,7,125,593,"room 46, script 2.1, word 38"
+wait,4.n,message,"The text has come to mark n or a later one, or is closed.",134,75,0,3,1,"room 1fa, script 2.102, word 151"
+wait,5.1,camera,The movement of the camera is over.,600,320,1,0,3,"room 1f8, script 2.109, word 102"
+wait,5.2,camera,The camera no longer swings.,16,3,0,0,0,"room 292, script 2.101, word 278"
+wait,5.4,camera,The target no longer swings.,0,0,0,0,0,
+wait,6.1,actor,His motion is over; one without end does not hold up.,8029,4531,1,1,183,"room 16, script 2.205, word 165"
+wait,6.2,actor,His route or other movement is over.,8141,5806,1,0,377,"room 46, script 2.1, word 147"
+wait,6.4,actor,He has finished turning.,4096,2659,2,37,162,"room 46, script 2.1, word 203"
+wait,6.8,actor,He has finished turning (same test as 4).,3350,2359,1,37,40,"room 46, script 2.1, word 203"
+wait,6.10,actor,The fade of his opacity is over.,57,50,0,0,0,"room 197, script 2.1, word 451"
+wait,6.20,actor,The fade of his colour is over.,13,12,0,0,0,"file 3866, script 16_70010fe5.2.1, word 46"
+wait,6.40,actor,The fade of his size is over.,0,0,0,0,0,
+wait,6.80,actor,The particles of his model are gone.,4,4,0,0,0,"person 4238 part 14, script 2.1, word 26"
+wait,6.100,actor,The blending of his motions is over.,8,5,0,0,0,"file 4130, script 13_70140486.2.3, word 47"
+wait,7.any,script,"No script of that kind, or none at all, runs any more.",4,4,0,0,0,"room 8f, script 2.100, word 85"
+wait,7.one,script,A certain script is over.,905,387,565,2,6,"room 1f8, script 2.111, word 122"
+wait,8.0,vibration,The vibration is over.,16,3,0,0,0,"room 292, script 2.101, word 280"
+wait,9.0,room,The change of room or program is over.,0,0,0,0,0,
+wait,9.1,room,The night is over.,0,0,0,0,0,
+wait,a.0,part of the room,Waits for nothing.,1,1,0,0,0,"person 280 part 2677, script 2.5, word 46"
+wait,a.1,part of the room,The movement of the part is over.,3409,1803,0,3,0,"room 16, script 2.202, word 100"
+wait,a.2,part of the room,Every fade of opacity in the room is over.,7,7,0,0,0,"room 2a1, script 2.100, word 33"
+wait,a.4,part of the room,Every fade of colour in the room is over.,28,28,0,0,0,"person 264 part 1121, script 2.15, word 184"
+wait,a.8,part of the room,Every fade of size in the room is over.,0,0,0,0,0,
+wait,a.10,part of the room,The particles of the part are gone.,0,0,0,0,0,
+wait,a.8000,part of the room,With 1: also the movement of all parts below.,359,139,0,0,0,"room 2e, script 2.202, word 92"
+wait,b.0,film,The film is over.,12,12,0,0,0,"scene 500, script 1.0, word 396"
+wait,b.1,film,The film has begun.,7,7,0,0,0,"scene 502, script 15.0, word 5328"
+wait,b.2,film,The film has come to picture n.,10,6,0,0,0,"scene 502, script 15.0, word 5332"
+wait,c.0,sprites,The movements of the sprites are over.,26,13,0,0,0,"person 122 part 1098, script 4, word 725"
+wait,d.0,music,No music plays.,14,12,0,0,0,"scene 411, script 2.0, word 1028"
+wait,d.1,music,The change of the music is done.,15,13,0,0,0,"scene 433, script 2.0, word 1113"
+actor value asked,00,hp,"HP, in a fight those of the fighter.",11,9,0,2,0,"person 24 part 875, script 4, word 284"
+actor value asked,01,max_hp,"Highest HP; read with the bonus, set without it, in a fight not at all.",930,649,794,59,0,"room 1f8, script 2.100, word 352"
+actor value asked,02,max_hp_limit,How high the highest HP can go.,0,0,0,0,0,
+actor value asked,03,eva,"EVA; read with the bonus, set without it.",0,0,0,0,0,
+actor value asked,04,value 4,Not in use: always 0.,0,0,0,0,0,
+actor value asked,05,value 5,Not in use: always 0.,0,0,0,0,0,
+actor value asked,06,money,Money.,63,31,7,0,0,"person 72 part 1685, script 4, word 557"
+actor value asked,07,luk,"LUK; read with the bonus, set without it.",1,1,0,0,0,"room 26c, script 2.205, word 176"
+actor value asked,08,actor+30,Way walked; setting it always means 0.,6,6,0,0,0,"person 4049 part 22, script 2.1, word 73"
+actor value asked,09,affection,"Affection, -1000 to 1000.",1187,518,2,10,0,"room 1f8, script 2.100, word 296"
+actor value asked,0a,guarded_hits_taken,In a fight: guarded hits taken.,1,1,0,0,0,"file 187 part 6, script 3.0, word 89"
+actor value asked,0b,hits_taken,In a fight: hits taken that were not guarded.,17,4,0,0,0,"file 187 part 6, script 2.0, word 213"
+actor value asked,0c,ailment,"Ailment, in a fight that of the fighter.",22,14,0,0,0,"file 3962, script 0_70010fdc.2.1, word 30"
+actor value asked,0d,friend_now,Is a friend now and can be called into the party.,1423,478,0,0,4,"room 241, script 2.100, word 201"
+actor value asked,0e,ground_piece,Number of the piece of ground he stands on.,27,13,0,0,0,"room 123, script 2.256, word 145"
+actor value asked,0f,spoken_to,How often he was spoken to; from 0 it is set one higher than asked.,1363,435,0,0,3,"room 241, script 2.100, word 191"
+actor value asked,10,kicked,How often he was kicked; from 0 it is set one higher than asked.,404,125,0,0,0,"person 24 part 875, script 5, word 8"
+actor value asked,11,doing_now,What he is doing now; his talks choose the text by it.,1350,643,0,0,0,"room 1f8, script 2.108, word 79"
+actor value asked,12,own_story,How far his own story is.,529,207,0,0,0,"room 2e, script 2.99, word 122"
+actor value asked,13,record+6c,A second amount like money (record +6c).,0,0,0,0,0,
+actor value asked,14,group,Group (record +61).,0,0,0,0,0,
+actor value asked,15,value 15,Not in use: always 0.,0,0,0,0,0,
+actor value asked,16,weapon,"Weapon in use, 0 = none.",9,8,0,0,0,"person 227 part 552, script 4, word 240"
+actor value asked,17,worn_kind2,"Armour in use, 0 = none.",485,472,23,1,0,"room 16, script 2.0, word 87"
+actor value asked,18,actor_bits,"Marks of the actor: thrown, still turning, foot of the kick, cannot be talked to, cannot be kicked.",3649,2427,0,32,574,"room 16, script 2.202, word 6"
+actor value asked,19,room,Room he is in.,92,63,0,0,0,"room 1f8, script 2.111, word 6"
+actor value asked,1a,who,His number and copy.,7397,4853,1,30,0,"room 1f8, script 2.100, word 84"
+actor value asked,1b,record+8b,A byte of its own (record +8b).,0,0,0,0,0,
+actor value asked,1c,record+8c,A byte of its own (record +8c).,0,0,0,0,0,
+actor value asked,1d,own_bits,"Bits of his scripts: bit 0 spoken to or kicked once, bit 7 beaten in a duel.",4573,1183,1693,0,9,"room 1f8, script 2.108, word 103"
+actor value asked,1e,duel_not_lost,"How the last duel with him ended: 0 Jack lost, 1 he did not.",251,110,0,0,0,"person 24 part 875, script 2.299, word 209"
+actor value asked,1f,motion,Number of the motion that plays.,7475,1703,0,2,322,"room 46, script 2.1, word 26"
+actor value asked,20,motion_kind,Kind of the motion that plays.,370,226,0,0,1,"room 2a1, script 2.101, word 36"
+actor value asked,21,plan_percent,Percent of the present part of his day that is over.,172,92,0,0,0,"room 197, script 2.1, word 436"
+actor value asked,22,group_flag,His flag in the groups of creatures: whether he stands there.,0,0,0,0,0,
+actor value asked,23,counts_reset_nightly,Whether the counts of talks and kicks begin at 0 again every night.,0,0,0,0,0,
+actor value asked,24,ground0,First number of the ground under him.,0,0,0,0,0,
+actor value asked,25,ground1,Second number of the ground under him.,0,0,0,0,0,
+actor value asked,26,ground2,Door number of the ground under him.,12,12,0,0,0,"room 8f, script 2.100, word 512"
+actor value asked,27,ground3,First event number under him.,44,44,0,0,0,"room f0, script 2.200, word 3"
+actor value asked,28,ground4,Second event number under him.,9,5,0,0,0,"room 198, script 2.203, word 35"
+actor value asked,29,ground5,Third event number under him.,27,20,0,0,0,"room 123, script 2.256, word 50"
+actor value asked,2a,camera_area,Camera area he stands in.,1,1,0,0,0,"room 58, script 2.297, word 3"
+actor value asked,2b,items_carried,How many different things he has.,2,2,0,0,1,"person 198 part 615, script 4, word 401"
+actor value asked,2c,in_hurry,"Is he in a hurry; nothing sets it, so always 0.",792,792,0,0,1,"room 46, script 2.1, word 107"
+actor value asked,2d,own0,First of five numbers free for scripts.,53,47,0,0,0,"person 48 part 775, script 29, word 5"
+actor value asked,2e,own1,Second of five numbers free for scripts.,13,9,0,0,0,"file 2538, script 0_700108a7.4, word 9"
+actor value asked,2f,own2,Third of five numbers free for scripts.,12,8,0,0,0,"file 2538, script 0_700108a7.4, word 6"
+actor value asked,30,own3,Fourth of five numbers free for scripts.,10,6,0,0,0,"file 3496, script 5_70140047.2.3, word 259"
+actor value asked,31,own4,Fifth of five numbers free for scripts.,0,0,0,0,0,
+actor value asked,32,target,"His target in a fight, else the leader.",52,46,0,0,0,"file 3461, script 2_70010fbe.2.1, word 3"
+actor value asked,33,spell_time,"In a fight: how long the big spell must be prepared in all, 1/60 s.",24,24,0,0,0,"person 48 part 775, script 27, word 64"
+actor value asked,34,motion_next,"Number of the motion that waits next in line, 0 = none.",26,26,0,0,0,"person 48 part 775, script 27, word 200"
+actor value asked,35,motion_next_kind,Kind of the motion that waits next in line.,24,24,0,0,0,"person 48 part 775, script 27, word 208"
+actor value asked,36,spell_level,"Level of the big spell that is prepared, 1 outside a fight.",50,25,0,0,0,"person 48 part 775, script 27, word 76"
+actor value asked,37,fighter_owner,In a fight: the fighter himself; for helpers and missiles whose they are.,12,12,0,0,0,"person 4238 part 14, script 2.1, word 7"
+actor value asked,38,is_woman,Is a woman.,10,2,0,0,0,"person 49 part 1416, script 4, word 298"
+actor value asked,39,item_in_use,In a fight: the thing he is using.,4,4,0,0,0,"person 264 part 1121, script 2.8, word 3"
+actor value asked,3a,throw_row,"Row of his throw values, 0 = cannot be thrown.",26,26,0,0,0,"person 4135 part 2, script 3, word 133"
+actor value asked,3b,thrown_down,In a fight: lies because a script threw him down.,216,216,0,0,0,"person 24 part 603, script 33, word 26"
+actor value asked,3c,touched,"Bumped into the leader, or the leader into him, since the last round.",455,43,0,0,307,"person 96 part 2162, script 2.1, word 200"
+actor value asked,3d,route_percent,Percent of the route that is walked.,407,72,0,0,0,"person 24 part 875, script 2.300, word 11"
+actor value asked,3e,variant,In a fight: variant of the creature.,7,4,0,0,0,"person 1152 part 55, script 2.2, word 3"
+actor value asked,3f,volty_percent,"Volty gauge, 0 to 100.",20,18,0,0,0,"person 218 part 528, script 2.300, word 11"
+actor value asked,40,model_kind,Kind of his model (clothes).,47,10,0,0,0,"file 3866, script 25_7014009f.2.1, word 3"
+actor value asked,41,not_on_list,Is not in the list of those on stage.,661,661,0,0,1,"room 46, script 2.1, word 85"
+actor value asked,42,first_stolen,In a fight: first thing stolen.,11,6,0,0,0,"person 24 part 890, script 4, word 308"
+actor value asked,43,level,Level.,322,150,0,0,0,"person 24 part 875, script 4, word 111"
+actor value asked,44,experience,Experience; it can only rise.,22,10,729,0,0,"person 9 part 943, script 2.300, word 17"
+actor value asked,45,motion_frame,Frame of the motion.,661,661,0,0,1,"room 46, script 2.1, word 342"
+actor value asked,46,order,In a fight: his lasting order.,3,2,0,0,0,"file 187 part 6, script 4.0, word 386"
+actor value asked,47,group_link,In a fight: the link that runs at his leader.,1,1,0,0,0,"file 187 part 17, script 2.0, word 281"
+actor value asked,48,won_once,Was won over once; stays when he leaves.,218,197,70,19,0,"person 24 part 875, script 4, word 315"
+actor value asked,49,value 49,Not in use: always 0.,0,0,0,0,0,
+actor value asked,4a,save_just_loaded,A save was loaded and since then he has got neither a new plan nor a new value 11.,398,398,0,0,0,"file 185 part 1, script 0, word 7"
+actor value set,00,hp,"HP, in a fight those of the fighter.",928,650,794,62,0,"room 1f8, script 2.100, word 352"
+actor value set,01,max_hp,"Highest HP; read with the bonus, set without it, in a fight not at all.",234,1,0,1,0,"file 184, script 999, word 73"
+actor value set,02,max_hp_limit,How high the highest HP can go.,0,0,0,0,0,
+actor value set,03,eva,"EVA; read with the bonus, set without it.",234,1,0,0,0,"file 184, script 999, word 97"
+actor value set,04,value 4,"Not in use: always 0; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,05,value 5,"Not in use: always 0; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,06,money,Money.,36,28,140,2,0,"person 72 part 1685, script 4, word 579"
+actor value set,07,luk,"LUK; read with the bonus, set without it.",234,1,0,0,0,"file 184, script 999, word 121"
+actor value set,08,actor+30,Way walked; setting it always means 0.,6,6,0,0,0,"person 4049 part 22, script 2.1, word 17"
+actor value set,09,affection,"Affection, -1000 to 1000.",734,490,2,10,0,"room 1f8, script 2.100, word 296"
+actor value set,0a,guarded_hits_taken,In a fight: guarded hits taken.,2,2,0,0,0,"file 187 part 6, script 3.0, word 48"
+actor value set,0b,hits_taken,In a fight: hits taken that were not guarded.,13,5,0,0,0,"file 187 part 6, script 2.0, word 173"
+actor value set,0c,ailment,"Ailment, in a fight that of the fighter; only to read, setting it does nothing.",2,2,0,0,0,"scene 501, script 6.0, word 7723"
+actor value set,0d,friend_now,Is a friend now and can be called into the party.,532,185,2,0,0,"person 24 part 875, script 4, word 307"
+actor value set,0e,ground_piece,"Number of the piece of ground he stands on; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,0f,spoken_to,How often he was spoken to; from 0 it is set one higher than asked.,1967,968,0,0,2,"room 241, script 2.100, word 191"
+actor value set,10,kicked,How often he was kicked; from 0 it is set one higher than asked.,511,505,0,0,0,"person 24 part 875, script 5, word 80"
+actor value set,11,doing_now,What he is doing now; his talks choose the text by it.,7845,7102,0,0,0,"room 241, script 2.100, word 187"
+actor value set,12,own_story,How far his own story is.,709,184,0,0,1,"person 48 part 1053, script 4, word 449"
+actor value set,13,record+6c,A second amount like money (record +6c).,0,0,0,0,0,
+actor value set,14,group,Group (record +61).,0,0,0,0,0,
+actor value set,15,value 15,"Not in use: always 0; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,16,weapon,"Weapon in use, 0 = none; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,17,worn_kind2,"Armour in use, 0 = none; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,18,actor_bits,"Marks of the actor: thrown, still turning, foot of the kick, cannot be talked to, cannot be kicked; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,19,room,"Room he is in; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,1a,who,"His number and copy; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,1b,record+8b,A byte of its own (record +8b).,0,0,0,0,0,
+actor value set,1c,record+8c,A byte of its own (record +8c).,0,0,0,0,0,
+actor value set,1d,own_bits,"Bits of his scripts: bit 0 spoken to or kicked once, bit 7 beaten in a duel.",3932,1181,1693,0,9,"room 1f8, script 2.108, word 103"
+actor value set,1e,duel_not_lost,"How the last duel with him ended: 0 Jack lost, 1 he did not.",2,1,1,0,0,"scene 805, script 1.0, word 100"
+actor value set,1f,motion,"Number of the motion that plays; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,20,motion_kind,"Kind of the motion that plays; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,21,plan_percent,"Percent of the present part of his day that is over; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,22,group_flag,His flag in the groups of creatures: whether he stands there.,1,1,0,0,0,"person 2090 part 4, script 4, word 66"
+actor value set,23,counts_reset_nightly,Whether the counts of talks and kicks begin at 0 again every night.,421,409,0,0,0,"file 185 part 1, script 0, word 3"
+actor value set,24,ground0,"First number of the ground under him; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,25,ground1,"Second number of the ground under him; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,26,ground2,"Door number of the ground under him; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,27,ground3,"First event number under him; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,28,ground4,"Second event number under him; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,29,ground5,"Third event number under him; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,2a,camera_area,"Camera area he stands in; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,2b,items_carried,"How many different things he has; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,2c,in_hurry,"Is he in a hurry; nothing sets it, so always 0; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,2d,own0,First of five numbers free for scripts.,40,34,0,0,0,"person 48 part 775, script 27, word 192"
+actor value set,2e,own1,Second of five numbers free for scripts.,12,6,0,0,0,"file 2538, script 0_700108a7.2.1, word 492"
+actor value set,2f,own2,Third of five numbers free for scripts.,8,5,0,0,0,"file 2538, script 0_700108a7.2.1, word 272"
+actor value set,30,own3,Fourth of five numbers free for scripts.,4,4,0,0,0,"file 3496, script 5_70140047.2.3, word 269"
+actor value set,31,own4,Fifth of five numbers free for scripts.,0,0,0,0,0,
+actor value set,32,target,"His target in a fight, else the leader; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,33,spell_time,"In a fight: how long the big spell must be prepared in all, 1/60 s; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,34,motion_next,"Number of the motion that waits next in line, 0 = none; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,35,motion_next_kind,"Kind of the motion that waits next in line; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,36,spell_level,"Level of the big spell that is prepared, 1 outside a fight; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,37,fighter_owner,"In a fight: the fighter himself; for helpers and missiles whose they are; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,38,is_woman,Is a woman.,0,0,0,0,0,
+actor value set,39,item_in_use,"In a fight: the thing he is using; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,3a,throw_row,"Row of his throw values, 0 = cannot be thrown.",0,0,0,0,0,
+actor value set,3b,thrown_down,"In a fight: lies because a script threw him down; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,3c,touched,"Bumped into the leader, or the leader into him, since the last round; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,3d,route_percent,"Percent of the route that is walked; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,3e,variant,"In a fight: variant of the creature; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,3f,volty_percent,"Volty gauge, 0 to 100.",43,33,136,6,0,"person 2 part 8776, script 2.300, word 3"
+actor value set,40,model_kind,"Kind of his model (clothes); only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,41,not_on_list,"Is not in the list of those on stage; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,42,first_stolen,"In a fight: first thing stolen; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,43,level,"Level; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,44,experience,Experience; it can only rise.,87,12,297,4,0,"person 9 part 943, script 2.300, word 25"
+actor value set,45,motion_frame,"Frame of the motion; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,46,order,"In a fight: his lasting order; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,47,group_link,"In a fight: the link that runs at his leader; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,48,won_once,Was won over once; stays when he leaves.,216,196,70,19,0,"person 24 part 875, script 4, word 319"
+actor value set,49,value 49,"Not in use: always 0; only to read, setting it does nothing.",0,0,0,0,0,
+actor value set,4a,save_just_loaded,"A save was loaded and since then he has got neither a new plan nor a new value 11; only to read, setting it does nothing.",0,0,0,0,0,
+actor word,0,0,The script's own actor.,110235,12900,918,70,2290,"room 16, script 2.202, word 3"
+actor word,companion0,companion0,First companion of the own person.,3134,221,0,0,0,"person 24 part 875, script 2.31, word 64"
+actor word,companion1,companion1,Second companion of the own person.,214,17,0,0,0,"person 168 part 1264, script 2.31, word 32"
+actor word,hung0,hung0,What hangs on the own actor: figure of his weapon.,149,32,0,0,4,"person 48 part 775, script 27, word 31"
+actor word,hung1,hung1,What hangs on the own actor: thing 2.,0,0,0,0,0,
+actor word,hung2,hung2,What hangs on the own actor: figure of the thing of kind 3.,0,0,0,0,0,
+actor word,leader,leader,Whoever leads.,31741,4987,10142,353,1495,"room 16, script 2.0, word 87"
+actor word,party0,party0,Place 1 of the party.,369,271,282,23,0,"room 1f8, script 2.100, word 84"
+actor word,party1,party1,Place 2 of the party.,518,295,394,48,0,"room 1f8, script 2.100, word 88"
+actor word,party2,party2,Place 3 of the party.,518,295,394,48,0,"room 1f8, script 2.100, word 92"
+actor word,party3,party3,Place 4 of the party.,518,295,394,40,0,"room 1f8, script 2.100, word 96"
+actor word,party4,party4,Place 5 of the party.,355,267,106,37,0,"room 1f8, script 2.100, word 100"
+actor word,party_sorted0,party_sorted0,"Place 1 of the party when sorted by level, lowest first.",0,0,0,3,0,"room 3e2, script 2.305, word 179"
+actor word,party_sorted1,party_sorted1,"Place 2 of the party when sorted by level, lowest first.",0,0,0,3,0,"room 3e2, script 2.305, word 183"
+actor word,party_sorted2,party_sorted2,"Place 3 of the party when sorted by level, lowest first.",0,0,0,2,0,"room 3e2, script 2.305, word 187"
+actor word,party_sorted3,party_sorted3,"Place 4 of the party when sorted by level, lowest first.",0,0,0,2,0,"room 3e2, script 2.305, word 191"
+actor word,party_sorted4,party_sorted4,"Place 5 of the party when sorted by level, lowest first.",0,0,0,0,0,
+actor word,person,person,Somebody by his number.,88507,3783,8989,494,361,"room 16, script 2.205, word 122"
+actor word,speaker,speaker,Who speaks in the open message.,0,0,0,0,0,
+actor word,variable,variable,The actor whose number is in one of the script's own variables.,22882,1420,0,16,9,"room 16, script 2.205, word 144"
+actor word,companion0 copy,companion0,"First companion of the own person, a certain copy of him.",15,3,0,0,0,"person 222 part 501, script 2.1, word 31"
+actor word,leader copy,leader,"Whoever leads, a certain copy of him.",51,6,3,0,0,"scene 506, script 10.0, word 1089"
+actor word,person copy,person,"Somebody by his number, a certain copy of him.",27616,1987,181,15,298,"room 16, script 2.99, word 12"
+actor word,0 own copy,0,"The script's own actor, a copy this script has made.",1444,1285,0,0,0,"person 72 part 1685, script 0.2, word 7"
+actor word,person own copy,person,"Somebody by his number, a copy this script has made.",7,3,0,0,0,"scene 660, script 7.0, word 2734"
+button,1,select,The button select.,0,0,0,0,0,
+button,2,L3,The button L3.,0,0,0,0,0,
+button,4,R3,The button R3.,0,0,0,0,0,
+button,8,start,The button start.,2,1,0,0,0,"room 3de, script 2.256, word 65"
+button,10,up,The button up.,1,1,138,38,0,"room 3de, script 2.256, word 203"
+button,20,right,The button right.,0,0,138,1,0,"scene 403, script 1.0, word 1114"
+button,40,down,The button down.,1,1,138,38,0,"room 3de, script 2.256, word 207"
+button,80,left,The button left.,0,0,138,1,0,"scene 403, script 1.0, word 1114"
+button,100,L2,The button L2.,0,0,0,0,0,
+button,200,R2,The button R2.,0,0,0,0,0,
+button,400,L1,The button L1.,0,0,0,0,0,
+button,800,R1,The button R1.,0,0,0,0,0,
+button,1000,triangle,The button triangle.,0,0,0,0,0,
+button,2000,circle,The button circle.,2,2,146,1,0,"room 3de, script 2.257, word 34"
+button,4000,cross,The button cross.,2,2,0,1,0,"room 3de, script 2.257, word 38"
+button,8000,square,The button square.,2,2,0,0,0,"scene 811, script 1.0, word 629"
+effect,a,effect 10,Cures ailment 1; counts as coming from a hit.,1,1,0,0,0,"file 187 part 6, script 10.0, word 152"
+effect,b,effect 11,Cures ailment 2; counts as coming from a hit.,1,1,0,0,0,"file 187 part 6, script 10.0, word 92"
+effect,c,effect 12,Cures ailment 3; counts as coming from a hit.,1,1,0,0,0,"file 187 part 6, script 10.0, word 212"
+effect,d,effect 13,Cures ailment 4; counts as coming from a hit.,1,1,0,0,0,"file 187 part 6, script 10.0, word 112"
+effect,e,effect 14,Cures ailment 5; counts as coming from a hit.,1,1,0,0,0,"file 187 part 6, script 10.0, word 72"
+effect,f,effect 15,Cures ailment 6; counts as coming from a hit.,1,1,0,0,0,"file 187 part 6, script 10.0, word 132"
+effect,10,effect 16,Cures ailment 7; counts as coming from a hit.,2,1,0,0,0,"file 187 part 6, script 10.0, word 232"
+effect,11,effect 17,Cures ailment 8; counts as coming from a hit.,1,1,0,0,0,"file 187 part 6, script 10.0, word 192"
+effect,12,effect 18,Cures ailment 9; counts as coming from a hit.,1,1,0,0,0,"file 187 part 6, script 10.0, word 172"
+effect,2082,effect 130,Changes the name and the look of person 45; counts as coming from equipment.,4,1,0,0,0,"file 185 part 45, script 0, word 28"
+effect,9013,effect 19,Cures every ailment; counts as coming from a thing.,600,484,793,32,0,"person 24 part 875, script 2.300, word 21"
+effect,907c,effect 124,One who was defeated in this fight comes back; counts as coming from a thing.,1,1,0,0,0,"person 1 part 46121, script 2.8, word 712"
+effect,e001,effect 1,Gives ailment 1; counts as coming from the fighter himself.,1,1,0,0,0,"file 187 part 6, script 10.0, word 140"
+effect,e002,effect 2,Gives ailment 2; counts as coming from the fighter himself.,1,1,0,0,0,"file 187 part 6, script 10.0, word 80"
+effect,e003,effect 3,Gives ailment 3; counts as coming from the fighter himself.,1,1,0,0,0,"file 187 part 6, script 10.0, word 200"
+effect,e004,effect 4,Gives ailment 4; counts as coming from the fighter himself.,1,1,0,0,0,"file 187 part 6, script 10.0, word 100"
+effect,e005,effect 5,Gives ailment 5; counts as coming from the fighter himself.,1,1,0,0,0,"file 187 part 6, script 10.0, word 60"
+effect,e006,effect 6,Gives ailment 6; counts as coming from the fighter himself.,1,1,0,0,0,"file 187 part 6, script 10.0, word 120"
+effect,e007,effect 7,Gives ailment 7; counts as coming from the fighter himself.,2,1,0,0,0,"file 187 part 6, script 10.0, word 220"
+effect,e008,effect 8,Gives ailment 8; counts as coming from the fighter himself.,1,1,0,0,0,"file 187 part 6, script 10.0, word 180"
+effect,e009,effect 9,Gives ailment 9; counts as coming from the fighter himself.,1,1,0,0,0,"file 187 part 6, script 10.0, word 160"
+effect,e04c,effect 76,Chance that a blow that breaks guards does not break his; counts as coming from the fighter himself.,4,2,0,0,0,"file 3869, script 19_300100a2.53, word 13"
+effect,e04e,effect 78,Chance of no damage while guarding; counts as coming from the fighter himself.,1,1,0,0,0,"file 3828, script 5_70140467.2.2, word 13"
+effect,e05d,effect 93,Nobody can aim at him; counts as coming from the fighter himself.,18,11,0,0,0,"file 3715, script 9_30010122.55, word 15"
+effect,e05e,effect 94,Barrier: only one kind of attack still works on him; counts as coming from the fighter himself.,1,1,0,0,0,"file 3826, script 19_70140441.2.2, word 6"
+effect,e060,effect 96,"Cannot be defeated, 1 HP stays; counts as coming from the fighter himself.",1,1,0,0,0,"file 3828, script 5_70140467.2.2, word 20"
+effect,e061,effect 97,Guards without doing anything; counts as coming from the fighter himself.,3,1,0,0,0,"file 3869, script 19_300100a2.53, word 10"
+effect,e080,effect 128,His small hits make the target flinch too; counts as coming from the fighter himself.,1,1,0,0,0,"file 187 part 6, script 1.0, word 120"
+flags asked,one,flags,One flag.,667,641,0,0,0,"person 96 part 2134, script 4, word 61"
+flags asked,several,flags,Several neighbouring flags as one number.,128,69,55,0,0,"person 168 part 1251, script 4, word 318"
+flags set,one,flags,One flag.,380,119,4761,58,0,"room 1f8, script 2.100, word 74"
+flags set,several,flags,Several neighbouring flags as one number.,4235,114,16155,1838,0,"room 1f8, script 2.100, word 121"
+game value asked,0,game.wide_picture,The wide picture is on.,4824,640,140,1,4,"room 1f8, script 2.100, word 753"
+game value asked,1,game.picture_mode,"Picture mode, 1 = progressive.",0,0,0,0,0,
+game value asked,2,game.131,Always 131 (hex).,2,1,0,0,0,"file 184, script 0, word 27"
+game value asked,3,game.sound_output,Sound output.,0,0,0,0,0,
+game value asked,4,game.play_time,"Time played, in seconds.",1,1,0,0,0,"scene 811, script 3.0, word 370"
+game value asked,5,game.surprise,The fight began with a surprise attack.,5,5,0,0,0,"room 81, script 2.350, word 154"
+game value asked,6,game.party_size,How many are in the party.,13,13,1,0,0,"person 197 part 1225, script 4, word 295"
+game value asked,7,game.stick7,Left stick across.,0,0,0,0,0,
+game value asked,8,game.stick8,Left stick up and down.,0,0,0,0,0,
+game value asked,9,game.stick9,Right stick across.,0,0,0,0,0,
+game value asked,a,game.sticka,Right stick up and down.,0,0,0,0,0,
+game value asked,b,game.30_pictures,30 pictures a second.,0,0,0,0,0,
+game value asked,c,game.program,Number of the running program.,0,0,0,0,0,
+game value asked,d,game.busy,The room is being changed or it is night.,2441,1310,0,2,681,"room 46, script 2.1, word 64"
+game value set,0,game.wide_picture,The wide picture is on.,3,1,0,0,0,"room 3de, script 2.257, word 83"
+game value set,1,game.picture_mode,"Picture mode, 1 = progressive.",3,1,0,0,0,"room 3de, script 2.257, word 79"
+game value set,b,game.30_pictures,30 pictures a second.,12,8,0,0,0,"file 187, script 1.0, word 265"
+key,1,confirm (cross),The button for: confirm (cross).,12,10,0,32,0,"scene 407, script 2.0, word 832"
+key,2,function 1 (circle),The button for: function 1 (circle).,5,4,0,0,0,"scene 407, script 2.0, word 832"
+key,4,talk (circle),The button for: talk (circle).,1162,1136,0,3,2,"room 46, script 2.1, word 19"
+key,8,kick (cross),The button for: kick (cross).,0,0,0,2,0,"room 3e2, script 2.120, word 64"
+last fight,0,last fight,"The last fight: no fight yet, or nothing noted.",7,7,0,0,0,"room 5f, script 2.300, word 11"
+last fight,100,last fight,The last fight: won.,21,18,0,0,0,"room 5f, script 2.300, word 19"
+last fight,121,last fight,"The last fight: won, by rule 21 of the order.",1,1,0,0,0,"scene 703, script 5.0, word 178"
+last fight,200,last fight,The last fight: lost.,19,13,0,0,0,"room 5f, script 2.301, word 13"
+last fight,300,last fight,The last fight: the third end the order for the fight names.,1,1,0,0,0,"room 5f, script 2.301, word 17"
+last fight,400,last fight,The last fight: the player's own fighter was defeated.,3,3,0,0,0,"file 187, script 1.0, word 296"
+last fight,401,last fight,"The last fight: the player's own fighter was defeated, by rule 1 of the order.",1,1,0,0,0,"scene 602, script 19.0, word 178"
+last fight,8000,last fight,The last fight: somebody fled.,4,4,0,0,0,"file 187, script 1.0, word 515"
+number asked,f,number,A plain number.,90674,13534,26444,2194,7253,"room 16, script 2.0, word 113"
+place,number,number,A place of the room by its number.,12552,925,2,3,503,"room 46, script 2.1, word 16"
+place,variable,variable,A place whose number is in one of the script's own variables.,626,132,0,0,0,"room 241, script 2.100, word 73"
+place,1010,1010,The place that belongs to the door he stands at.,292,117,0,0,0,"room 8e, script 2.100, word 85"
+place,1011,1011,The script's own place.,2329,450,0,1,564,"room 2e, script 2.99, word 492"
+place,1012,1012,The place of the fighter in a fight.,2,2,0,0,0,"person 1127 part 253, script 37, word 18"
+place,1013,1013,The script's own place with place and turn exchanged.,0,0,0,0,0,
+place asked,1011.x,1011,The script's own place: x.,65,38,0,0,0,"person 265 part 15, script 2.2, word 206"
+place asked,1011.y,1011,The script's own place: y.,65,38,0,0,0,"person 265 part 15, script 2.2, word 210"
+place asked,1011.z,1011,The script's own place: z.,65,38,0,0,0,"person 265 part 15, script 2.2, word 214"
+place asked,1013.x,1013,The script's own place with place and turn exchanged: x.,65,38,0,0,0,"person 265 part 15, script 2.2, word 218"
+place asked,1013.y,1013,The script's own place with place and turn exchanged: y.,65,38,0,0,0,"person 265 part 15, script 2.2, word 222"
+place asked,1013.z,1013,The script's own place with place and turn exchanged: z.,65,38,0,0,0,"person 265 part 15, script 2.2, word 226"
+place set,1011.x,1011,The script's own place: x.,1356,231,0,1,14,"room 2e, script 2.99, word 480"
+place set,1011.y,1011,The script's own place: y.,1356,231,0,1,14,"room 2e, script 2.99, word 484"
+place set,1011.z,1011,The script's own place: z.,1356,231,0,1,14,"room 2e, script 2.99, word 488"
+place set,1013.x,1013,The script's own place with place and turn exchanged: x.,6,6,0,1,0,"scene 407, script 2.0, word 1067"
+place set,1013.y,1013,The script's own place with place and turn exchanged: y.,6,6,0,1,0,"scene 407, script 2.0, word 1071"
+place set,1013.z,1013,The script's own place with place and turn exchanged: z.,6,6,0,1,0,"scene 407, script 2.0, word 1075"
+script kind,1,kind 1,A script of the scene.,1733,1225,0,64,0,"room 16, script 2.0, word 17"
+script kind,2,kind 2,A script of the actor.,12487,5340,0,4,651,"room 2e, script 2.99, word 517"
+script kind,3,kind 3,A script of the room.,7809,3286,237,48,9,"room 16, script 2.0, word 60"
+script kind,4,kind 4,A script of the actor that belongs to the day plan.,3582,262,0,0,0,"person 33 part 1291, script 2.99, word 4"
+script kind,b,kind b,A script shared by all.,215,176,186,0,0,"scene 401, script 1.0, word 1783"
+script kind,c,kind c,A person's own script (c).,14342,5413,0,2,1051,"room 46, script 2.1, word 60"
+script kind,d,kind d,A person's own script (d).,13668,5383,0,2,523,"room 46, script 2.1, word 56"
+script kind,f,kind f,The running part of a day plan.,213,175,186,0,0,"scene 401, script 1.0, word 1786"
+script kind,ff,any,Scripts of every kind.,2,2,0,0,0,"room 8f, script 2.100, word 85"
+thing value asked,0,kind,"Kind of a thing (1 weapon, 2 armour).",2,2,0,0,1,"person 198 part 615, script 4, word 416"
+thing value asked,1,bit 3 of +16,Bit 3 of +16 of a thing.,0,0,0,0,0,
+thing value asked,2,can be used,The thing can be used now.,0,0,0,0,0,
+thing value asked,3,bit 7 of +15,The thing may be thrown away (bit 7 of +15).,0,0,0,0,0,
+thing value asked,4,of the story,It is a thing of the story.,0,0,0,0,0,
+thing value asked,5,sort of weapon,"Sort of weapon, -1 = no weapon.",8,7,0,0,0,"person 227 part 552, script 4, word 244"
+thing value asked,6,number,The number of the thing itself.,36,3,0,0,0,"person 198 part 615, script 4, word 711"
+variable asked,own,own,One of the script's own ten variables.,37946,4281,5674,356,4138,"room 16, script 2.0, word 91"
+variable asked,random,random,A new random number at each reading (variable 0).,1719,757,620,1,75,"room 16, script 2.205, word 104"
+variable asked,saved,saved,Variable saved with the game (1 to ff).,47377,9565,111,90,2564,"room 16, script 2.202, word 10"
+variable asked,44c,44c,What the last test of the waits gave.,1206,372,0,0,3,"person 4022 part 17, script 2.1, word 28"
+variable asked,44d,44d,Answer of a wait that only asks: 1 = it still goes on.,4471,1945,0,39,702,"room 46, script 2.1, word 40"
+variable asked,44e,44e,The script was asked to start again while it runs.,65,58,0,0,0,"room 16, script 2.202, word 113"
+variable set,own,own,One of the script's own ten variables.,66600,4775,3173,201,7141,"room 16, script 2.0, word 87"
+variable set,saved,saved,Variable saved with the game (1 to ff).,36425,9372,1136,95,2054,"room 16, script 2.0, word 113"

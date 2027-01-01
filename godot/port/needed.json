@@ -142,6 +142,7 @@
 "battle/looks.json": "colours that attacks give the figures they send off or show",
 "room_shapes.json": "things of rooms that change their shape: doors of leaves, flowers, stems of lifts",
 "surface_more.json": "the glint of jewels, pictures that have slid at first, triangles of one colour",
+"shadow_rises.json": "how far above a figure the light of its shadow begins",
 "figure_order.json": "the drawing order of see-through parts of figures"
 }
 }

@@ -31,7 +31,9 @@ SOFTWARE.
 
 ---
 
-What this covers: the code, tools, notes and pictures of this repository.
+What this covers: the code, tools, notes and pictures of this repository, except
+the folder recomp/engine. That one is built on PS2Recomp and stands under the GNU
+General Public License, version 3: see recomp/engine/LICENSE.
 
 What it does not cover: the game "Radiata Stories", which is not in this
 repository and belongs to its owners. This licence gives no right to the game,

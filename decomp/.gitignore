@@ -1,0 +1,7 @@
+build/
+tools/mwcc/
+tools/m2c/
+named/
+asm/
+__pycache__/
+*.pyc

@@ -1,0 +1,6837 @@
+# Short names for the fields described in class-fields.txt and fields.md; tools/py/named.py puts them into named/ (animation->time_24).
+# "# table class" or "# section object" (fields.md), then one line for each field: offset or range (hex) and name; - = no name.
+
+# 1657f0 AbilityNotice
++d4 ability_record
++d8 shine
++dc place_x
++e0 place_y
++e4 usual_colour
++e8 colour_wait_time
+# 155d10 ActorEnd
++0 next
++8 wait_kind
++9 wait_second_byte
++a wait_detail
++c wait_value
++10 wait_methods
+# 155bf0 ActorPart
++0 next
++8 update_methods
++c-13 update_links
++14 update_group
++18 update_list
++1c actor_list
+# 156120 ActorPatch
++280 effect_entry
++284 effect_methods
++288 effect_kind
++28a effect_number
+# 1557f0 ActorTie
++0 old_place
++10 old_turn
++20 moved_node
++30-df follow
++e0 methods
+# 156a60 ActorTrail
++828 frozen
++830 first_node
++834 second_node
++838 opacity
++840 effect_entry
++848 effect_kind
++84a effect_number
++84c effect_list
++850 ends_when_clear
+# 155760 Actors
++10 used_places
++14 actors
++18 update_order
++1c sorted_actors
++20 sorted_count
++24 updating
++28 parts
+# 15fce0 Ailment
++14 step
++15 quiet
++16 paused
++17 hidden
++18-1b place_modes
++19 height_mode
++1a turn_mode
++1b size_mode
++1c sizing_kind
++20 run_time
+# 157cb0 Animation
++0 next
++8 player
++c layer
++10 kind
++11 state_flags
++12 play_flags
++13 end_flags
++14 number
++20 picture_file
++24 time
++28 speed
++2c length
++30 rest_time
++34 repeats_left
++38 held
++40 next_key
++44 sprites
++48 sprite_list
++4c sprite_count
++4e texture_place
++50 file_place
++54 place_x
++56 place_y
+# 157cd0 Animations
++10 draw
++14 flags
++18 place_count
++1c file_requests
++20 next_number
+# 15e7f0 AttachedFigure
++14 target_link
++18 second_methods
++1c moved_node
++20 place_node
++24 height_node
++28 turn_node
++2c size_node
++30 offset_turn_node
++40 offset
++4c height_offset
++50 extra_turn
++5c extra_turn_w
++60 size_factors
++6c size_factor_w
++70 on_floor
++71 free_of_bones
++74-8b watched_actors
++8c watched_count
++90 sign
+# 160070 AttackLinkGoRound
++10 way_to_place
++14 way_y
++18 way_z
++1c way_w
+# 160100 AttackLinkMember
++48 go_round_step
++4c attack_step
++50 walk_back_step
++80 sign
+# 15f880 AttackRequest
++4 file_word_target
++8 percents_target
+# 160680 BackupOrder
++28 last_hits_taken
++2c new_hits
+# 1554e0 BattleCamera
++0 flags
++4 angle
++8 goal_angle
++c acceleration
++10 turn_speed
++14 max_speed
++18 min_speed
++1c braking
++20 distance
++24-3b distance_curve
++38 distance_curve_methods
++3c height
++40-57 height_curve
++54 height_curve_methods
++58 wall_lowering
++5c rest_time
++60 pushed
++61 turning_to_goal
++64 methods
+# 15e2e0 BattleData
++74 spare_command_methods
++98 spare_attack_methods
++a0 spare_combo_links
++a4-11f commands
++120 thing_attacks
+# 161a68 BattleFileSet
++0 ordered_keys
++20 ordered_count
++24 needed_count
++28 methods
+# 161120 BattleItems
++e8 first_line
++ec entry_count
++f0 page_lines
++f4 scroll_down_motion
++f8 scroll_up_motion
++fc page_motion
++100 page
++104 last_used_entry
++108 up_arrow
++10c down_arrow
++110-2c7 things
++2c8 answer
+# 1616e0 BattleNote
++d0-eb target
++e8 fighter
++ec head_animation
++f0 blink_animation
++f8 picture_number
++101 active
+# 15e338 BattleObject_RootMethods
++20 place
++30 turn
++40 size
++50 matrix_outdated
+# 160950 BattlePack2
++0 text_methods
++4 text_place
++8 message_place
++c ordered
++10 text_file
++14 pack_methods
+# 161a50 BattlePersonText
++4 text_place
++8 message_place
++c ordered
++10 text_file
++14 pack_methods
++18 weapon_kind
++1c ordered_keys
++2c needed_keys
++3c ordered_count
++40 needed_count
++44 file_set_methods
++48 leader_text
+# 161a80 BattlePersonText
++0 text_methods
++4 text_place
++8 message_place
++c ordered
++10 text_file
++18 weapon_kind
++1c ordered_keys
++2c needed_keys
++3c ordered_count
++40 needed_count
++44 file_set_methods
++48 leader_text
+# 160718 BattleScript
++0 fighter
++4 circling_way
++8 last_target
++c remembered_fighter
++14 script_file
++18 chosen_script
++1c mode
++1e state
++20 step
++22 old_mode
++24 block_tree
++28 event_blocks
++2c run_time
++30 lying_time
++34 motion_set
++35 follow_attack_chance
++36 wanted_spell
++37 mark_pictures_left
++38 marked_time
++3c shared_table
++40 guard_change_wait
++42 wait_level
++44 wait_time
++48 last_hit_dealt_time
++4c last_hit_taken_time
++50 since_hit_dealt
++54 since_hit_taken
++58 member_hit_time
++5c member_hit_time
++60 member_hit_time
++64 member_hit_time
++68 member_hit_kind
++6c member_hit_by
++70 since_command
++74 first_watch_kind
++76 first_watch_true
++78 first_watch_value
++7c first_watch_enemies
++80 second_watch_kind
++82 second_watch_true
++8c third_watch_kind
++8e third_watch_true
++98 fourth_watch_kind
++9a fourth_watch_true
++a4 flags
++a5 more_flags
++a8 own_variable
++ac own_variable_kind
++b4 own_variable
++b8 own_variable_kind
++c0 own_variable
++c4 own_variable_kind
++cc own_variable
++d0 own_variable_kind
++d8 own_variable
++dc own_variable_kind
++e4 own_variable
++e8 own_variable_kind
++138 mode_variables
++198 timer
++19c timer_kind
++1a4 methods
+# 160750 BattleScriptFile
++4 previous
++8 next
++c person
++10 script_number
++14 user_count
++18 load_state
++19 companion
+# 1609e0 BattleWindow
++8 page
++c show_state
++10 enter_state
++14 first_answer
++18 second_answer
++1c third_answer
++20 fourth_answer
++24 max_widgets
++34 flags
+# 15fa70 Bind
++14 step
++15 quiet
+# 15fb60 BlazeAilment
++14 step
++15 quiet
++24 pain_wait_time
++28 damage_wait_time
+# 15fa20 BlindAilment
++14 step
++15 quiet
++24 holding_node
++28 mosaic
+# 15f8f0 BlindEnd
++14 target_link
++18 second_methods
++1c dark_actor
++20 emitter
+# 15f980 BlindMosaic
++30 turn
++280 opacity_curve
++284 curve_time
+# 155650 BodyRuleSlidesOnWalls
++4 bodies_part
++8 fighters_part
+# 15bcf0 BoxAsk
++c4 page
++c8 page_text
++d0 sound_methods
++d4 wanted_entry
++d8 active
++e0 choice_bar
++e4 answer
++e8 start_entry
+# 15e4e0 BoxFigure
++14 box_link
+# 15e600 BoxFigure
++a0 members
++b0 corner_nodes
++c0 actor
++c4 opacity_goal
++c8 fade_time
+# 15c000 BoxPage
++29c text_methods
++2a0 window
++2a8-437 things
++438 pocket_places
++5c8 thing_count
++5cc chosen_thing
++5d0 chosen_line
++5d4 giver
++5dc caption_file
++5e0 explanation
++5e4 question
++5e8 text_pack
++5fc text_pack_methods
++600 other_entrance
++604 thing_list
++608 old_stick_mode
+# 150a80 BrightGlow
++64 being_sent
++90 job_methods
++94 screen
++98 packet
++9c packet_length
++a0 strength
++a4 copy_weight
++a8 threshold_colour
++ac level
++ad half_colour_depth
++ae marked_only
++af active
+# 155c90 CameraFade
++24-3f camera_shape
++28 shape_height
++40 fade_time
++44 bit_count
++48 word_count
++4c at_once_map
++50 foreign_map
++54 map_methods
++58 actor_entries
+# 14ead0 CameraLink
++4 previous
++8 next
++e in_list
++f update_flags
++10 update_list
++14 view_count
++15 copy_flags
++18 source_view
++1c-3b target_views
++3c end_block
+# 1579c0 CardTask
++14 order_memory
++18 orders
++1c ready
++1e current_order
+# 150ba0 ClearAlpha
++63 packet_made
++64 being_sent
++90 job_methods
++94 screen
++98 packet
++9c packet_length
++a0 packet_address
++a8 frame_word
+# 152880 ClipWindow
++63 packet_made
++64 being_sent
++68 keep_distance
++90 job
++94 screen
++98 packet
++9c packet_length
++a0 packet_address
++a4 left
++a8 top
++ac right
++b0 bottom
++b4 layer
+# 14e580 ClockThread
++10 disc_drive
++14 clock_answer
++18 read_sector
++1c calling
++1d told_to_wait
++20 drive_state
++24 clock_state
++25 second
++26 minute
++27 hour
++28 -
++29 day
++2a month
++2b year
+# 15e390 ComboLinks
++0 methods
++9 motion_count
++c link_times
+# 15e3d0 Command
++19 for_all
++1a choice_kind
++1c duration
++20 forbidding_ailments
+# 161220 CommandList
++e8 first_line
++ec entry_count
++f0 page_lines
++f4 scroll_down_motion
++f8 scroll_up_motion
++fc page_motion
++100 page
++104 up_arrow
++108 down_arrow
++10c-187 command_numbers
++188 answer
++18c for_everybody
+# 15fc40 Confuse
++14 step
++15 quiet
+# 150dd0 CornerModifier
++c foreign_data
++14 data
+# 155f50 CrossFade
++4 picture
++8 flags
++c time
++10 length
++14 wait_time
++18 start_colour
++1c end_colour
++20 rectangle
+# 1578d0 CrossFadePicture
++60 layer
++63 packet_made
++64 being_sent
++8c wanted_pictures
++90 job_methods
++a0-49f chain_room
++4a0-4cf strip_description
++4d0-533 picture_copy
++524 copy_memory
++528 strip_size
++52c strip_count
++530 copy_state
++534 start_packet
++538 strip_packets
++578 end_packet
++57c strip_address
++580 colour
+# 15f930 Curse
++14 step
++15 quiet
+# 14eba0 Curve
++0 methods
++4 keys
+# 1553e0 RunningCurve
++0 flags
++1 play_flags
++4 curve
++8 time
++c speed
++10 end_time
+# 150690 CurveHangsOn
++4 keys
++8 start_time
++c start_object
++10 rounds
++14 length
++18 key_count
++1a key_room
++1c found_key
++1e first_key
++20 second_key
++22 end_rules
++23 flags
+# 150960 CurveLooksAt
++4 keys
++8 start_time
++c start_object
++10 rounds
++18 key_count
++1a key_room
++1c found_key
++22 end_rules
++23 flags
++14 length
++24 roll
++28 seen_object
+# 1501b0 CurveNumberCurve
++4 keys
++8 start_time
++c start_value
++10 start_slope_in
++14 start_slope_out
++18 rounds
++1c length
++20 key_count
++22 key_room
++24 found_key
++26 first_key
++28 second_key
++2a end_rules
++2b flags
++2c piece
++48 piece_methods
++4c last_value
++50 value_speed
+# 150000 CurveNumberLine
++4 keys
++8 start_time
++c start_value
++10 rounds
++14 length
++18 key_count
++1a key_room
++1c found_key
++1e first_key
++20 second_key
++22 end_rules
++23 flags
++24 last_two
++34 last_two_methods
++48 last_value
++4c value_speed
+# 1560e8 CurveNumberPiece
++0 start_value
++4 end_value
++8 start_slope
++c end_slope
++10 start_time
++14 end_time
++18 length
++1c methods
+# 14fa20 CurvePoolTurnPacked12
++14 used_map
++18 foreign_map
++1c map_methods
+# 1502d0 CurveTurnCurve
++4 keys
++10 start_time
++14 start_slope_in
++18 start_slope_out
++20 start_turn
++30 rounds
++34 length
++38 key_count
++3a key_room
++3c found_key
++3e first_key
++40 second_key
++42 end_rules
++43 flags
++50 last_share
++54 share_speed
++58 added_rounds
++5c pair_keys
++70 added_turn
+# 150120 CurveTurnLine
++4 keys
++10 start_time
++14 used_map
++20 start_turn
++30 rounds
++34 length
++38 key_count
++3a key_room
++3c found_key
++3e first_key
++40 second_key
++42 end_rules
++43 flags
++50 last_two
++a0 added_turn
++b0 added_rounds
++b4 last_share
++b8 share_speed
+# 14ec10 CurveTurnPacked
++4 keys
++8-f start_key
++10 rounds
++14 length
++18 key_count
++1a key_room
++1c found_key
++1e first_key
++20 -
++22 end_rules
++23 flags
++24 pair_keys
+# 1503f0 CurveTurnPacked12
++4 keys
++8-a start_x
++b-d start_y
++e-10 start_z
++11-13 start_time
++14 rounds
++18 length
++1c key_count
++1e key_room
++20 found_key
++22 first_key
++24 second_key
++26 end_rules
++27 flags
++28 pair_keys
+# 150360 CurveTurnSmooth
++4 keys
++10 start_time
++14 used_map
++20 start_turn
++30 start_guide
++40 rounds
++44 length
++48 key_count
++4a key_room
++4c found_key
++4e first_key
++50 second_key
++52 end_rules
++53 flags
++60 last_time
++64 pair_keys
++70 last_value
++80 value_speed
+# 150240 CurveVectorCurve
++4 keys
++10 start_value
++1c start_time
++20 start_slope_in
++30 start_slope_out
++40 rounds
++44 length
++48 key_count
++4a key_room
++4c found_key
++4e first_key
++50 second_key
++52 end_rules
++53 flags
++60 piece
++b0 last_value
++c0 value_speed
+# 150090 CurveVectorLine
++4 keys
++10 start_value
++1c start_time
++20 rounds
++24 length
++28 key_count
++2a key_room
++2c found_key
++2e first_key
++30 second_key
++32 end_rules
++33 flags
++40 last_two
++90 last_value
++a0 value_speed
+# 1560f8 CurveVectorPiece
++0 start_place
++10 end_place
++20 start_slope
++30 end_slope
++40 start_time
++44 end_time
++48 length
++4c methods
+# 1618d0 DamageTotal
++d0 damage_sum
++d2 damage_kind
++d4 digit_movement
+# 161870 DamageTotalWindow
++3c first_damage
++3e damage_kind
+# 150e90 DataList
++4 previous
++8 next
++e in_list
++f update_flags
++10 update_list
++14 entries
++18 entry_room
++1c entry_count
++20 search_place
+# 14e980 DebugText
++0 letter_x
++2 letter_y
++4 line_start_x
++6 letter_width
++8 letter_height
++c depth
++10 colour
++14 second_colour
++18 active
++19 foreign_picture
++1c letter_picture
++20 packet
+# 1551d0 DepthProbe
++63 packet_made
++65 queued
++90 job_methods
++94 layer
++95 last_order
++96 sent_order
++97 data_ready
++99 order_waiting
++e0 orders
++200 data_targets
+# 150c90 DetailGroup
++210 centre_shifted
++214 part_count
++218-237 level_first_parts
++238 level_count
++23c level
++240-25f level_min_sizes
++260-27f level_max_sizes
++280 view
++284-383 parts
++390 centre
+# 165ad0 DiscardList
++e8 first_line
++ec entry_count
++f0 page_lines
++f4 scroll_down_motion
++f8 scroll_up_motion
++fc page_motion
++100 page
++104 up_arrow
++108 down_arrow
++10c question
++110 chosen_entry
++114 answer
++118 first_line_number
++11c last_line_number
++120 finish_line_number
++124 entry_thing
++126 entry_amount
++128 entry_bag_place
++12c entry_grey
+# 14e3c0 DmaQueue
++0 interrupt_handler
++4 entries
++8 place_count
++a current_place
++c write_place
++e has_work
++f owns_interrupt
++10 allowed
++11 sending
+# 14f8e0 Dof
++63 packet_made
++64 being_sent
++90 job_methods
++94 packet
++98 packet_length
++9c allowed
++9d keeps_proportions
++a0 proportion_factor
++a4 width_power
++a8 height_power
++ac draws_layers
++b0-4af palette
++4b0 focus_depth
++4b4 max_blur_behind
++4b8 min_blur
++4bc max_blur_front
++4c0 full_blur_depth
++4c4 nearest_depth
++4c8 layers_behind
++4cc layers_front
++4d0 layer_drawn
++4d4 layer_depths
++4e8 layer_width
++4ea layer_mask_width
++4ec layer_mask_fineness
++4ed layer_mask_brightness
++4ee layer_mask_in_opacity
++4ef layer_opacity
++4f0 layer_depth_test
++4f1 layer_in_front
++4f2 layer_edge_softened
++4f4 layer_blur
++4f8 layer_mask_blur
++4fc layer_blur_brightness
++504 layer_draw_depth
++508 layer_drawn
++50c layer_depths
++520 layer_width
++522 layer_mask_width
++524 layer_mask_fineness
++525 layer_mask_brightness
++526-529 layer_settings
++52a layer_edge_softened
++52c layer_blur
++530 layer_mask_blur
++534 layer_blur_brightness
++53c layer_draw_depth
++540 layer_drawn
++544 layer_depths
++558 layer_width
++55a layer_mask_width
++55c layer_mask_fineness
++55d layer_mask_brightness
++55e-561 layer_settings
++562 layer_edge_softened
++564 layer_blur
++568 layer_mask_blur
++56c layer_blur_brightness
++574 layer_draw_depth
++578 layer_drawn
++57c layer_depths
++590-59f layer_settings
++5a0 layer_mask_blur
++5a4 layer_blur_brightness
++5ac layer_draw_depth
++5b0 layer_drawn
++5b4 layer_depths
++5c8-5d7 layer_settings
++5d8 layer_mask_blur
++5dc layer_blur_brightness
++5e4 layer_draw_depth
++5e8 camera
++5ec focal_length
++5f0 f_number
++5f4 focus_scale
++5f8 blur_strength
++5fc max_doublings
++600 mask_brightness
++604 mask_kind
++608 limits_sharp_distance
++610 memory_frame
++618 memory_texture
++620 small_copy_texture
++628 mask_texture
++630 work_texture
++638 between_texture
++640 palette_texture
++648 halving_texture
++668 small_copy_frame
++670 mask_frame
++678 work_frame
++680 between_frame
++688 palette_frame
++690 halving_frame
++6b0 palette_address
++6b4 small_width
++6b8 small_height
++6bc used_width
++6c0 used_height
++6c4 depth_copied
++6c8 picture_matrix
++6cc blur_sizes_behind
++6d0 blur_sizes_front
++6d4 depth_step
++6d8 doubled_depth_step
++6dc doubled_focus_depth
++6e0 doublings
++700 screen
++704 screen_left
++708 screen_top
++70c screen_right
++710 screen_bottom
++714 screen_width
++718 screen_height
++720 screen_frame
++728 screen_texture
+# 157cf0 Draw
++60 layer
++63 packet_made
++64 being_sent
++65 pass
++6e object_type
++90 job_methods
++a0 picture_matrix
++e0 layers
++e4 animations
++e8 texture_requests
++ec texture_orders
++f0 chain_memory
++f4 max_layers
++f6 layer_count
++f8 texture_place_count
++fa has_content
++fc colour_table_address
++fe colour_table_size
++100 middle_x
++102 middle_y
++104 width
++106 height
++108 chip_factor_x
++10c chip_factor_y
++110 scale_x
++114 scale_y
++118 wide_factor
+# 157e30 DrawPacket
++18 last_piece
++1c first_piece
++20 piece_memory
++24 chain_buffer
++28 chain_start
++2c pieces_start
++30 pieces_end
++34 chain_end
++38 chain_buffer_size
++3c picture_data
++40 room
++44 piece_count
++48 keeps_order
++49 chain_built
++4a chain_fixed
++4b being_sent
+# 150e10 DrawnThing
++60 layer
++61 matrix_ready
++6c flags
++80 view
++8c wanted_pictures
+# 156a40 EffectBase
++8 owner
++c effect_number
++10 own_number
+# 156550 EffectOf_126
++14 value
+# 156710 EffectOf_84
++1c held_person
++20 held_copy
+# 1569b0 EffectOf_AbsorbHp
++18 percent
+# 1569d0 EffectOf_Ailment
++18 ailment
++1c end_time
++20 shaken
++24 shaking_needed
++28 in_fight
++29 blindness_applied
+# 1566b0 EffectOf_AilmentResistance
++18 percent
++1c ailment
+# 156530 EffectOf_AllStats
++18 points
+# 156910 EffectOf_AutoCure
++18 next_dose_time
++1c dose
+# 1567b0 EffectOf_BadCarrier
++18 percent
+# 1566d0 EffectOf_Barrier
++18 allowed_attack_kind
+# 156570 EffectOf_BetterSteal
++18 steal_bonus
+# 156510 EffectOf_Cornelia
++14 value
+# 156970 EffectOf_DayNight
++18 points
++1c bonus_given
+# 156950 EffectOf_ElementDefence
++18 element
++1c percent
+# 156670 EffectOf_FullPower
++18 percent
+# 156870 EffectOf_GaugeGain
++18 percent
+# 156770 EffectOf_GuardHolds
++18 percent
+# 156690 EffectOf_IronLink
++18 percent
+# 156590 EffectOf_KickSound
++14 value
+# 156850 EffectOf_Knockdown
++18 knockdown_bonus
+# 156890 EffectOf_MiracleFaster
++18 time_saved
+# 1565f0 EffectOf_MoreExperience
++18 percent
+# 156810 EffectOf_MoreItems
++18 percent
+# 156830 EffectOf_MoreMoney
++18 percent
+# 1567d0 EffectOf_NineLives
++18 percent
+# 1566f0 EffectOf_NoDefence
++18 defence_taken
+# 156790 EffectOf_NoSteal
++18 percent
+# 156610 EffectOf_NoSurprise
++18 percent
+# 156730 EffectOf_PerfectGuard
++18 percent
+# 156630 EffectOf_SaveVolty
++18 percent
+# 156650 EffectOf_SharpEdge
++18 percent
+# 1568f0 EffectOf_SlowHeal
++1c next_dose_time
+# 1568b0 EffectOf_SpellFaster
++18 time_saved
+# 156750 EffectOf_StandsFirm
++18 percent
+# 156990 EffectOf_StatPlus
++20 points
+# 156930 EffectOf_StatusCure
++18 end_time
++1c timed_effect
+# 1565d0 EffectOf_Tsuchinoko
++14 value
+# 1565b0 EffectOf_WalkHeal
++18 last_way_walked
++1c way_since_dose
+# 1568d0 EffectOf_WalkSpeed
++20 percent
+# 1567f0 EffectOf_WeaponSkill
++18 weapon_kind
++1c points
+# 1569f0 EffectOwner
++0 next
++8 effects
++c first_effect
++10 ring_end_methods
++14 effect_count
++18 effect_list_methods
++1c person
++20 copy_number
+# 1564b0 Effects
++24 first_owner
++28 ring_end_methods
++2c owner_count
++30 owner_list_methods
++34 paused
+# 155d30 EffectsPart
++16 in_list
++17 update_flags
++20 actor_effects
++330 actor_footsteps
+# 151620 Emitter
++210 second_methods
++220 shape_size
++224 shape_size_y
++228 shape_size_z
++230 speed
++234 speed_y
++238 speed_z
++240 speed_random
++244 speed_random_y
++250 acceleration
++260 acceleration_random
++270 colour
++280 colour_random
++290 colour_change
++2a0 colour_change_random
++2b0 colour_change_growth
++2c0 first_angle
++2c4 second_angle
++2d0 first_angle_random
++2d4 second_angle_random
++2e0 radii
++2f0 radii_random
++300 first_circling
++304 second_circling
++310 first_circling_random
++314 second_circling_random
++320 radii_speed
++330 radii_speed_random
++340 first_circling_change
++344 second_circling_change
++350 first_change_random
++354 second_change_random
++360 radii_speed_change
++370 radii_change_random
++380 size
++390 size_random
++3a0 growth
++3b0 growth_random
++3c0 turn
++3c4 turn_random
++3c8 turn_speed
++3cc turn_speed_random
++3d0 first_extra
++3d4 first_extra_random
++3d8 second_extra
++3dc second_extra_random
++3e0 tail_colours
++3e4 carrier
++3e8 scene
++3ec rate
++3f0 evenness
++3f4 rest_particles
++3f8 fill_density
++3fc own_speed_share
++400 age
++404 emit_time
++408 life_time
++40c half_distance
++410 inner_angle
++414 outer_angle
++418 outer_cosine
++41c cone_factor
++420 mesh_distance
++424 tail_colour_count
++428 follower
++42c mesh
++430 mesh_piece_count
++434 head_start
++438 motion_head_start
++43c drawing_extra
++440 drawing_extra_random
++450 own_speed
++460 last_place
++470 way_back
++480 shape
++481 speed_kind
++482 acceleration_kind
++483 colour_kind
++484 colour_change_kind
++485 colour_growth_kind
++486 angle_kind
++487 radii_kind
++488 circling_kind
++489 radii_speed_kind
++48a circling_change_kind
++48b radii_change_kind
++48c turn_kind
++48d turn_speed_kind
++48e size_kind
++48f growth_kind
++490 drawing_extra_kind
++491 weakening_kind
++492 follower_count
++493 follower_flags
++494 first_picture
++495 random_pictures
++496 picture_step
++497 first_extra_kind
++498 second_extra_kind
++499 carrier_flags
++49a head_start_kind
++49b flags
++49c more_flags
++4a0 stands_still
+# 15fdb0 EndByRule
++c rule
++e wanted_number
+# 15fdf0 EndIfGone
++c side
++d who_counts
++e must_have_fled
+# 15fd70 EndIfHurt
++c person
++10 hp_share
+# 160a40 EnemyInfo
++d0 person
++d2 copy_number
++d4 name_number
+# 1607b0 EnemyPage
++2a8 button_wait_time
++2ac hold_wait
++2b0 open
++2b4 old_pause_allowed
++2b8 person
++2ba copy_number
++2bc text_pack
++2c0 text_place
++2c4 message_place
++2d0 pack_methods
++33c screen_state_methods
++340 second_widget
++344 info_widget
+# 160980 EnemyWindow
++3c person
++3e copy_number
+# 155ba8 Eyes
++0 pupil_goal
++8 pupil_place
++10 pupil_step
++18 texture_shift
++20 still_flags
++21 modes
++22 picture_flags
++24 mesh
++28 head_turn_up
++2c head_turn_side
++30 methods
+# 155bb8 Face
++0 shape_target
++4 shape_strength
++8 shape_rest_value
++c shape_goal
++10 shape_hold_time
++14 shape_speed
++18 shape_flags
++1c-1bf other_shapes
++1c0 face_data
++1c4 expression
++1c5 wanted_expression
++1c6 still
++1c8 flags
++1cc blink_shape
++1d0 blink_wait_time
++1d4 lid_speed
++1d8 lid_closing
++1dc min_blink_pause
++1de random_blink_pause
++1e0 mouth_wait_time
++1e4 voice_sound
++1e8 mouth_shapes
++1ea mouth_shape_count
++1eb min_mouth_time
++1ec random_mouth_time
++1f0 methods
++230 has_moving_face
++231 has_moving_eyes
+# 150db0 FaceChange
++10 modifier_list
++18 active
++19 all_pieces
++1c piece_bit_count
++20 piece_word_count
++24 piece_bits
++28 foreign_bits
++30 face_data
++34 first_corner_list
++38 corner_list
++40 used_strength
++50 set_strength
++54 rounds_left
+# 155bc8 FaceEyes
++1f0 face_methods
++1f8 eyes
++228 eyes_methods
++230 face_moves
++231 eyes_move
++234 methods
+
+# 1588f0 Fade
++0 next
++8 list
++c widget
++10 part
++14 part_number
++18 speed
++1c start_opacity
++1d wanted_opacity
++20 kept_opacity
+
+# 155f70 FadeColour
++4 layer
++8 flags
++c time
++10 whole_time
++14 start_colour
++18 end_colour
++1c max_delay
++20 corner_delays
++30 rectangle
+
+# 157960 FadeCopy
++4 neighbours
++e in_list
++f update_flags
++10 update_list
++14 readers
++54 memory
++58 column_size
++5c column_count
++60 state
++61 read_after_pass
++62 reader_layer
+
+# 158890 FadeNew
++20 last_value
+
+# 1588d0 FadeSwitch
++24 first_speed
++28 first_step
+
+# 155f90 Fades
++0 colour_fade
++4 zoom_fade
++8 picture_fade
++c brightness_layer
++10 x
++14 y
++18 width
++1c height
++20 methods
+
+# 15fc00 FallingPiece
++14 target_node
++18 target_methods
++1c actor
++20 piece_node
++30 place
++34 place_y
++38 place_z
++3c place_w
++40 way
++4c way_w
++50 rest_time
+
+# 15a330 FieldClock
++d4 follows_clock
++d5 night
+
+# 15d740 FieldMap
++e4 map_pack
++e8 hand_on_own_place
++ea own_number
++ec own_x
++ee own_y
++f2 own_turn
++f6 own_floor
++f7 own_arrow
++fa hand_number
++fc hand_x
++fe hand_y
++104 hand_kind
++10c own_mark
++110 first_goal_mark
++114 other_goal_mark
++118 second_sort_mark
++11c third_sort_mark
++120 result
++124 place_count
++128 shown_floor
+
+# 161b80 FightActor
++8 step
++c flags
++10 person_number
++14 copy_number
++18 variable_number
+
+# 1605c0 FightEndList
++0-3f condition_lists
++40 own_side_can_flee
++41 first_side_can_flee
++42 second_side_can_flee
++43 third_side_can_flee
++44 prepared
++48 methods
+
+# 15e230 FightRecords
++0 step
++1 start_weapon_kind
++4-13 weapon_practice
++14 dagols
++18 experience
++1c luck_item
++1e luck
++20 risen_skill_count
++24-4b risen_skills
++4c mastered_count
++50 mastered_weapons
++54 learned_ability_count
++58-5a learned_abilities
++5c item_count
++60 first_item_no_room
++64-1cb items
++1cc risen_person_count
++1d0-22f risen_persons
++230 risen_ability_count
++234-243 risen_abilities
++244 dagol_bonus
++248 item_bonus
++24c experience_bonus
++250 learned_link
++254 methods
+
+# 15f2d0 FighterBody
++4 list_link
++8 other_link
++c fighter
++10 kind
++18 finished
+
+# 15e450 FighterMark
++0 step_method
++c person_number
++10 copy_number
++14 switched_off
++15 invisible
++16 target_held
+
+# 15f870 FighterOrders
++0 fighter
++4 endless_orders
++10 endless_count
++14 endless_methods
++18 endless_limit
++1c current_order
++20 timed_orders
++2c timed_count
++30 timed_methods
++34 timed_limit
++38 current_timed_order
++3c methods
+
+# 155c58 FighterSearch
++0 fighters
++310 asking_fighter
++314 count
++318 inverted
++31c methods
+
+# 15fd28 FighterValues
++0 plain_resistance
++2 earth_resistance
++4 water_resistance
++6 fire_resistance
++8 wind_resistance
++a walk_bonus
++c big_spell_bonus
++e miracle_bonus
++10 volty_gain_bonus
++14 knock_down_bonus
++18-1b practice_bonus
++1c survive_chance
++1e ailment_return_chance
++20 steal_guard_chance
++22 guard_keep_chance
++24 stand_chance
++26 full_guard_chance
++28 holder_count
++2a barrier_kind
++2c-3d ailment_percents
++3e-45 link_loss_values
++46 link_loss_reduction
++48 volty_blast_bonus
++4a critical_bonus
++4c gauge_cost_reduction
++4e surprise_guard_chance
++50 absorb_percent
++54 steal_bonus
++58 base_methods
++5c fighter
++60 person_record
++64 kept_values
++68 own_record
++69 monster_record
++6c use_count
++70 volty_rest
++74 ailment
++76 loot_item
++78 attack
++7a defence
++7c resistance
++7d extra_damage
++7e ailment_luck
++7f-89 ailment_resistances
++8a weapon_element
++8b armour_element
++8c weapon_throw_bonus
++90 weapon_attack
++92 armour_defence
++94 methods
+
+# 15e830 FigureSign
++8 fighter
++c actor
++10 place_keeper
+
+# 1554b0 FileMemory
++4 file
++8 not_own
++c methods
++a0 room_file
++a4 room_file_not_own
+
+# 1583e8 FileSet
++0-f own_keys
++10-1f wait_keys
++20 own_key_count
++24 wait_key_count
++28 methods
+
+# 150520 FlareDisc
++c line_place
++10 opacity
++14 middle_colour
++18 inner_colour
++1c second_colour
++20 rim_colour
++24 inner_radius
++28 band_width
++2c rim_width
+
+# 150540 FlareGroup
++210 job_methods
++214 elements
++218 last_element
++21c first_element
++224 list_methods
++228 packet
++22c strength
++230 colour
++234 packet_length
++238 packet_address
++23c scene_flag
++23d follows_lamp
++23e brightens_screen
++240 cover_test
+
+# 1504e0 FlarePolygon
++c line_place
++10 opacity
++14 colour
++18 radius
++1c rim_width
++20 corner_count
+
+# 1504c0 FlareRays
++4 previous
++8 next
++c line_place
++10 opacity
++14 outer_colour
++18 middle_colour
++1c ray_count
++20 points_per_ray
++24 min_length
++28 max_length
++2c min_notch_radius
++30 max_notch_radius
++34 max_extra_length
++38 max_extra_radius
++3c point_angle
++40 max_radius
++44 rays
+
+# 150500 FlareRing
++c line_place
++10 opacity
++14-27 colours
++28 hole_radius
++2c first_width
++30 second_width
++34 third_width
++38 fourth_width
+
+# 150480 FlareTest
++4 previous
++8 next
++e in_list
++f update_flags
++10 update_list
++14 flare
++18 view
++1c first_answer
++20-41f depth_values
++420 light_x
++424 light_y
++428 light_depth
++42c visible_share
++430 depth_probe
+
+# 15f150 Flight
++20 step
++24 self_target
++2c avoided_flags
++30 result
++34 move_target
++38 target_counter
++40 goal
++50 goal_angle
++74 near_enough
++78 look_ahead
++7c unused_value
++80 height
++84 max_climb
++88 height_mode
++a4 end_method
+
+# 1554a0 Floor
++0 ground_word
++4 event_word
++8 camera_word
++c zone_word
++10 hit_layers
++14 hit_corners
++20 hit_normal
++30 floor_data
++34 pieces
++38 own_data
++39 last_layer
+
+# 15d3c0 FloorMap
++12c floor_bar
++130 floor_arrows
+
+# 1521c0 FloorShadow
++83c further_shadows
+
+# 152274 FloorShadow
++820 alpha_test
++821 uses_lamp_strength
++822 weakens_with_height
++823 plane_kind
++825 max_lamps
++826 only_further_shadows
++828 radius_factor
++82c darkness_percent
++830 weakening
++834 start_darkness
++838 mesh
++83c further_shadows
++850 plane
++860 plane_lift
++864 side_distance
++868 start_height
++870 first_tint
++880 second_tint
++890 clip_window
++894 full_window
+
+# 14e950 FocusMeter
++4 previous
++8 next
++e in_list
++f update_flags
++10 update_list
++14 active
++20 measure_places
++70 place_count
++74 screen
++78 view
++7c distance
++80 speed
++84 speed_step
++88 at_once
++89 places_changed
++90-58f depth_values
++590 depth_probes
+
+# 15fbb0 FreezeAilment
++14 step
++15 quiet
++24 face_node
+
+# 15d890 FriendBookList
++e8 first_line
++ec line_count
++f0 page_lines
++f4 down_animation
++f8 up_animation
++fc rest_animation
++100 result
++104 arrows_wanted
++105 picture_shown
++108 picture_step
++10c page
++110 big_picture
++114 order_arrows
+
+# 15da80 FriendBookPage
++29c text_methods
++2a4 menu
++2a8 captions
++2ac friend_texts
++2b0 order_pack
++2b4 text_place
++2b8 load_text_place
++2c4 pack_methods
++2c8 background
++2cc picture_and_count
++2d0 list
++2d4 card
++2d8 person_number
++2da person_state
++7a0 line_entry
++7a4 line_sort_value
++1130 first_line
++1134 friend_line
++1138 old_stick_setting
++113c old_pause_allowed
++1140 all_friends
++1144 order
++1148 line_count
++114c friend_count
+
+# 15d990 FriendCard
++e1 open
++e4 portrait_step
++e8 portrait_opacity
++ea text_wait
+
+# 15c480 FriendList
++e8 first_line
++ec line_count
++f0 page_lines
++f4 down_animation
++f8 up_animation
++fc rest_animation
++100 answer
++104 chosen_line
++108 page
+
+# 15a640 FriendNotePage
++2ac end_step
++2b0 unused_number
+
+# 15a790 FriendNoteWindow
++3c person_number
++40 order_methods
+
+# 155fa0 Game
++0 methods
++4 module_state
++6 module_load_limit
++7 module_memory_place
++8 module_number
++c module_object
++10 module_file_order
++2c -
++164 saved_data
++168 picture_number
++16c speed
++170 reset_module
++174 room_flags
++175 figure_flags
++176 allowed_flags
++177 pause_flags
++178 still_time
++17c loaded_save
++180 fight_room
++182 entry_way
++184 clock
++1b8 world_update
++1cc main_heap
++214 main_heap_methods
++218 main_heap_memory
++21c small_heap
++264 small_heap_methods
++268 sound_heap
++290 sound_heap_alignment
++2b0 sound_heap_methods
++2b4 particle_heap
++2fc particle_heap_methods
++300 fighter_count
++304 order_room
++306 fight_music
++308 fight_flags
++30b fight_lock_flags
++30c win_rule
++30d lose_rule
++30e third_rule
++310 win_value
++314 lose_value
++318 third_value
++31c fight_result
++31e fight_scene
++320 enemy_files
++32c fight_starter
++330 fighters
++524 pads
+
+# 15aae0 GetNote
++3c item_or_money
++40 is_money
++41 no_room
++d4 shown_time
++d8 waiting
+
+# 15ab80 GetNotePage
++2a8 plate
++2ac unused_switch
++2b0 step
++2b4 unused_number
++2b8 item_texts
++2bc captions
+
+# 15a290 GetNoteWindow
++8 page
++c show_state
++10 enter_state
++14 choice
++18 sixth_answer
++1c first_extra_answer
++20 second_extra_answer
++24 max_widget_count
++28-33 step_method
++34 flags
+
+# 15acd0 GetNoteWindow
++3c item_or_money
++40 is_money
++41 no_room
+
+# 15bc10 GiveCancelAsk
++a0 parts
++b4 part_count
++b8 widget_flags
++c0 sprites
+
+# 15b200 GotSwapNew
++e4 chosen_line
++e8 answer
++ec item_sheet
++f0 cannot_leave_note
++f4 leave_question
++f8 page
+
+# 15b2c0 GotSwapOwn
++e4 scroll_methods
++e8 first_line
++ec line_count
++f0 page_lines
++f4 down_animation
++f8 up_animation
++fc rest_animation
++100 answer
++104 chosen_line
++108 page
++10c item_sheet
+
+# 15b3c0 GotSwapPage
++29c text_methods
++2a8 sound_methods
++2ac-43b own_items
++43c new_items
++450-5df own_item_places
++5e0 new_item_places
++5f4 own_item_count
++5f8 new_item_count
++5fc step
++600 swap_line
++604 next_item
++608 old_stick_setting
++60c end_wait
++610 captions
++614 explanation_box
++618 headline
++61c own_list
++620 new_list
++624 received_note
++628 text_pack
++63c pack_methods
+
+# 15b570 GotWindow
++3c item_number
++3e item_amount
++74 entry_count
+
+# 14e3e0 GsMemory
++0 free_place
++4 pictures
++8 palettes
++c next_picture
++e next_palette
++10 max_pictures
++12 max_palettes
++14 memory_end
+
+# 14f2d0 Hair
++14 point_count
++16 body_count
++18 strand_count
++1a turn_bones_late
++1b uses_common_bodies
++1c ignored_winds
++20 stiffness
++24 points
++28 bodies
++2c strands_pushed
++30 switch_object
++40 push
+
+# 14f1b0 HairBall
++220 radius
++230 middle
+
+# 14f090 HairBox
++220 half_width
++224 half_height
++228 half_depth
+
+# 14f240 HairCapsule
++220 radius
++230 local_start
++240 local_line
++250 start
++260 line
+
+# 1578b0 HairDamped
++50 damped_time
++54 still
++55 still_next
+
+# 14f300 HairList
++4 last
++8 first
++c count
++14-57 group_counts
++5c current_index
++60 table_count
++68 fixed_table
++6c object_table
++70 second_list
++74 outer_list
++78 update_methods
+
+# 14f120 HairPlane
++220 normal
++230 place
+
+# 14f2f0 HairPoint
++0 fixed
++1 flags
++2 strand
++3 is_follower
++4 bone
++8 wall
++c links
++10 turn_pull
++14 link_count
++18 radius
++1c touch_loss
++20 motion_pull
++24 weight
++28 air_brake
++30 place
++40 old_place
++50 speed
++60 last_turn
++70 normal_turn
++80 motion_turn
++90 methods
+
+# 14f000 HairRect
++220 normal
++230 middle
++240 half_width
++244 half_depth
+
+# 1585e0 HandTrail
++d0 trail_layer
++d4 trail_places
++124 trail_pieces
++174 oldest_piece
++178 next_piece
++17c piece_count
++180 draw_order
++184 trail_methods
++188 no_place_yet
++18a last_x
++18c last_y
+
+# 14e4f0 HardDiskThread
++10 partition_exists
++14 drive_answer
++18 free_room
++1c usable
++20 order
++24 error
++28 install_size
++2c rest_size
++30 disc_drive
++34 order_semaphore
++38 order_lock_methods
++3c drive_semaphore
++40 drive_lock_methods
++44 waiting_thread
++48 copy_buffer
++4c cancel_install
++4d installed
++4e mounted
++4f install_paused
++50 file_number
++54 broken
++55 drive_answer_copy
++58 read_done_methods
++5c partition_head
++60 head_pieces
++70 first_picture
++74 second_picture
++78 info_file
++7c picture_sizes
+
+# 155e60 HeadBones
++14 actor
++18 bone_count
++1c turned
++20 kept_turns
++24 bones
+
+# 14e450 Heap
++0-1f block_head
++20 first_block
++24 memory
++28 alignment
++2c size
++30 used_size
++34 from_end
++38 further_heap_count
++3c asks_further_heaps
++40 further_heaps
++44 further_heaps
+
+# 160ca0 HitNumberSprite
++0 kind
++2 change_flags
++4 layer
++8 packet
++c flags
++10 order
++14 x
++16 y
++18 texture_x
++1a texture_y
++1c pivot_x
++1e pivot_y
++20 texture_width
++22 texture_height
++24 scale_x
++28 scale_y
+
+# 160c80 HitNumbers
++8 numbers
++40 waiting_orders
++78 visible
++79 held
+
+# 1586b0 HowMany
++e4 x
++e8 y
++ec max_number
++f0 answer
++f4 number
++f8 number_step
+
+# 159f60 JobList
++e8 first_line
++ec line_count
++f0 page_lines
++f4 down_animation
++f8 up_animation
++fc rest_animation
++100 result
++104 chosen_line
++108 page
++10c take_question
++110 leave_question
+
+# 15a060 JobPage
++2a8 job_texts
++2ac sound_methods
++2b4 jobs
++37c old_stick_setting
++380 close_wait
++384 job_count
++388 single_sheet
++38c captions
++390 job_sheet
++394 -
++398 list
+
+# 14e6b8 JobQueue
++0-fff jobs
++1000 current_job
++1004 next_free
++1008 next_start
++100c handler_number
++1010 channel
++1011 running
++1012 stop_wanted
+
+# 1601c0 KamikazeLinkMember
++48 ready_step
++4c jump_step
++80 helper
++84-a3 explosions
++a4 answered_hits
++a8 exploded
+
+# 15e4c0 KeptTarget
++8 kind
++14 actor
++18 fighter
+
+# 156090 LastTwoNumber
++0 value
++4 count
++6 next_index
++8 -
++10 methods
++14 numbers
++1c times
+
+# 152800 LastTwoTurns
++10 count
++12 next_index
++1c methods
++20 turns
++40 times
+
+# 1560b0 LastTwoVector
++0-f value
++10 count
++12 next_index
++14 -
++1c methods
++20 vectors
++40 times
+
+# 157980 LateFree
++4 neighbours
++e in_list
++f update_flags
++10 update_list
++14 waiting_memory
++110 count
+
+# 157e20 Layer
++0 flat_drawing
++4 settings_packet
++8 draw_packet
++c texture_place
++f flags
++10 sort_key
++14 methods
+
+# 157d80 LayerObject
++63 has_packet
++64 packet_pending
++90 layer
++94 settings_packet
++98 draw_packet
++9c texture_place
++9f layer_flags
++a4 layer_methods
++a8 job_methods
+
+# 1656a0 LevelNotice
++d0-eb -
++ec sound_methods
++f0 x
++f4 y
++f8-10f shines
++110 old_row
++114 old_level
++118 old_max_hp
++11c old_attack
++120 old_evasion
++124 old_defence
++128 old_luck
++138 new_row
++13c rest_time
++140 change_time
++144 showing
++145 new_values_shown
+
+# 155c40 Levels
++10 step
++14 wait_time
++18 busy
+
+# 160040 Link
++0 leader
++4 first_member
++8 second_member
++c third_member
++10 fighter_count
++11 leaping_count
++12 step
++13 members_taken_in
++14 sign
++18 link_number
++1c time
++20 gauge_rest
++28 first_hit_time
++2c second_hit_time
++30 third_hit_time
++4c leader_blocked
++5c first_blocked
++6c second_blocked
++7c third_blocked
++80 guarded_hits_free
++81 broken
+
+# 15fed0 LinkArrow
++90 charging
++94 rest_time
++98 gauge_rest
++9c helper
++a0 sparks
+
+# 15ffc0 LinkBox
++90 target_inside
++91 ready_told
++94 box_figure
+
+# 15ef80 LinkBrain
++1c link
++20 member
++24 leap
++28 step
++29 forbid_flags
++2c old_brain_kind
+
+# 15ff30 LinkCircle
++90-93 members_ready
++94 all_still
++98 heal_wait
++9c sign_wait
+
+# 15ff60 LinkGuard
++90 barrier_sign
++94 old_radius
+
+# 15ff90 LinkLine
++90 wave_tried
++91 attacking_members
+
+# 160090 LinkMember
++0 fighter
++4 walk_kind
++8 walk_speed
++c walk_flags
++14 link
++18 link_place
++20 kept_distance
++24 kept_distance_y
++28 kept_distance_z
++30 kept_direction
++34 stand_step
++38 walk_step
++3c follow_step
++40 guard_step
++44 dodge_step
++5c current_step
++5d wanted_step
++60 animation_speed
++64 old_near_distance
++68 dust_wait
++6c run_sign
++70 first_line
++74 second_line
++78 blocked_reason
++79 dodge_answered
++7a done
++7b place_fixed
++7c step_changed
+
+# 15fe10 LinkLeapBase
++0 fighter
++4 curve
++8 rest_time
++c wait_time
++10 step
++20 turn
++30 sign
++34 methods
+
+# 15fe70 LinkSquare
++90-93 members_ready
++94-97 members_whirling
++98 step
++9c whirl_helper
++a0 member_angles
++b0 radius
++c0 middle
++c4 middle_y
++c8 middle_z
++cc middle_w
++d0 circle_time
++d4 pause_time
++d8 old_camera_share
+
+# 1600e0 LinkStep
++0 member
++8 start_distance
++c walking
++10 member_methods
+
+# 15ff00 LinkWide
++90-93 attack_steps
++94-a3 start_directions
++a4-b3 wanted_directions
++b4-b7 missile_counts
++b8-bb waves_made
+
+# 14e488 Lock
++0 semaphore
++4 held
+
+# 15d2a0 MapHere
++e4 x
++e8 y
++ec has_arrow
++ee map_turn
+
+# 15d1d0 MapMarkA
++e4 place_number
++e6 x
++e8 y
++ee kind
++f0 floor
++f2 goal_number
+
+# 161ba0 MapMenu
++c menu
++14 places_pack
++18 text_place
++1c load_text_place
++28 pack_methods
++2c-37 place_counts
++38 map_kind
++3c old_pause_allowed
++40 map
++44 running
++48 step_method
+
+# 1641e0 MapPackText
++4 text_place
++14 pack_methods
+
+# 15cd20 MapPage
++2a4 menu
++2a8 old_pause_allowed
++2ac map_pack
++2b0 text_place
++2b4 load_text_place
++2c0 pack_methods
++2c4-2cf place_counts
++2d0 map_kind
++2d4 map
+
+# 15cf70 MapPlace
++e4 x
++e8 y
+
+# 1620d0 MapPlaces
++0 text_methods
++4 text_place
++8 load_text_place
++c own_pack
++10 last_text
++14 pack_methods
++18-23 place_counts
++24 map_kind
+
+# 15ceb0 MapTextPack
++0 text_methods
++4 text_place
++8 load_text_place
++c own_pack
++10 last_text
++14 pack_methods
++18-23 place_counts
++24 map_kind
+
+# 162520 MenuAbilityList
++e8 first_line
++ec line_count
++f0 page_lines
++f4 down_animation
++f8 up_animation
++fc rest_animation
++100 status_values
++104 explanation_note
++10c unreached_colour
++110-137 skills
+
+# 164650 MenuFloorMap
++12c floor_picture
++130-137 floor_arrows
+
+# 1587f0 MenuFree
++494 -
++49c ignore_time
++4a4 button_widget
+
+# 163c70 MenuItemHeal
++140 old_hp
++144 old_max_hp
++148 old_ailment
++14c taught_command
++150 for_everybody
+
+# 163420 MenuItemList
++e8 first_line
++ec line_count
++f0 page_lines
++f4 down_animation
++f8 up_animation
++fc rest_animation
++100 leader_values
++104-2bb item_ranks
++2bc rank_table
++2c0 items_page
++2c4 use_choice
++2c8 big_view
++2cc-2d3 shoulder_signs
++2d4 rewrite_wanted
++2d5 important_shown
++2d6 signs_wanted
++2d8 item_number
++2da item_amount
++2db item_flags
++2dc item_discardable
++2dd item_usable
++2e0 item_kind
++2e4 item_use_sort
++2e8 item_place
++2ec item_effect
++d28 max_count
++d2c last_line
++d30 shown_sort
++d34 old_shown_sort
++d38 next_order
+
+# 163aa0 MenuItemRaise
++140 old_max_hp
++144 old_attack
++14c old_defence
++150 old_evasion
++154 old_luck
++158 x
++15c y
++160 person_number
+
+# 163530 MenuItemUse
++e4 x
++e8 y
++ec result
++f0 chosen_entry
++f4 discard_count
++f8 reader_open
++fc item_entry
++100 items_page
++104 how_many_box
++108 whom_cards
++10c reader
+
+# 163900 MenuItemWhom
++110 for_everybody
++111 has_enemy_card
++112 worked
++114 item_number
++118 use_sort
++11c effect
++120 item_kind
++124 last_card
++128-143 persons
++144 values_time
++148 worked_time
++14c sure_question
++150 raise_box
++154 refusal_note
++158 change_flags
+
+# 163790 MenuItems
++e4 list
++e8 explanation
++ec all_tab
++f0 used_up_tab
++f4 worn_tab
++f8 other_tab
++fc chosen_tab
+
+# 1623a0 MenuLinkCross
++e4 button
++e8 step
++ec chosen_link
++f0 shape
++f4 list
++f8 explanation
+
+# 1621c0 MenuLinkHelp
++e8 link_number
++ec formation_picture
++f0 picture_wanted
+
+# 1622e0 MenuLinkList
++e4 cross
++e8 answer
++ec current_link
++f0 link_count
++f4-11f links
+
+# 162220 MenuLinkShape
++e4 formation_picture
++e8 link_number
++ec held_place
++f0-ff member_places
++100 answer
++104 picture_wanted
+
+# 1648f0 MenuMap
++e4 places
++e8 hand_on_own_place
++ea own_number
++ec own_x
++ee own_y
++f0 own_radius
++f2 own_turn
++f6 own_floor
++f7 own_arrow
++fa hand_number
++fc hand_x
++fe hand_y
++100 hand_radius
++104 hand_kind
++10c own_mark
++110 first_goal_mark
++114 other_goal_mark
++118 second_sort_mark
++11c third_sort_mark
++120 answer
++124 place_count
++128 shown_floor
++12c-18b name_numbers
++18c-1eb names
++1ec name_count
+
+# 164530 MenuMapHere
++e4 x
++e8 y
++ec has_arrow
++ee map_turn
+
+# 164460 MenuMapMark
++e4 place_number
++e6 x
++e8 y
++f0 floor
+
+# 164200 MenuMapSpot
++e4 x
++e8 y
+
+# 164190 MenuModule
++4 previous
++8 next
++e in_list
++f update_flags
++10 update_list
++14 menu
+
+# 162790 MenuMovesList
++e4 moves_page
++e8 explanation_note
+
+# 162110 MenuOwnerBits
++0 bit_count
++4 word_count
++8 words
++c not_own
++10 methods
++14 first_number
++18 ready
+
+# 162e30 MenuPartyFirst
++110 money_box
++114 volty_gauge
+
+# 162f00 MenuPartyStrip
++e4 party_cards
++e8 status_page
+
+# 163f00 MenuPauseEntry
++e4 no_animation
++e8 animation_number
+
+# 163d60 MenuPersonCard
++e4-ff values_helper
++100 person_number
++104 strip
++10c x
++110 y
++114 choosable
++118-13f effect_pictures
+
+# 161db8 MenuPersonFiles
++0-f own_keys
++10-1f wait_keys
++20 own_key_count
++24 wait_key_count
++28 methods
+
+# 161dd0 MenuPersonPack
++0 text_methods
++4 text_place
++8 load_text_place
++c own_pack
++10 last_text
++14 pack_methods
++18-27 piece_heads
++28-37 pieces
++38-47 own_keys
++48-57 wait_keys
++58 own_key_count
++5c wait_key_count
++60 file_set_methods
+
+# 1639d0 MenuPersonStrip
++e4 experience_table
++e8-ff cards
++100 lit_card
++104 answer
++108 card_count
++10c cursor_card
+
+# 162120 MenuReader
++d4 reads_pad
++d8 shown_page
++dc page_count
++e0 previous_sign
++e4 next_sign
++e8 text_methods
++ec book_number
++f0-fb step_method
+
+# 165090 MenuSetting
++c4 page
++c8 page_text
++d0 call_methods
++d4 first_entry
++d8 answers_buttons
++e0 bar
++e4 answer
+# 164c80 MenuSettingCamera
++a0 parts
++b4 part_count
++b8 state_flags
++c0 sprites
+
+# 164fc0 MenuSettingScreen
++a0 parts
++b4 part_count
++b8 state_flags
++c0 sprites
++e8 settings
+
+# 164bc0 MenuSettingsList
++e4 result
++e8 chosen_line
+
+# 162d70 MenuStatus
++e4 experience_table
++e8 redraw_countdown
++ec answer
++f0 volty_part
++f4 worn_part
++f8 moves_part
++fc commands_part
++100 values_part
++104 figure_part
++108 note
++10c cursor_entry
++110 active
+
+# 162660 MenuStatusCommands
++e8 first_line
++ec entry_count
++f0 page_lines
++f4 scroll_down_animation
++f8 scroll_up_animation
++fc page_animation
++100-17b commands
++17c status_page
++180 big_view
++184-18b side_signs
++18c party_commands
++18d list_changed
+
+# 162d10 MenuStatusFigure
++d0-d7 side_signs
++d8 person
++dc next_person
++e0 signs_wanted
++e1 backwards
++e4 phase
+
+# 162890 MenuStatusMoves
++e4 person
++e8 moves_list
++ec-f0 stored_moves
++f1-f5 shown_moves
++f6-fa old_move_shown
++fb old_move_count
++fc weapon_kind
++100 last_person
++104 move_count
++108 usable_moves_variable
++10c used_points
++110 allowed_points
++114 number_colour
++118 name_colour
++11c points_colour
++120-12f corner_colours
++130 status_page
++134 move_needs_table
++138 combat_data
+
+# 162c50 MenuStatusValues
++e4-ff value_changes
++100 status_page
++104 ability_list
++10c-11b corner_colours
++11c empty_mark_colour
+
+# 162b90 MenuStatusVolty
++e4 usual_u
++e8 usual_v
++ec status_page
++f0 note
+
+# 162a90 MenuStatusWorn
++e4 -
++e8 worn_list
++ec-fb worn_things
++fc changed_line
++100-10f corner_colours
++110 person_values
++114 status_page
++118 big_view
++11c note
+
+# 162950 MenuWornList
++e8 first_line
++ec entry_count
++f0 page_lines
++f4 scroll_down_animation
++f8 scroll_up_animation
++fc page_animation
++100 person_values
++2bc rank_table
++2c0-2db value_changes
++2dc worn_thing
++2e0 thing_kind
++2e8 changed_line
++2ec entry_thing
++2f0 entry_place
++2f4 entry_ornament_bit
++2f8 entry_worn
++9cc worn_page
+
+# 151c00 Mesh
++5a0 owns_model_data
++5a1 keep_matrix
++5a4 modifiers
++5ac first_modifier
++634 model_data
++638 skin
++640 drawing_job
++650-69f part_tags
++6a0 first_copy_tags
++6d0 second_copy_tags
++700 setup_packet
++704 pieces_packet
++708 corner_packets
++710 first_tag
++714 before_packet
++718 after_packet
++71c picture_tags
++720 materials_memory
++724 materials
++728 picture_flags
++748 picture_copy_flags
++768 sorted_pieces
++76c unsorted_pieces
++770 material_changes
++774 material_change_count
++778 first_clear_piece
++77c packet_piece_count
++780 projector
++784 asked_views
++788 before_packet_size
++78a after_packet_size
++78c model_head
++790 shadow_count
++791 packets_changed
++792 layer
++793 rebuild_count
++794 drawn_copy
++795 second_rebuild_count
++796 projection_mode
++797 drawing_flags
++798 mesh_flags
++79c moving_pictures
++7a4 first_moving_picture
++7a8 moving_picture_count
++7ac moving_picture_methods
++7b0 ball
++7c0 screen_repeat
++7c8 screen_shift
++7d0 texture_shift
++7d8 second_texture_shift
++7e0 lamps
++818 corner_source
+
+# 152440 MeshBase
++210 blend_kind
++211 material_blend_kind
++220-52f vector_unit_block
++560 outer_colour
++570 own_colour
++580 drawn_colour
++590 lamp_mask
++594 copy_source
++598 next_copy
++59c alpha_test
++59d drawing_flags
+
+# 152d80 MeshOrigin
++820 origin
++830 place
+
+# 157f60 MeshShadow
++900 first_tint
++910 second_tint
++920 clip_window
++924 full_window
+
+# 157e50 FloorShadowTinted
++870 first_tint
++880 second_tint
++890 clip_window
++894 full_window
+
+# 157b70 MeshTinted
++820 first_tint
++830 second_tint
++840 own_pictures
++844 layer_effect
++848 clip_window
++84c full_window
+
+# 157c24 MeshTinted
++820 first_tint
++830 second_tint
++840 own_pictures
+
+# 156d80 Message
++4 next_part
++8 part_methods
++c update_methods
++10 update_neighbours
++18 update_group
++1a in_update_list
++1b update_flags
++1c update_list
++20 actor_system
++24 text_number
++28 text_ended
++29 keep_bars
++2a pictures_ordered
++2b voice_state
++2c text_files
++68 file_of_place_1
++88 file_of_place_2
++ac text_file
++b0 line_count
++b4 voice_number
++b5 text_place
++b8 line
++bc letter_packets
++c0 shadow_packets
++c4 return_text
++c8 inserted_text
++10a button_flags
++10c held_buttons
++10e pressed_buttons
++110 answer
++114 reached_mark
++118 wait_time
++11c wait_flags
++11d answer_count_flags
++120 answer_time
++124 choice_age
++128 button_delay
++12c hand_places
++130 answer_texts
++140 answer_memory
++144 answers_length
++148 answer_packets
++158 answer_letter_counts
++168 answer_trembling
++188 tremble_rounds
++18c tremble_wait
++190 speakers
++1b8 speaker_count
++1b9 speaker_index
++1ba mouth_moves
++1bc portrait_times
++1d0 speaker_places
++1da portrait_flags
++1dc marks
++1e0 command_result
+
+# 15f4b0 MissileBody
++1c shooter_values
++20 gauge_values
++24 attack_set
++28 source_number
++2c blow
++30 own_attack
++34 open_hits
++38 guarded_hits
++3c last_damage
++40 hit_place
++50 setup_step
++51 second_kind
++52 hits_everybody
++54 target
+
+# 152b30 ModelData
++0 picture_borrowed
++1 changed_flags
++8 data
++10 next_piece
++14 own_copy
++18 moving_pictures
++1c from_file
++1d -
++1e in_picture_list
+
+# 14f440 ModelDataOwned
++20 first_buffer
++24 second_buffer
++28 mesh_start
++7c picture_count
++cd first_mesh
++ce piece_mark
+
+# 150d20 Modifier
++4 previous
++8 next
++c from_file
++d enabled
++e family
++f kind
++10 modifier_list
++14 data
++18 has_effect
++19 all_pieces
++1c piece_bit_count
++20 piece_word_count
++24 piece_bits
++28 piece_bits_borrowed
++2c piece_set_methods
++40 texture_shift
+
+# 150d50 ModifierList
++8 first
++c count
++14 update_entry
++28 job_methods
++2c last_pieces
++30 last_word_count
++34 last_bits
++38 last_bits_borrowed
++3c last_set_methods
++40 current_pieces
++44 current_word_count
++48 current_bits
++4c current_bits_borrowed
++50 current_set_methods
++54 mesh
++58 corner_needs
++5c load_chains
++68 load_tables
++70 piece_table
++74 first_copy_memory
++78 second_copy_memory
++7c corner_copies
++84 load_count
++86 load_index
++88 mode
++89 half_rate
++8a written_copy
++8c chain_flags
++8d copy_flags
+
+# 150d40 ModifierPieces
++8 bits
++c bits_borrowed
++10 methods
+
+# 15adf0 MoneyPage
++2a8 money_box
++2ac box_leaving
+
+# 156280 MotionRules
++0 keeps_group
++1 ignore_wait_rounds
++4 waiting_motion
++5 waiting_group
++6 waiting_flags
++7 waiting_change_time
++8 waiting_source
++9 waiting_set_place
++14 methods
+
+# 156220 MotionTable
++0 group_flags
++7 set_kind
++8 set_flags
++c methods
++10 motion_flags
+
+# 14e720 MovieSound
++c sound_buffer
++14 sound_bytes
++18 sound_buffer_size
++1c sound_bytes_total
++30 sound_kind
++31 sound_started
++32 sound_output_reset
++33 sound_time_shortened
++34 methods
+
+# 14e730 Movie
++62 sent
++63 has_packet
++64 packet_on_way
++65 drawing_pass
++66 may_touch_edge
++68 keep_distance
++69 view_number
++6a drawing_flags
++6e object_type
++88 view_bits
++90 job_methods
++c0-15e73f player
++15e740-15e777 sound_ring
++15e778 reading_thread
++15e77c disc_part_methods
++15e780 file_number
++15e78c film_size
++15e790 break_off_count
++15e794 running
++15e795 drawing_allowed
++15e796 half_pace
++15e797 own_end_mark
++15e7a4 drawing_list
+
+# 14e938 MoviePictures
++4 -
++40 picture_memory
++48 pictures
++50-808f drawing_list
++8090 picture_states
++8094 filled_picture
++8098 used_count
++809c picture_count
++80a0 width
++80a4 height
++80a8 shown_picture
++80ac middle_x
++80b0 middle_y
++80b4 depth
++80b8 picture_time
++80bc time_left
++80c0 change_count
++80c4 stretch
++80cc shift_down
++80d0 hidden_rounds
++80d4 hidden_rounds_start
++80d8 wide_screen
+
+# 14e8b0 MovieThread
++10 scan_line_limit
++14 player
++18 sound_ring
++1c film
+
+# 14e630 MusicJob
++4 stream_feeder
++8 sample_target
++c state
++10 copy_rings
++18 -
++1c -
++24 -
+
+# 155400 ObjectFade
++0 next
++8 kind
++9 fade_flags
++a colour_number
++c curve
++10 time
++14 speed
++18 end_time
++1c curve_methods
++20 object
+
+# 1606e0 Order
++20 age
++24 doubt_time
+
+# 160700 Order
++c list
++10 fighter
++14 command
++18 target
++1c ended
++1d running
+
+# 157050 PackFile
++4 text_place
++8 load_place
++c pack_ordered
++10 text_file
++14 pack_methods
+
+# 15b050 PackText
++4 text_place
++14 pack_methods
+
+# 14e6e0 Packet
++0 start
++4 memory
++8 write_place
++c unsent_start
++10 size
++14 memory_borrowed
+
+# 14e970 PacketObject
++4 memory
++14 memory_borrowed
+
+# 158400 PagePack
++0 text_methods
++4 text_place
++8 load_place
++c pack_ordered
++10 text_file
++18 picture_entries
++28 picture_memory
++38-47 ordered_keys
++48-57 needed_keys
++58 ordered_count
++5c needed_count
++60 file_set_methods
+
+# 1583d0 PageText
++4 text_place
++8 load_place
++c pack_ordered
++10 text_file
+
+# 158570 PageWidgets
++10 text_side
++18 owner_bit_count
++1c owner_word_count
++20 owner_bits
++24 owner_bits_borrowed
++28 owner_set_methods
++2c first_owner
++30 owner_set_usable
++34 file_kind
++35 file_state
++36 file_texture_place
++38 file_picture
++3c file_object
++298 file_count
+
+# 1552f0 PaletteBlend
++4-b neighbours
++c-23 -
++38 picture_number
++3c effect_number
++40 kind
++41 list_number
++48 plain_colours
++4c added_colours
++50 changed_colours
++54 texture
++58 model_data
++5c share
++60 changed_count
++62 file_effect_number
++64 colour_count
++66 first_blend
+
+# 15fc90 Paralyze
++14 step
++15 quiet_start
+
+# 158cc0 PartHighlight
++18 part
++1c texture_place
++20 stays_visible
++21 may_show
+
+# 158d80 PartNumber
++18 layer
++1c digits
++20 digit_count
++24 colour
+
+# 158e40 PartText
++18 text
++1c text_number
++20 letters
++24 letter_count
++28 shadows
++2c shadow_count
++34 text_file
++38 colour
++3c align_shift
+
+# 158370 PartTextBuffer
++4 text_number
++8 letters
++c letter_count
++10 shadows
++14 shadow_count
+
+# 152f10 ParticlePushers
++0 max_count
++2 count
++4 pushers
++8 methods
++10 steady_push
++20 asks_each_particle
+
+# 153360 ParticlesCircle
++38 tail_length
++40 timed_speed_share
++4c end_kind
+
+# 153840 ParticlesFade
++38 tail_length
++40 timed_speed_share
++4c end_kind
+
+# 1535d0 ParticlesFadePic
++38 tail_length
++40 timed_speed_share
++4c end_kind
+
+# 153d20 ParticlesMove
++38 tail_length
++40 timed_speed_share
++4c end_kind
+
+# 153ab0 ParticlesMovePic
++38 tail_length
++40 timed_speed_share
++4c end_kind
+
+# 154a20 ParticlesProgram
++b0 commands
++b4 command_values
++b8 pushers
++bc bounce_bodies
++c0 max_command_count
++c4 command_count
++c8 circling
++c9 program_borrowed
+
+# 151d20 ParticlesProgramPic
++30 end_value
++38 tail_length
++40 timed_speed_share
++4c end_kind
++4f end_emit_count
++b0 commands
++b4 command_values
++b8 pushers
++bc bounce_bodies
++c0 max_command_count
++c4 command_count
++c8 circling
++c9 program_borrowed
+
+# 153290 ParticlesPushed
++38 tail_length
++40 timed_speed_share
++4c end_kind
++b0 pushers
++b4 bounce_bodies
+
+# 1530f0 ParticlesPushedPic
++38 tail_length
++40 timed_speed_share
++4c end_kind
++b0 pushers
++b4 bounce_bodies
+
+# 151890 ParticlesStill
++4 measures_ball
++8 user_count
++c max_count
++10 piece_count
++14 particles
++18 particle_memory
++1c used_places
++20 tail_pieces
++24 tail_memory
++28 margin
++2c next_index
++30 end_value
++34 tail_opacity_step
++38 tail_length
++3c emit_interval
++40 timed_speed_share
++44 tail_distance
++48 end_emitter
++4c end_kind
++4d tail_colour_mode
++4e end_pass_flags
++4f end_emit_count
++50 timed_emitter
++54 timed_pass_flags
++55 timed_emit_count
++56 tail_shape
++57 single_picture
++60 room_matrix
++a0 moving_picture_head
++a4 moving_picture_entries
+
+# 154470 ParticlesStillLines
++4 measures_ball
++8 user_count
++c max_count
++10 piece_count
++14 particles
++18 particle_memory
++1c used_places
++20 tail_pieces
++24 tail_memory
++28 margin
++2c next_index
++30 end_value
++34 tail_opacity_step
++38 tail_length
++3c emit_interval
++40 timed_speed_share
++44 tail_distance
++48 end_emitter
++4c end_kind
++4d tail_colour_mode
++4e end_pass_flags
++4f end_emit_count
++50 timed_emitter
++54 timed_pass_flags
++55 timed_emit_count
++56 tail_shape
++57 single_picture
++60 room_matrix
++a0 moving_picture_head
++a4 moving_picture_entries
+
+# 157a80 ParticlesTinted
++5a0 second_base_methods
++5a8 third_base_methods
++5ac fourth_base_methods
++b00 first_tint
++b10 second_tint
++b20 clip_window
++b24 full_window
++b28 frozen
+
+# 15c2a0 PartyAsk
++e4 answer
++e8 other_question
+
+# 1613e0 PartyBar
++e4 name_blink_animation
++e8 opening_animation
++ec change_animations
++f8 low_animations
++104 row_count
++108 icon_waiting
++10c low_part_colour
++110 bar_colour
++114 row_part_colour
++118 face_colour
++11c page
++120 ailment_icons
++12c entry_person
++130 entry_copy
++134 entry_row
++138 entry_mark_time
+
+# 15c360 PartyCard
++ec person
++f0 portrait_countdown
++f4 empty_mark_colour
++f8 small_card
++fc experience_table
++100 page
+
+# 15c7c0 PartyListPage
++29c text_side
++2a8-2c3 value_changes
++2c4 sound_methods
++2c8 pressed_buttons
++2cc -
++2d0 caption_text
++2d4 pack
++2d8 pack_text_place
++2dc pack_load_place
++2ec-7af friends
++2f0 first_friend
++7b0 order_entry
++7b4 order_value
++7b8 second_order_entry
++7bc second_order_value
++1130 previous_member
++1134 previous_must_stay
++1138 member
++113c must_stay
++1158 friend_count
++115c member_count
++1160 incoming_person
++1164 outgoing_person
++1168 sort_kind
++116c saved_stick_mode
++1170 places_active
++1171 swap_done
++1174 friend_list
++1178 party_places
++117c side_sign
++1180 person_card
++1184 sort_bar
++1188 portrait_sheet
++11d0 portraits_waiting
++11d4 sheet_flags
+
+# 15c750 PartyNoteWindow
++3c person
++3e must_stay
++3f leaving
++40 everybody_leaves
+
+# 15c3c0 PartyPlaces
++e4 pressed_place
++e8 answer
++ec chosen_person
++f0 must_stay_colours
++100 frame_colours
++110 question
++114 page
+
+# 15c240 PartyTextPack
++0 text_methods
++4 text_place
++8 load_place
++c pack_ordered
++10 text_file
++14 pack_methods
+
+# 1579e0 Patch
++260 clamp_register
++268 opacity
++26c half_width
++270 half_height
++274 rectangular
++275 show_countdown
++278 followed_node
++27c camera_distance
+
+# 164020 PauseMenu
++c third_methods
++10 page_methods
++14 member_count
++18-27 members
++28 shown_member
++2c usual_text_methods
++30 thing_text_methods
++34-83 portrait_sheet
++7c portraits_waiting
++80 sheet_flags
++84 person_text_methods
++88 pack_text_place
++8c pack_load_place
++98 pack_methods
++9c-ab member_files
++ac-bb member_texts
++bc-cb ordered_keys
++cc-db needed_keys
++dc ordered_count
++e0 needed_count
++e4 file_set_methods
++e8 page
++ec background
++f0 menu
++f4 clock
++f8-10f entries
++110 panel
++114 help_line
++11c friends_book_state
++120-123 saved_ground
++124 saved_ground_events
++128 saved_camera_area
++12c -
++130 saved_ground_flags
++134-13f -
++140 saved_ground_direction
++150 cursor_entry
++154 -
++158 settings
++15c load_window_mark
++160 menus_allowed_value
++164 saved_pause_allowed
++168 saved_stick_mode
++16c time_since_load
++170 -
++174 panel_entry
++178 chosen_thing
++17c thing_target
++180 closing
++181 -
++182 close_locked
++183 press_wanted
++184 close_wanted
++185 page_returns
++186 waits_for_files
++187 weapon_updated
++188-193 step
+
+# 161320 PeopleList
++e4 page
++e8 row_count
++ec row_person
++f0 row_copy
++114 row_selectable
++1bc last_row_ailment
++1c8 target_row
++1cc answer
++1d0 purpose
++1d4 title_line
++1d8 target_colour
+
+# 15fb10 PetrifyAilment
++14 step
++15 quiet_start
++24 stone_node
+
+# 155330 PictureScroll
++4-b neighbours
++c source_x
++10 source_y
++14 width
++18 height
++1c target_x
++20 target_y
++28 source_register
++30 target_register
++38 picture_number
++40 kind
++41 list_number
++80-2bf copy_orders
++2f0 shift_x
++2f4 shift_y
++2f8 camera_factor
++2fc copy_used
++300 shift_mode
+
+# 1517a0 Particles
++0 methods
++60 layer
++63 has_packet
++64 packet_on_way
++67 fog_distance
++6c node_flags
++80 own_view
++90 room_matrix
++150 swapped_matrix
++20e matrix_flags
++210 blend_kind
++220-52f vector_unit_block
++560 outer_colour
++570 own_colour
++580 drawn_colour
++590 lamp_mask
++59c alpha_test
++59d drawing_flags
++5a0 job_methods
++5a4 picture_borrowed
++5a8 picture_owner_methods
++5ac third_base_methods
++5b0 first_picture_tag
++5c0 first_batch_tag
++5d0 first_end_tag
++5e0 second_picture_tag
++5f0 second_batch_tag
++600 second_end_tag
++610 sent_chain
++614 drawing_data
++618 picture_layout
++620 picture_entry
++624 picture_kind
++628 picture_file
++62c picture_number
++630 picture_send_register
++638 palette_send_register
++640 found_picture
++648 picture_data
++6f0 picture_registers
++6f4 -
++6f8 -
++6fc register_order
++700 layer_count
++704 frame_count
++708 layer_line_count
++70c -
++710 first_packet_head
++718 first_register_list
++720 palette_texture_value
++728 palette_texture_number
++730 texture_value
++738 texture_number
++740 second_packet_head
++748 second_register_list
++750 blend_value
++758 blend_number
++760-78f layer_blends
++8b0-92f picture_send_head
++910 program_start_order
++930-9af palette_send_head
++a30 box_low
++a40 box_high
++a50 ball
++a60 room_ball
++a70 screen_stretch_x
++a74 screen_stretch_y
++a78 screen_shift_x
++a7c screen_shift_y
++a80 store
++a84 first_batch_packet
++a88 second_batch_packet
++a8c picture_packet
++a90 first_packed_buffer
++a94 second_packed_buffer
++a98 packet_particle_counts
++aa0 ball_margin
++aa4 particle_margin
++aa8 min_radius
++aac packed_count
++ab0 batch_counts
++ab8 search_place
++abc unseen_time
++ac0 time_speed
++ac4 thinning_distance
++ac8 age
++acc skipped_count
++ad0 emitter_count
++ad4 pixel_picture_number
++ad8 copy_source
++adc blend_mode
++ae0 light_share
++ae4 unseen_round_count
++ae5 unseen_round_interval
++ae6 first_buffer_changed
++ae7 second_buffer_changed
++ae8 has_store
++ae9 packed_buffer
++aea lit
++aeb rests_unseen
++aec blend_layer
++aed drawing_kind
++aee blended
++aef picture_send_flags
++af0 in_picture_list
++af1 thinned_by_distance
++af2 shows_other_store
++b00 first_tint
++b10 second_tint
++b20 clip_window
++b24 full_window
++b28 frozen
+
+# 155310 PictureStrip
++4-b neighbours
++c-23 -
++38 picture_number
++3c effect_number
++40 kind
++41 list_number
++48 time
++4c texture
++50 picture_addresses
++54 strip_data
++58 model_data
+
+# 15a310 PlaceName_Text
++8 text_window
++1c window_state
++1b8 text_window_flags
++1c3 right_side
++1c4 place_x
++1c6 place_y
++1c8 stay_time
++1d4 letter_owner
++1d8 letter_colour
++1dc bar_grows
++1e0 enter_time
++1ec room_number
++1f0 hold_flags
+
+# 160c50 PlayerBar
++d0 page
++dc full_gauge_animation
++e0 low_gauge_animation
++e4 low_health_animation
++e8 gauge_colour
++ec full_gauge_colour
++f0 health_bar_colour
++f4 health_part_colour
++f8 leaving
+
+# 15fac0 PoisonAilment
++14 step
++15 quiet_start
++24 loss_time
+
+# 152330 Projector
++210 model_data
++214 model_data_methods
++218 double_plane_distance
++21c opacity
++220 middle_x
++224 middle_y
++228 picture_time
++22c object_mask
++230 box_object
++238 picture_entry
++23c picture_kind
++23e picture_number
++240 picture_file
++244 picture_piece
++248 picture_send_register
++250 palette_send_register
++258 found_picture
++25c -
++260 picture_data
++264 -
++270 picture_matrix
++2b0 moving_picture
++2b4 followed_object
++2b8 followed_camera
++2bc turns_to_object
++2bd -
++2be blend_kind
++2bf picture_moves
++2c0 has_picture
++2c1 palette_number
++2c2 view_number
++2c3 follows_object
++2c4 follows_camera
++2c5 parallel
++2c6 repeated
++2c7 lights_back_sides
+
+# 1522d0 Projectors
++78 update_entry
++8c changed_countdown
+
+# 151470 PushBrake
++210 depends_flags
++220 push_answer
++230 brake_factors
+
+# 151500 PushEven
++210 depends_flags
++220 own_push
++230 push
++240 own_random_width
++250 random_width
++260 half_random_width
++270 push_answer
+
+# 151590 PushFixed
++210 depends_flags
++220 own_push
++230 push
+
+# 1513e0 PushWeight
++210 depends_flags
++220 push_answer
++230 pull_strength
++23c distance_softening
++240 weight_place
+
+# 1512c0 PushWind
++210 depends_flags
++220 tube_start
++22c radius_squared
++230 own_push
++240 push
++250 wind_direction
++260 own_random_width
++270 random_width
++280 half_random_width
++290 push_answer
++2a0 radius
+
+# 1577a0 Question
++38 letter_layer
++3c letters
++40 letter_count
++44 move_curve
++48 move_curve_y
++4c move_time
++50 waited_time
++54 move_place
++58 move_place_y
++5c answer_count
++60 hand_trail
++68 text_place
++6c line
++70 drawing_order
++74 answer_time
++78 other_palette
++79 side_picture
++7a kind
++7b answer
++7c sound_source
++7e sound_number
++80 start_x
++82 start_y
++84 place_x
++86 place_y
++88 end_x
++8a end_y
+
+# 156330 Rails
++0 movement_file
++4 rail_count
++5 change_flags
++6 forced_rail
++8 person_distance
++c rail_time
++10 current_rail
++14 previous_rail
++18-df rails
++e0 change_curve
++e4 angle_curve
++e8 camera_line
++ec target_line
++f0 change_time
++f4 change_length
++f8 usual_change_length
++fc first_change_length
++100 methods
+
+# 15a8a0 Reels
++d0 sound_methods
++d4 running
++d5 sign_count
++d6 stopped_count
++d8 result
++dc win_plate
++e0 stopped_signs
++e4 signs
+
+# 15a940 ReelsPage
++2a8 closing
++2ac reels
+
+# 1523e0 ReflectionA
++20 piece_word_count
++30 file_head
++34 first_piece
++38 next_piece
++40 eye_place
++50 reflection_matrix
+
+# 152420 ReflectionB
++34 first_piece
++38 next_piece
++40 eye_place
++50 reflection_matrix
++30 file_head
+
+# 14e400 ReleaseQueue
++0 next_block
++4 last_freed_block
++8-1007 blocks
++1008 next_object
++100c last_deleted_object
++1010-200f objects
+
+# 155390 RenderStep
++14 written_time
++18 renderer
+
+# 165448 ResultFileSet
++0-f ordered_keys
++10-1f needed_keys
++20 ordered_count
++24 needed_count
++28 methods
+
+# 1653e0 ResultPack
++0 text_methods
++4 text_place
++8 load_place
++c pack_ordered
++10 text_file
++14 pack_methods
+
+# 165160 ResultPage
++2a8 sound_methods
++2ac saved_stick_mode
++2b0 pressed_buttons
++2b4 count_delay
++2b8 experience
++2bc counted_experience
++2c0 count_step
++2c4 next_entry
++2c8 saved_pause_allowed
++2cc bag_active
++2d0 menu
++2d4 own_text_methods
++2d8 fixed_text_methods
++2dc fixed_text_place
++2e0 fixed_load_place
++2ec fixed_pack_methods
++2f0 leader_text_methods
++2f4 leader_text_place
++2f8 leader_load_place
++304 leader_pack_methods
++308 weapon_kind
++30c-31b ordered_keys
++31c-32b needed_keys
++32c ordered_count
++330 needed_count
++334 file_set_methods
++338 leader_text
++33c-38b portrait_sheet
++384 portraits_waiting
++388 sheet_flags
++38c experience_table
++390 experience_widget
++394 won_items
++398 people_widget
++39c notices_widget
++3a0 won_discard_list
++3a4 bag_discard_list
++3a8 discard_note
++3ac discard_help
++3b0 discard_notice
++3b4-3bf step
+# 1655e0 ResultPeople
++d0-eb record
++ec sound_table
++f0 page
++f4-103 person_widgets
++104-113 level_notices
++114-123 ability_notices
++124 row_fighter
++128 row_level
++12c row_max_hp
++130 row_attack
++134 row_evasion
++138 row_defence
++13c row_luck
++140 row_experience
++144 row_missing_experience
++148 row_levels_shown
++1c4-1d3 reward_entries
++1d4 won_experience
+
+# 165460 ResultPersonText
++0 text_file_methods
++4 text_place
++8 order_place
++c pack_ordered
++10 text_entry
++14 methods
++18 weapon_kind
++1c-2b ordered_keys
++2c-3b person_keys
++3c ordered_key_count
++40 person_key_count
++44 file_set_methods
++48 leader_text
+
+# 1654f0 ResultWindow
++8 page
++c shown_state
++10 come_in_state
++14 result
++18 second_answer
++1c third_answer
++20 fourth_answer
++24 max_widget_count
++34 file_flags
+
+# 15e240 RewardItems
++4 reward
++8 fighter
+
+# 158070 RingList
++0 first
++4 end_methods
++8 count
+
+# 15e140 SaveAsk
++e4 answer
++e8 start_entry
+
+# 15e080 SaveFinished
++e4 answer
++e8 page
+
+# 15df80 SaveList
++e8 first_line
++ec line_count
++f0 page_line_count
++f4 down_animation
++f8 up_animation
++fc rest_animation
++100 result
++104 save_place
++108 step
++10c portrait_wait
++110 format_asked
++111 unused_switch
++112 second_way
++113 moved
++114 page_turned
++115 card_failed
++118 question
++11c finished_question
++120 page
+
+# 15dce0 SavePage
++c page_methods
++29c text_methods
++2a8 sound_methods
++2ac menu
++2b0 saver
++2b4-303 portrait_sheet
++2fc portraits_waiting
++300 sheet_flags
++304 methods
++308-30f newest_date
++310 info_widget
++314 slot_question
++318 save_list
++31c message_picture
++320 card_sign
++324 held_buttons
++326 repeat_buttons
++328 pressed_buttons
++32c-7ab save_lines
++7ac purpose
++7b0 old_stick_buttons
++7b4 old_music
++7b8 result
++7bc unused_switch
++7bd answered
++7be saved
++7bf message_shown
++7c0 circle_closes
++7c1 slots_opened
++7c2 card_present
++7c4 error_shown
++7c5 loaded
++7c8 card_slot
++7cc start_line
++7d0 free_save_count
++7d4 save_count
++7d8 step_stage
++7dc old_pause_allowed
++7e0 end_bit_value
++7e4 step
+
+# 15dec0 SaveSlots
++e4 answer
++e8 slot
++ec no_card_shown
++f0 unused_switches
++f4 unused_number
++f8 page
++fc leave_question
+
+# 159950 SceneCast
++16 in_update_list
++17 update_mode
++20 count
++24 person_list
++334 actor_flags
++3f8 scene_was_running
++3f9 look_again
++3fa fade
+
+# 152e80 GridGround
++250 height_grid
++254 array_in_file
++61 matrix_valid
++90 world_matrix
++210 to_own_matrix
++255 no_ground
+
+# 14f7b0 ScreenCopy
++63 has_packet
++64 packet_pending
++65 draw_pass
++66 may_touch_edge
++68 keep_distance
++69 sub_picture
++6a draw_flags
++6e type
++88 sub_picture_mask
++90 job_methods
++94 screen
++98 packet
++9c wanted
++9d copy_size
++a0 packet_length
++a8 picture_entry
++ac entry_place
++ae entry_number
++b0 entry_file
++b4 entry_picture
++d0 entry_head
++d4 entry_hold
++da has_palette
++dc head_file
++e0 head_picture
++e4 pixel_distance
+
+# 158230 ScreenCover
++63 has_packet
++64 packet_pending
++90 job_methods
++94 screen
++98 packet
++9c packet_length
++a0 packet_address
++a8 frame_register
+
+# 151b30 ScreenFeedback
++63 has_packet
++64 packet_pending
++90 draw_job
++94 memory_block
++96 enabled
++97 cleared
++98 moving
++99 add_scene
++9a treat_again
++9b width_power
++9c height_power
++9d pixel_format
++9e layer_count
++a0 left_shift
++a4 top_shift
++a8 right_shift
++ac bottom_shift
++b0 old_colour
++b4 scene_colour
++b8-d7 layer_colours
++d8 opacity
++dc-fb layer_shifts_x
++fc-11b layer_shifts_y
++11c keep_share
++120 packet_length
++124 memory_address
++128 screen
++12c packet
+
+# 15fe20 ScreenState
++0 kept_flags
++4 switches
++8 first_clock
++c second_clock
++10 room_hidden
++12 room_groups
++13 camera_stop_marks
++20 room_colour
++30 sky_colour
++34 group_actor_count
++38 actor_groups
++3c hidden_actor_count
++40 hidden_actors
++44 soft_glow
++48 bright_glow
++4c camera_settings
++50 window_count
++54 window_numbers
++58 window_states
+
+# 160738 ScriptValue
++0 value
++4 kind
+
+# 158ad0 ScrollBar
++d0 first_animation
++d4 knob
++d8 knob_sprite
++dc list
++e0 beside_part
++e4 beside_sprite
++e8 knob_shift
++ec knob_height
++f0 -
++f4 target_height
++f8 speed
++fc hidden_shift
++100 first_line_part
++104 last_line_part
++108 page_line_count
++10c entry_count
++110 entry
++114 way_length
++118 animation
++11c way_begin
++120 just_changed
+
+# 155350 ScrollTexture
++1c piece_count
++20 bit_map_length
++30 data
++34 working_room
++38 free_place
++40 shift_x
++44 shift_y
++50 off_countdown
+
+# 14e8a0 Semaphore
++0 semaphore_number
++4 held
+
+# 14e918 SemaphoreC
++0 semaphore_number
++4 methods
+
+# 1649d0 Settings
++8 old_stick_buttons
++c text_file_methods
++10 menu
++14 page
++18 background
++1c list
++20 open_setting
++24 result
++28 chosen_line
++2c old_pause_allowed
++30 ended
++31 started_music
++32 wait_for_files
++34-3f step
+
+# 152a20 ShadowBody
++820 plane
++830 mesh
++834 plane_mode
++835 max_lamp_count
++836 use_lamp_strength
++837 weaken_by_height
++838 is_part
++839 clears_alpha
++83a main_clears_alpha
++83b strongest_lamp
++83c layer
++83d draws_nothing
++83e second_cover
++83f shared_tags
++840 start_darkness
++844 ground_shift
++848 radius_factor
++84c flat_light_limit
++850 flat_light_distance
++854 darkness_percent
++858 weaken_speed
++85c colour
++860 target_places
++864 target_places
++868 second_target_places
++86c second_target_places
++870 colour_places
++874 colour_places
++878 lamp_parts
++87c lamp_parts
++880 lamp_parts
++884 further_bodies
++88c first_further_body
+
+# 157410 ShopHowMany
++fc price
++100 start_animation
++104 question
++108 money_box
+
+# 157530 ShopList
++e8 first_line
++ec line_count
++f0 page_line_count
++f4 down_animation
++f8 up_animation
++fc rest_animation
++100 answer
++104 chosen_line
++108 chosen_count
++10c page
++110 how_many_question
++114 item_picture
++118 money_box
++11c message
+
+# 157070 ShopTexts
++0 text_file_methods
++c pack_ordered
++14 methods
+
+# 157150 ShopValues
++ec person
++f0 trial_item
+
+# 15c180 ShopWindow
++3c giver
++3e receiver
++40 kind
++41 wanted_item_kind
+
+# 15fd38 Shout
++4 previous
++8 next
++c list
++10 fighter
++14 call_number
++18 importance
++1c script_place
++20 portrait_pending
++21 waiting
+
+# 151bc0 Skin
++10 modifier_list
++30 draw_job
++34 file_head
++38 rest_poses
++3c bones
++40 rest_matrices
++44 first_piece
++48 next_piece
++4c matrix_buffers
++50 newest_buffer
+
+# 14f370 SoftFocusDraw
++63 has_packet
++90 view
+
+# 150b10 SoftGlow
++63 has_packet
++64 packet_pending
++90 job_methods
++94 screen
++98 packet
++9c packet_length
++a0 blur_share
++a4 small_copy_weight
++a8 tint
++ac copy_count
++ad pixel_format
++ae marked_only
++af enabled
+
+# 14e6a0 SoundPort
++14 -
++44 -
++8c pump_running
++90 stream_feeder
++94 age_counter
++98 slot_sound
++9c slot_sound_number
++9e slot_rank
++a0 slot_age
++a4 slot_address
++a8 slot_number
++ac-bf second_slot
++c0-d3 third_slot
++d4-e7 fourth_slot
++e8 sound_step
++e9 stopping_slot
++ea first_slot
++eb slot_count
++ec sound_command
++f0-12f sound_answer
++130 chosen_address
++134 chosen_slot_number
++138 sound_ring
++13c sending_sound
++140 free_sound
++144 sound_ring_end
++148 set_step
++14c set_address
++150 set_command
++154-193 set_answer
++194 set_ring
++198 sending_set
++19c free_set
++1a0 set_ring_end
++1a4-223 mouth_tables
+
+# 14e680 SoundThread
++10 memory
++14 last_command
++18 answered_place
++1c next_command_place
++2a0 command_input
++2a4 answer_buffer
++2a8 used_answer_buffer
++2ac first_receipt
++2b0 second_receipt
++2b4-2d7 connection
++2d8 server
++2dc working
++2e0 -
++2e4 -
++2e8 -
++2ec -
++2f0 -
++2f4 message_handlers
++340 wake_semaphore
++344 wake_semaphore_methods
++348 command_semaphore
++34c guard_semaphore_methods
++350 next_packet
++360-135f direct_packets
++1360 last_sent_transfer
++1364 next_transfer_place
++2370-336f waiting_packets
+
+# 158090 Sprite
++30-3f corner_colours
++40 angle
++44 blend_kind
++45 blend_value
++46 smoothing
++48 blend_packet_place
++4c smoothing_packet_place
+
+# 1563b0 SpriteBase
++0 sprite_size
++2 changed_flags
++4 layer
++8 packet
++c flags
++10 draw_order
++14 place_x
++16 place_y
++18 texture_x
++1a texture_y
++1c middle_x
++1e middle_y
++20 width
++22 height
++24 scale_x
++28 scale_y
++2c methods
+
+# 1580f0 SpriteFlat
++30 colour
+
+# 157c90 SpriteMove
++18 corner_curves
++20 moved_sprite
++40 curves
++50 value_step
+
+# 160d20 StatusPage
++2a8 sound_methods
++2ac old_stick_buttons
++2b0 item_help_file
++2b4 portrait_sheet
++2fc portrait_order
++300 sheet_flags
++304 menu
++310 screen_state
++36c screen_state_methods
++370 text_pack
++374 text_place
++378 message_place
++384 text_pack_methods
++388 chosen_entry
++38c hold_countdown
++390 person_count
++394 old_hit_count
++398 menu_open
++39c old_pause_allowed
++3a0 big_digits
++3a1 menu_wanted
++3a2 link_page_wanted
++3a3 target_hit
++3a4 pressed_buttons
++3a8 companion_row
++3ac target_row
++3b0 row_person
++3b4 row_copy
++3b8 row_hp
++3bc row_old_hp
++3c0 row_max_hp
++3d0 row_ailment
++3d4 row_changed
++3d8 row_alive
++3d9 row_absent
++48c menu_hint
++490 action_name
++494 link_page
++498 item_list
++49c command_list
++4a0 people_list
++4a4 party_bar
++4a8 hit_count
++4ac item_help
++4b0 command_help
++4b4 step
++4c0 inner_step
+
+# 1551b0 StoreThread
++c methods
++10 read_order
++14 target
++18 depth_probe
++1c semaphore_number
++20 semaphore_methods
++24 order_waiting
+
+# 14e650 StreamFeeder
++4 thread_number
++8 thread_priority
++c thread_stack
++10 thread_methods
++14 memory
++1a unpacking_input
++1b filling_input
++1c next_packed_block
++20 next_state_block
++24 last_state_block
++28 state_block_came
++2c input_blocks_left
++30 input_blocks_left
++34 input_mailboxes
++38 input_mailboxes
++3c first_input_buffer
++40 second_input_buffer
++44 input_buffer_end
++48 output_full
++49 output_full
++4a sending_output
++4b filling_output
++4c next_send_block
++50 next_sample_place
++54 output_blocks_left
++58 output_blocks_left
++5c output_mailboxes
++60 output_mailboxes
++64 output_buffers
++6c output_buffer_end
++70 film_place_word
++74 film_place_came
++78 film_buffer_full
++79 film_buffer_full
++7a sending_film_buffer
++7b filling_film_buffer
++7c next_film_data
++80 film_write_place
++84 film_buffer
++88 second_film_buffer
++8c film_buffer_end
++90 first_sector
++94 from_memory
++95 packed_film
++96 memory_pieces_left
++98 last_sound_address
++9c music_data
++a0 next_piece_distance
++a4 loop_begin
++a8 loop_end
++ac music_state
++b0 film_state
++b4 piece_running
++b5 next_piece_ordered
++b6 state_awaited
++b7 film_command_out
++b8 output_sending
++b9 input_unpacking
++ba send_running
++bb block_number
++bc channel_mode
++bd music_blocked
++be film_blocked
++c0 loop_count
++c4 disc_error
++c8 next_mark
++cc-eb block_marks
++ec waiting_thread
++f0 left_filter
++f4 right_filter
++f8 sound_port
++100 unpack_job
++104 -
++108 guard_semaphore
++10c guard_semaphore_methods
++110 next_order
+
+# 150ef0 SubPictureEnd
++63 has_packet
++64 packet_pending
++65 pass
++66 touches_edge
++69 sub_picture
++6a sub_picture_flags
++6e type
++88 pending_sub_pictures
++90 job_methods
++e0 end_packet
+
+# 150f80 SubPictureStart
++63 has_packet
++64 packet_pending
++65 pass
++66 touches_edge
++69 sub_picture
++6a sub_picture_flags
++6e type
++88 pending_sub_pictures
++90 job_methods
++e0 start_packet
+
+# 155e20 Swing
++0 target
++4 flags
++5 length_kind
++7 state_flags
++8 time_left
++c angle
++10 speed
++14 speed_change
++18 strength
++1c strength_change
++20 max_chance_part
++24 chance
++28 methods
++30 next
++34 list_entry_methods
++40 value
+
+# 156310 Swings
++10 sum
+
+# 156e50 TalkPortrait
++0 owner
++4 actor_copy
++8 actor
++c camera_node
++10 flags
++11 view_number
++14 time_left
++18 fade_length
++1c height_hold
++20 turn_held
++24 methods
+
+# 156e00 TalkPortraits
++16 in_update_list
++17 update_mode
++20 first_camera
++24 second_camera
++28 camera_nodes
++30 views
++38 lights
++3c first_portrait
++40 second_portrait
++44 portrait_count
++45 orders_blocked
+
+# 15b070 TextPack3
++0 text_file_methods
++4 text_place
++8 order_place
++c pack_ordered
++10 text_file
++14 methods
+
+# 156ec0 TextWindow
++4 layer
++8 text_number
++c curve_x
++10 curve_y
++14 state
++18 bar
++1a bar_changed_flags
++24 bar_flags
++28 bar_draw_order
++2c bar_place_x
++2e bar_place_y
++30 bar_texture_x
++32 bar_texture_y
++34 bar_middle_x
++36 bar_middle_y
++38 bar_width
++3a bar_height
++3c bar_scale_x
++40 bar_scale_y
++44 bar_methods
++68 letter_packets
++e8 shadow_packets
++168 bar_grow_time
++16c bar_fade_time
++170 bar_fade_length
++174 letter_fade_time
++178 letter_fade_length
++17c place_x
++180 place_y
++184 letter_count
++188 letter_group
++18c full_bar_width
++190 letter_colour
++194 text_width
++198 leave_countdown
++19c come_in_length
++1a0 fade_out_length
++1a4 right_opacity_change
++1a8 move_time_left
++1ac stay_time
++1b0 left_opacity
++1b1 flags
+
+# 14e4c0 Thread
++0 thread_number
++4 priority
++8 stack
+
+# 14e4a0 ThreadShare
++10-2f threads
++30-4f running_threads
++50 current_thread
++54 next_place
++58 semaphore_number
++5c semaphore_methods
++60 running
++64 start_line
++68 alarm_number
+
+# 160600 TimedOrder
++14 command
++1c ended
++20 time_left
+
+# 152570 Tint
++20 bit_map_length
++30 file_head
++34 first_piece
++38 next_piece
++40 colour_factors
++50 off_countdown
+
+# 159120 Title
++14 step
++18 inner_step
++1c warning_step
++20 new_game_step
++24 logo_time
++28 logo_layer
++2c-37 more_layers
++38 -
++3c -
++40 hard_disk_step
++44 -
++48 packed_icons
++4c packed_pictures
++50 icons
++5c pictures
++68 icon_data
++6c copy_buffer
++70 progress_total
++78 card_check_step
++79 card_present
++7a card_has_save
++7b card_usable
++7c settings
++80 load_window
++90 warning_answer
++94 warning_time
++98 power_on_warning
++99 without_card
++9a warning_node_name
+
+# 1597c0 TitleSaveAsk
++e4 answer
++e8 start_entry
+
+# 159700 TitleSaveFinished
++e4 answer
++e8 page
+
+# 159600 TitleSaveList
++e8 first_line
++ec line_count
++f0 page_line_count
++f4 down_animation
++f8 up_animation
++fc rest_animation
++100 result
++104 save_place
++108 step
++10c portrait_wait
++110 format_asked
++111 unused_switch
++112 second_way
++113 moved
++114 page_turned
++115 card_failed
++118 question
++11c finished_question
++120 page
+
+# 159540 TitleSaveSlots
++e4 answer
++e8 slot
++ec no_card_shown
++f0 unused_switches
++f4 unused_number
++f8 page
++fc leave_question
+
+# 159360 TitleSavePage
++c page_methods
++29c text_methods
++2ac menu
++2b0 saver
++2b4-303 portrait_sheet
++2fc portrait_order
++300 sheet_flags
++304 text_file
++308 newest_date
++309 newest_second
++30a newest_minute
++30b newest_hour
++30c newest_day
++30d newest_month
++30e newest_year
++310 info_widget
++314 slot_question
++318 save_list
++31c message_picture
++320 card_sign
++324 held_buttons
++326 repeat_buttons
++328 pressed_buttons
++32c-7ab save_lines
++7ac purpose
++7b0 old_stick_buttons
++7b4 old_music
++7b8 result
++7bc -
++7bd answered
++7be saved
++7bf message_shown
++7c0 circle_closes
++7c1 slots_opened
++7c2 card_present
++7c4 error_shown
++7c5 loaded
++7c8 card_slot
++7cc start_line
++7d0 free_save_count
++7d4 save_count
++7d8 step_stage
++7dc old_pause_allowed
++7e0 end_bit_value
++7e4-7ef step
+
+# 159300 TitleWindow
++8 page
++c shown_state
++10 come_in_state
++14 result
++18 second_answer
++1c third_answer
++20 fourth_answer
++24 max_widget_count
++28-33 step
++34 file_flags
+
+# 1582c0 Trail
++f kind
++19 all_pieces
++30 points
++34 point_marks
++38 newest_point
++3a visible_piece_count
++3c written_point_count
++40 origin
++50 piece_count
++54 piece_steps
++58 drawn_point_count
++5c point_count
++60 curve
++6c mesh_flags
++58c mesh_opacity
++820 mesh_shape
++824 mesh_trail
++828 mesh_paused
++830 first_edge_node
++834 second_edge_node
++838 wanted_opacity
++83c new_points_visible
+
+# 15d580 TravelMap
++12c places
++18c marks
++1ec place_count
++1f4 start_place
++1f8 chosen_entry
++1fc chosen_mark
+
+# 14e5f0 UpdateList
++14 group_counts
++58 -
++5c current_place
++60 object_count
++64 -
++68 fixed_table
++6c object_table
++70 second_list
++74 outer_list
+
+# 155370 VectorPrograms0
++50 program_sending
++51 program_number
++54 -
+
+# 155380 VectorPrograms1
++4 -
++5 program_number
++6 decoding_music
++14-2b -
++2c -
+
+# 1582e0 Vibration
++14 disc_methods
++18 list_memory
++1c list
++20 entry
++24 next_step
++28 -
++30 -
++34 ready
++35 list_state
++36 pad_port
++37 play_state
++38 time
++3c speed
++40 repeats_left
++44 step_value
++48 plain_first_step
++4c plain_second_step
++50 plain_third_step
++54 current_step
++55 small_motor
+
+# 151190 Vu0Saved
++0-1ef registers
+
+# 155990 WaitCondition
++0 kind
++1 -
++2 detail
++4 value
++8 methods
+
+# 151100 WallBall
++210 bounce
++214 friction
++220 old_place_known
++224 radius
++228 radius_squared
++230 bounce_factors
++240 middle
++250 old_middle
++260 own_speed
+
+# 151230 WallPlane
++210 bounce
++214 friction
++220 old_place_known
++221 moved
++222 disturbs_water
++224 water_push
++228 wave_grid
++22c waves
++230 half_width
++238 half_depth
++250 bounce_factors
++260 plane_point
++270 normal
++280 old_plane_point
++290 old_normal
++2a0 old_place
++2b0 own_speed
++2c0 to_own_matrix
++300 old_world_matrix
++340 to_world_matrix
+
+# 14f840 Warp
++210 job_methods
++220 bounding_ball
++22c world_radius
++230 packet
++234 length_place
++238 min_depth
++23c max_depth
++240 packet_length
++244 over_everything
++245 no_depth_write
++248 radius
++24c zoom_x
++250 zoom_y
+
+# 14f680 WarpRipple
++260 point_count
++264 ring_count
++268 wave_strength
++26c wave_count
++270 wave_start
++274 twist
++278 radius_growth
++27c outer_strength
++280 sine_table
++284 inner_radius
++288 outer_radius
++28c inner_colour
++290 outer_colour
++294 blend_kind
+
+# 14f5d0 WarpTwist
++260 point_count
++264 ring_count
++268 wave_strength
++26c wave_count
++270 wave_start
++274 twist
++278 -
++27c outer_strength
++280 sine_table
++284 inner_radius
++288 outer_radius
++28c inner_colour
++290 outer_colour
++294 blend_kind
+
+# 14f480 WarpWave
++260 side_wave_strength
++264 side_wave_count
++268 side_wave_start
++270 height_wave_strength
++274 height_wave_count
++278 height_wave_start
++280 column_count
++284 row_count
++288 left
++28c top
++290 width
++294 height
++298 colour
++29c blend_kind
+
+# 15e5e0 WatchingTask
++4 previous
++8 next
++e in_update_list
++f update_mode
++10 update_list
+
+# 1553b0 WaveGrid
++30 data
++34 working_room
++38 free_place
++3c mesh
++40 heights
++44 speeds
++48 mask
++4c normals
+
+# 160420 WaveLinkMember
++38 walk_step
++48 approach_step
++4c attack_step
++80 placed
++81 attack_answered
+
+# 150df0 Waves
++30 data
++34 first_corner_list
++38 corner_list
++3c mesh
++40 normals
++44 normal_speeds
++48 mask
++4c running
++4d just_filled
+
+# 15ca10 WeaponBook
++e8 first_line
++ec line_count
++f0 page_line_count
++f4 down_animation
++f8 up_animation
++fc rest_animation
++100 answer
++104 chosen_line
++108 page
+
+# 15cb10 WeaponBookPage
++29c text_methods
++2a8 sound_methods
++2ac unused_number
++2b0 weapon_kind
++2b4 old_stick_buttons
++2b8 lesson_file
++2bc lesson_list
++2c0 other_widget
+
+# 165730 WeaponNotice
++d0 min_time
++d4 place_x
++d8 place_y
++dc skill_and_weapon
++e0 shines_begun
++e4 shine_time
++e8-fb shines
+
+# 160280 WideLinkMember
++14 link
++18 link_place
++34 stand_step
++38 walk_step
++3c follow_step
++40 guard_step
++44 dodge_step
++48 attack_step
++5c step
+
+# 14ef70 WindEven
++210 excluded_mask
++220 strength
++224 random_strength
++230 direction
+
+# 14edc0 WindPoint
++210 excluded_mask
++220 strength
++224 random_strength
++228 reach
++230 place
+
+# 14eee0 WindTube
++210 excluded_mask
++220 to_own_matrix
++260 direction
++270 strength
++274 random_strength
++278 radius
++27c reach
+
+# 1577f0 WindowBattleBase
++8 page
++c shown_state
++10 come_in_state
++14 result
++24 max_widget_count
++28-33 step
++34 file_flags
+
+# 156408 WindowOrderObtained
++0 kind
++4 item
++6 item_count
++8 methods
+
+# 165850 WonDiscard
++12c entry_blocked
+
+# 155e08 WornEntry
++0 next
++8 item
++a item_kind
++b body_place
++e figure_flags
++f second_figure_flags
++10 figure_persons
++12 second_figure_person
++14 figure_actors
++18 second_figure_actor
+
+# 1554f0 ZoomFade
++4 draw_object
++8 rectangle
++18 time_left
++1c step
++20 end_wanted
++24 start_flags
++30 mask_speed_x
++34 mask_speed_y
+
+# 155530 ZoomFadeDraw
++63 has_packet
++64 packet_pending
++90 job_methods
++94 packet_memory
++98 packet_start
++9c first_packet
++a0 last_packet
++a4 filling_set
++a8 finished_set
++ac -
++b0 left
++b4 top
++b8 right
++bc bottom
++c0 tint_strip_count
++c4 old_picture_packet
++c8 strip_packets
++108 strip_memory
++110-13f strip_entry
++140-1a3 old_picture
++194 old_picture_memory
++198 strip_size
++19c strip_count
++1a0 old_picture_state
++1a4 shown_picture_packet
++1a8 shown_textures
++1b8 enlarge_packet
++1c0 drawing_texture
++1c8 mask_packet
++1cc old_mask_colours
++5cc mask_colours
++5d0 tint_packet
++5d4 keep_scene_packet
++5d8 restore_scene_packet
++5e0 kept_scene_target
++5e8 kept_scene_texture
++5f0 picture_count
++5f8 pictures
++5fc picture_kind
++608 picture_upload
++610 palette_upload
++620 mask_texture
++628 -
++658 upload_flags
++660 picture_textures
++678 screen_sizes
++680 zoom_middle
++690 old_picture_scale
++694 middle_opacity
++695 rim_opacity
++696 lower_mask_border
++697 upper_mask_border
++698 mask_size
++6a0 mask_middle
++6b0 mask_turn
++6b4 enlarge_factor
++6b8 enlarge_turn
++6bc shown_picture_colour
++6c0 tint_colour
++6c4 mask_content
++6c8 draw_kind
++6ec -
++6f0 -
++6f4 -
+# 1 Main object
++0 methods
++4 modules
++164 save_block
++168 picture_number
++16c game_speed
++170 next_module
++174 room_flags
++175 figure_flags
++176 menu_flags
++177 pause_flags
++178 standstill_time
++17c loaded_save
++180 fight_room
++182 entry_kind
++184 time_object
++1cc main_heap
++21c small_heap
++300 fight_order
++524 pads
+# Module_entry Module entry
++0 state
++2 stop_flags
++3 memory_place
++4 module_number
++8 object
++c-2b read_request
+# 2 Time object
++0 methods
++4 previous
++8 next
++e in_list
++f update_flags
++10 update_list
++14 sign_layer
++18 last_pause_state
++1c standstill_pictures
++20 -
++24 disc_fault_time
++28 wanted_program
++2c change_step
++30 screen_state
+# 3 Save block
++8 clocks
++410 script_variables
++458 window_answer
++49c map_place
++4e0 leader_speed_percent
++810 return_place
++820 return_direction
++830 leader_person
++834 party
++84a return_room
++84c next_scene
++84e next_script
+# 4a Actor list
++0 first_part
++10 index_end
++14 actors
++18 order_bytes
++1c sorted_actors
++20 sorted_count
++24 updating
++28-6f parts
+# 4b Actor
++0 person
++4 copy
++8 model_kind
++9 hidden_groups
++a flags
++c state_flags
++10 round_way
++20 round_turn
++30 walked_way
++34 hangs_on
++38 first_hanging
++3c next_hanging
++40 part_name
++50 original
++54 next_copy
++58 model
++5c node
++60 shapes
++64 shape_file
++68 shapes_shared
++70 figure_values
++74 motion_player
+# 5a Node
++0 methods
++4 neighbours
++10 list
++20 place
++30 turn
++40 size
++50 changed
++51 matrix_renewed
++60 layer
++61 matrix_valid
++62 sent
++63 packet_built
++64 packet_pending
++65 pass
++66 touches_edge
++67 in_fog
++69 sub_picture
++6a sub_picture_flags
++6c draw_flags
++6e type
++80 own_view
++84 depth
++88 pending_sub_pictures
++8c wanted_pictures
++90 world_matrix
++d0 plain_world_matrix
++110 offset_matrix
++150 transposed_matrix
++190 inverse_matrix
++1d0 offset_place
++1e0 offset_direction
++1f0 offset_size
++200 opacity
++204 largest_scale
++208 parent
++20c inherit_flags
++20e matrix_flags
+# 5b Model
++0 methods
++4-13 list_link
++14 file
++18 nodes
++1c file_data
++20 file_counts
++24 renderer
++28 update_list
++2c light_list
++30 view
++34 motions
++74 part_names
++78 part_name_count
++7c parent_model
++80-93 made_objects
++94 last_search_place
++9c file_shared
++9d keep_nodes
++9e own_inherit_flags
++9f nodes_shared
++a0 motion_uses
+# 5c Values of a figure
++8 step_flags
++9 head_flags
++a eye_neck_flags
++c turn_speed
++10 walk_max_angle
++14 face_offset
++18-5f talk_cameras
++60 body_flags
++64-7f neck_shares
++80 head_min_pitch
++84 head_max_pitch
++88 head_max_side
++92-9b talk_distances
+# 6 Motion player
++0 model
++4 actor_shapes
++8 followed_player
++c next_follower
++10 motion_files
++90 stopped
++91 way_flags
++94 motion
++98 time
++9c speed_factor
++a0 waiting_orders
++c0 order_motion
++c4 order_flags
++c6 play_flags
++c8 repeats_left
++cc begin_time
++d0 end_time
++d4 motion_speed
++d8 glide_time
++dc-103 script_numbers
++104-113 script_name
++120 order_vector_a
++130 order_vector_b
++140-19f root_node
++1a0 round_way
++1b0 round_turn
++1c0 round_size
++1d0-1ff noted_pose
++200-202 pose_noted
++210-21b script
++21c next_event
++220 script_person
++222 script_copy
++270 script_vector_a
++280 script_vector_b
++290 script_values
++2f0 first_order
++2f2 free_order
++2f4 person
++2f8 copy
++2fc next_event_picture
++300 glide_way_curve
++304 second_motion
++308 second_time
++30c second_speed_factor
++310 second_order_motion
++314 second_order_flags
++318 second_repeats_left
++31c second_begin_time
++320 second_end_time
++324 second_motion_speed
++328 second_glide_time
++32c methods
++330 actor
++334-353 motion_lists
++354 round_wish
++35c usual_wish
++364 waiting_wish
++36c orders_left
++370 rule_place
++371 mover_kind
++372 speed_set
++373 no_list
++374 next_glide_time
++378 fixed_speed
++37c round_speed
++384 rules
++39c rules_a_methods
++3b4 rules_b_methods
+# 7a Mover part
++4 methods
++20 movers
+# 7b Mover
++0 movement_way
++10 actor
++14 movement_kind
++16 -
++18 route
++1c route_flags
++1d hold_flags
++1e target_point
++20 last_point
++22 point_count
++24 route_length
++28 distance_left
++2c last_bit_time
++30 point_function
++34 turn_curve
++38 turn_start_step
++3c curve
++40 overtime
++44 swing
++48 arc
++4c push
++50 depth_change
++60-107 follow_block
++110 follow_offset
++120 follow_speed
++130 max_side_angle
++134 max_height_angle
++138-143 pull
++144-14f braking
++150 follow_kind
++151 order_shift
++152 own_way_counts
++160 throw
++170 flight_round_way
++180 next_throw_speed
++18c start_ground_piece
++190 throw_angles
++1a0 flown_way
++1b0 flight_speed
++1c0 picture_rest
++1c4 motion_part_lengths
++1d4 let_down_time
++1d8 let_down_speed
++1dc weight
++1e0 drag
++1e4 flight_state
++1e5 flight_flags
+# 7c Body
++0 actor
++4 flags
++8 kept_flags
++c shape
++10-13 ground
++14-16 ground_events
++18 camera_area
++1c -
++20 found_flags
++24-2f -
++30 ground_direction
++40 real_way
++50 last_turn
++60 max_step_down
++64 ground_height
++68 step_flags
++104 fight_radius
+# 8a Fighter
++0 person
++4 copy
++8 fight_place
++a battle_script
++c unread_number
++e model_variant
++f unread_byte
++10 side_flags
++11 start_ailment_flags
++12 setup_flags
++13 rule_flags
++28 brain
++40 figure
++58 mind
++70 body
++88 movement
++a0 touch
++14-a3 part_lists
++a4 actor
++a8 owner
++ac party_place
++ae state_flags
++af part_flags
++b0 fight_notes
++b4 second_notes
+# 8b Head of every fighter part
++0 methods
++4 link_a
++8 link_b
++c fighter
++10 kind
++14 second_kind
++18 finished
+# 8c Mind
++1c motion_fighter
++20 orders_left
++24 motion_flags
++28 motion_set
++29 running_wish
++2a next_wish
++2b begun_wish
++2c counted_wish
++2d fall_variant
++2e stop_at_end
++2f stop_reasons
++30 just_freed
++34 restart_time
++38 landing_glide
++3c attack_speed
++40 freeze_curve_value
++44 slow_changes
++45 motions_reset
++46 stand_at_once
++47 motion_begun
++48 waiting_wish
++49 waiting_set
++4c waiting_speed
++50 waiting_flags
++54-67 motion_table
++68 combo
++6c blow_count
++6d next_blow_wanted
++6e next_blow_allowed
++6f next_blow_volty
++70 no_more_blows
++74 hold_fighter
++78 held_fighter
++7c hold_time
++80 hold_path
++84 hold_path_time
++88 hold_mark_reset
++8c hold_methods
++90 defeat_fighter
++94 defeat_step
++98 defeat_time
++9c-18b spent_attacks
++18c spent_attack_count
++190 hit_row
++194 hit_row_time
++198 guard_row
++19c guard_row_time
++1a0 air_hit_row
++1a4 air_hit_row_time
++1a8-267 death_hits
++268 glow_fade_out
++269 glow_flash
++26a glow_fade_in
++26b glow_step
++26c glow_flash_time
++270 glow_fighter
++274 earthquake
++278 link
++27c full_gauge_picture
++280 setup_step
++281 state
++282 previous_state
++283 action_step
++284 action_attack
++288 action_target
++28c action_turn_time
++290 action_stuck_time
++294 faced_fighter
++298 wanted_angle
++29c turn_state
++29d volty_state
++29e volty_blow
++2a0 just_guard_time
++2a4 pass_through_time
++2a8 counter_time
++2ac stand_up_safe_time
++2b0 full_gauge_time
++2b4 lying_time
++2b8 fall_direction
++2bc usual_walk_angle
++2c0 pass_through_flags
++2c1 immovable
++2c2 thrown_down
++2c3 critical_made
++2c4 turn_before_guard
++2c5 guard_noted
++2c6 noted_guard_hit
++2c7 guard_wanted
++2c8 link_approach
++2c9 link_no_attack
++2ca link_no_next_blow
++2cb link_no_guard
++2cc link_working
++2cd in_link
++2ce link_refused_wish
++2cf shout_limit
++2d0 rest_motion_set
++2d1 revive_step
++2d2 spell_step
++2d3 spell_is_miracle
++2d4 spell_level
++2d8 spell_time
++2dc spell_time_needed
++2e0 miracle_count
++2e4 miracle_wait_time
++2e8 command
++2ec command_target
++2f0 command_subject
++2f4 command_remark
++2f8 command_time
++2fc item_number
++300 item_way
++301 item_motion_set
++302 item_step
++304 item_person
++306 item_copy
++308 dodge_step
++30c last_hit_time
++310 hit_effect
++320 last_blow_place
+# 8d Body
++1c last_hit_given
++34 last_hit_taken
++4c -
++50 file_word_taken
++54-58 guarded_percents
++59-5c hit_percents
++5d-60 guard_hit_percents
++61 percents_filled
++64 attack_notes
++74 can_heal
++84 setup_step
++88 orders
++8c values
++90 gauge_values
++94 target
++98 ailment
++9c attack_set
++a0 blow
++a4 exchanged_motion
++a5 exchanged_data
++a8 combo_hits
++ac combo_guarded_hits
++b0 hit_count_rule
++b4 hits_taken
++b8 guarded_hits_taken
++bc stolen_things
++c6 stolen_count
++c7 was_robbed
++c8 was_in_link
++c9 luck_saved
++ca hidden
+# 8e Values block
++0 plain_protection
++2 earth_protection
++4 water_protection
++6 fire_protection
++8 wind_protection
++a walk_bonus
++c spell_time_bonus
++e miracle_time_bonus
++10 gauge_bonus
++14 knock_down_bonus
++18-1b practice_bonus
++1c survive_chance
++1e ailment_return_chance
++20 steal_guard_chance
++22 guard_keep_chance
++24 stand_firm_chance
++26 perfect_guard_chance
++28 holder_count
++2a barrier
++2c-3d ailment_resistance
++3e-45 link_values
++46 link_loss_bonus
++48 volty_blast_bonus
++4a critical_bonus
++4c gauge_cost_reduction
++4e surprise_guard_chance
++50 absorb_percent
++54 steal_bonus
++5c fighter
++60 record
++64 kept_values
++68 record_owned
++69 short_record
++6c user_count
++70 gauge_rest
++74 ailment
++76 dropped_thing
++78 attack
++7a defence
++7c resistance
++7d extra_damage
++7e ailment_luck
++7f-89 ailment_resistances
++8a weapon_element
++8b armour_element
++8c weapon_extra
++90 weapon_value
++92 armour_value
+# 8f Figure part, touch, movement
++1c stage
++1d motion_set
++1e renewing
++20 loader
++24 effect_block
++28 effect_stage
++29 effect_script
++2c script_slot
+# Touch_fighte Touch
++24 target_kind
++30 target_actor
++34 target_fighter
++38 stage
++39 ends_when_ready
++3a last_place_known
++40 last_place
++50 place
++60 front_angle
+# Movement_fig Movement
++1c held
++20 self_target
++24 self_target_counter
++28 avoid_flags
++2c result
++30 target
++34 target_counter
++40 goal
++50 goal_angle
++54 attack_reach
++58 walk_way
++5c goal_speed
++60 walk_flags
++64 measure_way
++68 touch_radius
++6c touch_angle
++70 add_weapon_extra
++74 near_enough
++78 look_ahead
++7c -
++80-a3 step_functions
+# 9 Attack notes
++0 fighter
++4 moves
++8 move_count
++9-e kind_counts
++f fighting_way
++10 can_heal
++11 can_heal_limited
++12 can_heal_others
++13 can_heal_others_limited
++14 has_kind_four
++16 cured_ailments
++18 cured_ailments_limited
++1a cured_for_others
++1c cured_for_others_limited
++1e hit_effects
+# 10 Fight module object
++0 methods
++4 list
++8 time_object
++14 fighters
++18 end_conditions
++1c shouts
++20 battle_data
++24 reward
++28 target_mark
++2c order_mark
++30 volty_person
++34 volty_copy
++38 flash_colour
++3c flash_wanted
++40 flash_length
++44 flash_wait_time
++48 screen_state
++4c fight_time
++50 last_winner
++54 side_fled
++55 free_step
++56 room_wait_pictures
++58-63 step_function
++64 room_place
+# 11 Room
++0 methods
++4 room_number
++310 turning_parts
++710 tracks
++e10 hanging_actors
++1430 ground
++1434 ground_events
++1438 camera_area
++143c -
++1440 found_flags
++1444-144f -
++1450 ground_direction
++1460 room_colour
++1470 swing_target
++1474 swing_flags
++1478 swing_length
++147c swing_angle
++1480 swing_speed
++1484 swing_speed_growth
++1488 swing_size
++148c swing_size_growth
++1490 swing_chance_size
++1494 swing_chance
++1498 swing_methods
++14a0 swing_value
++14b0 sky_colour
++14b4 ready_flags
++14b8 screen_copy_size
++14bc last_drawn_object
++14c0 cover
++14c4 value_curves
++14c8 bright_glow_curve
++14cc soft_glow_curve
++14d0 focus_curve
++14d4 sky_colour_curve
++14d8 fog_begin_curve
++14dc fog_end_curve
++14e0 no_ground
++14e4 ground_tolerance
++14e8 change_step_flags
++14e9 change_place
++14ea change_flags
++14ec first_fade
++14f0 fade_ring_methods
++14f4 fade_count
++14f8 fade_list_methods
++14fc fade_model
++1500 front_fade_kind
++1501 fade_colour_choice
++1502 fade_flags
++1504 fade_part_flags
++1508 fade_time
++150c fade_radius
++1510 fade_follow
++1514 camera_lead
++1518 running_colour_curve
++151c shadow_ground_methods
++1520 hair_ground_methods
+# 11b One place for a room
++0 room_number
++2 state_flags
++4 zone
++5 drawing_groups
++6 hidden_flags
++8 model
++c motions
++10 room_settings
++14 ground
++18-93 node_parts
++98 motion_time_offset
++9c shapes
++a0 shape_file
++a4 shapes_shared
++ac texts
++b0 scripts
++b4 vibration
++b8 sound_set
++bc read_request
+# 11c One track
++0 flags
++2 repeats_left
++4 node
++8 time
++c begin_time
++10 end_time
++14 speed
++18 speed_copy
+# 12a Camera lead
++0 lead_kind
++1 stopped_groups
++2 moving_flags
++4 second_zoom
++8 f_number
++c lens_distance
++10 camera
++14 target_node
++18-37 curves
++40 follow_block
++f0 target_stay
++f4 target_stay_curve
++f8 target_min_y
++fc target_max_y
++100 own_camera
++104 own_target_node
++108-20b rail
++20c battle_camera
++210 fight_angle
++214 fight_wanted_angle
++218 fight_max_added_speed
++21c fight_speed
++220 fight_max_speed
++224 fight_min_speed
++228 fight_speed_loss
++22c fight_distance
++230-247 fight_distance_curve
++248 fight_height
++24c-263 fight_height_curve
++264 fight_wall_lowering
++268 fight_time_rest
++26c fight_pushed
++26d fight_turning
++280 eye_swings
++290 eye_shake
++2a0 target_swings
++2b0 target_shake
++2c0 sky_colour_curve
++2c4 focus_blur
++2c5 focus_blur_strong
++2c6 focus_follows_target
++2c8 methods
+# 12b Camera
++210 target_node
++214 roll
++220 picture_methods
++230 packet_tag
++240 -
++244 sharp_distance
++248 -
++24c -
++250 f_number
++254 zoom
++258 second_zoom
++260 view_angle
++264-273 lamp_colour_factors
++274 depth_share
++278 picture_distance
++27c pixel_shape
++280 screen_roll
++284 middle_x
++288 middle_y
++290 area_min
++2a0 area_max
++2c0 camera_matrix
++300 screen_matrix
++340 cutting_matrix
++380 cut_to_screen_matrix
++3c0 drawing_test
++3c4 shared_depth_value
++3c8 focus_speed_change
++3cc far_depth_value
++3d0 near_depth_value
++3d4 blur_steps
++3d8 blur_depth_doublings
++3d9 blur_mask_kind
++3da stands_at_object
++3db focus_point_count
++3dc fog_colour_unsent
++3dd near_from_distance
++3de focus_follows_target
++3df focus_measured
++3e0 focus_blur
++3e1 focus_blur_strong
++3e4 stand_object
++3f0 shift_x
++3f4 shift_y
++400 area_points
++4a0 area_planes
++540 fog_colour
++544 checks_near_fog
++548 fog_constant
++54c fog_factor
++550 fog_far_end
++554 fog_near_end
++558 fog_far_distance
++55c fog_near_distance
++560 fog_near_value
++564 fog_far_value
++568 packet_place
++570-57b turn_angles
++5c0 packet
++780 second_packet
++860 packet_helper
+# 13a Lamp
++210 target_node
++214 roll
++220 colour
++230-23f working_colour
++240 world_place
++250 world_direction
++260 inner_angle
++264 object_strength
++268 fading_radius
++26c cone_limit
++270 cone_factor
++274 min_strength
++278 outer_angle
++27c reach
++280 reach_fading
++284 shadow_darkness
++288 direction_from_lamp
++289 fading_on
++28a always_counts
++28b fading_kind
++28c throws_shadow
++28d reach_limited
++28e mixed_way
++28f lamp_on
++290 extra_direction
++291 shadow_below_only
++294 kind_flags
++298 object_mask
+# 13b Light list
++4 last
++8 first
++c count
++10 methods
++14-8b update_list
++310 room_colour
++320 colour_factor
++330 second_colour_factor
++340 total_colour_factor
++360 two_side_direction
++370 front_side_colour
++380 back_side_colour
++390 two_side_middle
++3a0 two_side_difference_r
++3a4 two_side_difference_g
++3a8 two_side_difference_b
++3b0 view
++3c8 two_side_count
++3cc lamps_on_count
++3d2 own_sums
++3d3 has_corner_lamps
++3d7 two_side_on
+# 14a Renderer
++4 last
++8 first
++c count
++10 methods
++14 group_counts
++6c walked_objects
++70 second_list
++78 drawn_list
++7c candidates
++80 draw_lists
++4080 view
++4084 light_list
++4088 screen
++408c first_pass_end
++4090 -
++4094 drawn_count
++4098 first_list_length
++409c second_list_length
++40a4 drawing_time
++40a8 first_pass_last
++40ac second_pass_last
++40b0 second_pass_end
++40b8 front_fade_limit
++40c0 pass_start_time
++40c4 blanks_since_sent
++40c8 first_pass_runs
++40c9 second_pass_runs
++40ca building_packets
++40cc after_image_early
++40cd copy_early
++40ce edge_layer_on
++40cf scratchpad_used
++40d1 written_list
++40d2 occluder_mode
++40d4 picture_memory
++40d8 occluder_list
++40e4 occluder_count
++4150 chosen_occluders
++4350 nearest_occluder_depth
++4360 cull_matrix
++43a0 candidate_balls
++43a4 ball_candidates
++43a8 layers
++43e0 main_order
++43e4 sub_picture_orders
++4464 screen_copy
++4468 packet_marker
++446c alpha_clearer
++4470 soft_glow
++4474 bright_glow
++4478 after_image
++447c lens_blur
++4480 sub_picture_views
++5800 sub_picture_starts
++8800 sub_picture_ends
++b400 sub_pictures
++c100 sub_picture_cameras
++c1c0 start_registers
++e1c0 sub_picture_registers
++fa00 candidate_count
+# 14b View
++0-8b update_list
++8c screen
++90 focus_meter
++94 camera
++98 packets_written
++99 far_blur
++9a near_blur
++9b blur_steps
+# 15 Screen
++0 output_values
++a8 mixed_output_values
++150 start_packets
++158 start_tag_registers
++170 depth_register
++260 wipe_packets
++668 picture_tag_registers
++b70 third_start_packet
++b78 third_tag_registers
++1080 drawing_registers
++1088 late_drawing_tag
++1190 late_picture_registers
++1198 late_picture_tag
++12a0 pictures
++3c60 scale_x
++3c64 scale_y
++3c68 picture_width
++3c6a picture_height
++3c6c drawing_width
++3c6e drawing_height
++3c70 drawing_format
++3c72 depth_test
++3c74 depth_format
++3c76 scaled_way
++3c77 copies_smoothed
++3c78 free_page
++3c7c depth_page
++3c80 depth_page_count
++3c84 picture_queue
++3c88 focus_buffer_a
++3c8c focus_buffer_b
++3c90 focus_buffer_lengths
++3c98 focus_send_packets
++3c9c focus_send_packets
++3ca0 focus_send_lengths
++3ca8 focus_ready_packets
++3cac focus_ready_packets
++3cb0 focus_made_index
++3cb1 focus_sent_index
++3cb4-3d43 copy_packets
++3d44-3dd3 copy_packet_lengths
++3dd4 copy_packet_set
++3dd8-3e0f late_packets
++3e10 max_late_packets
++3e14 late_packet_count
++3e18 late_filled_set
++3e20 late_write_place_a
++3e24 late_write_place_b
++3e28 late_sent_set
++3e2c late_sent_count
++3e30 late_sender
++3e34 fade_packet
++3e38 fade_colour_place
++3e3c fade_packet_length
++3e40 fade_level
++3e44 fade_colour
++3e48 fade_on
++3e4c last_field
++3e54 field_output_sets
++3e5c buffer_count
++3e60 circuit_mix
++3e64 both_circuits
++3e65 blank_sets_output
++3e66 mixed_output
++3e67 copy_finished_picture
++3e68 mixed_output_wait
++3e6a picture_finished
++3e6b waits_for_blank
++3e6c after_image
++3e6d drawing_buffer
++3e70 new_picture_share
++3e74 clear_colour
++3e78 extra_piece_count
++3e7a extra_piece_set
++3e7c soft_focus
++3e7d focus_by_depth
++3e7e focus_near_blur
++3e7f focus_copy_count
++3e80 focus_first_shift
++3e84 focus_last_shift
++3e88 focus_near_depth
++3e8c-3ecb focus_far_depths
++3ecc-3f0b focus_near_depths
++3f0c methods
+# 16 Window list
++0 first
++4 ring_methods
++8 count
++c methods
+# 16b Window
++0 next
++4 methods
++8 page
++c show_state
++10 entry_state
++14 choice
++18 second_answer
++1c third_answer
++20 fourth_answer
++24 max_widgets
++28 step_function
++34 flags
+# 17 Page
++0 first
++4 ring_methods
++8 widget_count
++c methods
++10 text_side
++14 -
++18 owner_map_size
++1c owner_map_words
++20 owner_map_bits
++24 owner_map_shared
++28 owner_map_methods
++2c first_owner_number
++30 owner_map_ready
++34 files
++298 file_count
++29c text_side_methods
++2a0 window
++2a4 menu
+# 18 Widget
++0 next
++4 methods
++8 animation_order_flags
++c picture_file
++e animation_number
++10-2b animation_order
++2c shift_x
++2e shift_y
++30 wide_shift
++34 running_animations
++74 waiting_animations
++94 first_waiting
++98 first_free
++9c first_animation_place
++a0 parts
++a4 letter_owners
++b4 part_count
++b8 flags
++bc layer
++c0 sprites
++c4 page
++c8 text_side
++cc fades
++d0 time_left
+# 18b Widget with calls
++d0 call_methods
++d4 start_number
++d8 active
++dc scroll_bar
++e0 choice_bar
+# 18c List
++e4 scroll_methods
++e8 first_line
++ec line_count
++f0 page_lines
++f4 down_animation
++f8 up_animation
++fc end_animation
+# 19 Menu
++d0 call_methods
++d4 entries
++454 entry_count
++458 chosen_entry
++45c hand_curve_x
++460 hand_curve_y
++464 hand_time
++468 hand_x
++46c hand_y
++470 locked
++471 deaf
++474 scroll_object
++478 top_entry
++47c bottom_entry
++480 list_moving
++481 move_at_once
++482 buttons_down
++484 buttons_repeated
++486 buttons_pressed
++488 idle_listener
++48c idle_time
++490 hand_trail
+# 20a Script machine
++0 scripts
++2a00 scene_requests
++2a40 scene_file_flags
++2a41 stop_flags
++2a42 scene_script_count
++2a44 scene_scripts
++2a48 picture_layers
++2a54 pictures
++5934 command_object
+# 20b One running script
++0 flags
++1 wait_flags
++2 stopped_groups
++4 script_number
++8 file
++c next_command
++10 person
++12 copy
++14 part_name
++24 call_flags
++28 plan_percent
++2c call_function
++30 call_data
++34 variables
++60 place
++70 direction
++80 conditions
+# 21a People
+# 21b Person in memory
++0 number
++2 step
++4 actor
++8 kept_flags
++c hp
++10 max_hp
++14 max_hp_bonus
++18 max_hp_limit
++1c friend_flags
++1d won_flags
++20 attack
++22 attack_bonus
++24 defence
++26 defence_bonus
++28 evasion
++2a evasion_bonus
++2c luck
++2e luck_bonus
++30 volty_gauge
++31 level
++32 person_number
++38 name
++5c experience
++60 ailment
++64 ability
++65 ability_level
++66 ability_points
++67 link_fights
++68 money
++6c -
++70 plan_clock
++74 next_place
++7c plan_number
++7e last_plan
++84 room
++86 affection
++88 talk_count
++89 kick_count
++8a activity
++8b script_value_a
++8c script_value_b
++8d story_step
++8e script_flags
++8f duel_result
++90 story_things
++b8 more_things
++248-24f -
++250-32f plan_script
++258 plan_file
++25c plan_next_command
++260 plan_person
++330 reaction_flags
++331 clock_flags
++332 plan_flags
++333 change_flags
++334 stuck_rounds
++335 last_point
++336 part_script
++338 part_begin_time
++33c next_part_time
++340 last_step_time
++344 stretch_begin
++346 stretch_end
++348 followed_person
++34a usual_motions
++34c second_motions
++34e fourth_motions
++350 first_companion
++354 second_companion
++358 first_companion_motions
++35a second_companion_motions
++35c stuck_way_left
++360 methods
+# 22 Pads
++4 blank_handler
++8 played_seconds
++c main_loop_blanks
++10 step_blanks
++14 pad_listener
++40-23f driver_buffers
++240 sockets
++248 pad_states
++250 fade_speed
++260 buttons_down
++264 last_buttons_down
++268 collected_down
++26c collected_pressed
++270 held_pictures
++272 skip_pictures
++274 first_pad_sticks
++278 second_pad_sticks
++27c first_pad_pressure
++288 second_pad_pressure
++294 has_sticks
++296 stick_as_buttons
++298 vibration_allowed
++29a motor_stop_wanted
++29c motors_known
++29e stick_limits
++2a6 dead_zone
++2a8 unused_switch
++2aa motor_data
++2ec stick_middles
++2f4 small_motor
++2f6 big_motor
++2f8 max_repeat_count
++2f9 second_blanks
++2fa field
++2fb screen_on
++2fc fade_runs
++300 total_blanks
++304 thread
++314 thread_owner
++31c semaphore
++320 semaphore_methods
++324 screen
+# 23 Disc queue
++0 methods
++4-13 update_entry
++14 orders
++18 order_places
++1c current_order
++20 disc
++24 semaphore
++28 semaphore_methods
++2c film_uses_disc
++2d working
++2e stopped
++2f winding_up
++30 music_has_disc
++34 listener_methods
+# 23b One order
++0 asker
++4 target
++8 size
++c wait_time
++10 file
++14 next
++18 previous
++1c sector
++20 listener
++24 reader
++28 in_use
++29 running
++2a kind
+# 24a Sound manager
++0 music_places
++3c next_place
++40 next_number
++42 next_volume
++44 next_fade_out
++48 next_fade_in
++4c next_flags
++50 playing_place
++54 update_entry
++58 fade_time
++5c fade_length
++60 fade_from
++64 fade_to
++68 change_step
++6c listener_node
++70 listener_follow
++74 voice_offset
++78 common_sound_count
++7c set_sound_counts
++a0 set_states
++bc set_requests
++d8 room_set_step
++dc room_set_memory
++e0 wanted_echo
++e4 last_sound_mark
++e8 scene_piece_called
++e9 silent
+# 24b Sound driver
++0 processor_port
++4 disc
++8 disc_queue
++c renderer
++10 music_file_count
++14 music_files
++18 piece_handles
++24 piece_numbers
++30 piece_count
++34 begun_count
++38 streamed_place
++110 busy_order
++111 pieces_asked
++114 unused_number
++334 check_start_place
++338 last_piece_handle
++340 full_music_volume
++344 sent_music_volume
++34c room_volume_factor
++352 unused_switch
++354 echo
++356 place_asked
++360 sound_set
++370 music_off
++40c unused_number
++410-42f unused_numbers
++430-44f second_unused_numbers
++450 output_way
++454 memory_slots
++4dc next_sound_number
++4e0 search_place
++4e4 sounds
+# 161500 CommandHelp
++d0 text_line
+# 165550 ResultExp
++d0 experience_left
+# 15e2b8 RewardItem
++8 robbed_person
+# 15e860 FighterTask
++20-32f fighters
+# 15e378 AttackSet
++15 motion_count
+# 15eff0 LinkLeap
++40 member
++44 link
+# 160520 LinkMember
++34-5b steps
+# 15f680 Body
++68 attack_moves
++6c attack_move_count
++bc-c5 stolen_things
+# 1605e8 FigureTie
++c target_ref
++10 target_list
+# 160aa0 BattlePageA
++2a8 player_bar
+# 161900 BattlePage
++2a0 window
++2a4 menu
+# 165580 WonItems
++d0 up_arrow
++d4 down_arrow
++d8 first_line
++dc entry_count
++e0-297 won_items
++298 is_moving
+# 15e790 HealFigure
++14 motion_choice
+# 1655b0 ResultNotices
++d0 weapon_notice
++d4 mastered_notice
++d8 learned_notice
++dc link_notice
+# 15fd50 ShoutList
++14 heard_time
+# 15ed70 Touch
++39 ends_when_ready
+# 155e80 Bodybody
++1b8 jack_last_z
++1bc door_count
+# 1574f0 ShopText
++d0 item_number
+# 156ee0 ShopMarker
++d0 sign_wanted
+# 157180 ShopPlaces
++d0 used_places
+# 15be90 BoxNote
++d0 text_line
+# 157120 ShopMoney
++d0 price
+# 15cee0 MapWindow
++38 map_value
+# 151fe0 ParticlesProgramPic
++14 particles
++18 particle_memory
++1c used_places
++20 tail_pieces
++24 tail_memory
+# 1550e0 ParticlesProgram
++14 particles
++18 particle_memory
++1c used_places
++20 tail_pieces
++24 tail_memory
+# 155010 ParticlesCirclePic
++14 particles
++18 particle_memory
++1c used_places
++20 tail_pieces
++24 tail_memory
+# 154f40 ParticlesCircle
++14 particles
++18 particle_memory
++1c used_places
++20 tail_pieces
++24 tail_memory
+# 154e70 ParticlesFadePic
++14 particles
++18 particle_memory
++1c used_places
++20 tail_pieces
++24 tail_memory
+# 154950 ParticlesProgram
++38 tail_length
++44 tail_distance
++4c end_kind
++4d tail_colour_mode
++50 timed_emitter
++55 timed_emit_count
++57 single_picture
+# 151df0 ParticlesProgramPic
++44 tail_distance
++4d tail_colour_mode
++50 timed_emitter
++55 timed_emit_count
++57 single_picture
+# 152860 Motion
++30 file
++40 tracks
++44 time_source
++48 longest_curve
++50 chosen_track
++58 scene
++5c parent_scene
++68 file_borrowed
++69 in_list
++6a applied_once
++6b picture_turn
++6d tracks_borrowed
++6e header_read
++6f applied_in_full
++70 file_mark
+# 1579a0 Request
++c first_sector
++10 memory
++14 data
++18 state
++1a flags
++1c owner_value
+# 14e8e0 MoviePlayer
++15e600 ring_write_place
++15e604 ring_filled_bytes
++15e608 ring_size
++15e640 pictures
++15e644 may_be_ended
++15e645 holds_picture
++15e648 state
++15e658 decoded_count
+# 155ff8 FilmHeap
++4c movie
++50 movie_memory
++54 film_count
++58 film_table
++5c picture_number
++60 old_picture_number
++68 old_pause_allowed
+# 158790 ItemPicture
++d0 load_step
++d4 picture_number
++d8 opacity
++dc build_animation
++e0 show_animation
++e4 leave_animation
+# 14eca0 HairWall
++210 used_by_hair
+# 14ed30 HairBody
++210 used_by_hair
+# 1588b0 PartFades
++10 widget
+# 14e550 Disc
++20 unused_semaphore
++24 unused_semaphore_methods
++40 unmade_semaphore
++44 unmade_semaphore_methods
++62 unused_switch
+# 14e470 PadThread
++14 busy
+# 14e530 PowerOffThread
++10 hard_disk
+# 163ff0 MenuHelp
++d0 unused_number
+# 15de90 SaveText
++d0 unused_switch
++d4 unused_number
+# 159510 TitleSaveText
++d0 unused_switch
++d4 unused_number
+# 15c390 PartySide
++d0 active_side
++d1 other_form
+# 15c1f0 PartyOrder
++d0 left_arrow
+# 15d820 FriendPicture
++d0 open

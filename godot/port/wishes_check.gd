@@ -415,7 +415,7 @@ func _voices() -> void:
 	PortPage.look(data, none)
 	var page := PortSettings.new()
 	root.add_child(page)
-	page.list.at = PortSettings.LINES.map(func(l: Array) -> String: return l[0]).find("speech")
+	page.list.at = PortSettings.lines().map(func(l: Array) -> String: return l[0]).find("speech")
 	var seen := []
 	for by in [-1, -1, 1, 1, 1]:
 		page._sideways(by)

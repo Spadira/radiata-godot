@@ -5,6 +5,8 @@ rem GODOT: Godot 4.5 or newer
 set GODOT=C:\path\to\Godot.exe
 rem RADIATA_ISO: the image of your own disc, American edition (SLUS-21262)
 set RADIATA_ISO=H:\path\to\Radiata Stories.iso
+rem RADIATA_ISO_JAPAN: the image of your own Japanese disc (SLPM-65800), only for its voices. Leave it empty for none; the American disc is needed in any case
+set RADIATA_ISO_JAPAN=
 rem RADIATA_PLAY: play.py of the PC version, which is not published (only for BRIDGE.cmd)
 set RADIATA_PLAY=C:\path\to\radiata-recomp\engine\play.py
 rem BLENDER: Blender 5.2 or newer (only for MODEL.cmd)

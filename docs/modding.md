@@ -7,7 +7,7 @@ Three programs show mods, and not all of them show everything:
 
 * **The port** (`PLAY.cmd`): pictures, objects, models and music. They are always on, and read once: start it again after a change. There is no switch in it; put `off-` before the name of a folder, or take the folder away.
 * **The room viewer** (`Godot --path godot -- room=a3`): one room with Jack standing in for a player, for a quick look. **M** switches the mods off and on. With `persons=1083_1` somebody else walks. It is the "Godot test" below.
-* **The real game** in its unpublished PC version ("the real game", `PLAY.bat` below): all of it, texts, prices and shops too.
+* **The real game** in its PC version (`recomp`, to be built by yourself) ("the real game", `PLAY.bat` below): all of it, texts, prices and shops too.
 
 **Pictures.** `mods/<name>/textures/<key>.png` replaces the picture `data/textures/<key>.png` in every room and on every figure that uses it.
 Any size works. The key comes from the picture's content, so it stays the same for everybody with the same disc.

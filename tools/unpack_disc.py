@@ -7,16 +7,22 @@ import told
 SECTOR, TABLE, MANY = 2048, 0x78d83, 0x1200
 
 
-def places(iso):
-    """number, counted along the disc -> (first sector, sectors). From the list the game itself uses, which has another order and some files twice"""
+def listed(iso):
+    """the game's own number -> (first sector, sectors), from the list the game itself uses. The Japanese disc has its list in the same place and form"""
     with open(iso, 'rb') as f:
-        f.seek(0); head = f.read(4 << 20)
-        if b'SLUS_212.62' not in head: sys.exit('This is not an image of Radiata Stories, American edition (SLUS-21262).')
         f.seek(TABLE * SECTOR); w = struct.unpack('<%dI' % (3 * MANY), f.read(12 * MANY))
     key = k = 0x13578642; m = 0xffffffff; r = {}
     for j in range(MANY):
         at = w[j] ^ k; k = (k ^ k << 1) & m; size = (w[MANY + j] ^ k) & 0xffffff; k = ~k & m ^ key; k = (k ^ k << 2 ^ key) & m
         if j and size: r[j] = (at, size)
+    return r
+
+
+def places(iso):
+    """number, counted along the disc -> (first sector, sectors). The game's own list has another order and some files twice"""
+    with open(iso, 'rb') as f:
+        if b'SLUS_212.62' not in f.read(4 << 20): sys.exit('This is not an image of Radiata Stories, American edition (SLUS-21262).')
+    r = listed(iso)
     at = {a: n for a, n in r.values()}; return {i + 1: (a, at[a]) for i, a in enumerate(sorted(at))}
 
 

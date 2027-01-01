@@ -35,6 +35,7 @@ SPARED = {
     'battle/looks.json': 'colours that attacks give the figures they send off or show',    # missiles.gd open: {} = every figure as its own file has it, hits and noises are the same
     'room_shapes.json': 'things of rooms that change their shape: doors of leaves, flowers, stems of lifts',      # room_shapes.gd of: {} = they stay as the file has them
     'surface_more.json': 'the glint of jewels, pictures that have slid at first, triangles of one colour',      # surface_more.gd of: {} = these stand still, begin at 0 and are shaded softly
+    'shadow_rises.json': 'how far above a figure the light of its shadow begins',       # shadows.gd open, by a name put together there: {} = it begins at the mesh itself
     'figure_order.json': 'the drawing order of see-through parts of figures',            # figure_order.gd of: {} = Godot sorts them, as before there was a list
 }
 for f in [*HERE.glob('godot/*.gd'), *PORT.glob('*.gd')]:
@@ -43,7 +44,7 @@ for f in [*HERE.glob('godot/*.gd'), *PORT.glob('*.gd')]:
     for name in re.findall(r'"([\w./-]+\.(?:json|png|bin|txt))"', said):
         for at in ('', 'battle/', 'sound/'):                # some scripts name a table without its folder (fight_data.gd, sound.gd)
             if (data / at / name).is_file(): needed.add(at + name)
-needed -= SPARED.keys()
+needed -= SPARED.keys() | {'sound/japanese.json'}            # the Japanese voices: only who has that disc too has them, and nothing is said without them
 if len(needed) < 50: raise SystemExit(f'only {len(needed)} tables found: is {data} there?')
 (PORT / 'needed.json').write_text(json.dumps({'needed': sorted(needed), 'spared': SPARED}, indent=0) + '\n', encoding='utf8', newline='\n')
 MADE.mkdir(parents=True, exist_ok=True)

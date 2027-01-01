@@ -1,0 +1,66 @@
+table,row,column,value
+things.csv,24,given,Thanos (with guild job 1)
+things.csv,25,given,Thanos (with guild job 2)
+things.csv,26,given,Thanos (with guild job 3)
+things.csv,27,given,Thanos (with guild job 4)
+things.csv,28,given,Thanos (with guild job 6)
+things.csv,16,given,Thanos (with guild job 7)
+things.csv,30,given,Thanos (with guild job 8)
+things.csv,31,given,Thanos (with guild job 10)
+things.csv,32,given,Thanos (with guild job 11)
+things.csv,29,given,Thanos (with guild job 12)
+things.csv,20,given,Thanos (with guild job 13)
+things.csv,21,given,Thanos (with guild job 14)
+things.csv,23,given,Thanos (with guild job 15)
+things.csv,18,given,Thanos (with guild job 16)
+things.csv,19,given,Thanos (with guild job 17)
+things.csv,22,given,Thanos (with guild job 18)
+things.csv,335,given,"Ridley's Room (room ab), human side, from scene 650.1 to 658.1"
+things.csv,165,given,scene 417.2
+things.csv,897,given,Grant x5
+things.csv,851,left_by,"Archdemon, level 36"
+finds.csv,8 2.213 846,comes_back,never (no ground at this place in this room)
+finds.csv,8 2.217 848,comes_back,never (no ground at this place in this room)
+finds.csv,8 2.226 867,comes_back,never (no ground at this place in this room)
+finds.csv,8 2.228 846,comes_back,never (no ground at this place in this room)
+finds.csv,a 2.204 941,comes_back,never (no ground at this place in this room)
+finds.csv,a 2.206 833,comes_back,never (no ground at this place in this room)
+finds.csv,a 2.213 846,comes_back,never (no ground at this place in this room)
+finds.csv,a 2.214 847,comes_back,never (no ground at this place in this room)
+finds.csv,a 2.217 848,comes_back,never (no ground at this place in this room)
+finds.csv,a 2.219 934,comes_back,never (no ground at this place in this room)
+finds.csv,a 2.228 846,comes_back,never (no ground at this place in this room)
+finds.csv,2f 2.207 824,comes_back,never (no door leads to this room)
+finds.csv,126 2.203 825,comes_back,never (the floor has no area for it)
+finds.csv,1b5 2.202 145,comes_back,never (the floor has no area for it)
+finds.csv,1f5 2.207 838,comes_back,never (no ground at this place in this room)
+finds.csv,1f5 2.209 862,comes_back,never (no ground at this place in this room)
+finds.csv,20b 2.216 336,comes_back,never (the chest is always hidden)
+finds.csv,22d 2.202 865,comes_back,once in every round of the dungeon after the end
+finds.csv,22e 2.202 843,comes_back,once in every round of the dungeon after the end
+finds.csv,255 2.207 898,comes_back,as long as Edgar (67) waits for it
+finds.csv,27d 2.202 845,comes_back,once in every round of the dungeon after the end
+finds.csv,283 2.202 939,comes_back,once in every round of the dungeon after the end
+finds.csv,287 2.202 851,comes_back,once in every round of the dungeon after the end
+finds.csv,2c0 2.202 865,comes_back,once in every round of the dungeon after the end
+finds.csv,2cc 2.202 865,comes_back,once in every round of the dungeon after the end
+finds.csv,2d2 2.202 830,comes_back,once in every round of the dungeon after the end
+finds.csv,2e8 2.207 500,comes_back,never (the floor has no area for it)
+finds.csv,3e2 2.200 827,comes_back,never (developers' room)
+things.csv,862,shops,"Rose / Marsha (from scene 516 on, nonhuman side) / Gabe (once Jack has given him the fifty)"
+things.csv,865,given,Tsuchinoko (creature 1005) when it has no ailment left
+things.csv,892,given,basket (figure 2070) in room f9
+things.csv,894,given,figure 2223 in room 198
+things.csv,895,given,Thyme
+things.csv,899,given,cats (creatures 1028 and 1029) in rooms 26c / 280 / 2e4 / 333
+things.csv,914,given,figure 2223 in room 280
+things.csv,915,given,figure 2236 (blue stone) in rooms 8 / 2e / 3d / 56
+things.csv,920,given,Giske
+things.csv,929,given,mushroom (figure 2234) in room 76
+things.csv,932,given,figure 2223 in room 7a
+things.csv,933,given,creature 1012 in rooms 123 / 125 / 127
+finds.csv,1e 2.102 967,comes_back,as long as Gregory (18) needs it
+finds.csv,19a 2.202 622,share,if Jack has none
+finds.csv,19a 2.202 826,share,if Jack already has a Feather Earring
+finds.csv,26c 2.205 161,share,the rest (about 95 %)
+finds.csv,26c 2.205 825,share,(luck of Jack + 100) * 3 of 10000: 3 to 6 %
