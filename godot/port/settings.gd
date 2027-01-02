@@ -3,7 +3,7 @@ extends PortPage
 ## The settings, reached from the title and the menu. What is chosen here is kept beside the saved games. A new setting needs its usual value, its values and a line in LINES.
 
 const USUAL := {full_screen = false, vsync = true, scale = 100, volume = 10, music = 10, noises = 10, voices = 10, vibration = true, camera = 0, stick = 0, battle = 0, turbo = 3, away = true, speech = 0, language = 0, output = 0}  # value of each setting when nothing was chosen
-const VALUES := {scale = [50, 75, 100, 125, 150, 200], camera = [0, 2], stick = [0, 1, 2], battle = [0, 1], turbo = [2, 3, 4, 6, 8, 16], speech = [2, 0, 1], language = [0, JAPANESE], output = [1, 0, 3]}      # all other numbers go from 0 to 10
+const VALUES := {scale = [50, 75, 100, 125, 150, 200], camera = [0, 2], stick = [0, 1, 2], battle = [0, 1], turbo = [2, 3, 4, 6, 8, 16], speech = [2, 0, 1], language = [0, JAPANESE], output = [1, 0, 3, 4, 5]}      # all other numbers go from 0 to 10
 const LINES := [["full_screen", "Display mode"], ["vsync", "V-Sync"], ["scale", "Render scale"], ["volume", "Master volume"], ["music", "Music"], ["noises", "Sound effects"], ["voices", "Voice volume"], ["speech", "Voices"], ["output", "Sound"], ["vibration", "Vibration"], ["camera", "Battle camera"], ["stick", "Camera control"], ["battle", "Battle control"], ["turbo", "Turbo speed"], ["away", "Auto pause"]]  # [setting, what the page calls it]
 ## what stands below the list
 const ABOUT := {full_screen = "F11 or Alt+Enter also switches this.", vsync = "Prevents tearing.", scale = "Higher is sharper, lower is faster.", volume = "", music = "", noises = "Steps, doors, hits.",
@@ -13,7 +13,9 @@ const JAPANESE := 1
 const SPEECH := [[26, "Voice + Text", 27, "Every voice, and every line as text."], [28, "Text Only", 29, "No voices, only text."],
 		[24, "Voice Only", 25, "Text only where nobody speaks aloud."]]      # the original's setting of the voices, by its value: its line in the words of the settings, and that of what it means
 const OUTPUT := {1: [16, "Mono", -1, "For one speaker."], 0: [18, "Stereo", -1, "For two speakers or a stereo system."],
-		3: [20, "Headphones", 21, "For headphones."]}      # the same for its sound (SettingSound_Values); -1 = our own words: lines 17 and 19 there speak of a mono and a stereo television, and this is a PC
+		3: [20, "Headphones", 21, "For headphones."],
+		4: [-1, "5.1 Surround", -1, "Front, center, rear and subwoofer."],
+		5: [-1, "7.1 Surround", -1, "Front, center, side, rear and subwoofer."]}      # the same for its sound (SettingSound_Values); -1 = our own words: lines 17 and 19 there speak of a mono and a stereo television, and this is a PC
 const BUSES := {music = "Music", noises = "Noises", voices = "Voices"}  # setting -> bus of the sound
 
 static var kept_in := "user://settings.json"  # one for all saved games; tests that change settings take a file of their own
@@ -200,6 +202,9 @@ func _moved() -> void:
 		_about.text = _line_of(33, "Automatic camera that generally follows your target.") if now.camera == 2 else _line_of(31, "Control the camera yourself.")
 	if n < lines().size() and lines()[n][0] == "output":
 		_about.text = _line_of(OUTPUT[now.output][2], OUTPUT[now.output][3])
+		var active := PortSound.resolve_output(now.output, AudioServer.get_speaker_mode())
+		if active != now.output:
+			_about.text = "Using %s. Set the speaker layout in Windows and restart." % OUTPUT[active][1]
 	if n < lines().size() and lines()[n][0] == "speech":
 		_about.text = _line_of(SPEECH[now.speech][2], SPEECH[now.speech][3])
 	if n < lines().size():

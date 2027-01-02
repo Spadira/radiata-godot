@@ -28,6 +28,12 @@ WHAT SETUP DOES
             Japanese voices later: start Setup again, choose both images and the same place, press "Add voices".
             In the game: Settings, "Voice language".
 
+SURROUND SOUND
+            Configure your speakers for 5.1 or 7.1 in Windows before starting the game. Choose the matching surround option in Settings.
+            Positioned voices and effects follow the listener. Music, films and menu sounds stay in front.
+            Surround uses the layout reported by the audio device. A stereo device falls back to stereo and keeps your preference.
+            If you change the speaker layout, restart the game. Use your receiver's bass management for the subwoofer crossover.
+
 SETTINGS AND SAVED GAMES
             %APPDATA%\Radiata Stories Port      (copy this into the address line of the Explorer)
               saves            your saved games and the autosaves. Copy this folder to keep them safe

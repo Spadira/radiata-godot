@@ -33,7 +33,8 @@ func _go() -> void:
 	field.people.sound.noting = true
 	for i in 900:
 		await physics_frame
-		if field.fight and i > 200:
+		# Do not freeze the fight mid-flinch. The link sound test needs a ready leader.
+		if field.fight and i > 200 and field.fight.led and field.fight.led.actor.state() in [1, 2]:
 			break
 	if not field.fight:
 		print("fight_sounds_check: 1 WRONG: no fight")

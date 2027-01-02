@@ -17,7 +17,8 @@ class Place:
 
 ## One noise or voice that sounds.
 class Voice:
-	var player: AudioStreamPlayer  # plays it
+	var player: Node  # AudioStreamPlayer or AudioStreamPlayer3D
+	var direction := Vector3.FORWARD
 	var place := Callable()        # where it comes from, in the game's units; asked every round. UNHEARD = he is there but hidden, INF = he is gone
 	var maker := 0                 # number of the object that `place` belongs to; 0 = none
 	var bus := -1  # one with a panner, -1 = none
@@ -56,9 +57,11 @@ const SINGLE := 4                  # places for single voices, of 64 KB each; th
 enum Change {NONE, FADES, ENDS, READS, BEGINS}
 
 ## What it is mixed for (Sound_SetOutput; numbers of the original, whose menu leaves out 2).
-enum Output {STEREO = 0, MONO = 1, HEADPHONES = 3}
+enum Output {STEREO = 0, MONO = 1, HEADPHONES = 3, SURROUND_51 = 4, SURROUND_71 = 5}
 
 static var output := Output.STEREO
+static var _requested := Output.STEREO
+var _stage: SubViewport
 static var _one_side: AudioEffectStereoEnhance = null      # makes one side of the two of music and films
 var _mixed := Output.STEREO        # what the noises that sound are mixed for
 
@@ -470,7 +473,7 @@ func say(kind: String, key: int, loud: float, mark := 0, place := Callable()) ->
 	v.mouth = known[2]
 	var full := _single(loud)
 	v.gain = mini(63 * int(known[1]) * full >> 6, 16383) / 16383.0 * SETTLED
-	v.player = AudioStreamPlayer.new()
+	v.player = _new_player(true)
 	var voice_path := _data.path_join("%s%s/%d.ogg" % ["japanese/" if own else "", kind, key])
 	v.player.stream = Mods.content.wave(voice_path)
 	if Mods.content.has(voice_path) and v.player.stream:
@@ -500,7 +503,7 @@ func say(kind: String, key: int, loud: float, mark := 0, place := Callable()) ->
 		if not _put(v):
 			v.rounds = 0
 		v.player.volume_linear = v.gain * v.share
-	add_child(v.player)
+	_attach(v)
 	if is_inside_tree():
 		v.player.play()
 	voices.append(v)
@@ -824,11 +827,11 @@ func noise(set_of: int, n: int, loud: float, mark: int, place := Callable(), sid
 	v.gain = known[0] * minf(loud, 255) / 127             # eight bits, not seven: a missed blow is ordered with 220 and is that much louder than full
 	v.sleeps = _night and mark >> 28 & 7 == OF_ROOM
 	v.bus = _buses.pop_back()
-	v.player = AudioStreamPlayer.new()
+	v.player = _new_player(place.is_valid())
 	v.player.stream = stream
 	v.player.pitch_scale = fast
 	v.player.bus = AudioServer.get_bus_name(v.bus)
-	add_child(v.player)
+	_attach(v)
 	if not place.is_valid():
 		v.flat = true
 		v.gain *= float(known[2])
@@ -937,7 +940,11 @@ func _put(v: Voice) -> bool:
 		v.maker = 0
 		return v.gone > 0
 	var both := sides(at)
-	var share := echo_share(_seen(at).length()) / 127
+	var relative := _seen(at)
+	var share := echo_share(relative.length()) / 127
+	v.direction = Vector3(relative.x, 0, -relative.z).normalized()
+	if v.direction == Vector3.ZERO:
+		v.direction = Vector3.FORWARD
 	v.share = 1 - share
 	_give(v, both)
 	_wet(v, both, share)
@@ -965,12 +972,75 @@ func _wet(v: Voice, both: Vector2, share: float) -> void:
 ## Puts the loudness of left and right on the bus of a noise.
 func _give(v: Voice, both: Vector2) -> void:
 	v.both = both
+	if v.player is AudioStreamPlayer3D:
+		v.player.position = v.direction
+		# Keep the original distance curve. The 3D mixer distributes that power.
+		_pan(v.bus, Vector2.ONE * both.length())
+		return
 	_pan(v.bus, of_side(both) if v.flat else of_place(both))
+
+
+## The audio driver owns the hardware layout. Keep the preference across device changes.
+static func resolve_output(kind: int, layout: int) -> Output:
+	if kind not in [Output.SURROUND_51, Output.SURROUND_71]:
+		return kind as Output
+	match layout:
+		AudioServer.SPEAKER_SURROUND_71: return Output.SURROUND_71
+		AudioServer.SPEAKER_SURROUND_51: return Output.SURROUND_51
+	return Output.STEREO
+
+
+func _new_player(spatial: bool) -> Node:
+	if not spatial or output not in [Output.SURROUND_51, Output.SURROUND_71]:
+		return AudioStreamPlayer.new()
+	var emitter := AudioStreamPlayer3D.new()
+	emitter.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
+	emitter.attenuation_filter_db = 0
+	emitter.panning_strength = 2.0
+	return emitter
+
+
+func _attach(v: Voice) -> void:
+	if v.player is AudioStreamPlayer3D:
+		# _seen has already applied the camera transform. Keep a fixed listener in a
+		# private world so the game camera cannot rotate or attenuate the mix twice.
+		if not _stage:
+			_stage = SubViewport.new()
+			_stage.size = Vector2i(2, 2)
+			_stage.render_target_update_mode = SubViewport.UPDATE_DISABLED
+			_stage.own_world_3d = true
+			_stage.audio_listener_enable_3d = true
+			add_child(_stage)
+			_stage.add_child(Camera3D.new())
+		v.player.position = v.direction
+		_stage.add_child(v.player)
+	else:
+		add_child(v.player)
+
+
+func _reroute(v: Voice) -> void:
+	var spatial := not v.flat and output in [Output.SURROUND_51, Output.SURROUND_71]
+	if spatial == (v.player is AudioStreamPlayer3D):
+		return
+	var old := v.player
+	var resume: bool = old.playing
+	var at: float = old.get_playback_position() if resume else 0.0
+	v.player = _new_player(spatial)
+	v.player.stream = old.stream
+	v.player.pitch_scale = old.pitch_scale
+	v.player.volume_linear = old.volume_linear
+	v.player.bus = old.bus
+	old.stop()
+	old.queue_free()
+	_attach(v)
+	if resume:
+		v.player.play(at)
 
 
 ## Another output (Sound_SetMode): music and films at once, noises and voices with their next round.
 static func put_out(kind: int) -> void:
-	output = kind as Output
+	_requested = kind as Output
+	output = resolve_output(kind, AudioServer.get_speaker_mode())
 	var bus := AudioServer.get_bus_index(PortSettings.bus("music"))
 	if not _one_side:
 		_one_side = AudioEffectStereoEnhance.new()
@@ -1101,9 +1171,12 @@ func step(clock: int, stands := false) -> void:
 		_sets_ready.clear()
 		for of: String in slots.values():
 			ready_set(of)
+	if _requested in [Output.SURROUND_51, Output.SURROUND_71]:
+		output = resolve_output(_requested, AudioServer.get_speaker_mode())
 	if _mixed != output:
 		_mixed = output
 		for v in voices:
+			_reroute(v)
 			if v.bus >= 0:
 				_give(v, v.both)
 			if v.wet:
@@ -1132,8 +1205,8 @@ func step(clock: int, stands := false) -> void:
 ## Makes a player that sounds so loud (0 to 1); false = it is so loud already, to less than one STEP, and nothing was done. The sound processor cuts the fractions of a step off (sound-processor.md), so nothing gets lost.
 ## Not for speed: at every change Godot throws its old values away and frees them two pictures later, without asking whether the thread of the sound still reads them. On a full computer that
 ## ends the program without a word (docs/_hunt.md, "The thread of the sound").
-static func loudness(player: AudioStreamPlayer, loud: float) -> bool:
-	var now := player.volume_linear
+static func loudness(player: Node, loud: float) -> bool:
+	var now: float = player.volume_linear
 	if absf(now - loud) < STEP and (loud > 0 or now == 0):      # silence is always made whole
 		return false
 	player.volume_linear = loud
