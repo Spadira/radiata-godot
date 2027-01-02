@@ -28,6 +28,10 @@ static func living(t: PortParticles.Store) -> int:
 
 ## All rooms, then the gramophone shown.
 func _go() -> void:
+	if DisplayServer.get_name() == "headless":
+		print("hidden_sparks_check needs a window")
+		quit(1)
+		return
 	PortField.silent = true
 	var f := PortField.new()
 	root.add_child(f)
@@ -65,4 +69,5 @@ func _go() -> void:
 			break
 	tell("notes come once the gramophone plays", came, true)
 	print("hidden_sparks_check: %d WRONG" % _wrong)
-	quit()
+	PortStock.clear()
+	quit(int(_wrong > 0))

@@ -70,6 +70,12 @@ func fade(to: Vector3, rounds: float, of_sky := false, from := Vector3.INF) -> v
 	var f := []
 	if rounds >= 0:
 		f = [from if from != Vector3.INF else sky if of_sky else light, to, 0.0, maxf(rounds, 1)]
+	# Both setters publish the colour immediately as well as installing a one-round curve.
+	if rounds == 0:
+		if of_sky:
+			sky = to.clamp(Vector3.ZERO, Vector3.ONE)
+		else:
+			light = to.max(Vector3.ZERO)
 	if of_sky:
 		_sky_fade = f
 	else:

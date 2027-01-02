@@ -17,6 +17,7 @@ func _go() -> void:
 	_thrown_in_wide()
 	_row_stays()
 	_wave_holds()
+	_circle_ready()
 	_turns_on_guard()
 	_line_turns()
 	_cross_held()
@@ -37,6 +38,7 @@ func _go() -> void:
 	_round_enemies_only()
 	_one_less_out()
 	_who_takes_part()
+	_party_slots()
 	_no_room_for_nobody()
 	_walks_up_fast()
 	_near_enough()
@@ -219,6 +221,29 @@ func _who_takes_part() -> void:
 	f.end.fled[third] = true
 	got.append(how_many.call())
 	tell("three of a side link; one came later, runs, has fled", got, [3, 0, 0, 0])
+	f.free()
+
+
+## Fighter_Init uses the original slot. A quiet end and question 9 have distinct codes.
+func _party_slots() -> void:
+	var x := _linked(0)
+	var f: PortFight = x[0]
+	var a: PortFighter = x[2]
+	var all := x.slice(2)
+	var state := PortState.new()
+	state.party = [[1, false], [2, false, 2], [3, false, 3], [8, false, 4]]
+	f.links.state = state
+	f.links.data = data
+	PortMore.store(state, data, PortLinks.WAVE, [0, 1, 3, 2])
+	tell("party slots after an empty place and the reserve", [f.links._party_place(x[3], 1), f.links._party_place(x[4], 1), f.links._party_place(x[5], 1)], [3, 2, -1])
+	tell("party cannot request any link", f.links.can(a, 0xffff, all).size(), 0)
+	tell("link by number with a gap", f.links.begin(a, PortLinks.WAVE, all), true)
+	a.gauge = 0
+	tell("quiet end while leaping with no gauge", [f.links.begin(a, -1, all), a.link == null], [true, true])
+	for member: PortFighter in all.slice(0, 4):
+		member.side = 1
+	a.gauge = 100
+	tell("enemy leader can request any link", f.links.can(a, 0xffff, all).size() >= 3, true)
 	f.free()
 
 
@@ -638,4 +663,19 @@ func _shows_nothing_lost() -> void:
 	m.news.clear()
 	deed.tick()
 	tell("numbers over him", m.news.map(func(n: Dictionary) -> int: return n.damage), [0])
+	x[0].free()
+
+
+## LinkCircle_Update must see the members at their places before the sign or timer starts.
+func _circle_ready() -> void:
+	var x := _linked(PortLinks.CIRCLE)
+	var l: PortLinks.Link = x[1]
+	var member: PortFighter = l.members[1]
+	l.how[member].step = PortLinks.WALK
+	tell("circle still assembling", PortLinks.circle_ready(l), false)
+	l.how[member].step = PortLinks.STAND
+	tell("circle ready", PortLinks.circle_ready(l), true)
+	l.leaps[member] = []
+	tell("circle member in flight", PortLinks.circle_ready(l), false)
+	l.leaps.erase(member)
 	x[0].free()

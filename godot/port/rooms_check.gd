@@ -82,7 +82,7 @@ func play(most: int, until := Callable()) -> bool:
 			stands[0].at = stands[1]
 		field._physics_process(ROUND)
 		rounds += 1
-		if field._busy or i % 60 == 59:
+		if field._busy or PortLookGoes.running() or i % 60 == 59:  # Window 24 waits for its slide in _process.
 			await process_frame
 		if field.room.id != seen_rooms[-1]:
 			seen_rooms.append(field.room.id)
@@ -294,7 +294,8 @@ func _lifts() -> void:
 	var halls := {1: ["8e", 1], 2: ["9d", 2], 3: ["a8", 2], 4: ["b9", 2]}
 	await _ride_all(halls, "8f", {1: [4, 3, 2], 2: [4, 3, 1], 3: [4, 2, 1], 4: [3, 2, 1]}, [1, 2, 1, 3, 1, 4, 2, 3, 2, 4, 3, 4, 1, 1])
 	for ride: Array in [[4, 1, "c9"], [5, 1, "bc"], [4, 2, "bc"], [5, 2, "c9"]]:      # both doors to this one are refused in the game (the first of their two records always holds), so he begins inside
-		await open("bd", 1, [0x39e] if ride[0] == 4 else [0x39f])
+		if not await open("bd", 1, [0x39e] if ride[0] == 4 else [0x39f]):
+			continue
 		var said := await answer(ride[1])
 		await play(2500, func() -> bool: return field.room.id != "bd" and at_leisure())
 		tell("bd from floor %d, answer %d (%s)" % [ride[0], ride[1], said.replace("\n", ", ")], field.room.id, ride[2])
@@ -346,9 +347,13 @@ func _height(cap: Dictionary) -> float:
 func _caps() -> void:
 	no_creatures = true
 	for c: Array in CAPS:
-		await open(c[0], 1)
+		if not await open(c[0], 1):
+			continue
 		await play(300, at_leisure)
 		var cap: Dictionary = _cap(c[1])
+		if not cap:
+			tell("%s cap %d exists" % [c[0], c[1]], false, true)
+			continue
 		var middle := Vector3((cap.box[0] + cap.box[3]) / 2, 0, (cap.box[2] + cap.box[5]) / 2)
 		var rests := _height(cap)
 		var name_: String = "%s cap %d" % [c[0], c[1]]
@@ -592,13 +597,14 @@ func _fights() -> void:
 
 ## The moving ways: he steps on, is carried, and comes out at the other side.
 func _ways() -> void:
-	for w: Array in [["29d", 1, "297"], ["29d", 2, "291"], ["29e", 1, "298"], ["29e", 2, "291"]]:
+	# Script 100 takes him through the passage, out the opposite end.
+	for w: Array in [["29d", 1, "291"], ["29d", 2, "297"], ["29e", 1, "291"], ["29e", 2, "298"]]:
 		if await open(w[0], w[1]):
 			var at := field.jack.at
 			var to := ""
 			await play(900, func() -> bool: return field.room.id != w[0])
 			to = field.room.id
-			tell("%s from way in %d" % [w[0], w[1]], await play(600, at_leisure), true)
+			tell("%s from way in %d" % [w[0], w[1]], [to, await play(600, at_leisure)], [w[2], true])
 			print("       to %s, began at %s" % [to, at.round()])
 
 
@@ -627,6 +633,9 @@ func _shade() -> void:
 		if not await open(s[0], 1):
 			continue
 		var a := _stranger(47, s[1])
+		if not a:
+			tell("%s:%d has a place" % [s[0], s[1]], false, true)
+			continue
 		await play(150)
 		print("       at %s, area %x, scripts %s" % [a.at.round(), field.ground.areas(a.at), field.people.scripts.runs.map(func(x: PortScripts.Run) -> Array: return [x.kind, x.number, x.who, x.pc])])
 		var dark: Vector4 = a.paint.tone(1) if a.paint else Vector4.ONE

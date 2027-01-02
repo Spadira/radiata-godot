@@ -243,4 +243,6 @@ func _ahead(data: String, mods: Mods, files: Array) -> void:
 			var m := store.take(f, root)
 			if m:
 				m.free()
+			else:
+				_tell("ordered figure %s was not built" % f, false, true)
 	_tell("%d ordered: those that were not ready" % (2 * some.size()), store.late, 0)

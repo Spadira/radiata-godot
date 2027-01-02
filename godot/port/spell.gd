@@ -174,13 +174,11 @@ func _go_round(me: PortFighter) -> void:
 		me.moves.time = count_from
 
 
-static var _all := {}  # data/battle/spells.json, read once
-
 ## Reads for one set of movements when the preparing counts and where its movement goes round.
 static func set_up(spell_: PortSpell, data: PortFightData, set_: String) -> void:
-	if not _all:
-		_all = data._read("spells.json")
-	var p: Dictionary = _all.get("prepare", {}).get(set_, {})
+	# PortFightData already caches the table by path, including the active data root.
+	var table: Dictionary = data._read("spells.json")
+	var p: Dictionary = table.get("prepare", {}).get(set_, {})
 	if p:
 		spell_.count_from = maxf(float(p["count"]), 1)
 		spell_.loops = p["loops"]

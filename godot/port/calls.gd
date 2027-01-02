@@ -182,7 +182,8 @@ func _end(c: Call, at_once := false) -> void:
 	var first: bool = row and row[0] == c
 	row.erase(c)
 	if c.number in [STOLE, ROBBED]:                      # it has been spoken of (Shout_Destruct)
-		c.who.stolen.pop_front()
+		if c.who.stolen:
+			c.who.last_stolen = c.who.stolen.pop_front()
 	if not first:
 		return
 	heard = -1

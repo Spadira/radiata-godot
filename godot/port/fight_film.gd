@@ -334,7 +334,7 @@ func _page() -> void:
 	e.physical_keycode = PortLinkChoice.KEY
 	e.pressed = true
 	Input.parse_input_event(e)
-	await _film(2, 10, "X; the page is open for %d rounds" % field.fight_links.up if "fight_links" in field else "X")
+	await _film(2, 10, "X; the page is open for %d rounds" % field.link_choice.up if field.link_choice else "X")
 	await _tap(WAYS[1])
 	await _film(8, 14, "up")
 	_end_sheet()

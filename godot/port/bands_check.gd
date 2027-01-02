@@ -29,6 +29,7 @@ func _run() -> void:
 	for figure: int in ALL:
 		_one(fight.missiles, figure, by)
 	print("%d WRONG" % wrong)
+	PortStock.clear()  # Standalone checks bypass main._exit_tree().
 	quit(wrong)
 
 

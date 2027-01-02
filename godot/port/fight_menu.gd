@@ -13,9 +13,6 @@ const ONLY := 68                   # variable: the only thing that can be used
 const LAST := 88                   # variable: the thing chosen last; the hand begins there
 enum {TO_WHOM, WHICH_COMMAND, ABOUT_WHOM, WHICH_THING, USE_ON} # the five pages
 
-static var _words: Array = []      # the menu's own words, read once
-static var _names := {}            # number of a command -> what said_of gives
-
 var field: PortField  # the game
 var fight: PortFight  # it is opened in
 var me: PortFighter                # the one the player leads: he orders and uses
@@ -43,10 +40,10 @@ static func has_page(of: PortField) -> bool:
 ## BattleMenu_MayOpen: the one the player leads stands or walks, leads no link (he may be a member of one), and neither a volty attack nor a thing is at work. If not, the button makes the noise for no.
 static func is_free(of: PortField) -> bool:
 	var f := of.fight
-	if not f or not f.led or of.showing or f.blast or f.thing or f.still > 1:
+	if not f or not f.led or of.showing or f.blast or f.thing or f.still > 1 or f.is_held():
 		return false
 	var a := f.led.actor as PortFighter
-	return a.shown and not a.defeated and not f.links.leads(a) and not f.end.runs(f.led) and a.state() in [1, 2] and not f.forbidden & 0x200
+	return a.shown and not a.defeated and int(a.values.record["hp"]) > 0 and not f.links.leads(a) and not f.end.runs(f.led) and a.state() in [1, 2] and not f.forbidden & 0x200
 
 
 ## The menu has the page of commands: the one the player leads is the leader of his side, and the story has reached the lesson about commands.
@@ -76,25 +73,22 @@ static func open(of: PortField) -> PortFightMenu:
 
 ## One of the menu's own words (line n of the texts in battle/rewards.json), or `plain` where the data has none.
 static func word(data: String, n: int, plain: String) -> String:
-	if not _words:
-		var all: Variant = PortKnown.json(data.path_join("battle/rewards.json"))
-		_words = all.get("words", [""]) if all is Dictionary else [""]
-	return _words[n] if n < _words.size() and _words[n] else plain
+	var all: Variant = PortKnown.json(data.path_join("battle/rewards.json"))
+	var words: Array = all.get("words", []) if all is Dictionary else []
+	return words[n] if n >= 0 and n < words.size() and words[n] else plain
 
 
 ## [name, what the pause menu says of it, what a fight says of it] (tools/export_command_names.py)
 static func said_of(data: String, n: int) -> Array:
-	if not _names:
-		var path := data.path_join("battle/command_names.json")
-		var all: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
-		_names = all if all is Dictionary else {none = []}
-		path = data.path_join("battle/command_notes.json")     # what a fight says of it is shorter (tools/export_command_notes.py)
-		all = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
-		if all is Dictionary:
-			for k: String in all:
-				if _names.has(k):
-					_names[k].append(all[k])
-	return _names.get(str(n), ["Command %d" % n, ""])
+	var names: Variant = PortKnown.json(data.path_join("battle/command_names.json"))
+	var key := str(n)
+	if not names is Dictionary or not names.has(key):
+		return ["Command %d" % n, ""]
+	var line: Array = names[key].duplicate()
+	var notes: Variant = PortKnown.json(data.path_join("battle/command_notes.json"))
+	if notes is Dictionary and notes.has(key):
+		line.append(notes[key])
+	return line
 
 
 ## Builds the plain picture (seen only without the exported one) and opens the first page: people if there are commands, else things.
@@ -352,8 +346,5 @@ func _use(on: PortFighter) -> void:
 static func take_out(state: PortState, data: PortFightData, n: int) -> void:
 	if int(data.thing(n).bits) & 0x40 == 0:
 		return
-	var has: Dictionary = state.things[state.leads]
-	has[n] = int(has[n]) - 1
-	if has[n] <= 0:
-		has.erase(n)
-		state.marks.get(state.leads, {}).erase(n)
+	# Keep a partially used stack in place and clear its slot on the last use.
+	PortBag.add(state, data.folder.get_base_dir(), state.leads, n, -1)

@@ -23,7 +23,7 @@ const BIG_SPELL := -2  # attack
 const MIRACLE := -3  # attack
 const MODE_FOR_ORDER := [0, 3, 1, 2, 4, 5, 6, 0, 7, 0]  # lasting order -> mode of the script
 const CEPHEID := 159               # the person who circles round the room
-const ENDS_WAY := [0x2000, 0x2001, 0x2002, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200a]      # these end the walk along a prepared way
+const ENDS_WAY := [0x2000, 0x2001, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200a]      # these end the walk along a prepared way
 const NO_USE := [PortEffects.CONFUSED, PortEffects.FROZEN, PortEffects.PETRIFIED]      # whom search 18 leaves out; one who is bound stays
 const SKIPS_NEXT := 0x53           # effect of an attack: the one behind it is no use to a script
 
@@ -289,7 +289,7 @@ func _remembered_left() -> void:
 	remembered = null
 	if me.defeated:
 		return
-	var left := all.filter(func(f: PortFighter) -> bool: return f != gone and f.side == gone.side and f.side != 15 and f.shown and not f.defeated)
+	var left := all.filter(func(f: PortFighter) -> bool: return f != gone and f.id < 2000 and f.side == gone.side and f.side != 15 and f.shown and not f.defeated)
 	if left:
 		remembered = left[_roll(0, left.size())]
 
@@ -659,12 +659,18 @@ func _do(op: int, marks: int, a: int, next: int) -> int:
 			_put(a, int(_value(a, 0)) | int(_value(a + 4, marks)))
 		0x1007:
 			_put(a, int(_compare(_data[a + 3], _value(a + 4, 0), _value(a + 8, marks))))
+		0x1008:
+			point = Vector3(_value(a, marks), _value(a + 4, marks >> 2), _value(a + 8, marks >> 4))
 		0x1009:
 			var v: bool = int(_value(a + 4, marks)) != 0
 			if v != (marks & 4 != 0):
 				return _data.decode_u32(a)
+		0x100a:
+			r[0] = absf(float(_value(a, marks)))
 		0x100b:
-			var turn := wrapf(float(_value(a + 4, marks >> 2)) - float(_value(a, marks)), -180, 180)
+			var turn := fposmod(float(_value(a + 4, marks >> 2)), 360) - fposmod(float(_value(a, marks)), 360)
+			if absf(turn) > 180:
+				turn -= signf(turn) * 360
 			r[0] = absf(turn)
 			r[1] = turn
 		0x2000:
@@ -677,9 +683,17 @@ func _do(op: int, marks: int, a: int, next: int) -> int:
 				me.walk_to(f, _value(a + 4, marks >> 2), deg_to_rad(_value(a + 8, marks >> 4)), Vector3.ZERO, _way_bits(a + 16, marks >> 8))
 				me.goes_instead()
 		0x2002:
-			var spot: Array = ground.entry(int(_value(a + 12, marks >> 6)))
-			if spot:
-				me.walk_to(null, _value(a + 4, marks >> 2), deg_to_rad(_value(a + 8, marks >> 4)), spot[0], _way_bits(a + 16, marks >> 8))
+			# BattleScript_WalkToPoint validates the order before stopping a prepared route.
+			var gait := int(_value(a, marks))
+			var speed := float(_value(a + 4, marks >> 2))
+			var number := int(_value(a + 12, marks >> 6))
+			var spot: Array = ground.entry(number) if number > 0 else [point]
+			if gait < 0 or gait > 4 or speed < 0 or not spot:
+				fault = true
+			else:
+				if way:
+					way.stop()
+				me.walk_to(null, speed, deg_to_rad(_value(a + 8, marks >> 4)), spot[0], _way_bits(a + 16, marks >> 8))
 				me.goes_instead()
 		0x2003:
 			if way:                                         # without a prepared one nothing happens
@@ -713,6 +727,18 @@ func _do(op: int, marks: int, a: int, next: int) -> int:
 			remembered = _whom(int(_value(a, marks)))
 		0x200f:
 			_set_guard(int(_value(a, marks)) != 0)
+		0x2010:
+			r[0] = int(guards)
+		0x2011, 0x2012:
+			pass
+		0x2013:
+			var f := _whom(int(_value(a, marks)))
+			if f:
+				var distance := float(_value(a + 4, marks >> 2))
+				var angle := deg_to_rad(float(_value(a + 8, marks >> 4)))
+				point = f.at + Vector3(sin(angle), 0, cos(angle)) * distance
+			else:
+				fault = true
 		0x2014:
 			var f := _whom(int(_value(a, marks)))
 			if f:
@@ -763,11 +789,20 @@ func _do(op: int, marks: int, a: int, next: int) -> int:
 				r[0] = apart(me, f)
 			else:
 				fault = true
-		0x201d:
+		0x201c, 0x201d, 0x201e:
 			var f := _whom(int(_value(a, marks)))
 			if f and f != me:
-				r[1] = rad_to_deg(-wrapf(_way(me, f) - me.heading, -PI, PI))
-				r[0] = absf(r[1])
+				var direction := fposmod(_way(me, f), TAU)
+				if op == 0x201c:
+					r[0] = rad_to_deg(direction)
+				else:
+					if op == 0x201e:
+						direction = fposmod(direction + PI, TAU)
+					var turn := fposmod(me.heading, TAU) - direction
+					if absf(turn) > PI:
+						turn -= signf(turn) * TAU
+					r[1] = rad_to_deg(turn)
+					r[0] = absf(r[1])
 			else:
 				fault = true
 		0x201f:
@@ -936,6 +971,13 @@ func _help_for(sort: int) -> int:
 	return NONE_FITS
 
 
+## Jack has to have learned the volty attack for his kind of weapon; in the original his pad asks that (PadBrain_Update), and no script leads him. All others have theirs.
+func _knows_blast() -> bool:
+	if not style or not me.links or not me.links.state:
+		return true
+	return me.links.state.flags[PortVolty.LEARNED + int(me.values.weapon["weapon"]["sort"] if me.values.weapon else 0)] == 1
+
+
 ## Script_PickMove and BattleScript_Attack.
 func _attack(sort: int) -> void:
 	var walked_up := me.plan == PortFighter.APPROACH     # then the order only ends that walk, and the attack is refused for this once (Fighter_CanAttack asks for the plan, which falls later)
@@ -978,7 +1020,7 @@ func _attack(sort: int) -> void:
 		else:
 			return
 	if n == VOLTY_ATTACK:
-		me.asks_blast = PortBlast.possible(me) and not all.any(func(o: PortFighter) -> bool: return o.asks_blast or o.waits_for_blast)      # one wish at a time in the whole fight (Fight_AskForBlast)
+		me.asks_blast = PortBlast.possible(me) and _knows_blast() and not all.any(func(o: PortFighter) -> bool: return o.asks_blast or o.waits_for_blast)      # one wish at a time in the whole fight (Fight_AskForBlast)
 		me.could_blast = me.asks_blast
 		r[0] = int(me.asks_blast)
 		return
@@ -1070,7 +1112,7 @@ func _answer(question: int, f: PortFighter) -> Array:
 			f.ground.under(f.at)
 			return [int(f.ground.word >= 0 and absf(f.ground.y - (f.flight.height if f.flight else 0.0) - f.at.y) > 10), 0]
 		9:
-			return [int(f.links != null and not f.links.leads(f) and not f.links.can(f, -1, all).is_empty()), 0]
+			return [int(f.links != null and not f.links.leads(f) and not f.links.can(f, 0xffff, all).is_empty()), 0]
 		27:
 			return [f.links.leads(f) if f.links else 0, 0]
 		28:
@@ -1238,13 +1280,18 @@ func _watch() -> void:
 			W_BEHIND, W_CLOSE:                           # looks for "this very round" after that round is over: never true, in the original too
 				pass
 			W_FALLEN:
-				now = me.side != 15 and all.filter(func(f: PortFighter) -> bool: return f.side == me.side and f.defeated).size() >= int(w[2])
+				now = me.side != 15 and int(me.departures.get(me.side, 0)) >= (int(w[2]) & 0xff)
 			W_MARKED:
 				now = all.any(func(f: PortFighter) -> bool: return f.side != me.side and f.shown and not f.defeated and not f.returning and f.aimable() and f.brain != null and f.brain.marked >= 0)
 		w[4] = now
 		if now:
 			w[5] = true
-			if w[1] == 3:
+			if w[1] in [1, 2] and int(me.values.record.hp) * 10 <= me.values.most_hp() * 3:
+				# BattleScript_UpdateWatches checks resistance, then applies without a random roll.
+				var which := PortEffects.CONFUSED if w[1] == 1 else PortEffects.BOUND
+				if me.effects.ailment != which and me.effects.possible(which):
+					me.effects.fall_ill(which, -1.0)
+			elif w[1] == 3:
 				if not before:
 					_reset(true)
 				_hurried = true

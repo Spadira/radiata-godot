@@ -16,7 +16,11 @@ const NOBODY := 0                  # what leads somebody, or minds for him: noth
 const WINDOWS := [PortFightShow.LEAD_WINDOW, PortFightShow.PARTY_WINDOW, PortFightShow.NUMBERS_WINDOW, PortFightShow.NOTES_WINDOW]
 const NOT_YET := {}                # scene -> {script: what it needs and is not here}; such a topic of a lesson is passed over
 
-var fight: PortFight  # the fight it runs beside
+var fight: PortFight:
+	get:
+		return current_fight
+	set(value_):
+		current_fight = value_
 var number_of := USUAL  # which scene
 var over := false                  # it goes back to the field
 var _field: PortField  # gets the end of the fight told
@@ -213,36 +217,6 @@ func clear_stage() -> void:
 func has_model(who: int) -> bool:
 	var w := _walker(who) as PortActor
 	return w.shown if w else false
-
-
-## A value of somebody for the scripts; for fighters some are read from the fight: 0 HP, 1 most HP, a and b their counters, 3e state, 3f volty, 46 order at hand, c ailment.
-func value(who: int, which: int) -> int:
-	var f := fighter(who)
-	if not f:
-		return super(who, which)
-	var a := f.actor as PortFighter
-	match which:
-		0x0c: return a.effects.ailment
-		0: return int(f.values.record["hp"])
-		1: return f.values.most_hp()
-		0x0a: return a.counted[1]
-		0x0b: return a.counted[0]
-		0x3e: return f.variant                              # which of the creatures with this number he is (ActorValue_Variant)
-		0x3f: return a.volty.now()
-		0x46: return int(a.orders.at_hand()[0]) if a.orders and a.orders.at_hand() else 0
-		0x47: return a.link.number if a.link and a.link.taken_in else 0      # ActorValue_GroupLink: the link he is in, from when all have come
-	return super(who, which)
-
-
-## The same for writing. HP stays between 1 and his most, so no script defeats anybody by it.
-func set_value(who: int, which: int, x: int) -> void:
-	var f := fighter(who)
-	match which if f else -1:
-		0: f.values.record["hp"] = clampi(x, 1, f.values.most_hp())
-		0x0a: (f.actor as PortFighter).counted[1] = x
-		0x0b: (f.actor as PortFighter).counted[0] = x
-		0x3f: (f.actor as PortFighter).volty.set_to(x)
-		_: super(who, which, x)
 
 
 ## Command `op` of a script in a fight. What is not listed here works as in the field (PortPeople.command). false = this one is not known at all.

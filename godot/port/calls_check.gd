@@ -105,7 +105,8 @@ func _go() -> void:
 	jack.gauge = 100
 	var all := fight.fighters.map(func(f: PortFight.Fighter) -> PortFighter: return f.actor)
 	tell("a command is given", jack.orders.start(PortOrders.BACKUP, null, jack, all), true)
-	tell("it is called out", until(c, PortOrders.BACKUP) <= 2, true)
+	var called := until(c, PortOrders.BACKUP)
+	tell("it is called out", called >= 0 and called <= 2, true)
 	tell("the words", c.log[-1], [1, 3, "Provide backup!"])
 	rounds(40)
 	await picture("fmenu_call")
@@ -175,6 +176,7 @@ func _go() -> void:
 	tell("it is noted until he has said so", jack.stolen, [loot])
 	c.end_all()
 	tell("and not behind it", jack.stolen, [])
+	tell("the last item number remains in the first slot", jack.last_stolen, loot)
 	rounds(70)
 	# who has no words for something begins all the same: what he has stolen is struck from the list
 	jack.stolen.assign([loot, loot + 1])

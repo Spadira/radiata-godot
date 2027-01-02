@@ -64,21 +64,20 @@ var _todo: Array = []              # [round, whom] a light is still to be made f
 var _plain: Array = []             # [round, whom] the effect comes to without a figure
 var _glare: PortMissiles.Missile   # the light of the Flee Ball
 var _from := Vector3.ZERO          # where that began, as the game counts
-static var _attacks := {}          # number of a thing -> attack; read once
 
 
 ## The script begins: the thing is used up from now on, whatever happens to him.
 static func open(fight: PortFight, who: PortFighter, whom: PortFighter, n: int, is_thrown: bool) -> PortThingShow:
-	if not _attacks:
-		var path := PortKnown.tried(fight.missiles._folder.path_join("battle/used_things.json"))
-		_attacks = PortKnown.json(path)["attacks"] if FileAccess.file_exists(path) else {none = {}}
+	var path := PortKnown.tried(fight.missiles._folder.path_join("battle/used_things.json"))
+	var table: Variant = PortKnown.json(path)
+	var attacks: Dictionary = table.get("attacks", {}) if table is Dictionary else {}
 	var s := PortThingShow.new()
 	s.by = who
 	s.on = whom
 	s.number = n
 	s.thing = fight.data.thing(n)
 	s.thrown = is_thrown
-	s._attack = _attacks.get(str(n), {}).duplicate()
+	s._attack = attacks.get(str(n), {}).duplicate()
 	if s._attack and whom == who and int(s._attack["target"]) != 1:                 # used on himself it strikes nobody else (MissileBody_SetItem)
 		s._attack["target"] = 0
 	s._begin(fight)
@@ -260,7 +259,8 @@ func _powder(fight: PortFight) -> bool:
 
 ## The Flee Ball: whether they get away is thrown at once; a ball lights up in his hand.
 func _flee(fight: PortFight) -> void:
-	if PortHarm.dice(100) < PortFightThing.chance_to_flee(fight, by):
+	var chance := PortFightThing.chance_to_flee(fight, by)
+	if chance > 0 and PortHarm.dice(100) < chance:
 		if fight.end.flee(fight, by.side):
 			worked += 1
 	var m := fight.missiles.put(by, BALL, 0, by, Vector3.ZERO, 2, PortFighter.NONE, {})

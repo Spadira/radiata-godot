@@ -79,10 +79,132 @@ func _blow_of(me: PortFighter, bits := 0) -> Array:
 	return []
 
 
-## All of them.
+## Battle script points and directions.
+func _script_points() -> void:
+	var old_point := PortBrain.point
+	var old_result: Variant = PortBrain.r[0]
+	var b := PortBrain.new()
+	b.me = PortFighter.new()
+	b.ground = PortGround.new()
+	b.ground.spots = {"0": [90, 0, 0, 0], "2": [20, 0, 30, 0]}
+	b._data.resize(20)
+	b._data.encode_float(0, -12.5)
+	b._data.encode_float(4, 1.5)
+	b._data.encode_float(8, 9.0)
+	b._do(0x1008, 63, 0, 20)
+	b._do(0x100a, 3, 0, 20)
+	var absolute := float(PortBrain.r[0])
+	b._data.encode_s32(0, 0)
+	b._do(0x2002, 0x17d, 0, 20)
+	var free: Vector3 = b.me._goes.get("place", Vector3.ZERO)
+	b._data.encode_s32(12, 2)
+	b._do(0x2002, 0x17d, 0, 20)
+	var marker: Vector3 = b.me._goes.place
+	b._data.encode_s32(12, 3)
+	b._do(0x2002, 0x17d, 0, 20)
+	var missing := b.fault
+	b.fault = false
+	b._data.encode_s32(0, -2)
+	b.me.at = Vector3(2, 4, 6)
+	b._data.encode_float(4, 10)
+	b._data.encode_float(8, 90)
+	b._do(0x2013, 61, 0, 20)
+	b.guards = true
+	b._do(0x2010, 0, 0, 20)
+	var result := [absolute, free, marker, missing, PortBrain.point.round(), PortBrain.r[0]]
+	tell("script point, marker, missing marker, world offset and guard", result, [12.5, Vector3(-12.5, 1.5, 9), Vector3(20, 0, 30), true, Vector3(12, 4, 6), 1])
+	var foe := PortFighter.new()
+	foe.id = 88
+	foe.at = b.me.at + Vector3.LEFT
+	b.all.append(foe)
+	b._data.encode_s32(0, 88)
+	var old_second: Variant = PortBrain.r[1]
+	b.me.heading = 0
+	b._do(0x201c, 1, 0, 20)
+	tell("direction wraps west", roundi(PortBrain.r[0]), 270)
+	b._do(0x201e, 1, 0, 20)
+	tell("back to target", [roundi(PortBrain.r[0]), roundi(PortBrain.r[1])], [90, -90])
+	for pair: Array in [[0, 180, 180], [180, 0, -180], [350, 10, 20]]:
+		b._data.encode_s32(0, pair[0])
+		b._data.encode_s32(4, pair[1])
+		b._do(0x100b, 5, 0, 20)
+		tell("signed turn %s" % [pair], roundi(PortBrain.r[1]), pair[2])
+	PortBrain.r[1] = old_second
+	PortBrain.r[0] = old_result
+	PortBrain.point = old_point
+
+
+func _missile_lengths() -> void:
+	var one := PortShapeTree.of_figure("user://shape_one", 77777, [["left", 1, 1, 2, 2, 2, 0, 0, 0]])
+	var two := PortShapeTree.of_figure("user://shape_two", 77777, [["right", 1, 1, 2, 2, 2, 0, 0, 0]])
+	tell("missile parts follow the active folder", [one[1].name, two[1].name], ["left", "right"])
+	var actor_one := PortShapeTree.of_person("user://shape_one", 77, 77, [["arm", 1, 1, 2, 2, 2, 0, 0, 0]])
+	var actor_two := PortShapeTree.of_person("user://shape_two", 77, 77, [["leg", 1, 1, 2, 2, 2, 0, 0, 0]])
+	tell("fighter parts follow the active folder", [actor_one[1].name, actor_two[1].name], ["arm", "leg"])
+	var missiles := PortMissiles.new()
+	var original := Mods.content
+	Mods.content = preload("res://content_mods.gd").new()
+	var motion := PortMoves.new()
+	motion.sets[0] = "test"
+	motion.now = 1
+	Mods.content.layers["user://test_lengths/moves_numbers.json"] = [["test", {"test": {"1": {"node": ["line", 0, 0, [[0, 9]]]}}}]]
+	tell("script movement values follow data", [roundi(motion.held("user://test_lengths", "node")), motion.held("user://other_lengths", "node")], [9, 0.0])
+	missiles._folder = "user://test_lengths"
+	Mods.content.layers["user://test_lengths/moves/test.json"] = [["base", {"1": {"length": 7}, "2": {"length": 4}}]]
+	Mods.content.layers["user://test_lengths/moves/test_5_1.json"] = [["extra", {"1": {"length": 19}}]]
+	var first := missiles._lengths_of("test")
+	missiles._folder = "user://other_lengths"
+	var second := missiles._lengths_of("test")
+	Mods.content = original
+	missiles.free()
+	tell("missile lengths respect overrides and data folder", [first.get(1, -1), first.get(2, -1), second.is_empty()], [19.0, 4.0, true])
+
+
+func _auto_aim() -> void:
+	var f := PortFight.new(data)
+	var p := PortPlayed.new()
+	p._fight = f
+	f.played = p
+	f.led = PortFight.Fighter.new()
+	var caster := PortFighter.new()
+	caster.moves = PortMoves.new()
+	f.led.actor = caster
+	var ally := PortFight.Fighter.new()
+	ally.actor = PortFighter.new()
+	var foe := PortFighter.new()
+	caster.shown = true
+	ally.actor.shown = true
+	foe.shown = true
+	caster.target = ally.actor
+	p._aim = [caster, foe, ally, 0.0]
+	p.auto = true
+	for i in 500:
+		p.step()
+	var stale := p.helps(caster) != null
+
+	tell("support target expires during auto battle", [stale, caster.target == foe], [false, true])
+	p._aim = [caster, foe, ally, 0.0]
+	var next := PortFighter.new()
+	caster.target = next
+	p.step()
+	tell("new AI target survives old support aim", [p.helps(caster) == null, caster.target == next], [true, true])
+	f.free()
+
+
 func _go() -> void:
 	await process_frame
+	_auto_aim()
+	_missile_lengths()
+	_script_points()
+	var donor := PortPlayed._orders_file(data, "1083_3_1")
+	tell("directly borrowed attack has orders before donor search", donor.has("25") and not PortBlows._orders(PackedInt64Array(donor["25"])).is_empty(), true)
+	tell("other data has no borrowed attack", PortPlayed._orders_file("user://absent_donor", "1083_3_1").is_empty(), true)
+	PortHarm.luck = func() -> float: return 1.0
+	tell("inclusive engine endpoint stays inside the list", [PortHarm.dice(0), PortHarm.dice(1), PortHarm.dice(5), PortHarm.dice(100)], [0, 0, 4, 99])
 	PortHarm.luck = func() -> float: return 0.5
+	_scene_hp()
+	_watch_ailments()
+	_watch_departures()
 	_passes()
 	_lead_handed()
 	_gauge()
@@ -322,6 +444,7 @@ func _steals() -> void:
 	s.things[1] = {}
 	foe.values.record["leaves"] = [[can_be, 1, 2.0]]
 	foe.values.record["leaves_chance"] = 100
+	foe.has_along = can_be  # Match the replacement creature loot in this fixture.
 	var r := PortRewards.new(s, data)
 	for i in 2:
 		foe.effects.start(steal, friend)
@@ -1404,3 +1527,89 @@ func _nothing_behind_a_volty_blow() -> void:
 		var b := PortBlows.open(data, "1083_3_%d" % i, {}, [], {})
 		follows.append([b.orders.has(75), b.orders.get(75, []).any(func(o: Array) -> bool: return o[1] == PortBlows.NEXT)])
 	tell("a volty blow in Jack's sets: is there, lets another blow follow", follows, [[true, false], [true, false], [true, false], [true, false], [true, false]])
+
+
+func _watch_departures() -> void:
+	var f := _fight()
+	var b := PortBrain.new()
+	b.me = _one(f, 1)
+	b.all = f.everybody
+	var friend := _one(f, 2)
+	b._watches = [[PortBrain.W_FALLEN, 0, 1, 0, false, false], [PortBrain.W_FALLEN, 0, 2, 0, false, false]]
+	friend.defeated = true
+	b._watch()
+	tell("defeat before removal does not count", b._watches[0][4], false)
+	friend.leaves()
+	friend.leaves()
+	b._watch()
+	tell("one departure counts once", [b._watches[0][4], b._watches[1][4]], [true, false])
+	friend.come_back(1)
+	b._watch()
+	tell("return does not erase departure", b._watches[0][4], true)
+	friend.leaves()
+	b._watch()
+	tell("another removal counts even without defeat", b._watches[1][4], true)
+	f.free()
+
+
+func _watch_ailments() -> void:
+	var f := _fight()
+	var me := _one(f, 1)
+	var foe := _one(f, GOBLIN)
+	var b := PortBrain.new()
+	b.me = me
+	b.all.append(foe)
+	foe.brain = PortBrain.new()
+	foe.brain.me = foe
+	foe.brain.marked = 0
+	foe.shown = true
+	b._watches = [[PortBrain.W_MARKED, 1, 0, 0, false, false]]
+	var threshold := me.values.most_hp() * 3 / 10
+	me.values.record.hp = threshold + 1
+	b._watch()
+	tell("watch above 30 percent", [b._watches[0][4], me.effects.ailment], [true, 0])
+	me.values.record.hp = threshold
+	me.effects.immune = true
+	b._watch()
+	tell("watch respects immunity", me.effects.ailment, 0)
+	me.effects.immune = false
+	b._watch()
+	tell("watch confuses", me.effects.ailment, PortEffects.CONFUSED)
+	me.effects.lasted = 5
+	b._watch()
+	tell("watch does not restart same ailment", me.effects.lasted, 5.0)
+	b._watches[0][1] = 2
+	b._watch()
+	tell("watch binds", me.effects.ailment, PortEffects.BOUND)
+	f.free()
+
+
+## Battle scripts cannot change max HP or write through an absent copy to its base record.
+func _scene_hp() -> void:
+	var f := _fight()
+	var scene := PortFightScene.new()
+	scene.fight = f
+	scene.state = f._state
+	scene.data = data
+	var me := _one(f, 1)
+	var hp := me.values.most_hp()
+	var absent := 1 | (88 << 16)
+	me.values.record.hp = hp
+	var record := PortRecords.of(scene.state, data, 1)
+	record.volty = 63
+	record.ailment = 4
+	scene.set_value(absent, 0x3f, 91)
+	tell("absent copy has no gauge or ailment and cannot write through", [scene.value(absent, 0x3f), scene.value(absent, 0xc), record.volty], [0, 0, 63])
+	scene.set_value(absent, 0, 1)
+	scene.set_value(1, 1, 1)
+	tell("only actual fighters have HP and max HP is read-only", [scene.value(absent, 0), scene.value(absent, 1), scene.value(1, 0), scene.value(1, 1)], [0, 0, hp, hp])
+	var seen := []
+	for request: int in [2, 0, hp + 1, -1, 12]:
+		scene.set_value(1, 0, request)
+		seen.append(scene.value(1, 0))
+	tell("zero request ignored, negative clamps to zero, cannot revive", seen, [2, 2, hp, 0, 0])
+	scene._old.free()
+	scene.message.free()
+	scene.sound.free()
+	scene.free()
+	f.free()

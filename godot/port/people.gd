@@ -5,7 +5,7 @@ extends Node3D
 
 const FIRST_LOOSE := 1000           # from this number on they are creatures and things, and with a copy above 16 every number is higher; people below it come along even if they have no day of their own
 const FLASHES := 10                # rounds: the 9 of movement 1 of figure fad, and it goes with the next picture (Figure_Create without stay)
-const KEPT_BY_BODY := ["shown", "clear", "held", "hung_on", "hung_at", "marks", "talk_from", "bumps", "can_be_kicked", "walls", "starts_areas", "_put_away", "on_ground", "_stood", "_ground_bit", "_from_ground", "flat", "no_turn", "hurry"]      # stays when somebody gets another model
+const KEPT_BY_BODY := ["shown", "clear", "held", "hung_on", "hung_at", "part", "over", "marks", "talk_from", "bumps", "can_be_kicked", "walls", "starts_areas", "_put_away", "on_ground", "_stood", "_ground_bit", "_from_ground", "flat", "no_turn", "hurry"]      # stays when somebody gets another model
 const GOT_LINES := 5               # most lines of things window 24 takes at once
 const OF_SOMEBODY := [0x22, 0x23, 0x24, 0x25, 0x26, 0x28, 0x29, 0x2a, 0x2b, 0x2d, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x3b]      # commands that do nothing without the one they name
 const FIRST := 1082                # person n is figure FIRST + n
@@ -81,6 +81,7 @@ class One:
 var data := ""  # folder of the converted data
 var mods: Mods  # what is changed
 var state: PortState  # of the game
+var current_fight: PortFight       # while the field runs a battle, for script queries
 var scripts := PortScripts.new()  # that run
 var beside_moves := PortBeside.new(self)  # the scripts beside everybody's movements
 var ground: PortGround  # floor of the room
@@ -250,13 +251,13 @@ func open(folder: String, with: Mods, of: PortState) -> bool:
 	_text_answers = JSON.parse_string(FileAccess.get_file_as_string(rows)) if FileAccess.file_exists(rows) else {}
 	var list := data.path_join("names.json")
 	if FileAccess.file_exists(list):
-		names = JSON.parse_string(FileAccess.get_file_as_string(list))
+		names = Mods.content.read(list)
 	var path := data.path_join("scripts/plans.json")
-	if not FileAccess.file_exists(path):
+	if not Mods.content.exists(path):
 		return false
 	_plans = PortKnown.take(path)
 	if FileAccess.file_exists(data.path_join("scripts/jobs.json")):
-		_job_texts = JSON.parse_string(FileAccess.get_file_as_string(data.path_join("scripts/jobs.json")))
+		_job_texts = Mods.content.read(data.path_join("scripts/jobs.json"))
 	for k: String in _plans:
 		var one := One.new()
 		one.id = int(k)
@@ -510,9 +511,12 @@ static func _by_list(who: int) -> bool:
 ## Is somebody on the list, or are there reasons why it does not ask for him? (SceneCast_Apply)
 func _on_list(who: int) -> bool:
 	var n := who & 0xffff
-	if not cast or cast.has(who) or not _by_list(n):
+	if not cast or cast.has(who) or not _by_list(n) or who >> 16 > 0xff:
 		return true
-	var one: One = ones.get(who)                         # who hangs on somebody comes and goes with him
+	var one: One = ones.get(who)
+	# SceneCast_Apply exempts model doubles. Ordinary numbered actors still participate.
+	if one and one.actor and one.actor.copy_of:
+		return true
 	return one != null and one.actor != null and one.actor.hung_on != 0 and (one.actor.hung_on == who or _on_list(one.actor.hung_on))
 
 
@@ -708,7 +712,7 @@ func play_scene(file: int, number: int, jumped := true, own := 0) -> void:
 
 ## Is there a file for this scene? Two orders of fights (creature 1051, person 32) name one that is not on the disc.
 func has_scene(file: int) -> bool:
-	return FileAccess.file_exists(data.path_join("scripts/scenes/%d.json" % file))
+	return Mods.content.exists(data.path_join("scripts/scenes/%d.json" % file))
 
 
 ## What a talk or a scene has left on the screen goes before a fight begins: the pictures of those who spoke at once, then the black bars slide out.
@@ -750,6 +754,7 @@ func windows_go_on() -> void:
 
 ## The message is over, however it ended (Message_Close).
 func _message_closed() -> void:
+	_visitor_message = false
 	if _bars_go:
 		_bars_to = 0
 	_bars_go = false
@@ -820,13 +825,14 @@ func enter(number: int, floor_now: PortGround, info: Dictionary) -> void:
 	var scene_goes_on := scripts.running(1, -1) != null
 	var turning := bodies.turning_of(1, 1) if bodies else []
 	if leader is PortActor and turning:                  # only on a route of a script; by the stick he turns as he likes (jack.gd)
+		(leader as PortActor).turns_at = turning[0]
 		(leader as PortActor).stops_from = turning[1]
 	for one: One in ones.values():
 		if one.id == PortDays.EVENT:                     # goes with Jack from room to room; in another one the script begins anew and asks its flags again (Person_EnterLeave)
 			if number != room:
 				_leave(one)
 			continue
-		if scene_goes_on and one.actor and (not loose_go or one.actor.hung_on if one.guest and one.id >= FIRST_LOOSE else not one.number):      # whom the scene has brought comes along (Room_SwitchUpdate)
+		if scene_goes_on and one.actor and not _visitors.has(one.id) and (not loose_go or one.actor.hung_on if one.guest and one.id >= FIRST_LOOSE else not one.number):      # whom the scene has brought comes along (Room_SwitchUpdate)
 			one.room = number
 			one.actor.ground = floor_now
 			one.actor._grounded = Vector3.INF
@@ -880,6 +886,65 @@ func enter(number: int, floor_now: PortGround, info: Dictionary) -> void:
 				_next_elsewhere(one)
 		_come(one)
 	areas.opening = PortAreas.OPENING
+	_visitors.clear()
+	for id: int in Mods.content.guests:
+		var guest: Dictionary = Mods.content.guests[id]
+		if guest.room.hex_to_int() != room or ones.has(id):
+			continue
+		_visitors[id] = guest
+		var visitor := _bring(id, 1)
+		if not visitor.actor:
+			_visitors.erase(id)
+			ones.erase(id)
+			continue
+		var at: Array = guest.at
+		visitor.actor.enter(ground, Vector3(at[0], at[1], at[2]), deg_to_rad(guest.get("heading", 0.0)))
+		visitor.actor.shown = true
+		visitor.actor.untold = false
+
+
+## Room-local visitors never enter the party, timetable or saved plan list.
+var _visitors := {}
+var _visitor_message := false
+
+
+func _visit(guest: Dictionary) -> bool:
+	var line: String = guest.text
+	var scene := int(guest.get("scene", 0))
+	var dialogue: String = guest.get("dialogue", "")
+	if guest.has("quest"):
+		var q: Dictionary = guest.quest
+		var stage: int = state.mod_quests.get(q.id, 0)
+		if stage == 0:
+			state.mod_quests[q.id] = 1
+		elif stage == 1:
+			var has: Dictionary = state.things.get(state.leads, {})
+			if int(has.get(int(q.need), 0)) < 1:
+				line = q.get("reminder", line)
+			elif PortBag.add(state, data, state.leads, int(q.reward), 1) == 1:
+				state.mod_quests[q.id] = 2
+				line = q.done
+			else:
+				line = "Make room in your bag and come back."
+		else:
+			line = q.done
+		if stage < 2:
+			scene = 0
+			dialogue = ""
+	if scene and has_scene(scene):
+		var part := int(guest.get("part", 1))
+		var script: Variant = PortKnown.json(data.path_join("scripts/scenes/%d.json" % scene))
+		if script is Dictionary and script.get(str(part)) is Dictionary and script[str(part)].get("") is Array and script[str(part)][""].size() >= 4:
+			play_scene(scene, part, false)
+			return true
+	var lines := Mods.content.sequence(dialogue)
+	if not lines:
+		lines.append(line)
+	var pages := []
+	for text: String in lines:
+		pages.append({who = 0, text = str(guest.name) + "\n" + text, wait = -1, key = true, ends = true})
+	_visitor_message = message.start(0, [[], pages], Callable(), 0)
+	return _visitor_message
 
 
 ## What its scripts say (tools/export_room_texts.py): signs, locked doors, somebody in passing.
@@ -887,7 +952,7 @@ func _texts_of_room() -> Dictionary:
 	var key := "text %x" % room
 	if not _rooms_read.has(key):
 		var path := data.path_join("scripts/room_texts/%x.json" % room)
-		_rooms_read[key] = PortPageNames.put(data, "scripts/room_texts/%x.json" % room, JSON.parse_string(FileAccess.get_file_as_string(path))) if FileAccess.file_exists(path) else {}
+		_rooms_read[key] = PortPageNames.put(data, "scripts/room_texts/%x.json" % room, Mods.content.read(path)) if Mods.content.exists(path) else {}
 	return _rooms_read[key]
 
 
@@ -895,7 +960,7 @@ func _texts_of_room() -> Dictionary:
 func scripts_of_room(number: int) -> Dictionary:
 	if not _rooms_read.has(number):
 		var path := data.path_join("scripts/rooms/%x.json" % number)
-		_rooms_read[number] = PortKnown.take(path) if FileAccess.file_exists(path) else {}
+		_rooms_read[number] = PortKnown.take(path) if Mods.content.exists(path) else {}
 	return _rooms_read[number]
 
 
@@ -945,14 +1010,10 @@ func _come(one: One) -> void:
 		one.actor.note(true)
 
 
-static var _figures := {}           # person -> number of the outfit -> folder in data/persons
-
-
 ## The folder of somebody's figure by the number the scripts use; "" = there is none.
 static func figure_of(data: String, who: int, number: int) -> String:
-	if not _figures:
-		_figures = PortKnown.take(data.path_join("scripts/figures.json"))
-	return _figures.get(str(who & 0xffff), {}).get(str(number), "")
+	var figures: Dictionary = PortKnown.json(data.path_join("scripts/figures.json"))
+	return figures.get(str(who & 0xffff), {}).get(str(number), "")
 
 
 ## Builds his body: figure of his clothes, movements, coming and going parts, face, size. false = he has neither figure nor portrait.
@@ -962,6 +1023,10 @@ func _make(one: One) -> bool:
 	a.leans = one.id & 0xffff in _leaning
 	var number := file_of(one.id)
 	var file := figure_of(data, one.id, one.wears if one.wears else maxi(one.clothes, 1))
+	if _visitors.has(one.id):
+		file = _visitors[one.id].figure
+		if not FileAccess.file_exists(data.path_join("persons/%s/person.json" % file)):
+			return false
 	if not file:
 		file = figure_of(data, one.id, 1)
 	var bare := not file and PortMarkSparks.knows(data, str(number))      # smoke, dust or light and no body
@@ -979,6 +1044,7 @@ func _make(one: One) -> bool:
 		a.embody(int(bits[0]), int(bits[1]) == 1)
 	var turning := bodies.turning_of(one.id, one.wears if one.wears else maxi(one.clothes, 1))
 	if turning:
+		a.turns_at = turning[0]
 		a.stops_from = turning[1]
 	a.usual(1)
 	a.untold = true
@@ -1375,7 +1441,7 @@ func stop_leader(from: Vector3) -> void:
 
 ## Does anybody talk to the leader?
 func talking() -> bool:
-	return scripts.running(13, 0) != null
+	return _visitor_message and message.up or scripts.running(13, 0) != null
 
 
 ## Does anybody, a person, a creature or a thing, answer the leader because he was spoken to or kicked? So long the player does not have him, not even his kick or a door;
@@ -1402,7 +1468,7 @@ func whom_to_talk_to() -> One:
 		var limit := 45.0 if Vector2(to.x, to.z).length() < 150 else 35.0
 		if absf(wrapf(atan2(to.x, to.z) - leader.heading, -PI, PI)) > deg_to_rad(limit):
 			continue
-		if one.id & 0xffff <= PEOPLE and temper(ones.get(one.id & 0xffff, one)) == 3 or not words_of(13, 0, one.id):
+		if not _visitors.has(one.id) and (one.id & 0xffff <= PEOPLE and temper(ones.get(one.id & 0xffff, one)) == 3 or not words_of(13, 0, one.id)):
 			continue
 		near_by = d
 		best = one
@@ -1417,6 +1483,8 @@ func talk() -> bool:
 	if _rest_from_talk or holds_leader():
 		return false
 	var one := whom_to_talk_to()
+	if one and _visitors.has(one.id):
+		return _visit(_visitors[one.id])
 	if not one or one.id & 0xffff >= PortWild.LAST_WHO_ANSWERS or one.id <= PEOPLE and one.actor.marks or not scripts.start(13, 0, one.id):
 		return false
 	if one.id <= PEOPLE:
@@ -1796,7 +1864,7 @@ func _file_of(who: int) -> Dictionary:
 	var n := PortSave.person(who)
 	if not _own.has(n):
 		var path := data.path_join("scripts/people/%d.json" % n)
-		_own[n] = PortPageNames.put(data, "scripts/people/%d.json" % n, PortKnown.take(path)) if FileAccess.file_exists(path) else {}
+		_own[n] = PortPageNames.put(data, "scripts/people/%d.json" % n, PortKnown.take(path)) if Mods.content.exists(path) else {}
 	return _own[n]
 
 
@@ -1845,17 +1913,66 @@ func room_of(who: int) -> int:
 	return room if who == 1 else one.room if one else NOWHERE
 
 
-## Condition 8. which: 0 leads, 1 in the party, 2 one of the 304 people.
+## A fighter is identified by person and copy. Departed actors stay in the port's history.
+func _fighter_of(who: int) -> PortFighter:
+	var entry := _battle_entry(who)
+	return entry.actor as PortFighter if entry else null
+
+
+func _battle_entry(who: int) -> PortFight.Fighter:
+	if is_instance_valid(current_fight):
+		for f in current_fight.fighters:
+			if f.id == (who & 0xffff) and f.copy == (who >> 16 & 255):
+				var a := f.actor as PortFighter
+				if is_instance_valid(a) and not a.gone:
+					return f
+	return null
+
+
+## Cond_Group (002c9500) checks the person number except for active fighters.
 func in_group(who: int, which: int) -> bool:
+	var id := who & 0xffff
 	match which:
-		0: return who == state.leads
-		1: return who == 1 or state.party.any(func(x: Array) -> bool: return x[0] == who)
-		2: return who > 0 and who < 305
+		0: return id == state.leads
+		1: return (id == 0 and state.party.size() < 5) or state.party.any(func(x: Array) -> bool: return x[0] == id)
+		2: return id > 0 and id < PortRecords.PEOPLE
+		3: return id > 1000 and id < 1177
+		4: return id > 2000 and id < 2251
+		5: return id > 3000 and id < 3187
+		6: return id > 4000 and id < 4300
+		7: return _fighter_of(who) != null
 	return false
 
 
 ## What scripts can ask of somebody (ActorValue_*): some are worked out here, HP, money and their like stand in the records, all others in his book, 0 if never set.
 func value(who: int, which: int) -> int:
+	if which in [0x0a, 0x0b, 0x46, 0x47]:
+		var a := _fighter_of(who)
+		if not a:
+			return 0
+		match which:
+			0x0a: return a.counted[1]
+			0x0b: return a.counted[0]
+			0x46: return int(a.orders.at_hand()[0]) if a.orders and a.orders.at_hand() else 0
+		return a.link.number if a.link and a.link.taken_in else 0
+	# ActorValue queries use the same active roster in field, scene and film scripts.
+	if which == 0x3e:
+		var entry := _battle_entry(who)
+		return entry.variant if entry else 0
+	if which in [0, 1, 0xc, 0x3f] and is_instance_valid(current_fight):
+		var body := _fighter_of(who)
+		if not body:
+			return 0
+		match which:
+			0: return int(body.values.record.hp)
+			1: return body.values.most_hp()
+			0xc: return body.effects.ailment
+			0x3f: return body.volty.now()
+	if which == 0x42:  # ActorValue_FirstItem reads the first slot even after its count reaches zero.
+		var owner := _fighter_of(who)
+		if not owner:
+			return 0
+		return owner.stolen[0] if owner.stolen else owner.last_stolen
 	var one := _one(who)
 	match which:
 		0x18:
@@ -1875,8 +1992,23 @@ func value(who: int, which: int) -> int:
 			return m.moves.kind_of_set() if m and m.moves else 0
 		0x21: return int(part_done(one)) if one else 0
 		0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a: return ground_value(who, which - 0x24)
-		0x2b: return PortPersonValues.carried(state, data, who)
-		0x38: return int(_book.get(who & 0xffff, {}).get(which, PortPersonValues.woman(data, who)))      # a script may have written another one (ActorValue_IsWoman)
+		0x23: return int(who >= 0 and who < PortRecords.PEOPLE and _book.get(who, {}).get(which, 0) != 0)
+		0x2b: return PortPersonValues.carried(state, data, who & 0xffff)
+		0x33, 0x36, 0x39:
+			if not is_instance_valid(current_fight):
+				return int(which == 0x36)
+			var fighter := _fighter_of(who)
+			if not fighter:
+				return 0
+			if which == 0x33:
+				return int(fighter.spell.need)
+			if which == 0x36:
+				return fighter.spell.level
+			var item := current_fight.thing
+			return item.number if item and item.by == fighter and not item.finished else 0
+		0x38:
+			var person := who & 0xffff
+			return int(_book.get(person, {}).get(which, PortPersonValues.woman(data, person))) if person < PortRecords.PEOPLE else 0      # a script may have written another one (ActorValue_IsWoman)
 		0x3d: return int(one.actor.percent()) if one and one.actor else 0
 		0x40: return PortPersonValues.clothes(one)
 		0x41: return int(not cast.is_empty() and not cast.has(who))      # a scene has a list of who is on stage, and he is not on it (ActorValue_NotListed)
@@ -1889,6 +2021,12 @@ func value(who: int, which: int) -> int:
 func thing_value(n: int, which: int) -> int:
 	match which:
 		0: return int(PortBag.thing(data, n).get("kind", 0))
+		1: return int(PortBag.thing(data, n).get("word", 0)) >> 3 & 1
+		2:                                             # ItemValue_CanUseNow selects the field or battle bit
+			var shift := 2 if state.flags[PortState.FIGHT_ON] else 1
+			return int(PortBag.thing(data, n).get("bits", 0)) >> shift & 1
+		3: return int(PortBag.thing(data, n).get("bits", 0)) >> 7 & 1
+		4: return int(PortBag.important(data, n))
 		5:
 			var t := PortBag.thing(data, n)
 			return int(t["weapon"]["sort"]) if t.get("kind", 0) == 1 else -1
@@ -1898,11 +2036,35 @@ func thing_value(n: int, which: int) -> int:
 
 ## Sets such a value, with what the original does beside it for some of them.
 func set_value(who: int, which: int, x: int) -> void:
+	if which in [0x0a, 0x0b]:
+		var a := _fighter_of(who)
+		if a:
+			a.counted[1 if which == 0x0a else 0] = x
+		return
+	if which in [0x46, 0x47]:
+		return
 	if which == 0x44:                                    # only noted, and only what is more; a second amount for the same person is lost until the first is given out (ActorValue_Experience, Level_Queue)
 		var more := x - value(who, which)
 		if more > 0 and not _learns.has(who & 0xffff):
 			_learns[who & 0xffff] = more
 		return
+	if which in [0, 1, 0x3f] and is_instance_valid(current_fight):
+		var body := _fighter_of(who)
+		if body:
+			# Fighter_SetHp ignores zero requests and fighters already at zero HP.
+			if which == 0 and x != 0 and int(body.values.record.hp) != 0:
+				body.values.record.hp = clampi(x, 0, body.values.most_hp())
+			elif which == 0x3f:
+				body.volty.set_to(x)
+		return
+	if which in [0x33, 0x36, 0x39, 0x3e, 0x42, JUST_LOADED]:
+		return
+	if which in [0x0f, 0x10, 0x11, 0x12, 0x13, 0x1d, 0x1e, 0x23, 0x38] and (who & 0xffff) >= PortRecords.PEOPLE:
+		return
+	if which == 0x23:
+		if who >> 16:
+			return
+		x = int(x != 0)
 	if which == 0x38:                                    # one bit
 		x &= 1
 	if which in PortRecords.NUMBERS:
@@ -1920,6 +2082,9 @@ func set_value(who: int, which: int, x: int) -> void:
 					if book.get(k, 0) and not book.get(JUST_LOADED, 0):
 						book[k] = 1
 				book.erase(JUST_LOADED)
+			x = mini(x, 255) & 255                     # ActorValue_DoingNow compares before storing a byte
+		0x12, 0x1d, 0x1e: x = mini(x, 255) & 255     # personal story, script bits and duel result
+		0x13: x = clampi(x, 0, 99999999)
 	book[which] = x
 
 
@@ -1950,7 +2115,9 @@ func near(a: int, b: int, r: PortScripts.Run) -> bool:
 	var d := one.at - to
 	if b >> 31 & 1:
 		d.y = 0
-	return d.length() <= (b >> 16 & 0x3fff)
+	# Cond_Near compares squares. Taking a square root can round a near miss down.
+	var radius := b >> 16 & 0x3fff
+	return d.length_squared() <= PortHarm.single(radius * radius)
 
 
 ## Command d5 outside of fights. Two effects are asked for there: the two names of one person (worn_deeds.gd), and 9013 (hex), which heals every ailment, but not somebody who is down. (Cmdd5_Effect, Effect_Start)
@@ -2019,6 +2186,16 @@ func _said(who: int, line: int) -> Array:
 	return wild.text_of(who, line)
 
 
+## Commands 44 and c1 share the room switch and its blocking wait.
+func _switch_room(bits: int, r: PortScripts.Run) -> void:
+	leaving = true
+	loose_go = bits & 2 != 0
+	start_bits = bits >> 4
+	if bits & 4:
+		fade(1, 60)
+	r.add_wait([9, 0, 0, true])
+
+
 ## A command that begins with somebody: [who, the words behind].
 func _whom(bits: int, a: PackedInt64Array, r: PortScripts.Run) -> Array:
 	return [scripts.actor(int(a[0]), r), a.slice(1)] if bits & 1 and a else [r.who, a]
@@ -2073,7 +2250,7 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 				scene = int(a[0]) & 0x7fff
 				scripts.file_changes()
 				var path := data.path_join("scripts/scenes/%d.json" % scene)
-				_of_scene = PortPageNames.put(data, "scripts/scenes/%d.json" % scene, PortKnown.take(path)) if FileAccess.file_exists(path) else {}
+				_of_scene = PortPageNames.put(data, "scripts/scenes/%d.json" % scene, PortKnown.take(path)) if Mods.content.exists(path) else {}
 			return true
 		0x5a, 0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x68, 0x69, 0x6a, 0x7c, 0x7d:
 			return show.command(op, bits, a)
@@ -2336,7 +2513,7 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 			days.against(x[0] & 0xffff, x[0] >> 16 & 255, w)      # person and copy apart, also for the script's own person (Script_ReadActor)
 			return true
 		0x18:
-			days.party(scripts.actor(int(a[0]), r), bits & 3, bits & 0x80 != 0)
+			days.party(scripts.actor(int(a[0]) & 0xffff, r) & 0xffff, bits & 3, bits & 0x80 != 0)
 			return true
 		0x19:
 			state.vars[0x11] = days.things(PortSave.person(x[0]), bits, w, r)      # things belong to the person, whichever copy the script speaks of (Cmd19_Items)
@@ -2348,7 +2525,7 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 			return true
 		0xc5:
 			days.wake(int(a[0]), bits)
-			r.waits.append([9, 1, 0, true])
+			r.add_wait([9, 1, 0, true])
 			return true
 		0xe0:
 			if w:
@@ -2391,7 +2568,7 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 			start_bits = bits & 15
 			if ordered >= 0 and ordered != room:             # not there yet: it comes now, before the scene goes on
 				leaving = true
-				r.waits.append([9, 0, 0, true])
+				r.add_wait([9, 0, 0, true])
 				return true
 			if bits & 1 and leader and not days.fighting:      # he is put in once more, by the way or at the place that is noted
 				var spot := noted_place() if way_in == 0 else ground.entry(way_in)
@@ -2405,7 +2582,7 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 					set_up_again = true
 				set_up_waits = false
 				if scripts.start(3, 0, 1):
-					r.waits.append([7, 0, 3, true])
+					r.add_wait([7, 0, 3, true])
 			return true
 		0x43:                                            # the room is taken out of the picture until the next one comes (Cmd43_RoomDrop)
 			if bits & 3 == 0:
@@ -2489,7 +2666,7 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 			if bits & 8:                                 # how much lower it gets when a wall brings it closer: no wall does here
 				k += 1
 			if bits & 16 and a.size() > k + 2:
-				shot.limits = [_real(a, k), _real(a, k + 1), _real(a, k + 2)]
+				shot.limits = [_real(a, k), _real(a, k + 1), absf(_real(a, k + 2))]  # Cmd52_CameraPlace takes the magnitude of the braking rate
 				if shot.ring:
 					shot.ring.limits = shot.limits
 			return true
@@ -2580,12 +2757,7 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 				bars = _bars_to
 			return true
 		0x44:
-			leaving = true
-			loose_go = bits & 2 != 0
-			start_bits = bits >> 4
-			if bits & 4:
-				fade(1, 60)
-			r.waits.append([9, 0, 0, true])
+			_switch_room(bits, r)
 			return true
 		0x45:
 			var how := int(a[0]) & 0xffff
@@ -2755,7 +2927,18 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 			return true
 		0xc1:
 			if one:
-				one.room = NOWHERE if bits & 0x80 or not bits & 2 or not w else scripts.read(int(w[0]) & 0xffff, r) if bits & 4 else int(w[0]) & 0xffff
+				var destination := NOWHERE
+				if bits & 2 and w:
+					destination = scripts.read(int(w[0]) & 0xffff, r) if bits & 4 else int(w[0]) & 0xffff
+				# Cmdc1_RoomOf orders a switch for the leader only.
+				if bits & 0x80:
+					if state and (int(x[0]) & 0xffff) == state.leads:
+						if destination != NOWHERE and destination != room:
+							ordered = destination
+							_switch_room(0x7f, r)
+					else:
+						destination = NOWHERE
+				one.room = destination
 				if one.room == 9999:                         # with this room or bit 7 the original has him come along with Jack; no script on the disc asks for it
 					one.room = NOWHERE
 				one.sent = true
@@ -2800,7 +2983,10 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 			var next := 1                                    # word that is read next
 			if int(w[0]) & 3 == 1 and w.size() > 1:          # how fast the running movement goes, or the one laid over it (Cmd24_MotionSpeed)
 				if bits >> 6:
-					p.moves._second_speed = PortScripts.real(int(w[1]))
+					if p.moves.own_laid and p.moves.own_laid.runs():
+						p.moves.own_laid._speed = PortScripts.real(int(w[1]))
+					else:
+						p.moves._second_speed = PortScripts.real(int(w[1]))
 				else:
 					p.motion_speed = PortScripts.real(int(w[1]))
 				next = 2
@@ -2815,6 +3001,8 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 				p.takes_turn = int(w[0]) >> 5 & 3 == 2
 		0x26:
 			if not bits & 16:                                # on somebody
+				if bits & 0xc0 == 0xc0:
+					return true
 				var on := r.who
 				var k := 0
 				if bits & 2 and w:
@@ -2845,25 +3033,34 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 			else:
 				p.stop_moving()
 		0x27:
-			p.let_go_of(bits & 16 != 0)
+			if not p.hung_on or bits & 0xc0 != 0xc0:
+				p.let_go_of(bits & 16 != 0)
 		0x2b:
 			pass                                             # makes or frees what a set of movements needs in memory
 		0x31:
 			var from := PortFace.talk_from(int(w[0]), w.slice(1)) if w else []
 			if from:
 				p.talk_from = from
-			if w and int(w[0]) & 0x40:                       # for all copies of him
-				var limit := _limit_of_turn(w)
+			if w and int(w[0]) & 0x60:                       # for all copies of him
 				var first := p.copy_of if p.copy_of else p
-				first.stops_from = limit
+				var index := _turn_index(w)
+				if int(w[0]) & 0x20:
+					first.turns_at = _real(w, index)
+					index += 1
+				if int(w[0]) & 0x40:
+					first.stops_from = _real(w, index)
 				for c: PortActor in _copies(first):
-					c.stops_from = limit
-			if w and int(w[0]) >> 10 & 3:
+					if int(w[0]) & 0x20:
+						c.turns_at = first.turns_at
+					if int(w[0]) & 0x40:
+						c.stops_from = first.stops_from
+			if w and (int(w[0]) >> 10 & 3) in [1, 2]:
 				p.footsteps = int(w[0]) >> 10 & 3
 			if p.face and w:
 				p.face.values(int(w[0]), w.slice(1))
-			if w.size() > 2 and int(w[0]) == 0x1000:         # no script asks for it together with anything else
-				bodies.size_of(x[0], (int(w[1]) & 0xffff) / 100.0, (int(w[1]) >> 16 & 0xffff) / 100.0, (int(w[2]) & 0xffff) / 100.0)
+			if w.size() > 2 and int(w[0]) & 0x1000:
+				# Size is the last field, after the optional face and talk values.
+				bodies.size_of(x[0], (int(w[-2]) & 0xffff) / 100.0, (int(w[-2]) >> 16 & 0xffff) / 100.0, (int(w[-1]) & 0xffff) / 100.0)
 		0x28:
 			var points := []
 			for i in range(0, w.size() - 2, 3):
@@ -2949,6 +3146,7 @@ func command(op: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> boo
 				p.starts_areas = int(w[1]) & 8 != 0
 			if int(w[0]) & 0x40:
 				p.can_be_kicked = int(w[1]) & 0x40 != 0
+			p.remember_body(int(w[0]))
 			if p is PortBeast:
 				var b := p as PortBeast
 				b.held_by_walls = int(w[1]) & 4 != 0 if int(w[0]) & 4 else b.held_by_walls
@@ -3013,7 +3211,7 @@ static func _camera_name(word: int) -> String:
 ## The flight that lies in this room for a camera or for what it looks at (tools/export_camera_ways.py); null = none.
 func _flight(node: String) -> PortTrack:
 	var path := data.path_join("friends/camera_ways.json")
-	var all: Dictionary = PortKnown.json(path).get("%x" % room, {}) if FileAccess.file_exists(path) else {}
+	var all: Dictionary = PortKnown.json(path).get("%x" % room, {}) if Mods.content.exists(path) else {}
 	return PortTrack.open(all[node]) if all.has(node) else null
 
 
@@ -3253,8 +3451,15 @@ func _noise(bits: int, a: PackedInt64Array, r: PortScripts.Run) -> bool:
 	var whose := int(a[0]) >> 21 & 7
 	var who := scripts.actor(int(a[3]) if bits & 1 and a.size() > 3 else 0, r)
 	var key := int(a[1])
+	var rest := a.slice(3 + (1 if bits & 1 and bits >> 6 == 1 else 0))
+	var at_node := ""
 	if bits >> 6 == 1:
 		if not has_figure(who):                              # hidden is enough: what he says is heard, and a noise as soon as he shows (Cmd75_Sound asks for the figure only)
+			return true
+		# Cmd75_Sound resolves the actor part before dispatching even a flat voice.
+		at_node = _name(rest) if bits >> 1 & 3 == 1 else r.part if bits >> 1 & 3 == 2 else ""
+		var w := _walker(who)
+		if at_node and (not w or not w.moves or w.moves.numbered(at_node) < 0):
 			return true
 		if set_of != 31:
 			key = key * 10000 + (who & 0xffff)
@@ -3270,15 +3475,10 @@ func _noise(bits: int, a: PackedInt64Array, r: PortScripts.Run) -> bool:
 		return true
 	var place := Callable()
 	var side := 64
-	var rest := a.slice(3 + (1 if bits & 1 and bits >> 6 == 1 else 0))
 	match bits >> 6:
 		0:
 			side = int(a[3]) & 0xffff if a.size() > 3 else 64
 		1:
-			var at_node := _name(rest) if bits >> 1 & 3 == 1 else ""
-			var w := _walker(who)
-			if at_node and w and w.moves.numbered(at_node) < 0:  # he has no such part: nothing is heard (Cmd75_Sound answers -1)
-				return true
 			place = func() -> Vector3: return PortSound.UNHEARD if _is_unheard(who) else _place_of(who, at_node)
 		2:
 			var called := _name(rest) if bits >> 1 & 3 == 1 else r.part if bits >> 1 & 3 == 2 else ""
@@ -3507,6 +3707,7 @@ func _motion(p: PortActor, bits: int, w: PackedInt64Array, r: PortScripts.Run) -
 		if in_place and p.moves.has(laid):
 			p.moves.lay_over(laid, glide, from, until, times, speed)
 		elif in_place == OWN_PLACE + 1 and p.moves.own_laid and p.moves.own_laid.has(number):
+			p.moves.end_second()
 			p.moves.own_laid.play(number, from, until, times, speed)
 		else:
 			lack("movement %d of place %d laid over" % [number, in_place - 1])
@@ -3605,7 +3806,7 @@ func _look(p: PortActor, bits: int, w: PackedInt64Array, r: PortScripts.Run) -> 
 		return true
 	if not head and how & 15 == 7:                       # along his own way (Turner_FacePersonB)
 		var turns_by := 1 + (how >> 6 & 1) + (how >> 7 & 1) + (how >> 8 & 1)
-		p.keep_looking(p.along_his_way, -1 if how >> 16 & 0xffff == 0xffff else how >> 16 & 0xffff, absf(_real(w, turns_by)) if how & 0x1000 else 0.0, how >> 4 & 3 == 0)
+		p.keep_looking(p.along_his_way, -1 if how >> 16 & 0xffff == 0xffff else how >> 16 & 0xffff, _real(w, turns_by) if how & 0x1000 else 0.0, how >> 4 & 3 == 0, maxf(0, _real(w, turns_by + 1)) if how & 0x1000 else -1.0)
 		return true
 	var k := 1
 	var by := Vector3.ZERO                               # angles added; they also say about which axes he turns
@@ -3614,7 +3815,9 @@ func _look(p: PortActor, bits: int, w: PackedInt64Array, r: PortScripts.Run) -> 
 			by[i] = _real(w, k)
 			k += 1
 	var fast := 0.0
+	var duration := -1.0
 	if how & 0x1000:
+		duration = maxf(0, _real(w, k + 1))
 		fast = _real(w, k)
 		k += 2
 	var what := how & 15
@@ -3713,11 +3916,15 @@ func _look(p: PortActor, bits: int, w: PackedInt64Array, r: PortScripts.Run) -> 
 		return true
 	if p is PortBeast and (p as PortBeast).free:
 		var goal := _goal_of(p, what, at, other, by.y, how & 0x800 != 0)
-		(p as PortBeast).face_to(goal if goal.is_valid() else func() -> float: return angle, way, how >> 16 & 0xffff, fast)
+		(p as PortBeast).face_to(goal if goal.is_valid() else func() -> float: return angle, way, how >> 16 & 0xffff, fast, duration)
 		return true
 	var goal := _goal_of(p, what, at, other, by.y, how & 0x800 != 0)
+	if way == 1 and duration >= 0 and (not goal.is_valid() or how >> 16 & 0xffff == 1):
+		p.keep_looking(func() -> float: return angle, 1, fast, false, duration)
+		p.tilt_to(tilt, way_there)
+		return true
 	if how >> 16 & 0xffff > 1 and way < 2 and goal.is_valid():      # he keeps looking there, wherever the two go
-		p.keep_looking(goal, -1 if how >> 16 & 0xffff == 0xffff else how >> 16 & 0xffff, absf(fast), way == 0)
+		p.keep_looking(goal, -1 if how >> 16 & 0xffff == 0xffff else how >> 16 & 0xffff, fast, way == 0, duration)
 		p.tilt_to(tilt, way_there)
 		if what == 1 and how & 0x40:
 			p.leans_to = func() -> float: return _up_to(p, other.at) + by.x
@@ -3732,17 +3939,16 @@ func _look(p: PortActor, bits: int, w: PackedInt64Array, r: PortScripts.Run) -> 
 	return true
 
 
-## Command 31, bit 40 (hex): from how many radians left to turn on somebody does not walk on. Its word comes behind those of the lower bits: the shares of the neck (their number
-## first), four limits of the head, the speed of turning (Cmd31_FigureValues).
-static func _limit_of_turn(w: PackedInt64Array) -> float:
+## First turn parameter after the optional neck shares and head limits.
+static func _turn_index(w: PackedInt64Array) -> int:
 	var how := int(w[0])
 	var k := 1
 	if how & 1 and w.size() > 1:
 		k += 1 + (int(w[1]) & 7)
-	for bit: int in [2, 4, 8, 0x10, 0x20]:
+	for bit: int in [2, 4, 8, 0x10]:
 		if how & bit:
 			k += 1
-	return _real(w, k)
+	return k
 
 
 ## Word k as a number with a fraction, 0 if there is none.

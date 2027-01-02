@@ -315,6 +315,15 @@ func _go() -> void:
 	PortCombo.choose(s, data, old)
 	_say(PortRecords.most_hp(r) == most, "and back")
 
+	# MenuLinkList_Collect preserves empty slots but skips unknown and invalid links.
+	var sparse := PortState.new()
+	for i in 10:
+		sparse.set_flag(PortLinksPage.LIST + 4 * i, 3, [1, 0, 15, 4, 5, 6, 7, 8, 9, 10][i])
+		sparse.flags[PortLinksPage.KNOWN + i + 1] = 1
+	_say(PortLinksPage.known(sparse, true) == [1, 0, 4, 5, 6, 7, 8, 9, 10], "empty link slot stays distinct from Remove")
+	sparse.leads = 1
+	sparse.party = [[1, false], [2, true], [3, false], [4, false], [5, false]]
+	_say(not PortMakeRoomPage.can_leave(sparse, [5, false]) and not PortMakeRoomPage.can_leave(sparse, [2, false]) and PortMakeRoomPage.can_leave(sparse, [3, true]), "only current slots and their own stay flags count")
 	# links
 	s.flags[PortLinksPage.KNOWN + 5] = 1
 	_say(PortLinksPage.known(s) == [5], "of the links only the one that is known: %s" % [PortLinksPage.known(s)])

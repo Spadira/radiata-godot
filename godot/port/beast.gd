@@ -9,7 +9,6 @@ const DOWN := 100.0                # so much deeper the ground may lie in one ro
 
 var free := false                  # has a set of behaviour, so he walks by himself
 var behaviour := 0                 # its number
-var turns_at := 0.0873             # the pace of his figure, radians a round
 var stops_at := PI                 # with this much of a turn left he does not walk on
 var held_by_walls := true  # false for those who fly
 var slides := true  # along others and walls instead of stopping
@@ -21,12 +20,11 @@ var _whole := Quaternion.IDENTITY  # his turn while he does that, and the one he
 var _wished := Quaternion.IDENTITY
 var _goal := Callable()            # where he should look, asked every round
 var _goal_for := 0                 # rounds left, -1 = without an end
-var _even := 0.0                   # radians a round; 0 = by a share of the rest
 var _placed := Vector3.INF  # where he stood behind the last round; another place means a script has put him there
 
 
 ## Command 2d for the body. goal gives an angle, or NAN when there is none just now. way: 0 at once, 1 turning, 2 evenly and 3 softly in so many rounds.
-func face_to(goal: Callable, way: int, rounds: int, pace: float) -> void:
+func face_to(goal: Callable, way: int, rounds: int, pace: float, duration := -1.0) -> void:
 	halt()
 	var angle: float = goal.call()
 	if is_nan(angle):
@@ -37,8 +35,7 @@ func face_to(goal: Callable, way: int, rounds: int, pace: float) -> void:
 	elif way > 1:
 		turn_to(wish, rounds, way == 3)
 		return
-	if pace != 0:
-		_even = clampf(pace, 0, PI) if pace > 0 else turns_at
+	_set_pace(pace, duration)
 	if rounds == 0xffff or rounds > 1:
 		_goal = goal
 		_goal_for = -1 if rounds == 0xffff else rounds - 1
@@ -77,7 +74,7 @@ func level() -> void:
 ## Nothing to look at any more; a turn that has begun still ends.
 func halt() -> void:
 	_goal = Callable()
-	_even = 0.0
+	_fixed_pace = false
 	if _swing:
 		wish = heading
 	_swing = []
@@ -112,7 +109,7 @@ func _aim() -> void:
 		else:
 			_goal = Callable()
 	var d := wrapf(wish - heading, -PI, PI)
-	var step_ := clampf(d, -_even, _even) if _even else d * SHARE_OF_TURN
+	var step_ := _turn_step(d, SHARE_OF_TURN)
 	heading = wrapf(heading + step_, -PI, PI)
 	turns = absf(d - step_) >= ALMOST
 

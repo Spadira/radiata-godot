@@ -258,20 +258,18 @@ static func _read_body(data: String, file: String, mods: Mods) -> Array:
 
 static var with: Mods              # the mods the figures were read with
 static var _data := ""  # folder the pictures of blends() come from
-static var _blends: Variant = null  # data/blends.json, null = not read
-static var _goals := {}  # name -> picture
+static var _goals := {}  # full path -> picture
 
 
 ## Pictures of a figure that can go over into others: node -> [[number, picture, the other picture, ..], ..] (tools/export_blends.py).
-static func blends(file: String) -> Dictionary:
-	if _blends == null:
-		var path := _data.path_join("blends.json")
-		_blends = PortKnown.take(path) if FileAccess.file_exists(path) else {}
-	return _blends.get(file, {})
+static func blends(file: String, data := "") -> Dictionary:
+	var path := (data if data else _data).path_join("blends.json")
+	return PortKnown.json(path).get(file, {})
 
 
 ## One of the pictures others go over into; null when it is missing.
-static func blend_picture(name: String) -> Texture2D:
-	if not _goals.has(name):
-		_goals[name] = PortPaints.of(_data.path_join("blends/%s.png" % name))
-	return _goals[name]
+static func blend_picture(name: String, data := "") -> Texture2D:
+	var path := (data if data else _data).path_join("blends/%s.png" % name)
+	if not _goals.has(path):
+		_goals[path] = PortPaints.of(path)
+	return _goals[path]

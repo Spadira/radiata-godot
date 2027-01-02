@@ -15,8 +15,9 @@ static func of(data: String, id: String) -> Dictionary:
 		_all_of = data
 		var path := PortKnown.tried(data.path_join("room_shapes.json"))
 		_all = PortKnown.take(path) if FileAccess.file_exists(path) else {}
+	var result: Dictionary = _all.get(id, {})
 	_reads.unlock()
-	return _all.get(id, {})
+	return result
 
 
 ## Gives the objects of a room their shapes, each as strong as its file has it at first. Has to come before PortCoats.lay, which makes further surfaces out of these.

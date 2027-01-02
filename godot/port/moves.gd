@@ -140,6 +140,9 @@ var _wound := -1                   # `begun` of the movement whose time was set 
 var began_at := 0.0                # the time it began with, rounds; below 0 with a glide
 var begun := 0                     # how many movements have begun; a script beside a movement starts anew when it changes
 var left_at := 0.0                 # where the movement before was when this one began, at most its end; what was due until then in the script beside it still comes
+var whole_loops := 0               # complete intervening passes for the timed script
+var loop_from := 0.0
+var loop_end := 0.0
 var repeats := false               # the running one has only begun anew, by the same order
 var jumped := 0                    # a script has put it to another time: 1 just now, 2 this round begins there instead of going on
 var _glide := 0.0  # rounds it glides in
@@ -310,16 +313,18 @@ static func _set_of(data: String, name: String, numbers: Dictionary) -> Dictiona
 static func _whole_of(data: String, name: String, numbers: Dictionary) -> Dictionary:
 	var path := data.path_join("moves/%s.json" % name)
 	var words := ""
-	var packed := _packed(data.path_join("moves_packed/%s.moves" % name), path, numbers)
+	var packed := {} if Mods.content.has(path) else _packed(data.path_join("moves_packed/%s.moves" % name), path, numbers)
 	if packed:
 		return packed
 	if FileAccess.file_exists(path):
 		words = FileAccess.get_file_as_string(path)
 	elif FileAccess.file_exists(path + ".gz"):           # those of fights
 		words = FileAccess.get_file_as_bytes(path + ".gz").decompress_dynamic(-1, FileAccess.COMPRESSION_GZIP).get_string_from_utf8()
-	else:
+	elif not Mods.content.has(path):
 		return {}
-	var all: Dictionary = JSON.parse_string(words)
+	var all: Variant = Mods.content.read(path, words)
+	if not all is Dictionary:
+		return {}
 	var out := {}
 	for k: String in all:
 		out[int(k)] = _move(all[k], numbers)
@@ -397,10 +402,9 @@ func numbered(name: String) -> int:
 
 ## The number the running movement holds for scripts at this moment, for one node; 0 = none (Player_AskNumber).
 func held(data: String, node: String) -> float:
-	if not _held:
-		var path := data.path_join("moves_numbers.json")
-		_held = PortKnown.take(path) if FileAccess.file_exists(path) else {"": {}}
-	var t: Array = _held.get(sets.get(now / SET, ""), {}).get(str(now % SET), {}).get(node, [])
+	if not _held.has(data):
+		_held[data] = PortKnown.json(data.path_join("moves_numbers.json"))
+	var t: Array = _held[data].get(sets.get(now / SET, ""), {}).get(str(now % SET), {}).get(node, [])
 	return PortTrack.open(t).number(maxf(time, 0)) + 0.01 if t else 0.0
 
 
@@ -534,6 +538,11 @@ func laid() -> bool:
 	return _second != null and not _second_over or own_laid != null and own_laid.runs()
 
 
+## Includes the terminal picture, even after the actor is free to continue.
+func showing_second() -> bool:
+	return _second != null or own_laid != null and own_laid.showing()
+
+
 ## Takes the laid-over movement away; the still parts of the one below are set anew.
 func end_second() -> void:
 	if own_laid:
@@ -578,17 +587,25 @@ func _step_second(count: float) -> void:
 		if not _second_times:
 			_second_time = _second_until
 			return
-		while _second_time > _second_until:
-			_second_time += _second_from - _second_until
-			if _second_until <= _second_from:
-				_second_time = _second_from
+		_second_time = repeat_time(_second_time, _second_from, _second_until)
 		if _second_times > 0:
 			_second_times -= 1
+
+
+## Player_Advance wraps only past the endpoint, including on an exact multiple.
+static func repeat_time(at: float, start: float, finish: float) -> float:
+	if finish <= start or at == finish:
+		return finish
+	var rest := fmod(at - start, finish - start)
+	return start + rest if rest > 0 else finish
 
 
 ## One round. count = how many 1/60 seconds. Gives the way he makes in it, in his own axes. The first round of a `fresh` movement leaves it at its start:
 ## the original adds the round to the movement before and only then takes the order (Player_Advance).
 func step(count := 1.0) -> Vector3:
+	whole_loops = 0
+	if count == 0:  # Player_Advance leaves the clock, turn and glide velocity untouched.
+		return Vector3.ZERO
 	if own_laid:
 		own_laid.step(count)
 	if _second:
@@ -614,16 +631,23 @@ func step(count := 1.0) -> Vector3:
 		gone = (_speed_at(was) + _speed_at(until)) * 0.5 * (until - was)
 		was = 0.0
 	if time > 0:
-		var until := minf(time, m.length)
-		var way := m.way_at(until) - m.way_at(was)
-		if m.turns_way:                                  # the way counts from the front he has now, so it is turned back by the angle of the node (Player_Advance)
-			var angle := m.turn_at(until)
-			turned = wrapf(angle - m.turn_at(was), -PI, PI)
-			way = way.rotated(Vector3.UP, -angle)
-		gone += way
+		var limit := end()
+		gone += _travel(m, minf(was, limit), minf(time, limit))
 	ended = time >= minf(m.length, end_at)
 	_last = gone / count
 	return gone
+
+
+## The displacement in a played interval, relative to the facing at its end.
+func _travel(m: Move, start: float, finish: float) -> Vector3:
+	if start == finish:
+		return Vector3.ZERO
+	var way := m.way_at(finish) - m.way_at(start)
+	if m.turns_way:
+		var angle := m.turn_at(finish)
+		turned += wrapf(angle - m.turn_at(start), -PI, PI)
+		way = way.rotated(Vector3.UP, -angle)
+	return way
 
 
 ## Rounds by which the time has passed the end of the movement.
@@ -640,12 +664,7 @@ func end() -> float:
 func carried() -> Vector3:
 	if time <= 0:
 		return (_speed_at(-_glide) + _speed_at(time)) * 0.5 * (time + _glide)
-	var m: Move = moves[now]
-	var way := m.way_at(time) - m.way_at(0)
-	if m.turns_way:
-		turned += wrapf(m.turn_at(time) - m.turn_at(0), -PI, PI)
-		way = way.rotated(Vector3.UP, -m.turn_at(time))
-	return way
+	return _travel(moves[now], 0, time)
 
 
 ## How many cm his movement has lifted him, when somebody else brings him down from there: the part that lifts goes back to where the figure has it, so that he is not that high twice.
@@ -733,8 +752,9 @@ func pose() -> void:
 		_pose_second()
 		if _leading:
 			_lead_hair(_second_number, _second, _second_shown, _second_glide)
-	if own_laid:
+	if own_laid and own_laid.showing():
 		own_laid.pose(self)
+		_stands = null
 
 
 ## A movement says how strictly the hair and cloth follow it at this time: 1 = as it was made, by hand, 0 = free (kinds 279 and 280, Motion_SetValues 002203f0).
@@ -751,7 +771,7 @@ func _lead_hair(number: int, m: Move, at: float, glide: float) -> void:
 	for x: Array in m.leads:
 		var t: PortTrack = x[1]
 		var stiff := t.number(maxf(at, 0))
-		if at < 0 and glide > 0 and t.form == "curve":
+		if at < 0 and glide > 0 and t.form == "curve" and not t.keys.is_empty():
 			var u := 1 + at / glide
 			stiff = t.keys[0][0] + (u - 1) * u * u * t.keys[0][1]
 		hair.chains[x[0]].stiff = stiff
@@ -762,6 +782,7 @@ func _lead_hair(number: int, m: Move, at: float, glide: float) -> void:
 func _hand_on(m: Move, t: float) -> void:
 	for i: int in m.hangs:
 		var h: PortHangs = m.hangs[i]
+		var whole := t > 0 and t != floorf(t) and h.about_to(t, parent[i])
 		var on := h.at(t)
 		if on >= 0 and on != parent[i]:
 			var up := on                                     # nothing hangs on what hangs on it
@@ -770,11 +791,13 @@ func _hand_on(m: Move, t: float) -> void:
 			if up < 0:
 				parent[i] = on
 				_line_up()
-		if t > 0 and t != floorf(t) and h.about_to(t):
+		if whole:
 			if m.places.has(i):
 				place[i] = m.places[i].place(floorf(t))
 			if m.turns.has(i):
 				turn[i] = m.turns[i].turn(floorf(t))
+			if m.sizes.has(i):
+				size[i] = m.sizes[i].place(floorf(t))
 
 
 ## Puts the nodes in line, each after the one it hangs on. In a figure's file they stand so already; one that has changed hands may hang on a later one.

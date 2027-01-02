@@ -11,7 +11,6 @@ const HINTS := {Status = "Values and equipment", Items = "Things you carry", Lin
 static var _data: PortFightData  # people and things, read once
 static var _names := {}  # number -> name
 static var _names_of := ""         # the folder they are from
-static var _levels := {}  # experience for each level
 
 var field: PortField  # the game that rests below
 var comes_back := false            # a page beside the entries has just closed: they and the cards come in again
@@ -19,6 +18,21 @@ var _entries: Array = []  # names in the lines
 var _rows: Rows                    # these lines
 var _cards: Rows                   # the party's cards: whose page "Status" opens. It has the cursor after "Status" was chosen (MenuPersonStrip_Pressed)
 var _hint := Label.new()  # explains the entry
+
+
+## Keep the painted menu and its selectable actions in the same order.
+static func entries() -> Array:
+	var options := Mods.content.menu
+	if options.is_empty():
+		return ENTRIES
+	var order: Array = options.order if options.get("order") is Array else []
+	var hidden: Array = options.hide if options.get("hide") is Array else []
+	var out := []
+	for name in order + ENTRIES.map(func(e: Array) -> String: return e[0]):
+		for e: Array in ENTRIES:
+			if name == e[0] and (name == "Quit" or not name in hidden) and not out.has(e):
+				out.append(e)
+	return out
 
 
 ## Over this game, above everything else.
@@ -73,14 +87,15 @@ static func try_on(v: PortFightValues, data: String, worn: Array, clock: int) ->
 
 ## Experience to the next level, 0 at the highest one, -1 = not known (Status_ExpToNext).
 static func to_next(v: PortFightValues, who: int) -> int:
-	if not _levels:
-		var path := v.data.folder.path_join("rewards.json")
-		_levels = PortKnown.json(path) if FileAccess.file_exists(path) else {curves = []}
-	var curve := int(v.record.get("curve", _levels.get("people", {}).get(str(who), {}).get("curve", 0)))
+	var levels: Dictionary = v.data._read("rewards.json")
+	var curves: Array = levels.get("curves", [])
+	var curve := int(v.record.get("curve", levels.get("people", {}).get(str(who), {}).get("curve", 0)))
 	var level := int(v.record["level"])
 	if level >= PortRecords.MOST_LEVEL:
 		return 0
-	return int(_levels.curves[curve][level]) - int(v.record["experience"]) if curve < _levels.curves.size() and level < _levels.curves[curve].size() else -1
+	if curve < 0 or curve >= curves.size() or level < 1 or level >= curves[curve].size():
+		return -1
+	return int(curves[curve][level]) - int(v.record["experience"])
 
 
 ## Name of a person as the game writes it.
@@ -88,7 +103,7 @@ static func name_of(data: String, who: int) -> String:
 	if not _names or _names_of != data:
 		_names_of = data
 		var path := data.path_join("names.json")
-		_names = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else {none = ""}
+		_names = Mods.content.read(path) if FileAccess.file_exists(path) else {none = ""}
 	return _names.get(str(PortPeople.file_of(who)), "Somebody")
 
 
@@ -121,7 +136,7 @@ static func seen_of(state: PortState) -> Array:
 ## Fills the list with what this moment allows, and the cards of the party. PauseMenu_FillList.
 func _ready() -> void:
 	var rows := []
-	for e: Array in ENTRIES:
+	for e: Array in entries():
 		var may := how(e, field)
 		if may % 2 == 0 and not passed_by(e, field):     # 1 and 3: not in the list
 			_entries.append(e[0])

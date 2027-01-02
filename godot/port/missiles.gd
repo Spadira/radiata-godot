@@ -51,7 +51,7 @@ class Missile:
 	var moves_on := false          # its push or its throw still goes on
 	var flown := 0                 # pictures it has flown
 	var homed := 0                 # pictures it has turned to the one it is for
-	var pushed_at := 0.0           # way it had behind it when its push began
+	var pushed := Vector3.ZERO     # displacement along the axes of this push
 	var end := {}                  # how it ends, as its script has it (missile_flight.gd); {} = not yet, or from outside
 	var ended := 0                 # pictures since then
 	var faces_with := false        # it looks as the one it stays with does
@@ -501,16 +501,22 @@ static var _lengths := {}
 
 ## How long each movement of a figure's file lasts, in pictures (1/60 s); read once for each file.
 func _lengths_of(file: String) -> Dictionary:
-	if not _lengths.has(file):
+	var key := _folder.path_join("moves/" + file)
+	if not _lengths.has(key):
 		var all := {}
 		for name: String in [file, file + "_5_1"]:
 			var path := _folder.path_join("moves/%s.json" % name)
-			if FileAccess.file_exists(path):
-				var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+			var words := ""
+			if not FileAccess.file_exists(path) and FileAccess.file_exists(path + ".gz"):
+				words = FileAccess.get_file_as_bytes(path + ".gz").decompress_dynamic(-1, FileAccess.COMPRESSION_GZIP).get_string_from_utf8()
+			if not words and not Mods.content.exists(path):
+				continue
+			var d: Variant = Mods.content.read(path, words)
+			if d is Dictionary:
 				for k: String in d:
 					all[int(k)] = float(d[k]["length"])
-		_lengths[file] = all
-	return _lengths[file]
+		_lengths[key] = all
+	return _lengths[key]
 
 
 ## Its movement is over, or it has none.

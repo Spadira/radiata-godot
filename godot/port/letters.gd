@@ -72,10 +72,16 @@ func _read(image: Image, all: Array) -> void:
 func width(text: String) -> float:
 	var all := 0.0
 	for c in text:
-		all += _of[c][1] if _of.has(c) else SPACE
+		all += _of[c][1] if _of.has(c) else _extra_width(c)
 	return all
 
 
 ## Where in the picture a letter lies, and how wide it is; a letter that is not there is a space.
 func cut(c: String) -> Array:
-	return [Vector2(_of[c][0] % ROW, _of[c][0] / ROW) * CELL, _of[c][1]] if _of.has(c) else [Vector2(-1, -1), SPACE]
+	return [Vector2(_of[c][0] % ROW, _of[c][0] / ROW) * CELL, _of[c][1]] if _of.has(c) else [Vector2(-1, -1), _extra_width(c)]
+
+
+func _extra_width(c: String) -> float:
+	if not Mods.content.language_pack or c.strip_edges().is_empty():
+		return SPACE
+	return maxf(1, ThemeDB.fallback_font.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x)

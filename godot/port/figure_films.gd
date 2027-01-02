@@ -88,7 +88,7 @@ func step(moves: PortMoves, jumped := false) -> void:
 	if not _tracks.has(key):
 		_tracks[key] = _of(key.get_slice("/", 0), moves.now % PortMoves.SET)
 	_play(_tracks[key], maxf(moves.time, 0))
-	if moves.laid():
+	if moves.showing_second():
 		_own = {}
 	if _own:
 		if not jumped:

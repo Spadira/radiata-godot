@@ -186,7 +186,7 @@ func _board(id: String) -> void:
 		return
 	var p := field.page as PortPartyPage
 	_say(p.list.at == 1 and not p.asked, "the hand is at the first free place")
-	_shot("1_places")
+	await _shot("1_places")
 	await _press("no")
 	_say(p.above is PortQuestion, "circle asks whether that is all")
 	await _press("down,yes")

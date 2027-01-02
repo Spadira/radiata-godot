@@ -146,8 +146,12 @@ func step() -> void:
 	super.step()
 	if _going or not _show():
 		return
+	# Party rows share window 0x15. Each window advances once, each badge separately.
+	var advanced := {}
 	for b: PortFightShow.Bar in _show()._bars:
-		b.thing.step()
+		if not advanced.has(b.thing):
+			b.thing.step()
+			advanced[b.thing] = true
 		if b.badge:
 			b.badge.step()
 	var name_of := _show().called                        # a name whose time runs goes here, too (ActionName_Update 203eaa20)

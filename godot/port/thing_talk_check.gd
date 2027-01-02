@@ -196,7 +196,7 @@ func _talk(p: Array, waits := 5, hour := 12) -> String:
 	if kind == 12 and people.days.fighting:              # with the fight everything here ends
 		slowest = maxi(slowest, n)
 		return "begins a fight"
-	if n >= MOST:
+	if n >= MOST and people.scripts.running(kind, 0):
 		var r := people.scripts.running(kind, 0)
 		print("does not end: ", p, " at ", r.pc, " waits ", r.waits)
 		people.scripts.stop(r)

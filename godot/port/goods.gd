@@ -35,18 +35,23 @@ static var _quick := {}            # folder -> {thing: percent}, only those that
 static func quicker(state: PortState, data: String, who: int) -> int:
 	if not _quick.has(data):
 		var file := data.path_join("battle/things.json")
-		var all: Variant = PortKnown.json(file) if FileAccess.file_exists(file) else null
+		if not Mods.content.exists(file):
+			return 0
+		var all: Variant = PortKnown.json(file)
 		if not all is Dictionary:                        # missing or damaged: looked at again the next time
+			PortKnown.discard_invalid(file)
 			return 0
 		var found := {}
-		_slow[data] = []
+		var slow := []
 		for n: String in all:
 			if not all[n] is Dictionary:
+				PortKnown.discard_invalid(file)
 				return 0
 			if int(all[n].get("effect", 0)) == MIDDLE:
-				_slow[data].append(int(n))
+				slow.append(int(n))
 			if int(all[n].get("effect", 0)) == QUICKENS:
 				found[int(n)] = int(all[n].get("whole", 0))
+		_slow[data] = slow
 		_quick[data] = found
 	var sum := 0
 	for n in state.worn_by(who):
@@ -78,13 +83,16 @@ static func lines(state: PortState, data: String, how: int, seller: int, buyer: 
 	var out := []
 	var seen := {}
 	var rate := PortBonus.rate(state, data)
-	for e: Array in PortBag.entries(state, data, seller):
+	var entries := PortBag.entries(state, data, seller)
+	if how == BUY:
+		entries = Mods.content.shop(seller, entries)
+	for e: Array in entries:
 		var n: int = e[0]
 		var t := PortBag.thing(data, n)
 		if not t:
 			continue
 		if how == BUY:
-			if e[2] or seen.has(n) or only and only != int(t.kind) or state.marks.get(seller, {}).has(n):
+			if e[2] or seen.has(n) or only and only != int(t.kind) or PortBag.marked_at(state, data, seller, n, e[3]):
 				continue
 			seen[n] = true
 			var cost := rate * price(data, n) / 100

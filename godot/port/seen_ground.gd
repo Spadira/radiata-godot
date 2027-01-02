@@ -16,14 +16,11 @@ class Grid:
 	var high := PackedInt32Array() # row after row
 
 var grids: Array[Grid] = []
-static var _all: Variant = null    # the file, null = not read
 
 
 ## The seen ground of a room; null = it lies where one walks. room: its number.
 static func open(data: String, room: int) -> PortSeenGround:
-	if _all == null:
-		var path := data.path_join("seen_ground.json")
-		_all = PortKnown.take(path) if FileAccess.file_exists(path) else {}
+	var _all: Variant = PortKnown.json(data.path_join("seen_ground.json"))
 	if not _all is Dictionary or not _all.has("%x" % room):
 		return null
 	var s := PortSeenGround.new()
@@ -41,11 +38,11 @@ static func open(data: String, room: int) -> PortSeenGround:
 	return s
 
 
-## Height of the ground (cm, down) under a place, of the first grid that is no farther from it than `far` cm, up or down; INF = none.
+## Height of the ground (cm, down) under a place, of the first grid within the strict limit of `far` cm (zero accepts any valid height), up or down; INF = none.
 func below(at: Vector3, far: float) -> float:
 	for g in grids:
 		var h := _height(g, at)
-		if absf(at.y - h) < far:
+		if is_finite(h) and (far == 0 or absf(at.y - h) < far):
 			return h
 	return INF
 

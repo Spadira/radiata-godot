@@ -48,7 +48,7 @@ static func rough(p: Image, whole: Image, empty: Image) -> Array:
 	var sum := 0.0
 	var n := 0
 	for i in range(w, on.size() - w):
-		if on[i] and on[i - 1] and on[i + 1] and on[i - w] and on[i + w]:
+		if i % w != 0 and i % w != w - 1 and on[i] and on[i - 1] and on[i + 1] and on[i - w] and on[i + w]:
 			var g := i * 3 + 1                             # green says enough
 			sum += absf(a[g] - (a[g - 3] + a[g + 3] + a[g - w * 3] + a[g + w * 3]) / 4.0)
 			n += 1
@@ -104,7 +104,10 @@ func _body_sparks(data: String) -> void:
 			continue
 		var s := PortMarkSparks.of_body(data, mods, file)
 		var m := PortMoves.open(data, file)
-		if not s or not m or not m.has(PortJack.STAND):
+		if not s:
+			continue
+		if not m or not m.has(PortJack.STAND):
+			s.free()
 			continue
 		m.begin(PortJack.STAND)
 		m.pose()

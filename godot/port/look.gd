@@ -663,6 +663,13 @@ func lines(t: Thing, texts: int, under_from: int, rows: PortPage.Rows, how := []
 ## It is drawn at once when it was hidden, else it climbs there (ScrollBar_Set, ScrollBar_MoveTo).
 func scroll(t: Thing, beside: int, first: int, last: int, at: int, many: int, listens := true) -> void:
 	if many < 1:
+		# ScrollBar_Set resets the previous selection and speed, even between tabs.
+		_beside.clear()
+		_climb_speed = 0.0
+		_climb_steps = false
+		_tucked = KNOB_AWAY
+		if knob:
+			knob.pieces_shown = false
 		return
 	if not knob:
 		knob = put(KNOB[t._flat._pack] + KNOB_RESTS, -1, t._flat._pack)

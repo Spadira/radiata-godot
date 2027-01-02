@@ -69,6 +69,7 @@ func _go() -> void:
 		for f: int in files:
 			for k: String in JSON.parse_string(FileAccess.get_file_as_string(data.path_join("scripts/scenes/%d.json" % f))):
 				todo.append("%d:%s" % [f, k])
+	todo = todo.map(func(x: String) -> String: return x.strip_edges()).filter(func(x: String) -> bool: return not x.is_empty())
 	todo = todo.filter(func(x: String) -> bool: return not done.has(x))
 	await process_frame
 	Room.bare = true
@@ -98,9 +99,15 @@ func _go() -> void:
 			break
 		print("@ ", x)
 		var got := await _play(x, last)
-		if got.end == "hangs":                             # some wait for numbers of companions, who are there in the story by then
+		if got and got.end == "hangs":                             # some wait for numbers of companions, who are there in the story by then
 			got = await _play(x, last, [10, 32])
-			got["companions"] = true
+			if got:
+				got["companions"] = true
+		if not got:
+			push_error("sweep_check: door transition timed out for %s. Leaving it pending." % x)
+			out.close()
+			quit(1)
+			return
 		out.store_line(JSON.stringify(got))
 		out.flush()
 		many += 1
@@ -108,10 +115,19 @@ func _go() -> void:
 	OS.kill(OS.get_process_id())
 
 
+## Bound transitions independently because the scene counter stops during a door fade.
+func _through() -> bool:
+	for i in STILL:
+		if not field._busy:
+			return true
+		field._physics_process(1.0 / 60)
+	return not field._busy
+
+
 ## Plays one scene from that state, pressing the buttons for the player. company: who is in the party. The answer is the line of the results: how it ended, rounds, lines, rooms, unknown commands, what was missing, and for one that stands still where its scripts wait.
 func _play(x: String, last: bool, company := []) -> Dictionary:
-	while field._busy:                                       # the scene before has ended while Jack went through a door
-		field._physics_process(1.0 / 60)
+	if not _through():
+		return {}
 	var people := field.people
 	var state := field.state
 	people.scripts.runs.clear()
@@ -143,6 +159,7 @@ func _play(x: String, last: bool, company := []) -> Dictionary:
 	if place and not again:
 		field.enter(place, 1)
 	again = again and not _follows.has(x)                # its developers' way makes the stage ready as the scene before does, and plays all of it: a second time the stage would be empty
+	_beside.clear()
 	people.play_scene(file, number)
 	var lines := 0
 	var rooms := []
@@ -157,8 +174,8 @@ func _play(x: String, last: bool, company := []) -> Dictionary:
 	var went := ""                                       # how the way of the developers came to its end, "" = not by itself
 	var room := field.room.id
 	while true:
-		while field._busy:                                   # through a door: its fade needs pictures
-			field._physics_process(1.0 / 60)
+		if not _through():
+			return {}
 		if not people.scripts.running(1, -1):
 			if not again:
 				break
@@ -178,6 +195,7 @@ func _play(x: String, last: bool, company := []) -> Dictionary:
 				field.enter(place, 1)
 				room = field.room.id
 			field.jack.shown = true                      # that way may have left him hidden, and who is hidden does not move: 507:5 waited for ever for him
+			_beside.clear()
 			people.play_scene(int(x.get_slice(":", 0)), number, false)
 			begins = i
 			news = i
@@ -252,8 +270,8 @@ func _play(x: String, last: bool, company := []) -> Dictionary:
 	if end in ["", "goes on", "fight"] and people.dark == 1: # is the picture bright again some time after the scene, in the next one, or behind the fight (which counts as won here)?
 		out.dark_after = 0
 		for k in 420:
-			while field._busy:
-				field._physics_process(1.0 / 60)
+			if not _through():
+				return {}
 			field._physics_process(1.0 / 60)
 			if people.dark < 1:
 				break

@@ -19,6 +19,8 @@ FUNCTION = re.compile(r'^(\t*)(?:static )?(?:func (\w+)|class (\w+))')
 THEIRS = set('actors argorder battle-data battle-scripts camera creatures damage disc drawing effects field fields fight-course fighter-parts fighter flags hand-match light lock mage-spells mainline menu '
              'motion-scripts motions music-format original-bugs particles picture-rate platform port-traps porting-guide quests recomp-engine recruiting rewards save-data scenes shops sound-processor sound '
              'special-fights models special-rooms story-commands story-scripts surprises systems texts vu vu1-meshes vu1-particles walking widgets windows'.split())
+# two folders that are only on GitHub (docs/_github.md)
+ONLY_PUBLIC = (HERE / 'decomp', HERE / 'recomp')
 # internal pages with names of scratch programs, a program that reads one of another project, and a list in the words of radiata-decomp
 NOT_OURS = 'PROJECT.md', 'QUEUE.md', 'PORT-PLAN.md', 'PLAYTEST.md', 'make_setup.py', 'unread.md'
 SAYS = re.compile(r'\bwrit|\bmakes?\b|\bmade\b|->|data/|\bprints?\b|\bshows?\b|\blists?\b|\btells?\b|\bfinds?\b|\bchecks?\b|\bcompare|\btak(?:es|ing)\b|\btried\b|\bmust\b|\bchanges?\b|\bturns\b.*\binto\b|\bOUT/|\bgives?\b|\bsays?\b|\breads?\b', re.I)
@@ -120,6 +122,8 @@ def dead_links() -> list[str]:
                     continue
                 file, _, part = to.partition('#')
                 goal = (page.parent / file) if file else page
+                if not goal.exists() and any(goal.resolve().is_relative_to(x) for x in ONLY_PUBLIC):
+                    continue
                 if not goal.exists():
                     out.append(f'{page.name}:{n} {to}')
                 elif part and goal.suffix == '.md' and part not in {anchor(x) for x in goal.read_text(encoding='utf8').splitlines() if x.startswith('#')}:
@@ -129,7 +133,7 @@ def dead_links() -> list[str]:
 
 def gone_names() -> list[str]:
     """Names of our own files in docs and comments that no file has. What another project owns is not ours: names behind radiata-recomp, radiata-decomp or a folder src/ are left alone."""
-    git = [p for d in ('godot', 'tools', 'tests', 'docs', 'playtest', 'mods') for p in (HERE / d).rglob('*') if p.is_file() and '.godot' not in p.parts]
+    git = [p for d in ('godot', 'tools', 'tests', 'docs', 'playtest', 'mods', 'setup') for p in (HERE / d).rglob('*') if p.is_file() and '.godot' not in p.parts]
     there = {p.name for p in git} | {p.name for p in HERE.glob('*')}
     out = []
     for path in git:
@@ -150,7 +154,7 @@ def unlisted() -> list[str]:
     read = lambda name: (HERE / name).read_text(encoding='utf8')
     files, checks, pages = read('docs/files.md'), read('docs/checks.md'), read('README.md') + read('docs/README.md')
     rows = set(re.findall(r'^\| `?(?:godot/|port/)?([\w.]+)', files, re.M))
-    out = [f'files.md: {p.relative_to(HERE).as_posix()}' for d in ('godot', 'godot/port', 'tools', 'tests') for p in sorted((HERE / d).glob('*')) if p.suffix in ('.gd', '.py') and not {p.name, p.stem} & rows]
+    out = [f'files.md: {p.relative_to(HERE).as_posix()}' for d in ('godot', 'godot/port', 'tools', 'tests', 'setup') for p in sorted((HERE / d).glob('*')) if p.suffix in ('.gd', '.py') and not {p.name, p.stem} & rows]
     out += [f'checks.md: {p.stem}' for p in sorted((HERE / 'godot/port').glob('*_check.gd')) if not re.search(rf'(?<!\w){p.stem.removesuffix("_check")}(?:_check)?(?!\w)', checks)]
     return out + [f'README: {p.name}' for p in sorted((HERE / 'docs').iterdir()) if p.suffix in ('.md', '.txt') and p.name not in pages]
 

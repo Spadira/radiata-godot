@@ -80,6 +80,8 @@ func _same(a: Array, b: Array) -> bool:
 ## Order 1: another picture, and no blinking.
 func _put(a: PortFighter, picture: int) -> void:
 	if not a in shown:
+		if shown.size() >= 14:  # BattleNotes_Order has fourteen slots
+			return
 		shown[a] = _flat.make(BUILT[0] if a.side == 0 else BUILT[1])
 		shown[a].begin(STANDS, 0, -1)
 	var t: PortFlat.Thing = shown[a]
@@ -94,6 +96,8 @@ func _put(a: PortFighter, picture: int) -> void:
 func _blink(a: PortFighter, picture: int) -> void:
 	if not a in shown:
 		_put(a, picture)
+		if not a in shown:
+			return
 	shown[a].begin(BLINKS, 1, -1)
 	_picture[a][1] = true
 

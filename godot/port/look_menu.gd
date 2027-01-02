@@ -33,7 +33,7 @@ func ground(at := "") -> void:
 	clock.part(5).show(hour >= 6 and hour < 18)
 	clock.part(6).show(hour < 6 or hour >= 18)
 	var i := 0
-	for e: Array in PortMenu.ENTRIES:
+	for e: Array in PortMenu.entries():
 		var how := PortMenu.how(e, _field())
 		if how % 2 == 0:
 			var t := put(ENTRIES.get(e[0], ENTRIES.Load), IN)

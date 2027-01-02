@@ -93,14 +93,15 @@ static func open(data: String, mods: Mods, file: String) -> PortMark:
 	if not _dyes:
 		var path := data.path_join("battle/mark_tones.json")                             # tools/export_used_things.py
 		_dyes = PortKnown.json(path) if FileAccess.file_exists(path) else {none = {}}
+	var figure := Person.open(data, file, mods)
+	if not figure:
+		return null
 	var m := PortMark.new()
 	m.file = file
 	for n: String in _dyes.get(file, {}):
 		var c: Array = _dyes[file][n]
 		m._tones[int(n)] = Vector3(c[0], c[1], c[2])
-	m._figure = Person.open(data, file, mods)
-	if not m._figure:
-		return null
+	m._figure = figure
 	m.add_child(m._figure)
 	if PortRoomLamps.reach(file):
 		m.add_to_group(PortRoomLamps.MARKS)
@@ -243,8 +244,9 @@ func stretch(n: int, by: float) -> void:
 
 ## The four parts called for it get a turn of their own, so that no two sparks look alike.
 func spin() -> void:
-	for i in _names.size():
-		if (_names[i] as String).begins_with("RandomRotate"):
+	for n in range(1, 5):
+		var i := _names.find("RandomRotate%02d" % n)
+		if i >= 0:
 			_spin[i] = randf() * TAU
 
 

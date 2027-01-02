@@ -81,6 +81,8 @@ func _draw() -> void:
 		var kind := _b.decode_u32(o)
 		var along := light + way * _b.decode_float(o + 4)
 		var rays := _b.decode_u32(o + 8)
+		if o + 60 + rays * 68 > _b.size():
+			break
 		if (along * _eye).z < 0:
 			_part(kind, rays, o + 12, _spot(along), scale_, turn, strength)
 		o += 60 + rays * 68

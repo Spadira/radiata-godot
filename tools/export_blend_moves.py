@@ -3,6 +3,8 @@ data/blend_moves.json   {own: figure -> [length, {node: tracks}] of the movement
 tracks: [[number of the blend as in blends.json, [form, before, after, keys in percent]], ..]; only of parts whose share ever changes. Goes through the figures of blends.json and the sets in moves/.
 Run it after export_blends.py. Needs RADIATA_DISC and RADIATA_ISO, as the other export tools."""
 import json, os, re
+import told
+from concurrent.futures import ProcessPoolExecutor
 import disc
 import export_blends as B
 import export_walk as W
@@ -43,21 +45,12 @@ def numbered(found, blends):
     return out
 
 
-def main():
-    """all figures -> the file"""
+def convert(group):
     iso, folder = os.environ['RADIATA_ISO'], os.environ['RADIATA_DISC']
-    have = {int(k.split('_')[0]) for k in json.load(open(HERE + '/data/blends.json'))}
-    owners, out, image, last = {}, dict(own={}, sets={}), P.Image(iso, folder), None
-    places = disc.sectors(folder)
-    for who in range(1, 8000):
-        try:
-            i, n, file = P.number(who)
-        except TypeError:                                                       # no such person
-            continue
-        if file in have:
-            owners.setdefault(file, (i, n))
+    out, image, last = dict(own={}, sets={}), P.Image(iso, folder), None
+    places = image.at
     moves = lambda ts: any(len({k[1] for k in t[1][3]}) > 1 for t in ts)
-    for file, (i, n) in sorted(owners.items(), key=lambda x: x[1]):
+    for file, (i, n), files in group:
         if i != last:
             image.index, last = P.opened(P.piece(image.list, 2 + i)), i
         b = disc.outfits(iso, places[file])[0]
@@ -69,7 +62,7 @@ def main():
             found = numbered({a: t for a, t in found.items() if moves(t)}, blends)
             if found:
                 out['own'][str(file)] = [length, found]
-        for f in os.listdir(HERE + '/data/moves'):
+        for f in files:
             m = re.match(r'%d_(\d+)_(\d+)\.json' % file, f)
             if m and int(m[1]) != OWN:
                 b = image.person(n, int(m[1]), int(m[2]), file)
@@ -78,6 +71,33 @@ def main():
                 some = {k: s for k, v in all_.items() if (s := {a: t for a, t in v.items() if a in loud})}
                 if some:
                     out['sets']['%d_%s_%s' % (file, m[1], m[2])] = some
+    return out
+
+
+def main():
+    """all figures -> the file"""
+    iso, folder = os.environ['RADIATA_ISO'], os.environ['RADIATA_DISC']
+    have = {int(k.split('_')[0]) for k in json.load(open(HERE + '/data/blends.json'))}
+    owners, out = {}, dict(own={}, sets={})
+    for who in range(1, 8000):
+        try:
+            i, n, file = P.number(who)
+        except TypeError:                                                       # no such person
+            continue
+        if file in have:
+            owners.setdefault(file, (i, n))
+    # Index once, keeping each figure's original directory order and stable output order.
+    files = {}
+    for name in os.listdir(HERE + '/data/moves'):
+        files.setdefault(name.partition('_')[0], []).append(name)
+    jobs = [(file, where, files.get(str(file), [])) for file, where in sorted(owners.items(), key=lambda x: x[1])]
+    if jobs:
+        workers = min(6, told.WORKERS, len(jobs))
+        size = (len(jobs) + workers - 1) // workers
+        with ProcessPoolExecutor(workers) as pool:
+            for part in pool.map(convert, [jobs[i:i + size] for i in range(0, len(jobs), size)]):
+                for key in out:
+                    out[key].update(part[key])
     json.dump(out, open(HERE + '/data/blend_moves.json', 'w', newline='\n'), separators=(',', ':'))
     print({k: v[0] for k, v in out['own'].items()}, {k: {m: list(a) for m, a in v.items()} for k, v in out['sets'].items()})
 

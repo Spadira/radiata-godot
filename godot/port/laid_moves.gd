@@ -13,12 +13,14 @@ var _of: Dictionary                # the movements of this figure
 var _file := ""
 var _tracks := {}                  # of the one that runs: node -> [[what, axis, PortTrack], ..]; empty = none runs
 var number := 0                    # of the one that was begun last
+var _shown := 0.0                  # sample before the clock advances
+var _last := false                 # final sample is visible for one tick
 var _time := 0.0                   # in 1/60 s
 var _from := 0.0                   # it begins here
 var _until := 0.0                  # and ends or begins again here
 var _speed := 1.0
 var _times := FOR_EVER             # how often it still runs after this time
-var _slides := {}                  # node -> {drift or slide: Vector2 in whole pictures}
+var _slides := {}                  # node -> {drift, stream or slide: Vector2 in whole pictures}
 var _tones := {}                   # node -> {opacity, colour a, tint a: number; colour, tint: Vector3}, 1 = as it is
 
 
@@ -37,6 +39,10 @@ static func open(data: String, file: String) -> PortLaidMoves:
 
 ## Does one of them run now? Then it lies where the endless one of own.gd was.
 func runs() -> bool:
+	return showing() and not _last
+
+
+func showing() -> bool:
 	return not _tracks.is_empty()
 
 
@@ -60,15 +66,17 @@ func play(which: int, from := 0.0, until := 0.0, times := FOR_EVER, speed := 1.0
 	_tracks = _open[key]
 	var length := maxf(one["length"], 1.0)             # a single pose counts as 1 long
 	_from = from
-	_until = minf(until, length) if until else length
+	_until = minf(until, length) if until > 0 else length
 	_time = from
+	_shown = from
+	_last = false
 	_times = times
 	_speed = speed
 
 
 ## Where it is, in 1/60 s.
 func time() -> float:
-	return _time
+	return _shown
 
 
 ## Nothing of it runs any more; what it has changed stays as it is now.
@@ -78,14 +86,21 @@ func end() -> void:
 
 ## One round of so many 1/60 s.
 func step(count: float) -> void:
-	if not _tracks:
+	if not _tracks or not count:
+		return
+	if _last:
+		end()
+		return
+	_shown = _time
+	if _time == _until and not _times:
+		_last = true
 		return
 	_time += count * _speed
 	if _time < _until:
 		return
 	if _times:
 		_times = maxi(_times - 1, FOR_EVER)
-		_time = _from + fmod(_time - _from, maxf(_until - _from, 1.0))
+		_time = PortMoves.repeat_time(_time, _from, _until)
 	else:
 		_time = _until
 
@@ -102,33 +117,33 @@ func pose(moves: PortMoves) -> void:
 			match t[0]:
 				"place":
 					if axis < 0:
-						moves.place[n] = track.place(_time)
+						moves.place[n] = track.place(_shown)
 					else:
-						moves.place[n][axis] = track.number(_time)
+						moves.place[n][axis] = track.number(_shown)
 				"size":
 					if axis < 0:
-						moves.size[n] = track.place(_time)
+						moves.size[n] = track.place(_shown)
 					else:
-						moves.size[n][axis] = track.number(_time)
+						moves.size[n][axis] = track.number(_shown)
 				"turn":
 					if axis < 0:
-						moves.turn[n] = track.turn(_time)
+						moves.turn[n] = track.turn(_shown)
 					else:
-						angles[axis] = track.number(_time)
+						angles[axis] = track.number(_shown)
 						if axis == 2:                        # the three come in this order, as in PortMotion
 							moves.turn[n] = Quaternion(Vector3.DOWN, angles.y) * Quaternion(Vector3.FORWARD, angles.z) * Quaternion(Vector3.LEFT, angles.x)
-				"drift", "slide":
+				"drift", "stream", "slide":
 					var by: Vector2 = _slides.get_or_add(n, {}).get(t[0], Vector2.ZERO)
-					by[axis] = track.number(_time)
+					by[axis] = track.number(_shown)
 					_slides[n][t[0]] = by
 				"opacity", "colour a", "tint a":
-					_tones.get_or_add(n, {})[t[0]] = track.number(_time)
+					_tones.get_or_add(n, {})[t[0]] = track.number(_shown)
 				"colour", "tint":
 					var c: Vector3 = _tones.get_or_add(n, {}).get(t[0], Vector3.ONE)
 					if axis < 0:
-						c = track.place(_time)
+						c = track.place(_shown)
 					else:
-						c[axis] = track.number(_time)
+						c[axis] = track.number(_shown)
 					_tones[n][t[0]] = c
 
 

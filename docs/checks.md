@@ -223,7 +223,8 @@ These need `data/` only (a few take saved games of the original as well). All of
 | ailments |  | 10 s |  | ailments, death at once, Last Resort, critical hits, what a volty attack leaves out |
 | auto_combo |  | 2 min |  | Jack led by auto battle strikes his combo to its end: each kind of weapon, seven combos, blows that meet and blows that miss; and not at somebody without HP |
 | japan | `[FOLDER]`, what tools/export_voices_japan.py has written | 10 s; with the folder 1 min |  | Japanese voices: wave, length, mouth, places and limit of their own, cries in the sets of noises, the change in the game, the line in the settings only when the voices are there |
-| auto_stand |  | 1 min |  | Jack led by auto battle never stands three seconds: each kind of weapon, combos of one to five, a companion who is well or ill and nearly down, a script that stands for ever |
+| auto_stand |  | 1 min |  | Jack led by auto battle never stands three seconds: each kind of weapon, combos of one to five, a companion who is well or ill and nearly down, Jack confused, a script that stands for ever |
+| blast_holds | `jack` or `ganz` = one part | 3 min |  | Volty attacks by themselves with a full gauge: none while Jack leads the group; with Ganz marked those of companions, none before 30 seconds; Jack in auto battle only with one he has learned |
 | menu_in_link |  | 10 s |  | values of all before a link and after it with the big menu closed in between, Jack's style after a change of weapon, a chosen ability on the other side and away from the party, poison of opponents |
 | few_threads |  | 15 s | window | with four threads (override.cfg, see its head): figures with fur and files read ahead do not wait for each other for ever |
 | ill_walk |  | 50 s |  | how the ill walk, halt and stand; orders of a leader who is out; burning while a thing is used; the number of a healing |

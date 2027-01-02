@@ -8,8 +8,15 @@ const TOO_SLOW := 50.0             # cm in a second: with less upwards he does n
 
 var over := false                  # he is there, or lies still
 var bounces := false               # kind 3: the ground ends it, not the time
-var _time := 0.0
-var _long := INF                   # so many seconds until he is there
+# Arc_Step compares two single-precision fields exactly, including after
+# repeated additions. Rounding only on the final comparison changes arrivals.
+var _seconds := PackedFloat32Array([0.0, INF, ROUND])
+var _time: float:
+	get: return _seconds[0]
+	set(value): _seconds[0] = value
+var _long: float:
+	get: return _seconds[1]
+	set(value): _seconds[1] = value                   # so many seconds until he is there
 var _way := 0.0                    # direction along the ground, radians, 0 = towards larger z
 var _along := 0.0                  # speed along the ground
 var _up := 0.0                     # speed upwards at the beginning
@@ -56,11 +63,16 @@ static func to_place(to: Vector3, ground: bool, speed: float, weight: float) -> 
 func step() -> Vector3:
 	if over:
 		return Vector3.ZERO
+	# Arc_Step clears the output before the exact-end test. Overshoot still lands at the target.
+	if _time == _long:
+		over = true
+		return Vector3.ZERO
 	_time = minf(_time, _long)
 	var now := Vector3(sin(_way) * _along * _time, -(_up * _time - _weight * _time * _time / 2), cos(_way) * _along * _time)
 	if _time >= _long:
 		over = true
-	_time += ROUND
+	else:
+		_time += _seconds[2]
 	var by := now - _was
 	_was = now
 	return by

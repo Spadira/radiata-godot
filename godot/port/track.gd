@@ -88,6 +88,7 @@ func _between(x: float) -> void:
 			_straight = true
 			_at = x
 			_i = 0 if early else last - 1
+			_found = _i  # FindPair also moves the search cursor when extrapolating.
 			_j = _i + 1
 			_u = (x - times[_i]) / maxf(times[_j] - times[_i], 0.0001)
 			return
@@ -125,7 +126,7 @@ func _from_last(x: float) -> int:
 ## A movement begins anew: the next search begins at the first key (method 15 of a curve, "Forget").
 func forget() -> void:
 	_found = 0
-	if _jumbled > 0:
+	if _jumbled != 0:
 		_i = 0
 		_j = 0
 
@@ -144,6 +145,8 @@ func _goal() -> PackedFloat32Array:
 
 ## Value of a track of single numbers.
 func number(x: float) -> float:
+	if times.is_empty():
+		return 0.0
 	_between(x)
 	var p := keys[_i]
 	var q := _goal()
@@ -163,6 +166,8 @@ func still() -> bool:
 
 ## Value of a track of three numbers.
 func place(x: float) -> Vector3:
+	if times.is_empty():
+		return Vector3.ZERO
 	if _single != null and times.size() == 1:
 		return _single
 	_between(x)
@@ -208,13 +213,19 @@ func turn(x: float) -> Quaternion:
 	if _single != null:
 		return _single
 	_between(x)
+	if _straight and (form == "double" or form == "short"):
+		# CurveTurnSmooth_Value uses the first interval at both ends.
+		# Packed reads beyond its array here. Use key zero safely with the original timing.
+		_i = 0
+		_j = 1
+		_u = (x - times[0]) / maxf(times[1] - times[0], 0.0001)
 	if form == "double":
 		var k := keys[_i]
 		var l := _goal()
 		var r := _direct(_direct(_quat(k, 0), _quat(l, 0), _u), _direct(_quat(k, 4), _quat(l, 4), _u), 2 * _u * (1 - _u))      # Quat_ArcOfArcs
 		if times.size() == 1:
 			_single = r
-		return r
+		return _add_cycles(r) if _more else r
 	if _i != _known_i or _j != _known_j:
 		_known_i = _i
 		_known_j = _j
@@ -238,7 +249,14 @@ func turn(x: float) -> Quaternion:
 		a = a.slerpni(b, u)
 	if times.size() == 1:
 		_single = a
+	if _more and form == "short":
+		return _add_cycles(a)
 	return a * _turned_on() if _more else a
+
+
+## Packed and smooth curves add component deltas. The raw result can be non-unit.
+func _add_cycles(q: Quaternion) -> Quaternion:
+	return q + (_quat(keys[-1], 0) - _quat(keys[0], 0)) * float(_more)
 
 
 var _put := 0                      # rounds the turn below is for
@@ -263,11 +281,15 @@ func _turned_on() -> Quaternion:
 
 ## Gliding in: from where it was to the first key; u from 0 to 1.
 func place_in(from: Vector3, u: float) -> Vector3:
+	if times.is_empty():
+		return Vector3.ZERO
 	return _place(from, Vector3.ZERO, keys[0], u)
 
 
 ## The same for a track of single numbers.
 func number_in(from: float, u: float) -> float:
+	if times.is_empty():
+		return 0.0
 	var k := keys[0]
 	return lerpf(from, k[0], u * u * (3 - 2 * u)) + (u - 1) * u * u * k[1] if form == "curve" else lerpf(from, k[0], u)
 

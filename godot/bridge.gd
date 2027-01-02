@@ -166,14 +166,20 @@ func poll() -> bool:
 							effects[k].draw(eye, target, up, half)
 				_sort()
 			"RDF1":
+				if b.size() < 24:
+					continue
 				_figure(b)
 			"RDS1":
+				if b.size() < 20:
+					continue
 				var who: Dictionary = people.get(b.decode_u32(8), {})
 				if who and who["who"].casters.has(b.decode_u32(12)) and b.size() >= 20 + b.decode_u32(16) * 36:
 					shade.take(who["who"].casters[b.decode_u32(12)], b)
 			"RDO1":
 				_order = b
 			"RDU1":
+				if b.size() < 16:
+					continue
 				var k := b.decode_u32(8)
 				var whose: Node3D = people[k]["who"] if people.has(k) else room if k == _room_at else null
 				if whose and b.size() >= 16 + b.decode_u32(12) * 12:
@@ -181,6 +187,8 @@ func poll() -> bool:
 						var node := b.decode_u32(16 + i * 12)
 						whose.slides(node & 0x7fffffff, Vector2(b.decode_float(20 + i * 12), b.decode_float(24 + i * 12)), &"drift" if node >> 31 else &"slide")
 			"RDC1":
+				if b.size() < 16:
+					continue
 				var k := b.decode_u32(8)
 				var whose: Node3D = people[k]["who"] if people.has(k) else room if k == _room_at else null
 				if whose and b.size() >= 16 + b.decode_u32(12) * 8:
@@ -214,6 +222,8 @@ func poll() -> bool:
 				if mosaic and b.size() >= 32:
 					mosaic.take(b)
 			"RDP1":
+				if b.size() < 24:
+					continue
 				var k := b.decode_u32(8)
 				if not effects.has(k):
 					effects[k] = Effect.new()
@@ -246,6 +256,8 @@ func _sort() -> void:
 func change(to: Mods) -> void:
 	mods = to
 	Effect.open(data, mods)
+	for effect in effects.values():
+		effect._drawn = -1
 	for k: int in people:
 		people[k]["who"].queue_free()
 	people.clear()

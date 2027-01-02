@@ -147,7 +147,6 @@ rem the title
 call :run export_title.py || goto stopped
 rem walls that vanish before the camera of a fight  (data\battle\walls.json)
 call :run export_fight_walls.py || goto stopped
-call :run export_order.py || goto stopped
 rem lessons and game over
 call :run export_fight_scenes.py || goto stopped
 rem prints, ripples and splashes of feet, and who tilts on slopes
@@ -156,6 +155,8 @@ rem rooms whose seen ground is not where one walks: feet make no steps there  (d
 call :run export_seen_ground.py || goto stopped
 rem figures that attacks only show, and their bodies  (data\battle\shown.json); before the sparks, which need the list
 call :run export_shown.py || goto stopped
+rem in what order see-through parts are drawn, in rooms and on every figure made so far
+call :run export_order.py || goto stopped
 rem colours that attacks give those figures  (data\battle\looks.json); reads the lists of missiles and of what is shown
 call :run export_looks.py || goto stopped
 rem what those figures are heard like, and how they shake the picture  (data\orders)
@@ -216,6 +217,8 @@ rem music, voices, noises; without ffmpeg everything is silent. Once
 set SOUND=
 where ffmpeg >nul 2>&1 && set SOUND=1
 if defined SOUND if not exist data\sound\noises.json call :run export_sound.py || goto stopped
+rem what is spoken in Japanese, only with a Japanese disc as well (RADIATA_ISO_JAPAN); waits for nothing of the English sound
+if defined RADIATA_ISO_JAPAN if defined SOUND if not exist data\sound\japanese.json call :run export_voices_japan.py --lines || echo The Japanese voices are tried once more below.
 rem how many noises of one kind sound at once
 if defined SOUND if not exist data\sound\limits.json call :run export_sound_limits.py || goto stopped
 rem voices that take two or three of the four places  (data\sound\voice_places.json)
@@ -224,7 +227,7 @@ rem noises that swell or go on for ever
 if defined SOUND if not exist data\sound\swells.json call :run export_sound_swells.py || goto stopped
 rem noises that play on instruments of the room
 if defined SOUND if not exist data\sound\borrowed.json call :run export_sound_borrowed.py || goto stopped
-rem Japanese voices, only with a Japanese disc as well (RADIATA_ISO_JAPAN); without them the game works all the same. VOICES.cmd does this alone
+rem the rest of the Japanese voices: cries, and the list of all; without them the game works all the same. VOICES.cmd does this alone
 if defined RADIATA_ISO_JAPAN if defined SOUND if not exist data\sound\japanese.json call :run export_voices_japan.py || echo The Japanese voices were left out. SETUP.cmd goes on; VOICES.cmd tries them again.
 rem every picture on the disc, for particles; once
 if not exist data\effects.json call :run export_effects.py || goto stopped

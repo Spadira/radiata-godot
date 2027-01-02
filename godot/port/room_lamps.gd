@@ -64,7 +64,6 @@ var _near: Array = []              # and those worked out for every corner
 var _known := {}                   # number of a lamp -> it, as a Lamp
 var _state_is := 0                 # numbers of these two states
 var _near_is := 0
-var _far_ones: Array[Lamp] = []    # all of this round but those for every corner
 var _near_ones: Array[Lamp] = []   # those for every corner that are on
 var _far_bits := 0                 # whom one of them that is on can reach
 var _near_bits := 0
@@ -80,16 +79,15 @@ var _common := -1                  # bits all of them have, if they shine alike 
 
 ## The lamps of this room, null = nothing is known of lamps. After PortShadows.enter. room: null for a test without things.
 static func open(data: String, id: String, room: Room, shadows: PortShadows) -> PortRoomLamps:
-	if _all == null:
-		var path := data.path_join("room_lights.json")
-		_all = PortKnown.take(path) if FileAccess.file_exists(path) else {}
+	_all = PortKnown.json(data.path_join("room_lights.json"))
+	var carried := PortCarriedLamps.known(data)
 	if not _all:
 		return null
 	var r := PortRoomLamps.new()
 	r._shadows = shadows
 	r._id = id
 	r._room = room
-	if PortCarriedLamps.known(data):
+	if carried:
 		r._carried = PortCarriedLamps.new()
 	if not _all.has(id):
 		return r
@@ -137,7 +135,6 @@ func carry(who: Array) -> void:
 func step() -> void:
 	var state := []
 	var near := []
-	_far_ones = []
 	_near_ones = []
 	_ones = []
 	_alike = []
@@ -154,7 +151,6 @@ func step() -> void:
 				_near_bits |= one.who
 			continue
 		state.append([one.strength, one.from, one.axis, one.light])
-		_far_ones.append(one)
 		if not on:
 			continue
 		_far_bits |= one.who
@@ -377,7 +373,7 @@ func _sum(at: Vector3, bits: int, all: Array) -> Array:
 ## for all things worked out before; room_lamps_check.gd holds both against each other.
 func _chosen(at: Vector3, bits: int) -> Array:
 	var on := []
-	for l in _far_ones:
+	for l in _ones:
 		if not l.who & bits:
 			continue
 		var way := at - l.from
@@ -388,7 +384,7 @@ func _chosen(at: Vector3, bits: int) -> Array:
 			if cone <= 0 if l.always else cone < l.least:
 				continue
 		var share := 1.0
-		if l.fades or l.ends or _crowd or _far_ones.size() > PLACES:
+		if l.fades or l.ends or _crowd:
 			var far := way.length() if l.kind else way.dot(l.axis)
 			var r := l.half
 			share = r * r / (r * r + far * far) if l.fade == 2 else r / (far + r) if l.kind == 0 else r / sqrt(r + far * far)
@@ -420,14 +416,17 @@ func _corners(at: Vector3, p: Part) -> Array:
 		if high and not high & p.bits:
 			continue
 		if l.always:
+			if l.kind != 1 and l.kind != 2:  # Lights_ForObjectPerCorner skips always-on suns.
+				continue
 			on.append([INF, on.size(), l])
 			continue
 		if l.kind == 2 and (middle - l.from).dot(l.axis) + p.ball < 0:      # all of it lies behind the spot
 			continue
 		var share := l.half / maxf(middle.distance_to(l.from) - p.ball, 0.01)
-		if l.ends and share <= l.stops or absf(l.strength * share) < l.least:
+		var power := absf(l.strength * share)
+		if not power or power < l.least or (l.ends and share <= l.stops):
 			continue
-		on.append([absf(l.strength * share), on.size(), l])
+		on.append([power, on.size(), l])
 	if on.size() > 1:
 		on.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0] or a[0] == b[0] and a[1] < b[1])
 	for x: Array in on:

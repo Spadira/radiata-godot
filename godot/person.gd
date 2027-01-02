@@ -18,6 +18,8 @@ var _turns: Array = []               # what decides when its parts are drawn (Po
 var _parts: Array = []               # per node of the disc's tree: [skeleton, bone] or [Node3D] or []
 
 
+var _blend_data := ""
+var _blend_rows: Variant = null
 static var _infos := {}              # folder -> what the converter wrote down
 
 
@@ -38,6 +40,7 @@ static func open(data: String, file: String, mods: Mods) -> Person:
 	if not body:
 		return null
 	var p := Person.new()
+	p._blend_data = data
 	if not _infos.has(folder):
 		_infos[folder] = got[2] if got else info_of(folder)
 	p.info = _infos[folder]
@@ -241,7 +244,11 @@ func dye(tone: Callable) -> void:
 
 ## Lets the colours of its pictures go over into others (tools/export_blends.py). over: node -> {number: how far}; of several only the one that is farthest is seen.
 func colours_over(over: Callable) -> void:
-	var all := PortStock.blends(str(info["file"]))
+	if not _meshes:
+		return
+	if _blend_rows == null:
+		_blend_rows = PortStock.blends(str(info["file"]), _blend_data)
+	var all: Dictionary = _blend_rows
 	for i: int in _meshes:
 		var mine: Array = all.get(str(i), [])
 		if not mine:
@@ -253,7 +260,7 @@ func colours_over(over: Callable) -> void:
 			if now[n] > most:
 				most = now[n]
 				number = n
-		Room.go_over(_meshes[i], mine.filter(func(b: Array) -> bool: return int(b[0]) == number), most)
+		Room.go_over(_meshes[i], mine.filter(func(b: Array) -> bool: return int(b[0]) == number), most, _blend_data)
 
 
 ## Colour and opacity as Room.tint takes them: 64 = 1.

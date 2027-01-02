@@ -7,6 +7,7 @@ const FEW := 6                     # triangles that are simply all looked at
 const NONE: Array = []  # for a square without triangles
 const UP := 250.0                  # ground above that is still found, from there
 
+var _loaded := false  # even an empty floor plan differs from no plan
 var pieces: Array = []  # of the floor: layer, switched off or not, number, box around it, triangles, walls
 var spots := {}                    # numbered places: x y z angle
 var tilts := {}                    # those that are not level: [angle round x, round z], degrees (place_tilts.json)
@@ -16,7 +17,7 @@ var piece := -1  # which piece of the floor that was
 var event := 0  # number of the floor script there
 var camera := 0  # number of the camera's rail there
 var face := -1                     # the triangle _hit() found
-var _areas: Array = []             # the pieces of layer 1
+var _areas: Array = []             # the pieces of layers 1 and 3
 var _areas_known := false          # have they been picked out?
 var _stands := -1                  # and the one of the ground that under() chose
 var _moving: Array = []            # the pieces that hang on a part of the room that can move; their shift is how far they are from where the file has them (cm)
@@ -25,6 +26,7 @@ var _moving: Array = []            # the pieces that hang on a part of the room 
 ## From walk.json of a room (tools/export_walk.py): four layers of pieces (0 ground, 1 events, 2 camera, 3 zones), their triangles and walls.
 static func open(info: Dictionary) -> PortGround:
 	var g := PortGround.new()
+	g._loaded = true
 	g.spots = info["spots"]
 	for p: Dictionary in info["floor"]:
 		var tri: Array[PackedFloat32Array] = []
@@ -61,7 +63,7 @@ func at_door(n: int) -> Vector3:
 					var wide := absf((t[3] - t[0]) * (t[8] - t[2]) - (t[6] - t[0]) * (t[5] - t[2]))
 					if wide > most:
 						most = wide
-						best = Vector3(t[0] + t[3] + t[6], t[1] + t[4] + t[7], t[2] + t[5] + t[8]) / 3
+						best = p.shift + Vector3(t[0] + t[3] + t[6], t[1] + t[4] + t[7], t[2] + t[5] + t[8]) / 3
 	return best
 
 
@@ -104,6 +106,9 @@ func under(at: Vector3) -> void:
 				if from < h and h < top:
 					top = h
 					camera = hit[1]
+			3:  # Floor_Height writes a zone over the event word in piece order.
+				if absf(d - START) <= 50:
+					event = hit[1]
 
 
 ## The numbers of the scripts of the floor at a place, a byte each, 0 = none; what under() gives as event, without looking for the ground.
@@ -111,7 +116,7 @@ func areas(at: Vector3) -> int:
 	var found := 0
 	if not _areas_known:
 		_areas_known = true
-		_areas = pieces.filter(func(p: Dictionary) -> bool: return p.layer == 1)
+		_areas = pieces.filter(func(p: Dictionary) -> bool: return p.layer == 1 or p.layer == 3)
 	for p: Dictionary in _areas:
 		var b: PackedFloat32Array = p.box
 		var s: Vector3 = p.shift
@@ -119,6 +124,9 @@ func areas(at: Vector3) -> int:
 			continue
 		var hit := _hit(p, at.x - s.x, at.z - s.z)
 		if hit and absf(hit[0] + s.y - at.y) <= 50:
+			if p.layer == 3:
+				found = hit[1]
+				continue
 			for k in 3:
 				if p.bytes >> k & 1:
 					found |= int(hit[1]) & 255 << 8 * k
@@ -275,6 +283,9 @@ func _open() -> bool:
 ## A step: [where he ends, did he move]. Slides along what is in the way.
 func move(from: Vector3, to: Vector3, on: int) -> Array:
 	under(to)
+	if not _loaded and pieces.is_empty():  # Floor_Move (00272880) accepts the destination without a floor plan.
+		word = 0
+		return [to, true]
 	if _open():
 		return [Vector3(to.x, y, to.z), true]
 	var w := _wall(on, from, to)

@@ -95,7 +95,6 @@ func _one(id: int, moment: int) -> void:
 	if not _begin(id):
 		_leave()
 		return
-	_cases += 1
 	for i in 90 + id % 60:                               # he comes in, turns round, thinks
 		_step()
 	var there := false
@@ -142,6 +141,7 @@ func _one(id: int, moment: int) -> void:
 	if not there:
 		_leave()
 		return
+	_cases += 1  # Count only moments that reached the verdict below.
 	var begun := false
 	var result := 0
 	var rounds := 0

@@ -47,7 +47,8 @@ const HEALS_AFTER := 118           # effect: an ailment he brings out of the fig
 const NO_AIM := 93                 # effect: nobody can aim at him
 
 static var unknown := {}           # effects met that do nothing here yet -> how often
-static var _abilities := {}  # number -> name and effects, read once
+static var _abilities := {}  # number -> name and effects
+static var _ability_source: Variant  # retain local overrides until the source data changes
 
 const SAVED_SEEN := 55             # rounds until the HP kept by luck is shown
 const BETTER := 1                  # what helped him: he is well again or has more HP
@@ -66,6 +67,7 @@ var deadly := {}                   # whom this combo may kill at once -> attack
 var _shaken := 0.0  # how much he has worked to get free
 var _own := {}                     # effect -> sum of what is worn and of the ability
 var _himself := {}                 # effect -> value: what he has started on himself (source 14, lasting.gd); it stays until his own script ends it
+var _slow_heal_in := 0             # EffectOf_SlowHeal_Tick schedules from the first dose.
 var _for_a_time: Array = []        # [effect, value, rounds left, what it has added to the numbers]
 var _shared := {}                  # effect -> what the abilities of the others in a link add to _own
 var _shared_raise := {}            # name of a number -> what they add to it
@@ -78,13 +80,13 @@ var _cures_in := -1.0  # rounds until something he wears cures him, -1 = nothing
 var _heal_clocks := {}             # what gives HP each second -> rounds until its next dose; each has a second of its own
 
 
-## Reads the abilities once for all.
+## Selects the active folder. PortKnown caches the table by path.
 static func read(folder: String) -> void:
 	PortGrab.folder = folder
-	if not _abilities:
-		var path := folder.path_join("scripts/trade.json")
-		if FileAccess.file_exists(path):
-			_abilities = PortKnown.json(path).get("abilities", {})
+	var trade: Variant = PortKnown.json(folder.path_join("scripts/trade.json"))
+	if not is_same(_ability_source, trade) or not _abilities:
+		_ability_source = trade
+		_abilities = trade.get("abilities", {}) if trade is Dictionary else {}
 
 
 ## What he wears, and his ability, which his copies share as long as he is there himself (Effect_AddAbility, Fighter_HasEffect); ail: what the order of the fight says, 15 = none takes hold. kept: the ailment he brings along. bare: a copy that has neither (PortFight.is_bare).
@@ -482,6 +484,7 @@ func _start(order: Array, by: PortFighter, dealt: int, attack: int) -> bool:
 			_for_a_time.append([NO_AILMENT, 1.0, float(value >> 16 & 0xffff if from == COMMAND or from == FROM_HIT else value), {}, null, from])
 		56:
 			_drop(56)
+			_slow_heal_in = 0
 			_for_a_time.append([56, 1.0, float(value), {}])
 		HOLDS_FAST:
 			if by and from == FROM_STRIKER:
@@ -688,8 +691,11 @@ func tick() -> void:
 		if e[2] <= 0:
 			_for_a_time.erase(e)
 			_count(e[3], -1)
-		if e[0] == 56 and int(e[2] + 1) % 20 == 0:       # the first dose at once
-			gain(PortHarm.dice(5) + 1)
+		if e[0] == 56:
+			if _slow_heal_in == 0:
+				gain(PortHarm.dice(5) + 1)
+				_slow_heal_in = 20
+			_slow_heal_in -= 1
 	if (_heal_clocks or has(HEALS)) and not _heal_on():
 		return
 	if not ailment:

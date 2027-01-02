@@ -484,8 +484,8 @@ func _fault(kind: String, scene: String, n: int, i: int, plan: Dictionary) -> vo
 static func state_of(field: PortField) -> String:
 	var g := field.fight
 	var lines: Array = []
-	lines.append("  fight: clock %d, still %s, links held %s, blast %s, thing %s, forbidden %x, strike %s; rules %s, time %d, result now %x; page %s, message %s, showing %s, lost %s, beside %s, auto %s" % [
-			PortFighter.clock, g.still, g.links.held, g.blast != null, g.thing != null, g.forbidden, g.strike, g.end.rules, g.end.time, g.end.step(g), field.page != null, field.people.message.up, field.showing != null, field._lost, field.fight_scene != null, g.played.auto if g.played else false])
+	lines.append("  fight: clock %d, still %s, links held %s, blast %s, thing %s, forbidden %x, strike %s; rules %s, time %d, field result %x; page %s, message %s, showing %s, lost %s, beside %s, auto %s" % [
+			PortFighter.clock, g.still, g.links.held, g.blast != null, g.thing != null, g.forbidden, g.strike, g.end.rules, g.end.time, field._result, field.page != null, field.people.message.up, field.showing != null, field._lost, field.fight_scene != null, g.played.auto if g.played else false])
 	for f in g.fighters:
 		var a := f.actor as PortFighter
 		var b := a.brain

@@ -15,9 +15,18 @@ const FULL := 15  # most CP a weapon ever carries
 const LAST := 0x131                # from here on they are creatures
 
 static var outfit := func(_who: int) -> int: return 0      # what somebody has on; the field puts its own in. Some have other attacks in other clothes
+static var _data_root := ""
 static var _first := {}            # person -> level at which he begins
 static var _records := {}  # person and weapon -> what own_attacks reads, kept
 static var _names := {}  # names of the attacks, read once
+
+static func _select_data(data: String) -> void:
+	if _data_root != data:
+		_data_root = data
+		_first = {}
+		_records = {}
+		_names = {}
+
 
 
 ## One of the party beside the one who leads, and no creature.
@@ -32,6 +41,7 @@ static func level_of(state: PortState, data: String, who: int) -> int:
 
 ## The level the disc gives him.
 static func first_level(data: String, who: int) -> int:
+	_select_data(data)
 	if not _first.has(who):
 		_first[who] = maxi(int(PortMenu.things_of(data).record(who).get("level", 1)), 1)
 	return _first[who]
@@ -41,6 +51,7 @@ static func first_level(data: String, who: int) -> int:
 
 ## His attacks as they are with what he has in his hands: {attacks: movement -> attack, combo}.
 static func record(state: PortState, data: String, who: int) -> Dictionary:
+	_select_data(data)
 	var things := PortMenu.things_of(data)
 	var worn: Array = state.worn_by(who) if state.worn.has(who) else things.record(who).get("worn", []).map(func(x: Array) -> int: return int(x[0]))
 	var weapon := things.worn(worn, 1)
@@ -298,6 +309,7 @@ static func about(s: Dictionary) -> String:
 
 ## [name, explanation] of an attack as the disc has it; ["", ""] when it has none there.
 static func words(data: String, who: int, place: int) -> Array:
+	_select_data(data)
 	if not _names:
 		_names = PortRecords._read(data, "attack_names.json")
 	for sheet: String in _names.get(str(who), {}):
@@ -398,18 +410,26 @@ static func ornaments(state: PortState, data: String, who: int) -> Array:
 		for e: Array in PortBag.entries(state, data, whose):
 			if int(PortBag.thing(data, e[0]).get("kind", 0)) == 3 and fits.call(e):
 				out.append([e[0], whose, whose == who and e[2]])
-	add.call(who, func(e: Array) -> bool: return e[2] or not state.marks.get(who, {}).has(e[0]))
+	add.call(who, func(e: Array) -> bool: return e[2] or not PortBag.marked_at(state, data, who, e[0], e[3]))
 	add.call(state.leads, func(e: Array) -> bool: return not e[2])
 	for other: int in state.lent:
 		if other != who and not is_one(state, other):
-			add.call(other, func(e: Array) -> bool: return state.lent[other].has(e[0]))
+			# An absent companion can own another copy of the same ornament.
+			var left: Dictionary = state.lent[other].duplicate()
+			add.call(other, func(e: Array) -> bool:
+				if left.get(e[0], 0) <= 0:
+					return false
+				left[e[0]] -= 1
+				return true)
 	return out
 
 
 ## Puts this one on in the place of the old one (0 = the free line). false = he has no room for it.
 static func put_on(state: PortState, data: String, who: int, old: int, n: int, whose: int) -> bool:
 	if whose != who:
-		if not PortBag.has_room(state, data, who, n):
+		if whose != state.leads and (is_one(state, whose) or state.lent.get(whose, {}).get(n, 0) <= 0):
+			return false
+		if not PortBag.has_room(state, data, who, n) or not PortBag.takes(state, data, who, n):
 			return false
 		if not PortBag.take_piece(state, whose, n, whose != state.leads and state.wears(whose, n) > 0):
 			return false
@@ -448,7 +468,7 @@ static func _note(state: PortState, who: int, n: int, by: int) -> void:
 static func tidy(state: PortState, data: String) -> void:
 	for who: int in state.lent.keys():
 		for n: int in state.lent[who].keys():
-			while state.lent.get(who, {}).get(n, 0) > state.wears(who, n) and PortBag.has_room(state, data, state.leads, n):
+			while state.lent.get(who, {}).get(n, 0) > state.wears(who, n) and PortBag.has_room(state, data, state.leads, n) and PortBag.takes(state, data, state.leads, n):
 				var there := PortBag.take_piece(state, who, n, false)
 				_note(state, who, n, -1)
 				if there:

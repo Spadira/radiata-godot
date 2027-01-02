@@ -46,6 +46,7 @@ func _go() -> void:
 	_moving(data)
 	await _figures(data)
 	print("zoom_check: %d WRONG" % _wrong)
+	PortStock.clear()  # Standalone checks bypass main._exit_tree().
 	quit()
 
 
@@ -157,6 +158,8 @@ func _figures(data: String) -> void:
 	if OS.get_cmdline_user_args():
 		PortFigureOrder._all = JSON.parse_string(FileAccess.get_file_as_string(OS.get_cmdline_user_args()[0].path_join("figure_order.json")))
 		PortFigureOrder._all_of = data
+		for cached: Array in PortStock._bodies.values():
+			cached[0].free()
 		PortStock._bodies.clear()
 	var camera := Camera3D.new()
 	root.add_child(camera)

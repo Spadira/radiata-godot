@@ -104,6 +104,11 @@ func _story(here: String) -> void:
 	_say(not robot.keep(here.path_join("file/tale.json"), {n = 1}), "it cannot be written: that is told")
 	var was := {room = "a3", plans = {"2": [1, 0, 0, 0]}, book = JSON.from_native({2: {5: 1}, 3: {}})}
 	_say(robot.differences(was, was) == [], "nothing is another")
+	var fewer := {state = {flags = JSON.from_native(PackedByteArray([1])), vars = JSON.from_native(PackedInt32Array([3]))}}
+	var more := {room = "a3", state = {extra = true, flags = JSON.from_native(PackedByteArray([1, 2])), vars = JSON.from_native(PackedInt32Array([4, 5]))}}
+	_say(robot.differences(fewer, more).size() == 5, "new fields, longer arrays and a changed variable")
+	_say(robot.differences(more, fewer).size() == 5, "missing fields, shorter arrays and a changed variable")
+	_say(robot.differences(fewer, {state = {flags = fewer.state.vars, vars = fewer.state.vars}}).size() == 1, "changed array type")
 	for x: Array in [
 			["a plan more", {plans = {"2": [1, 0, 0, 0], "3": [1, 0, 0, 0]}}], ["a plan less", {plans = {}}], ["another plan", {plans = {"2": [2, 0, 0, 0]}}],
 			["a person less in the book", {book = JSON.from_native({3: {}})}], ["a person more", {book = JSON.from_native({2: {5: 1}, 4: {1: 1}})}], ["another value", {book = JSON.from_native({2: {5: 2}})}],

@@ -34,7 +34,11 @@ class Extra:
 	var turns: Array = []          # looks as somebody or a part of him does: [who, part, turned by, rounds left, below 0 = for ever]; empty = no
 
 var blast: PortBlast               # the attack it shows
-var fight: PortFight  # in which it happens
+var fight: PortFight:
+	get:
+		return current_fight
+	set(value_):
+		current_fight = value_
 var back := false                  # the fight has the picture again; only the last fade still runs
 var slow := 1.0                    # speed of the whole game, by command 1d
 var _field: PortField  # shows the room, the camera and the dark

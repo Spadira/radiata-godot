@@ -25,12 +25,27 @@ func _init() -> void:
 	PortFight.recorded_rate = true                       # the recordings ran 60 pictures a second, with the turning in a leap set right for it
 	var data := ProjectSettings.globalize_path("res://").path_join("../data")
 	var args := OS.get_cmdline_user_args()
-	var r: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+	if args.size() < 2:
+		print("1 WRONG: supply a fight recording and at least one link recording after --")
+		quit(1)
+		return
+	var fight: Variant = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+	if not fight is Dictionary or not fight.get("who") is Dictionary or not fight.get("room") is String:
+		print("1 WRONG: invalid fight recording ", args[0])
+		quit(1)
+		return
 	for i in range(1, args.size()):
-		_one(data, r, JSON.parse_string(FileAccess.get_file_as_string(args[i])), args[i].get_file())
+		var rec: Variant = JSON.parse_string(FileAccess.get_file_as_string(args[i]))
+		if not rec is Dictionary or not rec.get("rounds") is Array or not rec.rounds or not rec.has("link"):
+			_bad("invalid link recording " + args[i])
+			continue
+		_one(data, fight, rec, args[i].get_file())
 	if _otherwise > OTHERWISE:
 		_bad("%d members stand otherwise under the sign" % _otherwise)
 	print("%d WRONG" % _wrong)
+	if _wrong:
+		quit(1)
+		return
 	OS.kill(OS.get_process_id())
 
 
@@ -52,6 +67,15 @@ func _one(data: String, r: Dictionary, rec: Dictionary, name: String) -> void:
 		print("%s: no link in the recording" % name)
 		_wrong += 1
 		return
+	for i in range(first - 1, mini(rounds.size(), first + LOOKED + 1)):
+		var frame: Variant = rounds[i]
+		if not frame is Dictionary or not frame.get("foes") is Dictionary:
+			_bad("%s: missing frame or foes at %d" % [name, i])
+			return
+		for k: String in PARTY + ["1#0"]:
+			if not r.who.has(k) or not frame.get(k) is Array or frame[k].size() < 6:
+				_bad("%s: missing party data for %s at %d" % [name, k, i])
+				return
 	var order := []
 	var clothes := {}
 	for k: String in r["who"]:
@@ -93,6 +117,7 @@ func _one(data: String, r: Dictionary, rec: Dictionary, name: String) -> void:
 	if OS.has_environment("TELL"):
 		print("jack ", jack.at, " ", jack.heading, " recorded ", was["1#0"], " members ", PARTY.map(func(k: String) -> Array: return [by[k].at, was[k]]))
 	if not fight.links.begin(jack, link, everybody):
+		fight.free()
 		_bad("%s: our rule refuses link %d" % [name, link])
 		return
 	if OS.has_environment("TELL"):
@@ -150,7 +175,7 @@ func _one(data: String, r: Dictionary, rec: Dictionary, name: String) -> void:
 				ours[k] = t
 				var there: Array = rounds[mini(first + int(landed.get(k, 0)) / 2, rounds.size() - 1)][k]
 				lands_off[k] = Vector2(a.at.x - there[0], a.at.z - there[2]).length()
-			if OS.has_environment("TELL") and t % 6 == 0 and t < 130:
+			if OS.has_environment("TELL") and t % 6 == 0 and t < 130 and first + t / 2 < rounds.size():
 				var o: Array = rounds[first + t / 2][k]
 				print(t, " ", k, " ours ", a.at.snappedf(1), " step ", jack.link.how[a].step if jack.link else -1, " speed ", snappedf(jack.link.how[a].speed, 0.01) if jack.link else 0.0, " state ", a.state(), " h ", snappedf(a.heading, 0.01), " | recorded ", [o[0], o[2]], " m", o[4], " h ", snappedf(o[3], 0.01))
 			if fight.links.held > 0:                         # where he stands while the sign is shown

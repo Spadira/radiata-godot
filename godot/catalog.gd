@@ -53,9 +53,11 @@ func run(data: String, to: String, only: PackedStringArray) -> void:
 			if much > most:
 				most = much
 				best = img
-		best.save_jpg(file, 0.85)
+		if best and best.save_jpg(file, 0.85) == OK:
+			made += 1
+		else:
+			printerr("Cannot save catalog picture: ", file)
 		o.free()
-		made += 1
 	print("catalog: %d of %d pictures" % [made, only.size()])
 
 

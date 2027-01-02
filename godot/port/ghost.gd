@@ -15,8 +15,8 @@ var _stands := false               # a page lay over the last picture
 var _since := 0.0                  # time since the copy was made, s
 
 
-## The layer the last picture is laid on.
-func _ready() -> void:
+## Own both nodes even when an off-tree scene is discarded before _ready.
+func _init() -> void:
 	_over.layer = LAYER
 	_over.visible = false
 	add_child(_over)

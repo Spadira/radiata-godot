@@ -1,5 +1,5 @@
 extends SceneTree
-## The title and the menu, by their own buttons:  -s port/menu_check.gd -- FILE-of-the-original [FOLDER for pictures]
+## The title and the menu, by their own buttons:  -s port/menu_check.gd -- FOLDER-of-saved-games-of-the-original [FOLDER for pictures]
 ## Loads a saved game, opens every page, changes a thing that is worn, throws one away, saves, goes back to the title and continues. Without a folder it runs without pictures too.
 
 var failed := 0  # how many tests failed
@@ -78,6 +78,8 @@ func _go() -> void:
 	await _press(title, "yes")
 	await _shot("sure")
 	await _press(title, "yes")
+	if title.above is PortSavePage and title.above.told:
+		await _press(title, "yes")  # acknowledge Loading complete
 	for i in 40:                                         # the page for saving grows dark first (save_page.gd close)
 		if not _field():
 			await create_timer(0.1).timeout

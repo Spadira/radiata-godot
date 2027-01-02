@@ -9,8 +9,11 @@ func _go() -> void:
 	await process_frame
 	_sides()
 	_both()
+	_departure()
 	_times()
+	_clock_pose()
 	_numbers()
+	_lesson_end()
 	_runs()
 	_turns_round()
 	_only_loaded()
@@ -37,6 +40,13 @@ func _sides() -> void:
 	foes[0].actor.gone = true
 	e.fled[foes[1]] = true
 	tell("11: one leader is defeated, the other has fled", e.step(f), 0)
+	foes[0].id = 2000
+	tell("11: a non-person cannot prevent flight", e.step(f), 0x810b)
+	foes[1].id = 1999
+	tell("2: person 1999 still counts", e._met(2, 0, f), false)
+	foes[1].id = 2001
+	tell("2: no people left", e._met(2, 0, f), true)
+	tell("7: an empty side has not fled", e._met(7, 0, f), false)
 	f.free()
 
 
@@ -62,6 +72,25 @@ func _both() -> void:
 	f.free()
 
 
+## A script removes a fighter without defeat before or during a side's escape.
+func _departure() -> void:
+	for when: int in [0, 30, 59]:
+		var f := _fight([GOBLIN, GOBLIN])
+		var e := PortFightEnd.new([[7, 0], [0, 0], [0, 0]])
+		var foes := f.fighters.filter(func(o: PortFight.Fighter) -> bool: return o.side == 1)
+		var first := 0
+		for i in 60:
+			if i == when:
+				(foes[0].actor as PortFighter).leaves()
+			if i == 0:
+				e.flee(f, 1)
+			if e.step(f) == 0x8107 and not first:
+				first = i + 1
+		tell("remaining foe flees after departure at %d" % when, first, 60)
+		tell("departure at %d is not a completed escape" % when, [e.runs(foes[0]), e.fled.has(foes[0]), e.fled.has(foes[1])], [false, false, true])
+		f.free()
+
+
 ## What the scripts read as the time left.
 func _times() -> void:
 	var e := PortFightEnd.new([[4, 120], [4, 90], [0, 0]])
@@ -71,13 +100,61 @@ func _times() -> void:
 	tell("overdue: below 0", e.left(), -2)
 
 
+## FightActor_Load writes the full difference, including outside the displayed minute range.
+func _clock_pose() -> void:
+	var f := _fight([GOBLIN])
+	f.end = PortFightEnd.new([[4, 6000], [0, 0], [0, 0]])
+	var clock := PortFightClock.open(data, Mods.new("", true), f)
+	if clock:
+		var times := [clock._mark._moves.time]
+		clock.step(60)
+		times.append(clock._mark._moves.time)
+		clock.step(-2)
+		clock.hold()
+		times.append(clock._mark._moves.time)
+		tell("clock before, within, and held after its range", times, [-60.0, 5880.0, 5942.0])
+		clock.free()
+	else:
+		tell("clock figure loaded", false, true)
+	f.free()
+
+
+func _lesson_end() -> void:
+	var f := _fight([GOBLIN])
+	var e := PortFightEnd.new()
+	var a := f.led.actor as PortFighter
+	a.notes.hit(1)
+	a.plan = PortFighter.ORDERED
+	tell("lesson waits while an ordered attack reports state 13", [a.state(), e._met(20, 1, f)], [13, false])
+	a.plan = PortFighter.NO_PLAN
+	a.notes.begins(1)
+	a._follows = true
+	var ended := e._met(22, 0, f)
+	tell("timeout still cancels the next disallowed blow", [ended, a._follows], [true, false])
+	f.led = null
+	tell("timeout does not require a fighter", e._met(21, 0, f), true)
+	f.free()
+
+
 ## Numbers no fight of the disc has.
 func _numbers() -> void:
 	var f := _fight([GOBLIN])
 	var e := PortFightEnd.new()
+	tell("32: percentage uses the low byte", e._met(32, 256, f), false)
+	f.led.actor.notes = null
+	for o in f.fighters:
+		if o.side != 0:
+			o.actor.gone = true
+	tell("16: opponents gone without combat notes", e._met(16, 0, f), true)
 	f.led.values.record["hp_limit"] = 0
 	f.led.values.record["hp"] = 0
 	tell("32: somebody with no HP at all to have", e._met(32, 50, f), true)
+	f.led.copy = 1
+	tell("32: actor lookup accepts any copy", e._met(32, 50, f), true)
+	f.led.copy = 0
+	f.led.actor.gone = true
+	tell("32: Jack left without defeat", e._met(32, 50, f), false)
+	f.led.actor.gone = false
 	f.led.actor.notes = PortFightNotes.new()
 	f.led.actor.notes.hit(1)
 	tell("20: the number has 16 bits", e._met(20, 65537, f), true)

@@ -5,6 +5,7 @@ extends PortPage
 
 const END := 10  # the line below the ten attacks
 
+static var _called_data := ""
 static var _called := {}  # data/battle/attack_names.json, read once
 
 var field: PortField
@@ -26,7 +27,8 @@ static func open(of: PortField) -> PortComboPage:
 
 ## Name and explanation of an attack with this kind of weapon.
 static func called(data: String, sort: int, attack: int) -> Array:
-	if not _called:
+	if _called_data != data or not _called:
+		_called_data = data
 		var path := data.path_join("battle/attack_names.json")
 		_called = PortKnown.take(path) if FileAccess.file_exists(path) else {none = {}}
 	var names: Array = _called.get("1", {}).get("0_%d" % sort, [])      # name and explanation in turn

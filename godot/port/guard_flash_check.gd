@@ -93,6 +93,6 @@ func _by_script() -> void:
 	for i in 200:
 		f.step()
 		part += int(a.clear > 0 and a.clear < 1)
-	var rows: Array = PortLasting._all["fades"]["%d_3_1" % PortPeople.file_of(TORTOISE)]["27"]
+	var rows: Array = f.lasting._all["fades"]["%d_3_1" % PortPeople.file_of(TORTOISE)]["27"]
 	tell("rounds in which the Metal Tortoise is half seen", part, int(rows[0][1]) - 1)
 	f.free()

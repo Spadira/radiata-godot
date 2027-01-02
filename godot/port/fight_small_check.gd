@@ -46,6 +46,14 @@ func _pays() -> void:
 func _keeps_his_combo() -> void:
 	var f := _fight()
 	var field := PortField.new()
+	# start attaches the field's camera, controls and people for teardown.
+	root.add_child(field)
+	field.people.show_figures = false
+	if not field.start(data, Mods.new("", false), "a3", 1):
+		tell("combo test field starts", false, true)
+		field.free()
+		f.free()
+		return
 	field.state = f._state
 	field.data = data
 	field.fight = f
@@ -136,4 +144,6 @@ func _go() -> void:
 	_looks_as_he_should()
 	_counts_once()
 	print("fight_small_check: %d WRONG" % wrong)
+	PortStock.clear()
+	await process_frame
 	quit(int(wrong > 0))

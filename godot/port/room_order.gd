@@ -24,8 +24,9 @@ static func of(data: String, id: String) -> Array:
 				var more: Dictionary = PortKnown.take(data.path_join(name))
 				for r: String in more:
 					_all[r] = _all.get(r, []) + more[r]
+	var result: Array = _all.get(id, [])
 	_reads.unlock()
-	return _all.get(id, [])
+	return result
 
 
 ## Gives the see-through parts of a room and the walls that fade before the camera their drawing layers; a material that others use as well becomes one of their own for it. Done while the

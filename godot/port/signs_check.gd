@@ -127,6 +127,7 @@ func _go() -> void:
 	_rounds(1)
 	_say(not _has(jack, PortSigns.CONFUSED), "confusion ends with the fight, and its sign")
 	print("signs_check: %d WRONG" % _wrong)
+	PortStock.clear()  # Standalone checks bypass main._exit_tree().
 	quit(int(_wrong > 0))
 
 

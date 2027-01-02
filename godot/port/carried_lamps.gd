@@ -30,9 +30,7 @@ var _next := FIRST                 # number for the next lamp
 
 ## The file as it is; {} = there is none, and nobody carries a lamp.
 static func known(data: String) -> Dictionary:
-	if _all == null:
-		var path := data.path_join("carried_lamps.json")
-		_all = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else {}
+	_all = PortKnown.json(PortKnown.tried(data.path_join("carried_lamps.json")))
 	return _all
 
 

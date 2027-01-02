@@ -54,7 +54,10 @@ static func of_body(data: String, mods: Mods, file: String) -> PortMarkSparks:
 	if not knows(data, file):
 		return null
 	var s := open(data, mods, file)
-	if not s or not s.particles:
+	if not s:
+		return null
+	if not s.particles:
+		s.free()  # open() can return a tracks-only node. No body will adopt it.
 		return null
 	if not _bodies:
 		_bodies = PortKnown.json(data.path_join("figure_sparks.json")).duplicate()
@@ -115,11 +118,11 @@ func body_step(moves: PortMoves, always: float, at: Array[Transform3D], gives: b
 		_key = key
 		_tracks = {0: _opened(_bodies.get(key.get_slice(" ", 0), {}).get(key.get_slice(" ", 1), {}))}
 	var over := _always
-	if moves.laid():                                       # a script's one ends the endless one for good (Player_StartSecond); the last values stay
+	if moves.showing_second():                                       # a script's one ends the endless one for good (Player_StartSecond); the last values stay
 		_always = {}
 		over = {}
 		var laid := moves.own_laid
-		if laid and laid.runs():
+		if laid and laid.showing():
 			always = laid.time()
 			if not _laid.has(laid.number):
 				_laid[laid.number] = _opened(_bodies.get(_set, {}).get(str(laid.number), {}))

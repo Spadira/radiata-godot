@@ -562,6 +562,13 @@ func _write(p: Piece, at: Vector2) -> void:
 		if pass_of == 0 and not p.shadow:
 			continue
 		for l: Array in all:
+			if l.size() == 3:
+				var offset: Vector2 = l[1] + (p.shadow if pass_of == 0 else Vector2.ZERO)
+				var pos := size / 2 + (p.at + at + offset) * unit()
+				draw_set_transform(pos, -p.turn, high * unit())
+				draw_string(ThemeDB.fallback_font, Vector2(0, 24) - p.middle, l[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 22, tone * 0.5)
+				draw_set_transform(Vector2.ZERO)
+				continue
 			_piece(p.picture if p.picture else _letters.picture, p, at + l[1] + (p.shadow if pass_of == 0 else Vector2.ZERO), l[0], Vector2(PortLetters.CELL, PortLetters.CELL), [tone, tone, tone, tone], high, 0.0)
 
 
@@ -586,6 +593,8 @@ func laid(p: Piece, text: String) -> Array:
 			var cut := _letters.cut(l)
 			if cut[0].x >= 0:
 				out.append([cut[0], Vector2(x, y)])
+			elif Mods.content.language_pack and not l.strip_edges().is_empty():
+				out.append([cut[0], Vector2(x, y), l])
 			x += whole_dots(cut[1], p.scale.x)
 	return out
 

@@ -28,6 +28,8 @@ func _run() -> void:
 	_moving_pictures()
 	_stands()
 	_second()
+	_motion_end()
+	_figure_tracks()
 	_colours()
 	_pull()
 	_people()
@@ -67,14 +69,19 @@ func _moving_pictures() -> void:
 	l._files[FLAT] = 7
 	for how: Array in [["its own number", FLAT << 2, 2, 0], ["another number of the file", FLAT << 2, 1, 1], ["a place without a file: all", 0, 2, 0], ["no number: all", FLAT << 2, 0, 0]]:
 		l.clear()
-		for s: PortLayers.Sheet in l._mix:
-			s.things[0].runs.clear()
-		l.command(0x64, FLAT << 2, PackedInt64Array([2]))
-		tell("a moving picture runs", [l._moving.size(), l._mix[0].things[0].runs.size()], [1, 1])
+		# File 7, animation 2 turns the second sprite at frames 0 and 12.
+		var p: PortFlat.Piece = l._all[0][4]
+		p.turn = 0.0
+		var old := p.at
+		l.command(0x62, 0, PackedInt64Array([1024, 1]))  # sprite 0 moves to the additive batch
+		l.command(0x64, FLAT << 2 | 0x80, PackedInt64Array([3 << 16 | 2, 0xfffe]))
+		tell("first sprite and signed shift", [l._all[0][2].at, p.at - old, p.place], [Vector2.ZERO, Vector2(-2, -2), FLAT])
+		tell("a moving picture runs", [l._moving.size(), is_equal_approx(p.turn, 0.5236)], [1, true])
 		l.command(0x65, how[1], PackedInt64Array([how[2]]))
-		tell("stopped by " + how[0], [l._moving.size(), l._mix[0].things[0].runs.size()], [how[3], how[3]])
+		for i in 12:
+			l.step()
+		tell("stopped by " + how[0], [l._moving.size(), is_equal_approx(p.turn, 0.40143 if how[3] else 0.5236)], [how[3], true])
 	l.clear()
-	l._mix[0].things[0].runs.clear()
 	l.command(0x64, FLAT << 2, PackedInt64Array([48 << 16 | 2]))
 	tell("one that would fill the layer to its last sprite does not begin", l._moving.size(), 0)
 	l.free()
@@ -112,6 +119,95 @@ func _second() -> void:
 	m.step(0)
 	tell("it stands while the clock does", m._second_time, 0.0)
 	m.end_second()
+	var ring := PortMoves.open(f.data, "1781")
+	var own := ring.own_laid
+	own.play(2, 0, 3, 0, 1)
+	var samples := []
+	for i in 5:
+		ring.step()
+		ring.pose()
+		if ring.showing_second():
+			samples.append([own.time(), ring.laid()])
+	tell("figure overlay releases the actor on its final picture", samples, [[0.0, true], [1.0, true], [2.0, true], [3.0, false]])
+	own.play(2, 1, 3, -1, 1)
+	samples.clear()
+	for i in 6:
+		ring.step()
+		samples.append(own.time())
+	tell("repeat keeps the endpoint", samples, [1.0, 2.0, 3.0, 2.0, 3.0, 2.0])
+	ring.step(0)
+	tell("paused figure keeps the sample", own.time(), 2.0)
+	tell("whole multiples land on the endpoint", PortMoves.repeat_time(9, 1, 3), 3.0)
+	tell("reversed interval cannot spin", PortMoves.repeat_time(5, 4, 3), 3.0)
+	own.end()
+	var actor := PortActor.new()
+	actor.moves = ring
+	actor.stop_moving()
+	own.play(2, 0, 1, 0, 1)
+	actor._advance()
+	actor._advance()
+	tell("stopped primary still advances its overlay", [ring.halted, own.time(), ring.laid()], [true, 1.0, false])
+	actor._advance()
+	tell("terminal overlay released while primary stays stopped", ring.showing_second(), false)
+
+
+## Motion_SetValues commits Euler angles at Z, and handles both texture shifts.
+func _figure_tracks() -> void:
+	var m := PortMoves.empty()
+	m.place.resize(256)
+	m.size.resize(256)
+	m.turn.resize(256)
+	var before := Quaternion(Vector3.UP, 0.723)
+	for row: Array in [["2206", [74, 75, 77, 78], false], ["2274", [7], false], ["1323", [38], true]]:
+		var laid := PortLaidMoves.open(f.data, row[0])
+		laid.play(1, 15)
+		var own := PortOwn.new()
+		own._tracks = laid._tracks
+		m.turn.fill(before)
+		own.lay(m, 15)
+		for node: int in row[1]:
+			tell("automatic rotation %s node %d" % [row[0], node], not m.turn[node].is_equal_approx(before), row[2])
+		m.turn.fill(before)
+		laid.pose(m)
+		for node: int in row[1]:
+			tell("scripted rotation %s node %d" % [row[0], node], not m.turn[node].is_equal_approx(before), row[2])
+	var shifted := PortLaidMoves.open(f.data, "1243")
+	shifted.play(1, 100)
+	shifted.pose(m)
+	tell("1243 second texture shift at its midpoint", shifted._slides.get(83, {}).get("stream"), Vector2(1, 0))
+
+
+## Player_Advance stops travel at the ordered end and carries excess time into a repeat.
+func _motion_end() -> void:
+	var a := PortActor.new()
+	var m := PortMoves.empty()
+	a.moves = m
+	a.ground = PortGround.new()
+	a.go([[Vector3(0, 0, 1), 1.0, 2, 0, 0, 0.0], [Vector3(100, 0, 1), 5.0, 1, 0, 0, 0.0]], false, 4 | 8)
+	a.to = 0
+	a._walk_route(Vector3.ZERO)
+	tell("new waypoint speed with the approach direction", a.at, Vector3(0, 0, 5))
+	a.to = -1
+	var clip := PortMoves.Move.new()
+	clip.length = 10
+	clip.way = PortTrack.open(["line", 0, 0, [[0, 0, 0, 0], [10, 10, 0, 0]]])
+	m.moves[2] = clip
+	a.play(2, 0, 1, 0, true, true, true, {"from": 1.0, "until": 3.0, "speed": 3.0})
+	tell("ordered cutoff limits travel", a._advance(), Vector3(2, 0, 0))
+	m.turned = 0.5
+	m.step(0)
+	tell("paused tick preserves glide velocity and turn", [m._last, m.turned], [Vector3(2, 0, 0), 0.5])
+	a.play(2, 0, 1, -1, true, true, true, {"from": 1.0, "until": 3.0, "speed": 3.0})
+	tell("repeat carries the remaining distance from its own start", [a._advance(), m.time, a.again], [Vector3(3, 0, 0), 2.0, -1])
+	a.motion_speed = 6
+	tell("several repeats in one tick", [a._advance(), m.time, a.again], [Vector3(6, 0, 0), 2.0, -1])
+	a.play(2, 0, 1, 2, true, true, true, {"from": 1.0, "until": 3.0, "speed": 9.0})
+	tell("finite repeats stop at the last endpoint", [a._advance(), m.time, a.again, m.ended], [Vector3(6, 0, 0), 3.0, 0, true])
+	a.play(2, 0, 0, -1, true, true, true, {"from": 0.0})
+	a.play(2, 0, 0, 0, false)
+	tell("script has another movement waiting", a.waiting.size(), 1)
+	a.let_go()
+	tell("control returned without a stale movement order", [a.under_orders(), a.again, a.with_order], [false, 0, {}])
 
 
 ## Command 32 (ObjectFade_Colour): a new colour for one part leaves the change of the others going.

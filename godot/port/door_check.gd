@@ -3,6 +3,9 @@ extends SceneTree
 ## godot --headless -s port/door_check.gd -- [every nth room] [first]        or: -- room=1f
 
 
+const MAX_ROUNDS := 2400  # Room 90 door 5 still has a visitor walking at round 900.
+
+
 ## Every door of the chosen rooms; stops by itself after 50 s. Prints how many he got through and why not at the others.
 func _init() -> void:
 	var data := ProjectSettings.globalize_path("res://").path_join("../data").simplify_path()
@@ -87,7 +90,7 @@ func _init() -> void:
 				var opened := 0
 				var said := false
 				var last := 0
-				for i in 900:
+				for i in MAX_ROUNDS:
 					var t := Time.get_ticks_usec()
 					people.message.step(i % 16 == 15)
 					jack.live()
@@ -105,12 +108,12 @@ func _init() -> void:
 						break
 					if only and i < 12:
 						print("   round %d at %d waits %s, v0 %d, flag 0 %d, 63 %d, bits %x, message %s" % [i, r.pc, r.waits, people.scripts.read(0x3e8, r), state.flags[0], state.flags[0x63], people.value(1, 0x18), people.message.answer])
-					if not r.pc and people.scene >= 0 and i < 899 and (state.flags[0] or people.message.up or people.scripts.running(1, -1)):
+					if not r.pc and people.scene >= 0 and i < MAX_ROUNDS - 1 and (state.flags[0] or people.message.up or people.scripts.running(1, -1)):
 						continue                                 # the scene that refuses him
 					if not r.pc:
 						why = ("refused with a scene" if said and not state.flags[0] and not state.flags[0x63] else "scene %d does not end well" % people.scene) if people.scene >= 0 else "refused with words" if said else "script ended at " + str(last)
 						break
-					if i == 899:
+					if i == MAX_ROUNDS - 1:
 						why = "hangs at %d %s" % [r.pc, r.waits]
 			if only:
 				print("door %d script %d: %s, Jack at %s, dark %.1f" % [n, d[1], why if why else "through", jack.at.snappedf(1), people.dark])
@@ -120,4 +123,6 @@ func _init() -> void:
 	for why: String in bad:
 		print("  %s: %d %s" % [why, bad[why].size(), bad[why].slice(0, 12)])
 	print("noises: played ", people.sound.played, " (0 always there, r room, a b c loaded), not found ", people.sound.missed)
+	people.free()
+	PortStock.clear()
 	quit()

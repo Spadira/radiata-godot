@@ -191,10 +191,11 @@ func _go() -> void:
 				when.append("%d: %.1f" % [i, all[i]])
 		var late := when.size()
 		all.sort()
-		all.append(all[-1] if all else 0.0)                 # a film that does not open has none
+		var middle := all[all.size() / 2] if all else 0.0
+		var longest := all[-1] if all else 0.0
 		var good := all.size() > 60 and late <= FEW
 		wrong += int(not good)
-		print("%s  %s, %s: %d pictures, middle %.1f ms, longest %.1f, over %d ms: %d %s" % ["ok   " if good else "WRONG", f.get_file(), "read ahead" if ahead else "plain", all.size(), all[all.size() / 2], all[-1], LATE, late, ", ".join(when).left(120)])
+		print("%s  %s, %s: %d pictures, middle %.1f ms, longest %.1f, over %d ms: %d %s" % ["ok   " if good else "WRONG", f.get_file(), "read ahead" if ahead else "plain", all.size(), middle, longest, LATE, late, ", ".join(when).left(120)])
 		player.queue_free()
 		await process_frame
 	print("film_pace_check: %d WRONG" % wrong)

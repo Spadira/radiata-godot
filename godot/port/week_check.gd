@@ -34,11 +34,13 @@ func _go() -> void:
 
 
 ## Loads a game into a field of its own.
-func _load(d: Dictionary) -> PortField:
-	var f := PortField.new()
-	root.add_child(f)
-	f.set_physics_process(false)
-	return PortSave.go_on(root, d, data, field.mods, f)
+func _load(d: Dictionary, replace := false) -> PortField:
+	var loaded := PortSave.go_on(root, d, data, field.mods, field if replace else null)
+	if loaded:
+		loaded.set_physics_process(false)  # play() advances the clock by hand.
+	else:
+		tell("day snapshot loads", false, true)
+	return loaded
 
 
 ## The night that leads to this day, then the day until ten in the evening.
@@ -51,13 +53,18 @@ func _one_day(day: int) -> void:
 			field.people.days.wake(0x0700, 1)                                                 # the bed, with its scene
 			await play(4000, func() -> bool: return s.clock / PortState.DAY != before and field.people.days.night == 0)
 		2:                                                                                   # in the middle of the evening the game is saved and loaded, then midnight
-			field = _load(JSON.parse_string(JSON.stringify(PortSave.take(field))))
+			var loaded := _load(JSON.parse_string(JSON.stringify(PortSave.take(field))), true)
+			if not loaded:
+				return
+			field = loaded
 			s = field.state
 			await play(20000, func() -> bool: return s.clock / PortState.DAY != before)
 	await play(5)
 	var kind: String = ["midnight", "bed", "loaded, midnight"][day % 3]
 	tell("%s: one day later" % kind, s.clock / PortState.DAY, before + 1)
 	other = _load(JSON.parse_string(JSON.stringify(PortSave.take(field))))
+	if not other:
+		return
 	var last := {}                    # who was elsewhere the time before
 	var asked := 0
 	var apart := {}                   # person -> [times]

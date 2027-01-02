@@ -3,6 +3,7 @@ extends Node3D
 ## What a fighter holds: weapons and shields are figures of their own and hang on a node of his (Worn_Attach and Worn_Switch of the game).
 ## battle/held.json of tools/export_fight_show.py says which figure and which node a thing has.
 
+static var _held_root := ""
 static var _held := {}  # thing -> [figure, second figure (not used here), node]
 
 var _arms: Array = []              # [figure, number of the node in his tree, its own movement or null] each
@@ -14,17 +15,23 @@ var _folder := ""
 var _mods: Mods
 
 
-## Number of the figure of a thing, 0 = it has none.
-static func figure_of(folder: String, thing: int) -> int:
+static func _select_data(folder: String) -> void:
+	if folder != _held_root:
+		_held_root = folder
+		_held = {}
 	if not _held and FileAccess.file_exists(folder.path_join("battle/held.json")):
 		_held = PortKnown.json(folder.path_join("battle/held.json"))
+
+
+## Number of the figure of a thing, 0 = it has none.
+static func figure_of(folder: String, thing: int) -> int:
+	_select_data(folder)
 	return int(_held.get(str(thing), [0])[0])
 
 
 ## worn: his things, moves: his bones. What has no figure or no node on him is left out.
 static func open(folder: String, mods: Mods, worn: Array, moves: PortMoves) -> PortWeapons:
-	if not _held and FileAccess.file_exists(folder.path_join("battle/held.json")):
-		_held = PortKnown.json(folder.path_join("battle/held.json"))
+	_select_data(folder)
 	var w := PortWeapons.new()
 	w._worn = worn
 	w._folder = folder

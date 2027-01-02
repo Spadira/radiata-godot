@@ -132,6 +132,9 @@ func _plays(skips: bool) -> int:
 		_round()
 		n += 1
 		free = 0 if field.skip._is_held() or field.people.scripts.running(1, -1) and field.state.flags[0] else free + 1
+	if n >= MOST and free < ENDS and not ends:
+		wrong += 1
+		print("WRONG  scene exceeded the round limit (skipping: %s)" % skips)
 	return n
 
 

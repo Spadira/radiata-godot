@@ -588,6 +588,7 @@ func _go_save(f: PortField) -> void:
 	var error := PortSave.write(place, PortSave.take(f))
 	if error:
 		watch.wrong("saving: " + error)
+		return
 	watch.counts.saved += 1
 
 
@@ -658,6 +659,9 @@ func _go_party(f: PortField) -> void:
 		for k: String in JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else {}:
 			if int(k) > 1 and PortRecords.of(f.state, data, int(k)):
 				_friends.append(int(k))
+	if not _friends:
+		watch.wrong("party: no friends with records")
+		return
 	for i in 6:
 		PortRecords.set_value(f.state, data, int(one_of(_friends)), PortPartyChoice.FRIEND, 1)
 	var c := PortPartyChoice.of(f.state, data)

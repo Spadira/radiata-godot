@@ -64,7 +64,7 @@ static func sizes(file: int, balls: Array, over: int, movement: int, time: float
 ## The parts of its tree of shapes at this time of this movement; movement 0 or one it does not have = as those before have left it, or as the figure is made. before: [[movement, picture
 ## it was left at], ..] in their order; what a later one does not name stays as they put it. Every one that is asked for has its own pose, although all of a file share one figure here. balls: the shapes of missiles.json. Without a file of the figure {}: then they stand where the figure stands.
 static func at(folder: String, file: int, balls: Array, movement: int, time: float, before: Array = []) -> Dictionary:
-	var key := [file, movement, int(time), before.duplicate()]
+	var key := [folder, file, movement, int(time), before.duplicate()]
 	if _places.has(key):
 		return _places[key]
 	var out := {}
@@ -87,11 +87,12 @@ static func at(folder: String, file: int, balls: Array, movement: int, time: flo
 
 ## The figure's parts and movements, opened once.
 static func _moves_of(folder: String, file: int) -> PortMoves:
-	if not _figures.has(file):
+	var key := [folder, file]
+	if not _figures.has(key):
 		var m: PortMoves = null
 		if FileAccess.file_exists(folder.path_join("persons/%d/person.gltf" % file)):      # most have no movements of their own, only those of a missile (set 5.1)
 			m = PortMoves.open(folder, str(file))
 			if m and FileAccess.file_exists(folder.path_join("moves/%d_5_1.json" % file)):
 				m.add(folder, 0, "%d_5_1" % file)
-		_figures[file] = m
-	return _figures[file]
+		_figures[key] = m
+	return _figures[key]

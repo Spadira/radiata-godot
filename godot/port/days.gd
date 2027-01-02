@@ -129,7 +129,10 @@ func new_day() -> void:
 	for who: int in people._book:                        # what each is doing now (value 11 hex) ends
 		people._book[who].erase(0x11)
 	state.flags[0x144] = 0
+	state.previous_plans.clear()
 	for one: PortPeople.One in people.ones.values():         # the story director too: his script of the night gives him the plan of this side of the story
+		if one.number and one.id >= 0 and one.id < PortRecords.PEOPLE:
+			state.previous_plans[one.id] = one.number
 		var stays := people.in_scene(one)
 		if stays:
 			people.scripts.stop_all_of(one.id)
@@ -221,31 +224,39 @@ func party(who: int, how: int, stays: bool) -> void:
 
 ## Command 19: gives, takes, names or empties. The answer is how many it really were.
 func things(who: int, bits: int, a: PackedInt64Array, r: PortScripts.Run) -> int:
+	if who < 0 or who >= PortRecords.PEOPLE:             # Cmd19_Items has no inventory record for this actor
+		return -1
 	var has: Dictionary = state.things.get_or_add(who, {})
 	var how := bits >> 1 & 3
 	if how == 3 or not a:
 		has.clear()
 		state.lies.erase(who)
 		state.worn.erase(who)
+		state.worn_slots.erase(who)
 		state.marks.erase(who)
+		state.lent.erase(who)
 		return 0
 	var item := int(a[0]) & 0xffff
 	var many := int(a[0]) >> 16 & 0xffff
 	if bits & 0x80:
 		many = people.scripts.read(many, r)
+	if how != 2 and bits & 0x40:
+		item = people.scripts.read(item, r)
+	item = people.scripts.thing(item, r)                 # Cmd19 resolves the low word even for a destination variable
 	if how == 2:
 		var there := PortPersonValues.thing_at(state, people.data, who, many)
 		people.scripts.write(item, there, r)
 		return 0 if there else -2
-	if bits & 0x40:
-		item = people.scripts.read(item, r)
-	item = people.scripts.thing(item, r)                 # a buyer names what he takes by a variable of his script
 	var moved := PortBag.add(state, people.data, who, item, many if how == 0 else -many)
 	if bits & 0x20 and how == 0 and a.size() > 1 and int(a[1]) & 1 and has.has(item):       # it may be left behind when they are defeated
-		state.marks.get_or_add(who, {})[item] = true
+		var slots := PortBag.marked(state, who, item).duplicate()
+		if 0 not in slots:
+			slots.push_front(0)
+		state.marks.get_or_add(who, {})[item] = slots
 	if how == 1:
 		PortBonus.renew(state, people.data, who)
-	return moved
+	# Cmd19 reports the signed inventory delta in the requested direction.
+	return -moved if many < 0 else moved
 
 
 ## Command 1a: a thing in or out of use. 1 = in use, and what they wear of the same group is taken off; more = in use as well (Person_UseSkill).
@@ -265,11 +276,13 @@ func wear(who: int, bits: int, w: int, r: PortScripts.Run = null) -> void:
 		for n: int in on.keys():
 			if _groups_of_things.get(n, 0) == _groups_of_things.get(item, 0):
 				on.erase(n)
+				state.worn_slots.get(who, {}).erase(n)
 	if how:
 		on[item] = maxi(state.wears(who, item), 1)
 		_look_of(who, item)
 	else:
 		on.erase(item)
+		state.worn_slots.get(who, {}).erase(item)
 	PortBonus.renew(state, people.data, who)
 
 

@@ -39,7 +39,7 @@ def main():
             some = {n: v for n, v in F.shown(b).items() if 'solid' in v and not n.upper().startswith('SHADOW')}
             if some:
                 out.setdefault(file, {})[number] = some
-    if not out:
+    if not glob.glob(a.disc + '/kods/*'):
         sys.exit('No such part was found: is the folder of the disc right?')
     os.makedirs(a.out + '/battle', exist_ok=True)
     with open(a.out + '/battle/parts_own.json', 'w', encoding='utf8', newline='\n') as f:

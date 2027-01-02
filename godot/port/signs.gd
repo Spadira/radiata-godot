@@ -573,7 +573,7 @@ func _look_at_links() -> void:
 				_boxes[l].mark.clear = 0.0
 				_boxes[l].mark.play(1)
 		elif l.number == PortLinks.CIRCLE and l.step == 3:
-			var still := l.all().all(func(m: PortFighter) -> bool: return m.state() == 1 and not l.leaps.has(m))
+			var still := PortLinks.circle_ready(l)
 			var was: Array = _rest.get_or_add(l, [false, 0.0])
 			was[1] -= 1
 			if still and not was[0] and was[1] <= 0:

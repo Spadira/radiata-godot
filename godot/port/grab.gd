@@ -10,7 +10,12 @@ const COMES := 3.0                 # cm a round he draws near
 const PUSH := 10.0                 # speed with which he is thrown off at the end
 const PUSH_UP := 50.0              # degrees
 
-static var folder := ""             # of the data
+static var folder := "":
+	set(value):
+		if folder != value:
+			_high.clear()
+			_bodies.clear()
+			folder = value
 static var _high := {}             # person -> height of his body, cm, read once
 static var _bodies := []           # the two files with it
 
@@ -43,9 +48,7 @@ static func begin(who: PortFighter, whom: PortFighter) -> bool:
 	g._comes_in = g._from.distance_to(g._to) / COMES
 	who.grab = g
 	who.effects.cure()
-	for f: PortFighter in who.around:                    # who aimed at him aims at nobody
-		if f.target == who:
-			f.target = null
+	who.lose_from_sight()  # Grab_Begin clears only people targeting the holder.
 	who.hang_on()
 	return true
 

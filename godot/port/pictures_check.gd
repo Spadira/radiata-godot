@@ -139,4 +139,4 @@ func _ways() -> void:
 			got += str(PortPictures.step_of(m, t))
 		_say(got == x[1], "way %d: %s, should be %s" % [x[0], got, x[1]])
 	m.end = 2
-	_say(PortPictures.step_of(m, -1) == 0, "a film that stays begins before its beginning")
+	_say(PortPictures.step_of(m, -1) == 1, "PictureStrip_Choose reads negative time as unsigned before selecting the final picture")

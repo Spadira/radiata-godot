@@ -50,33 +50,32 @@ class Bits:
         self.data, self.at = data, at + 4
         self.code, self.low, self.range = int.from_bytes(data[at:at + 4], 'big'), 0, MASK
 
-    def shift(self, new_range):
-        self.code = (self.code << 8 | self.data[self.at]) & MASK
-        self.at += 1
-        self.low = self.low << 8 & MASK
-        self.range = new_range
-
-    def settle(self):
-        while (self.low ^ (self.low + self.range & MASK)) < 1 << 24:
-            self.shift(self.range << 8 & MASK)
-        while self.range < 1 << 16:
-            self.shift((-self.low & 0xffff) << 8)
-
-    def raw(self, bits):
-        self.range >>= bits
-        value = (self.code - self.low & MASK) // self.range
-        self.low = self.low + value * self.range & MASK
-        self.settle()
-        return value
-
-    def number(self, table):
-        self.range >>= 14
-        s = table.symbol_at[(self.code - self.low & MASK) // self.range]
-        self.low = self.low + table.below[s] * self.range & MASK
-        self.range = self.range * table.each[s] & MASK
-        self.settle()
-        v = 254 + self.raw(8) if s == 254 else self.raw(13) if s == 255 else s
-        return -(v + 1 >> 1) if v & 1 else v >> 1
+    def numbers(self, table, many):
+        """The next numbers of the file. All in one loop, because there are forty million of them."""
+        data, at, code, low, width = self.data, self.at, self.code, self.low, self.range
+        symbol_at, below, each, out = table.symbol_at, table.below, table.each, []
+        for _ in range(many):
+            width >>= 14
+            s = symbol_at[(code - low & MASK) // width]
+            low = low + below[s] * width & MASK
+            width = width * each[s] & MASK
+            more = 8 if s == 254 else 13 if s == 255 else 0             # such a symbol is followed by plain bits
+            while True:
+                while (low ^ (low + width & MASK)) < 0x1000000:
+                    code, low, width = (code << 8 | data[at]) & MASK, low << 8 & MASK, width << 8 & MASK
+                    at += 1
+                while width < 0x10000:
+                    code, low, width = (code << 8 | data[at]) & MASK, low << 8 & MASK, (-low & 0xffff) << 8
+                    at += 1
+                if not more:
+                    break
+                width >>= more
+                value = (code - low & MASK) // width
+                low = low + value * width & MASK
+                s, more = value + 254 if more == 8 else value, 0
+            out.append(-(s + 1 >> 1) if s & 1 else s >> 1)
+        self.at, self.code, self.low, self.range = at, code, low, width
+        return out
 
 
 # Section 6b: the rotations at the borders of the bands. -.7 and -.2 are the game's own numbers.
@@ -96,42 +95,46 @@ def window():
 
 
 def spectrum(scales, numbers):
-    """Sections 6a and 6b: 32 bands of 32 values."""
-    out = np.zeros(1024)
-    base = 511 / 512 if scales[0] == 0 else 2 ** (-scales[0] / 4)
-    for band in range(27):
-        if scales[1 + band]:
-            size = np.abs(numbers[band]) * base * 2.0 ** -scales[1 + band] * 512
-            place = np.minimum(size.astype(int), 511)
-            value = POWERS[place] + (size - place) * (POWERS[place + 1] - POWERS[place])    # the game's table with straight lines
-            out[32 * band:32 * band + 32] = np.sign(numbers[band]) * value
+    """Sections 6a and 6b for many frames: scales [frame][28], numbers [frame][27][32] -> [frame][32 bands][32 values]"""
+    out = np.zeros((len(scales), 1024))
+    bases = np.array([511 / 512 if s == 0 else 2 ** (-s / 4) for s in scales[:, 0].tolist()])
+    sizes = np.array([2.0 ** -s if s else 0 for s in scales[:, 1:].ravel().tolist()]).reshape(len(scales), 27, 1)
+    size = np.abs(numbers) * bases[:, None, None] * sizes * 512
+    place = np.minimum(size.astype(int), 511)
+    value = POWERS[place] + (size - place) * (POWERS[place + 1] - POWERS[place])         # the game's table with straight lines
+    out[:, :27 * 32] = (np.sign(numbers) * value).reshape(len(scales), -1)
     for border in range(32, 28 * 32, 32):
-        upper, lower = out[border - 1 - SIXTEEN], out[border + SIXTEEN]
-        out[border - 1 - SIXTEEN], out[border + SIXTEEN] = upper * CS - lower * CA, lower * CS + upper * CA
-    return out.reshape(32, 32)
+        upper, lower = out[:, border - 1 - SIXTEEN], out[:, border + SIXTEEN]
+        out[:, border - 1 - SIXTEEN], out[:, border + SIXTEEN] = upper * CS - lower * CA, lower * CS + upper * CA
+    return out.reshape(-1, 32, 32)
 
 
 class Channel:
     def __init__(self):
         self.scales = [0] * 28                                  # of the frame before
-        self.memory = np.zeros(1024)                            # of the filter; it is kept from frame to frame
+        self.memory = np.zeros((15, 64))                        # of the filter, the oldest first; it is kept from frame to frame
 
     def read(self, bits, table, differences):
-        scales = [bits.number(table) for _ in range(28)]
+        """the numbers of one frame: (scales, [27][32])"""
+        scales = bits.numbers(table, 28)
         if differences:
             scales = [(a + b + 0x8000 & 0xffff) - 0x8000 for a, b in zip(scales, self.scales)]
         self.scales = scales
-        self.numbers = [np.array([bits.number(table) for _ in range(32)]) if scales[1 + band] else None for band in range(27)]
+        numbers, heard = np.zeros((27, 32), int), [band for band in range(27) if scales[1 + band]]
+        numbers[heard] = np.array(bits.numbers(table, 32 * len(heard)), int).reshape(-1, 32)
+        return scales, numbers
 
-    def samples(self, gain, shape):
-        parts = COSINES @ spectrum(self.scales, self.numbers).T / 4                         # [time][band]
-        out = np.empty(1024)
-        for t in range(32):
-            self.memory = np.concatenate([MATRIX @ parts[t], self.memory[:960]])
-            m = self.memory.reshape(8, 128)
-            out[32 * t:32 * t + 32] = (np.hstack([m[:, :32], m[:, 96:]]).reshape(-1) * shape).reshape(16, 32).sum(0)
+    def samples(self, frames, gain, shape):
+        """Sections 6c and 6d for frames that follow each other: what read() gave -> their samples one after the other"""
+        parts = COSINES @ spectrum(np.array([s for s, _ in frames]), np.array([n for _, n in frames])).transpose(0, 2, 1) / 4       # [frame][time][band]
+        mixed = np.concatenate([self.memory, parts.reshape(-1, 32) @ MATRIX.T])          # [time][64], from 15 times earlier on
+        self.memory, many = mixed[-15:], len(mixed) - 15
+        out = np.zeros((many, 32))
+        for k in range(16):                                     # in turn the first quarter of a step and the last of the one before
+            row = mixed[15 - k:15 - k + many]
+            out += (row[:, 32:] if k & 1 else row[:, :32]) * shape[32 * k:32 * k + 32]
         out *= gain
-        return np.clip(np.trunc(out + np.where(out < 0, -.5, .5)), -32768, 32767).astype(int)
+        return np.clip(np.trunc(out + np.where(out < 0, -.5, .5)), -32768, 32767).astype(int).reshape(-1)
 
 
 class Piece:
@@ -147,32 +150,38 @@ class Piece:
             self.places.append(at)
             at += (struct.unpack_from('<H', data, at + 2)[0] & 0x7fff) + 8
 
-    def frame(self, n, gain=32767):
-        """1024 samples for left and right. Frames have to be asked for in order, or from one with whole scale numbers."""
+    def read(self, n):
+        """what is in frame n, for both channels. Frames have to be asked for in order, or from one with whole scale numbers."""
         at = self.places[n]
         length, = struct.unpack_from('<H', self.data, at + 2)
         bits = Bits(self.data, at + 8)
-        for channel in self.channels:
-            channel.read(bits, self.table, length >> 15)
+        out = [channel.read(bits, self.table, length >> 15) for channel in self.channels]
         assert bits.at == at + (length & 0x7fff) + 8, 'frame %d was not read to its end' % n
-        left, right = (channel.samples(gain, self.shape) for channel in self.channels)
-        if self.head.joint:
-            left, right = np.clip(left + right, -32768, 32767), np.clip(left - right, -32768, 32767)
-        return np.stack([left, right], 1)
+        return out
+
+    def frames(self, which, gain=32767):
+        """samples for left and right of the frames in `which`, 1024 for each; a hundred at once, which is much faster than one by one"""
+        out, which = [], list(which)
+        for i in range(0, len(which), 100):
+            some = [self.read(n) for n in which[i:i + 100]]
+            left, right = (channel.samples([x[side] for x in some], gain, self.shape) for side, channel in enumerate(self.channels))
+            if self.head.joint:
+                left, right = np.clip(left + right, -32768, 32767), np.clip(left - right, -32768, 32767)
+            out.append(np.stack([left, right], 1))
+        return np.concatenate(out)
 
     def play(self, again=0, frames=None):
         """All samples; `again` = how many times more from the start of the loop, with the filter's memory kept."""
         last_frame, last_sample = self.head.frames - 1, struct.unpack_from('<H', self.data, 0xe)[0]
         loop_frame, loop_sample = struct.unpack_from('<2H', self.data, 8)
         if frames:
-            return np.concatenate([self.frame(n) for n in range(min(frames, len(self.places)))])
-        out = [self.frame(n) for n in range(last_frame + 1)]
-        out[-1] = out[-1][:last_sample + 1]
+            return self.frames(range(min(frames, len(self.places))))
+        short = 1023 - last_sample                                                       # of the last frame this much is not heard
+        out = [self.frames(range(last_frame + 1))]
+        out[-1] = out[-1][:len(out[-1]) - short]
         for _ in range(again if self.head.loop() else 0):
-            turn = [self.frame(n) for n in range(loop_frame - 1, last_frame + 1)]    # the head counts frames from 1
-            turn[-1] = turn[-1][:last_sample + 1]
-            turn[0] = turn[0][loop_sample:]
-            out += turn
+            turn = self.frames(range(loop_frame - 1, last_frame + 1))                     # the head counts frames from 1
+            out.append(turn[loop_sample:len(turn) - short])
         return np.concatenate(out)
 
 

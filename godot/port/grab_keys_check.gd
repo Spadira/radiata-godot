@@ -55,6 +55,7 @@ func _field() -> PortField:
 		await physics_frame
 		if field.fight and i > 60:
 			return field
+	field.queue_free()
 	return null
 
 

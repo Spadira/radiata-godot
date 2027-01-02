@@ -39,6 +39,9 @@ var _next := 0                     # movement that waits for the end of the runn
 var _glide := 0.0  # rounds it glides in
 var _pace := 1.0  # speed of that movement
 var own_pace := PACE                # how much faster than the movement was made he walks: PACE and what he wears for it
+var walk_only := false
+var block_walk := false
+var double_pace := false
 var middle_only := false           # what he wears holds him at the middle pace (effect 116)
 var _came := 0.0                   # where the stick pointed when he last walked
 var _mode: int = STAND                 # what the stick asked for in the last round
@@ -126,7 +129,13 @@ func _read(way: float, push: float, kick: bool) -> void:
 			_group = 2 if push <= middle else 1
 		if middle_only and moves.has(2 * GROUP + LEFT):
 			_group = 2
-		_pace *= own_pace
+		# Jack_Update applies story restrictions after the equipment effect.
+		if walk_only:
+			_group = 0
+		if block_walk and _group == 0:
+			_mode = STAND
+		else:
+			_pace *= 2.0 if double_pace else own_pace
 
 
 ## What the wish means for the movement that runs.

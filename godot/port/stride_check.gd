@@ -14,6 +14,9 @@ func _init() -> void:
 	PortFighter.quick = false
 	for path in OS.get_cmdline_user_args():
 		var r: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if not r.get("rounds") is Array or r.rounds.size() < 2:
+			print("NO VERDICT  %s needs at least two rounds" % path)
+			continue
 		var order := []
 		var clothes := {}
 		for k: String in r["who"]:
@@ -103,4 +106,5 @@ func _init() -> void:
 			if OS.has_environment("ANEW"):
 				j.at = Vector3(real[0], real[1], real[2])
 		print("%s: %d rounds, movement and time the same in %d, place off %.3f on average, %.2f at most; %d blows landed, %d standstills in blows not from these" % [path.get_file(), all.size() - 1, same, sum / (all.size() - 1), worst, own, theirs])
+		fight.free()
 	OS.kill(OS.get_process_id())

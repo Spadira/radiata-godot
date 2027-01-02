@@ -28,6 +28,7 @@ func _go() -> void:
 	if args.size() == 2 and args[0] == "look":
 		await _look(args[1])
 	else:
+		_palette()
 		_sources()
 		await _glow()
 		await _winds()
@@ -36,6 +37,32 @@ func _go() -> void:
 		await _knight()
 	print("%d WRONG" % wrong)
 	OS.kill(OS.get_process_id())
+
+
+## A change of target at the same weight still changes the picture.
+func _palette() -> void:
+	var mesh := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.material = StandardMaterial3D.new()
+	box.material.resource_name = "base"
+	mesh.mesh = box
+	var mat := ShaderMaterial.new()
+	mat.shader = Room.SOLID
+	mesh.set_surface_override_material(0, mat)
+	mesh.set_meta("own", true)
+	for folder: String in ["user://palette_a", "user://palette_b"]:
+		PortKnown.give(folder.path_join("blends.json"), {"test": {"node": folder}})
+		tell("palette table", PortStock.blends("test", folder)["node"], folder)
+		for target: String in ["one", "two"]:
+			var path := folder.path_join("blends/%s.png" % target)
+			var texture := GradientTexture1D.new()
+			PortStock._goals[path] = texture
+			Room.go_over(mesh, [[1, "base", target]], 0.5, folder)
+			tell("palette " + path, mat.get_shader_parameter("goal") == texture, true)
+			PortStock._goals.erase(path)
+	Room.go_over(mesh, [], 0.0)
+	tell("palette cleared", mat.get_shader_parameter("gone"), 0.0)
+	mesh.free()
 
 
 ## A game in this room at this hour, that goes on only by play().

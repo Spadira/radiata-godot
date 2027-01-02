@@ -21,6 +21,9 @@ var _paint := ShaderMaterial.new()  # its material
 
 ## Reads the list of pictures, once for all.
 static func open(data: String, mods: Mods) -> void:
+	_keys.clear()
+	_pictures.clear()
+	unknown.clear()
 	_data = data
 	_mods = mods
 	var index := data.path_join("effects.json")
@@ -63,6 +66,8 @@ func glows() -> bool:
 
 ## Builds the pictures anew, turned to the camera.
 func draw(eye: Vector3, target: Vector3, up: Vector3, half: Vector2) -> void:
+	if not _packet:
+		return
 	var b := _packet
 	var mark := b.decode_u32(12)
 	var kind := b[16]
@@ -104,7 +109,7 @@ func draw(eye: Vector3, target: Vector3, up: Vector3, half: Vector2) -> void:
 		var dot := (p - eye).dot(f) * half.y / LINES    # half a point of the game's picture, there
 		p -= middle
 		if paired:
-			if i % each == each - 1:
+			if i + 1 >= count or i % each == each - 1:
 				continue                                 # the last one has no next
 			var q := _place(b, o + SIZE) - middle
 			var d := Color(b[o + 100] / 255.0 * glow, b[o + 101] / 255.0 * glow, b[o + 102] / 255.0 * glow, b[o + 103] / 128.0)

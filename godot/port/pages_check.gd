@@ -411,7 +411,10 @@ func _second_weapon(s: PortState, data: String) -> void:
 	var weapons: Array = things.call(1)
 	var armour: int = things.call(2)[0]
 	var ornaments: Array = things.call(3)
-	var before: Dictionary = s.worn.get(2, {}).duplicate()
+	var before := s.worn
+	var bags := s.things
+	s.worn = before.duplicate()
+	s.things = bags.duplicate()
 	var extras := PortExtras.pages
 	PortExtras.pages = false
 	var out := []
@@ -424,7 +427,6 @@ func _second_weapon(s: PortState, data: String) -> void:
 		out.append(p._what.filter(func(w: Array) -> bool: return w[0] == PortStatusPage.THING).map(func(w: Array) -> int: return on.find(p._lines()[w[1]])))
 		p.free()
 	PortExtras.pages = true                              # the empty line for another ornament goes before the second weapon, but only when there is another one
-	var bag: Dictionary = s.things.get(1, {})
 	var second := []
 	for spare: int in [0, ornaments[1]]:
 		s.worn[2] = {weapons[0]: 1, weapons[1]: 1, armour: 1, ornaments[0]: 1}
@@ -434,9 +436,9 @@ func _second_weapon(s: PortState, data: String) -> void:
 		root.add_child(p)
 		second.append([PortStatusPage.THING, PortStatusPage.SECOND] in p._what)
 		p.free()
-	s.things[1] = bag
+	s.things = bags
 	tell("second weapon seen: without another ornament in the bag, with one", second, [true, false])
-	s.worn[2] = before
+	s.worn = before
 	PortExtras.pages = extras
 	tell("things of a companion with one weapon, two, two and two ornaments", out, [[0, 1, 2], [0, 1, 2, 3], [0, 2, 3, 4]])
 
@@ -546,6 +548,7 @@ func _extra_line(s: PortState, data: String) -> void:
 func _combo(s: PortState, data: String) -> void:
 	var p := PortComboPage.open(field)
 	if not p._weapon:
+		p.free()
 		return
 	field._show_page(p)
 	await process_frame

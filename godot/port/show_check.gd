@@ -46,6 +46,7 @@ func _go() -> void:
 	var most := 0
 	var last: PortFighter
 	var ms := 0.0
+	var measured := 0
 	var slowest := 0.0
 	var hp := {}
 	for i in int(args[1]):
@@ -64,6 +65,7 @@ func _go() -> void:
 		show.show_between(0.5, field.camera)
 		var took := (Time.get_ticks_usec() - before) / 1000.0
 		ms += took
+		measured += 1
 		slowest = maxf(slowest, took)
 		for n in show._numbers:
 			numbers[n] = true
@@ -79,5 +81,5 @@ func _go() -> void:
 			wrong += int(b.hp != int(b.who.values.record["hp"]))
 		await process_frame
 	print("numbers %d, kinds of sparks %d, at once at most %d; bars wrong %d; rounds with a held target %d, let go of a living one %d" % [numbers.size(), sparks.size(), most, wrong, held, changed])
-	print("noises played %s, not found %s; %.2f ms a round, the slowest %.1f" % [field.people.sound.played, field.people.sound.missed, ms / int(args[1]), slowest])
+	print("noises played %s, not found %s; %.2f ms a round, the slowest %.1f" % [field.people.sound.played, field.people.sound.missed, ms / maxi(measured, 1), slowest])
 	OS.kill(OS.get_process_id())

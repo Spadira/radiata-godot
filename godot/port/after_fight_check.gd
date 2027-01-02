@@ -29,13 +29,18 @@ func _go() -> void:
 	f.people.scene_over()
 	for r: Array in ROOMS:
 		for minutes: int in LONG:
-			await _case(f, r[0], r[1], minutes)
+			if not await _case(f, r[0], r[1], minutes):
+				_wrong += 1
+				print(preload("res://port/verdict.gd").line("after_fight_check", _cases, _wrong))
+				quit(1)
+				return
 	print(preload("res://port/verdict.gd").line("after_fight_check", _cases, _wrong))
 	OS.kill(OS.get_process_id())
 
 
 ## One fight, won at once: what is read in the round in which the room comes back.
-func _case(f: PortField, id: String, hour: float, minutes: int) -> void:
+func _case(f: PortField, id: String, hour: float, minutes: int) -> bool:
+	_cases += 1
 	f.state.clock = 40 * PortState.DAY + int(hour * PortState.HOUR)
 	f.people.begin_day()
 	f.enter(id, 1)
@@ -55,6 +60,9 @@ func _case(f: PortField, id: String, hour: float, minutes: int) -> void:
 		if f.fight:
 			break
 		await physics_frame
+	if not f.fight:
+		print("WRONG %s, %d minutes: fight never began" % [id, minutes])
+		return false
 	f.state.clock += minutes * 3600
 	var there := {}
 	for i in 3000:
@@ -72,8 +80,9 @@ func _case(f: PortField, id: String, hour: float, minutes: int) -> void:
 			var unread := PortMoves._read.keys().filter(func(key: String) -> bool: return not there.has(key) and not there.has(key.get_slice(" ", 1)))
 			var here := f.people.ones.values().filter(func(o: PortPeople.One) -> bool: return o.actor != null)
 			print("%s at %.1f, %d minutes: %.1f ms, %d here, %d sets unread: %s" % [id, hour, minutes, took, here.size(), unread.size(), unread.slice(0, 40)])
-			_cases += 1
 			_wrong += int(not unread.is_empty())
-			break
-	for i in 60:
-		await physics_frame
+			for j in 60:
+				await physics_frame
+			return true
+	print("WRONG %s, %d minutes: fight never ended" % [id, minutes])
+	return false

@@ -49,6 +49,20 @@ static func _from_enemy(by: PortFighter, on: PortFighter, state: PortState, data
 	return true
 
 
+## Stats_PickPersonItem gives each marked bag entry one chance, including duplicate equipment.
+static func _marked_entries(state: PortState, data: String, who: int) -> Array:
+	var choices := []
+	if not state.marks.get(who, {}):
+		return choices
+	var seen := {}
+	for n: int in PortBag.lying(state, data, who):
+		var slot: int = seen.get(n, 0)
+		if slot in PortBag.marked(state, who, n):
+			choices.append(n)
+		seen[n] = slot + 1
+	return choices
+
+
 ## The one thing somebody has with them that may be stolen or, from a person, be left by luck; chosen once for the fight. Not what comes in pieces: records and what raises a value for good. 0 = none.
 static func thing_of(a: PortFighter, state: PortState, data: String) -> int:
 	if a.has_along < 0:
@@ -57,7 +71,7 @@ static func thing_of(a: PortFighter, state: PortState, data: String) -> int:
 		if a.values.creature:
 			all = a.values.record.get("leaves", []).filter(func(x: Array) -> bool: return int(x[2]) & BY_CHANCE != 0).map(func(x: Array) -> int: return int(x[0]))
 		else:
-			all = state.things.get(a.id, {}).keys().filter(func(n: int) -> bool: return state.marks.get(a.id, {}).has(n))
+			all = _marked_entries(state, data, a.id)
 		all = all.filter(func(n: int) -> bool: return not float(n) in pieces)
 		a.has_along = all[PortHarm.dice(all.size())] if all else 0
 	return a.has_along

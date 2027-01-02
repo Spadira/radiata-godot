@@ -36,13 +36,15 @@ static func add_to(all: Dictionary, name: String, numbers: Dictionary) -> void:
 ## The node it hangs on at time t (rounds), -1 = it stays where it is. The last key at or before the time counts, before the first one the first: all tracks of the
 ## game have the rule 0 on both sides (CurveHangsOn_Value). Of two keys with the same time the later one counts, before it the first.
 func at(t: float) -> int:
+	if times.is_empty():
+		return -1
 	var i := times.size() - 1
 	while i > 0 and t < times[i]:
 		i -= 1
 	return on[i]
 
 
-## Does it change hands within the next round? Then the part's place and turn are taken at the whole time, without the fraction (Motion_Apply), so that no place
-## for the new one is mixed in while it still hangs on the old one.
-func about_to(t: float) -> bool:
-	return at(t) != at(t + 1)
+## Motion_SetValues compares the parent before reassignment with next round's parent.
+## Single-name tracks do not mark the following transforms for whole-time sampling.
+func about_to(t: float, current := -2) -> bool:
+	return times.size() > 1 and (at(t) if current == -2 else current) != at(t + 1)

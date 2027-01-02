@@ -19,7 +19,7 @@ func _init() -> void:
 		if Time.get_ticks_msec() - began > 45000:
 			print("time over")
 			break
-		var key := str(r["order"]) + str(r["who"].values().map(func(w: Dictionary) -> Array: return [w["model"], w["clothes"], w["worn"]]))
+		var key := str([r["room"], r["leads"], r["order"], r["who"].keys()]) + str(r["who"].values().map(func(w: Dictionary) -> Array: return [w["model"], w["clothes"], w["worn"]]))
 		var room := "%x" % int(r["room"])
 		if not grounds.has(room):
 			grounds[room] = PortGround.open(JSON.parse_string(FileAccess.get_file_as_string(data.path_join("rooms/%s/walk.json" % room))))

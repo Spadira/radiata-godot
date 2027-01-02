@@ -28,6 +28,7 @@ func _go() -> void:
 	_pace()
 	_camera()
 	print("as_original_check: %d WRONG" % wrong)
+	PortStock.clear()  # Standalone checks bypass main._exit_tree().
 	quit()
 
 
@@ -58,6 +59,16 @@ func _sets_out(from: float, gap: int, to: float) -> int:
 
 ## The stick and the glides.
 func _stick() -> void:
+	# Pad_Read filters all four axes. Reading twice within a round must not remove the pause.
+	var first := PortPad._right_frame + 2
+	tell("right stick begins", PortPad._right_sample(Vector2(80, 20), first), Vector2(80, 20))
+	tell("right X reverses", PortPad._right_sample(Vector2(-80, 30), first + 1), Vector2(0, 30))
+	tell("same round", PortPad._right_sample(Vector2(-80, 30), first + 1), Vector2(0, 30))
+	tell("right Y reverses as X resumes", PortPad._right_sample(Vector2(-80, -20), first + 2), Vector2(-80, 0))
+	tell("both axes resume", PortPad._right_sample(Vector2(-80, -20), first + 3), Vector2(-80, -20))
+	tell("gap skips stale input", PortPad._right_sample(Vector2(80, 20), first + 5), Vector2(80, 20))
+	PortPad._right_frame = -2
+	PortPad._right_axes = Vector2.ZERO
 	var j := _jack()
 	j.step(0, FULL)
 	var stops := -1

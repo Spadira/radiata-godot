@@ -8,7 +8,7 @@ const OPENS := 5                   # noise
 ## He stands or walks, and his ailment lets him use things.
 static func may_open(of: PortField) -> bool:
 	var f := of.fight
-	if not f or not f.led or of.page or of.showing or of.people.message.up or f.blast or f.thing or f.still > 1:
+	if not f or not f.led or of.page or of.showing or of.people.message.up or f.blast or f.thing or f.still > 1 or f.is_held():
 		return false
 	var a := f.led.actor as PortFighter
 	return a.shown and not a.defeated and not f.links.leads(a) and not f.end.runs(f.led) and a.state() in [1, 2] and not f.forbidden & FORBIDS and a.effects.lets(PortEffects.LETS_USE)

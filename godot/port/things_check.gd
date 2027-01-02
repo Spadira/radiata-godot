@@ -225,7 +225,7 @@ func _thing(id: String, info: Dictionary, n: int, middles: Array, inside := fals
 			motion.step(state.clock)
 			if people.message.up:
 				people.message.step(more % 30 == 29, 0, false)
-		if more < PATIENCE:
+		if not people.scripts.running(3, n, 1):
 			_note("over later", "%s=%d" % [where, ROUNDS + more])
 		elif _again(n, motion):
 			_note("ends with a second kick", where)

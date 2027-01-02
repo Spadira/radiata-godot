@@ -275,6 +275,9 @@ func _duel(who: int, plan: int, side: int, ending: String) -> bool:
 		if now != had:
 			why.append("after %s the count is %d, not %d" % [between, now, had])
 		if not _meet(who):
+			if why:
+				_tell(who, plan, side, ending, why, "not met again after %s" % [between])
+				return true
 			print("      %d plan %d: not met again after %s" % [who, plan, between])
 			return true
 	_there = false                                       # until his script orders the fight
@@ -297,7 +300,7 @@ func _duel(who: int, plan: int, side: int, ending: String) -> bool:
 				break
 		counts.append(p.value(who, 0x10))
 	if not f.fight and counts.max() == 0:                # at this point of the story his script says something and counts nothing
-		_tell(who, plan, side, ending, [], "%d kicks, his script does not count them: no fight" % kicks)
+		_tell(who, plan, side, ending, why, "%d kicks, his script does not count them: no fight" % kicks)
 		return true
 	if not f.fight:
 		_tell(who, plan, side, ending, why + ["no fight after %d kicks, counts %s" % [kicks, counts]], "")

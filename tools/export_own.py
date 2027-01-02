@@ -7,6 +7,7 @@ what: place, turn, size, colour, colour a, opacity (of the whole object), tint, 
 Needs RADIATA_DISC and RADIATA_ISO, as the other export tools. Particles, face shapes and mixed palettes of these movements are left out."""
 import argparse, collections, json, os
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 import disc, glob
 import export_people as P
 import export_walk as W
@@ -15,30 +16,33 @@ from export_room import HERE, write
 import told
 
 SEEN = {'place', 'turn', 'size', 'colour', 'colour a', 'opacity', 'tint', 'tint a', 'slide', 'drift', 'stream'}
+TINT = {'tint', 'tint a'}
 MOST = 40                                                                      # sets of clothes and of movements that are tried
 OWN = 6
 
 
-def without(b):
-    """the piece with the tint tracks that find nothing to colour taken out: byte d of theirs is not 2"""
-    b, h = bytearray(b), W.table(b)
+def has_tint(b, h):
+    """Whether this movement has any usable tint keys (see export_walk.moving)."""
     start = h - P.S('<I', b, h + 8)[0]
     for o in P.S('<%dI' % P.S('<I', b, h + 16)[0], b, h + 0x30):
         q = start + o
         count, q = P.S('<h', b, q + 20)[0], q + 32
         for _ in range(count):
-            _, _, _, _, kind, _, size = P.S('<BBBBhhi', b, q)
-            if 68 <= kind <= 75 and b[q + 13] != 2:
-                b[q + 6:q + 8] = bytes(2)                                       # no keys
+            _, _, _, _, kind, count_keys, size = P.S('<BBBBhhi', b, q)
+            # W.moving already ignores tint tracks with extra != 2. For a tint-only
+            # pass, avoid building a skeleton and decoding unrelated animation keys.
+            if 68 <= kind <= 75 and count_keys > 0 and b[q + 13] == 2:
+                return True
             q += size
-    return bytes(b)
+    return False
 
 
 def tracks(b, ns, only=SEEN, tinted=()):
     """(length, node -> tracks) of one movement"""
-    if len(b) < 64 or W.table(b) < 0:
+    h = W.table(b) if len(b) >= 64 else -1
+    if h < 0 or only == TINT and not has_tint(b, h):
         return 0, {}
-    m = W.moving(without(b), ns)
+    m = W.moving(b, ns)
     out = {}
     for n in m['nodes'] if m else ():
         some = [t for t in n[7] if t[0] in only and (t[0] not in ('tint', 'tint a') or n[0] in tinted)]      # without batches of its own a tint finds nothing (Tint_Piece)
@@ -52,18 +56,27 @@ def plain(found):
     return all(len(t[5]) == 1 and all(abs(v - 1) < .001 for v in (t[5][0][1:4] if t[0] == 'tint' else t[5][0][1:2])) for ts in found.values() for t in ts)
 
 
+# Each worker reads a single disc. Keep its handle and the decoded range tables
+# local to the worker instead of reopening the disc and unpacking them per figure.
+@lru_cache(maxsize=1)
+def source(iso, folder):
+    image = P.Image(iso, folder)
+    return image, {0: image.index}
+
+
 # one figure: its movement without end for each outfit, the colours other movements give, and those the mesh has from the start
 def figure(job):
     who, iso, folder = job
-    image = P.Image(iso, folder)
+    image, indexes = source(iso, folder)
     i, n, file = P.number(who)
-    image.index = P.opened(P.piece(image.list, 2 + i))
-    places = disc.sectors(folder)
+    if i not in indexes:
+        indexes[i] = P.opened(P.piece(image.list, 2 + i))
+    image.index = indexes[i]
     own, tints, ns, first, may = {}, {}, None, {}, {}
 
     # the trees of all outfits; notes on the way which of them have marked surfaces
     def nodes():
-        for x, b in enumerate(disc.outfits(iso, places[file])):
+        for x, b in enumerate(disc.outfits(iso, image.at[file])):
             ns_ = R.nodes(b, next(o for o, t, _ in R.chunks(b) if t == 'FSS'))
             may[x] = R.tints(b, ns_)
             if any(v != [1, 1, 1, 1] for v in may[x].values()):
@@ -82,17 +95,19 @@ def figure(job):
                 length, found = tracks(one, trees[y], SEEN, may[y])
                 if found:
                     own[str(file) if x == 1 else '%d_%d' % (file, x - 1)] = [length, found]
+        tinted = set().union(*may.values())
+        if not tinted:
+            return own, {}, first
         loud = False
         for part in range(1, OWN):
             for x in range(1, MOST):
                 b = image.person(n, part, x, file)
                 for k in range(0, len(P.parts_of(b)) if b else 0, 2):
                     one = P.piece(b, k)
-                    if len(one) >= 64 and W.table(one) >= 0:
-                        found = tracks(one, ns, {'tint', 'tint a'}, set().union(*may.values()))[1]
-                        if found:
-                            loud = loud or not plain(found)
-                            tints.setdefault('%d_%d_%d' % (file, part, x), {})[str(k // 2)] = found
+                    found = tracks(one, ns, TINT, tinted)[1]
+                    if found:
+                        loud = loud or not plain(found)
+                        tints.setdefault('%d_%d_%d' % (file, part, x), {})[str(k // 2)] = found
         return own, tints if loud else {}, first
     except (StopIteration, IndexError, KeyError):                               # no figure
         return own, {}, first

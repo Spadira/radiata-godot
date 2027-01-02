@@ -139,7 +139,7 @@ func _save(path: String, playing := []) -> void:
 	for one: PortPeople.One in field.people.ones.values():
 		plans[one.id] = [one.number, one.weight]
 	var real := {} if playing else PortSave.take(field)
-	keep(path, {real = real, playing = playing, flags = on, vars = Array(s.vars), clock = s.clock, party = s.party, things = s.things, worn = s.worn, records = s.records, room = field.room.id, done = done.keys(), back = field.people.days.back, plans = plans})
+	keep(path, {real = real, playing = playing, flags = on, vars = Array(s.vars), clock = s.clock, party = s.party, pockets = JSON.from_native([s.lies, s.marks, s.worn_slots, s.lent]), things = s.things, worn = s.worn, records = s.records, room = field.room.id, done = done.keys(), back = field.people.days.back, plans = plans})
 
 
 ## Writes what the robot notes: beside the last one first, read again, and only then put in its place. The one before stays as .old, unless it is damaged. false = it could not; the reason is told.
@@ -206,8 +206,18 @@ func _load(path: String) -> void:
 		s.flags[int(i)] = 1
 	s.vars = PackedInt32Array(was.vars)
 	s.clock = int(was.clock)
+	s.party.clear()
 	for p: Array in was.party:
-		s.party.append([int(p[0]), p[1]])
+		var member := [int(p[0]), p[1]]
+		if p.size() > 2:
+			member.append(int(p[2]))
+		s.party.append(member)
+	s.things.clear()
+	var pockets: Array = JSON.to_native(was.pockets) if was.has("pockets") else [{}, {}, {}, {}]
+	s.lies = pockets[0]
+	s.marks = pockets[1]
+	s.worn_slots = pockets[2]
+	s.lent = pockets[3]
 	for who: String in was.things:
 		s.things[int(who)] = {}
 		for k: String in was.things[who]:
@@ -254,19 +264,33 @@ func _load_real(was: Dictionary) -> void:
 ## What is another in the second of two saved games: whoever or whatever only one of them has, too.
 static func differences(was: Dictionary, again: Dictionary) -> Array:
 	var other: Array = []
-	for part: String in was:
-		if part in ["date", "music"] or again[part] == was[part]:
+	for part: String in was.merged(again):
+		if part in ["date", "music"]:
+			continue
+		if not was.has(part) or not again.has(part):
+			other.append("%s %s" % [part, "added" if again.has(part) else "removed"])
+			continue
+		if again[part] == was[part]:
 			continue
 		if part == "state":
-			for name: String in was.state:
+			for name: String in was.state.merged(again.state):
+				if not was.state.has(name) or not again.state.has(name):
+					other.append("%s %s" % [name, "added" if again.state.has(name) else "removed"])
+					continue
 				var x: Variant = JSON.to_native(was.state[name])
-				var y: Variant = JSON.to_native(again.state.get(name))
+				var y: Variant = JSON.to_native(again.state[name])
+				if x is PackedByteArray or x is PackedInt32Array:
+					if typeof(x) != typeof(y):
+						other.append("%s changed type" % name)
+						continue
+					if x.size() != y.size():
+						other.append("%s length %d -> %d" % [name, x.size(), y.size()])
 				if x is PackedByteArray:
-					for i in x.size():
+					for i in mini(x.size(), y.size()):
 						if x[i] != y[i]:
 							other.append("flag %x %d -> %d" % [i, x[i], y[i]])
 				elif x is PackedInt32Array:
-					for i in x.size():
+					for i in mini(x.size(), y.size()):
 						if x[i] != y[i]:
 							other.append("variable %d %d -> %d" % [i, x[i], y[i]])
 				elif x != y:
@@ -639,8 +663,8 @@ func _does_it_stand() -> void:
 	if _stands != 600:
 		return
 	var g := field.fight
-	print("     THE FIGHT STANDS STILL: still %s, links held %s, blast %s, thing %s, forbidden %x, page %s, message %s, lost %s, result so far %x" % [
-			g.still, g.links.held, g.blast != null, g.thing != null, g.forbidden, field.page != null, field.people.message.up, field._lost, g.end.step(g)])
+	print("     THE FIGHT STANDS STILL: still %s, links held %s, blast %s, thing %s, forbidden %x, page %s, message %s, lost %s, end timer %d" % [
+			g.still, g.links.held, g.blast != null, g.thing != null, g.forbidden, field.page != null, field.people.message.up, field._lost, g.end.time])
 	for f in g.fighters:
 		var a := f.actor as PortFighter
 		print("       %d: shown %s defeated %s returning %s hurt %s state %d scripted %s order %d movement %d at %.1f, brain %s, ailment %s" % [f.id, a.shown, a.defeated, a.returning, a.hurt, a.state(), g.scripted.has(f), a.order, a.moves.now, a.moves.time, a.brain.fault if a.brain else "none", [a.effects.ailment, a.effects.left, a.effects.lasted]])

@@ -243,12 +243,12 @@ func order(w: PackedInt64Array, bits: int, script_part: String, time: float) -> 
 		if not nodes:
 			return
 	var again := how >> 28 & 1 == 1
-	_handed = how >> 31 & 1 == 1
 	if time < 0:                                         # ends what runs. Slip of the original: the bit of a colour ends an opacity and the other way round; number 0 = all three
 		for x: Array in [[0, OPACITY, how >> 3 & 3], [5, COLOUR, how >> 8 & 3], [10, SIZE, 0], [13, OVER, 0], [16, WHOLE, 0]]:
 			if how >> int(x[0]) & 1:
 				end(x[1], x[2] if x[2] else -1)
 		return
+	_handed = how >> 31 & 1 == 1
 	if how & 2:
 		var from := Vector3.INF
 		if how & 1:

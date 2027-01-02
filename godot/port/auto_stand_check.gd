@@ -98,6 +98,38 @@ func _lives(what: String, f: PortFight, jack: PortFight.Fighter, mate: PortFight
 	tell(what + ": strikes, stands three seconds, faults", [blows > 2, long > LONGEST, faults], [true, false, 0])
 
 
+## He is confused, from the first round on or later: whom he goes for is left to chance, but he goes. Each kind of weapon.
+func _dazed() -> void:
+	for from: int in [0, 300]:
+		for kind in 4:
+			var f := _fight([LARGE, LARGE])
+			PortExtras.lead_others = true
+			f.played = PortPlayed.open(f, f._state, data)
+			f.played.set_auto(true, true)
+			var x := [f, f.fighters.filter(func(o: PortFight.Fighter) -> bool: return o.id == 1)[0]]
+			_give(x, _weapon(kind + 1), [0, 1])
+			var a := x[1].actor as PortFighter
+			var long := 0.0
+			var ill := 0
+			var blows := 0
+			var was := false
+			for i in from + 900:
+				for o in f.fighters:
+					o.values.record["hp"] = o.values.most_hp()
+				a.volty.points = 0
+				if i >= from and (i - from) % 300 == 0:
+					a.effects._take(PortEffects.CONFUSED, PortEffects.LENGTH[PortEffects.CONFUSED])
+				f.step()
+				if i >= from:
+					long = maxf(long, a.brain.eager._stands)
+					ill += int(a.effects.ailment == PortEffects.CONFUSED)
+					blows += int(a.striking and not was)
+				was = a.striking
+			print("  kind %d, confused from round %d for %d rounds: stands %d, combos %d" % [kind + 1, from, ill, long, blows])
+			tell("weapon of kind %d, confused from round %d: confused, strikes, stands over a second" % [kind + 1, from], [ill > 300, blows > 3, long > 60], [true, true, false])
+			f.free()
+
+
 ## The last means: his script stands in a state without end and is not sent either. He strikes past it, and the script goes on afterwards.
 func _past_the_script() -> void:
 	var x := _led()
@@ -153,6 +185,7 @@ func _go() -> void:
 	await process_frame
 	_stands()
 	_ways()
+	_dazed()
 	_past_the_script()
 	_after_a_fault()
 	print("auto_stand_check: %d WRONG" % wrong)

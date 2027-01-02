@@ -114,6 +114,10 @@ static func edge(ground: PortGround, at: Vector3) -> Vector3:
 ## One round of those who run; when their second is over they count as fled, and run on for as long as they are seen (FleeBrain_Update).
 func _run(_fight: PortFight) -> void:
 	for f: PortFight.Fighter in _runs.keys():
+		# FighterTask_ActorGone removes a scripted departure before its brain can finish.
+		if _left(f):
+			_runs.erase(f)
+			continue
 		_runs[f] -= 1
 		if _runs[f] <= 0:
 			_runs.erase(f)
@@ -130,14 +134,19 @@ func _left(f: PortFight.Fighter) -> bool:
 	return _gone(f) and not (f.actor as PortFighter).defeated
 
 
+## EndIfGone_Test first calls Fighters_KeepPeople (203b6a50), before selecting sides or leaders.
+func _person(f: PortFight.Fighter) -> bool:
+	return f.id >= 0 and f.id < 2000
+
+
 ## All of these are defeated; nobody at all counts as well.
 func _all_gone(fight: PortFight, which: Callable) -> bool:
-	return fight.fighters.all(func(f: PortFight.Fighter) -> bool: return not which.call(f) or _gone(f))
+	return fight.fighters.all(func(f: PortFight.Fighter) -> bool: return not _person(f) or not which.call(f) or _gone(f))
 
 
 ## All of these have run away, the defeated too; nobody at all does not count (EndIfGone_Test).
 func _all_fled(fight: PortFight, which: Callable) -> bool:
-	var there := fight.fighters.filter(func(f: PortFight.Fighter) -> bool: return which.call(f) and not _left(f))
+	var there := fight.fighters.filter(func(f: PortFight.Fighter) -> bool: return _person(f) and which.call(f) and not _left(f))
 	if there.is_empty() or not there.all(func(f: PortFight.Fighter) -> bool: return fled.has(f)):
 		return false
 	_side_fled = true
@@ -182,23 +191,24 @@ func _met(n: int, v: int, fight: PortFight) -> bool:
 		15: return over or _all_gone(fight, others) or _player_down(fight)
 		32, 33, 34, 35:
 			for f in fight.fighters:
-				if f.id == WEAK[n]:
-					return f.values.most_hp() <= 0 or int(f.values.record["hp"]) * 100 < v * f.values.most_hp()
+				if f.id == WEAK[n] and not _left(f):  # Actor_Find mask zero accepts any copy
+					return f.values.most_hp() <= 0 or int(f.values.record["hp"]) * 100 < (v & 0xff) * f.values.most_hp()
 		36: return _any([_all_fled(fight, ours), _all_fled(fight, theirs)])
+	# Rule 16 also adds a separate side condition, even without a damage tracker.
+	if n == 16 and _all_gone(fight, others):
+		return true
 	var a: PortFighter = fight.led.actor if fight.led else null
-	if not a:
-		return false
-	if not a.notes:                                      # nobody notes: what does not ask for them still holds
+	if not a or not a.notes:                                      # nobody notes: what does not ask for them still holds
 		return n in TIMED and over or n in [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 37] and _player_down(fight)
 	var did := a.notes
 	match n:
-		16: return did.lost_hp or _all_gone(fight, others)
+		16: return did.lost_hp
 		17: return did.blast
 		18: return did.broke >= v & SHORT and _done(a)
 		19: return did.after_guard >= v & SHORT and _done(a)
 		20: return did.most >= v & SHORT and _done(a)
 		21: return over or did.missed or did.volty_missed or _player_down(fight)
-		22, 23, 24, 25, 26, 27, 28, 29, 30, 31: return over or did.other_than(n - 22) and _done(a) or _player_down(fight)
+		22, 23, 24, 25, 26, 27, 28, 29, 30, 31: return _any([over, did.other_than(n - 22) and _done(a), _player_down(fight)])
 		37: return did.was_blasted or _player_down(fight)
 	return false
 
@@ -206,4 +216,4 @@ func _met(n: int, v: int, fight: PortFight) -> bool:
 ## Such a rule takes back his wish for the next blow, and waits until this one is over.
 func _done(a: PortFighter) -> bool:
 	a.goes_on_no_more()
-	return not a.striking
+	return a.state() != 13  # EndByRule_Test also waits for ordered attacks.

@@ -33,10 +33,9 @@ For Mod Tools:
 
 ## Setting up
 
-1. Go to Releases. Download latest package. Run it -- it will take around 10 mins to install first time as it moves source asssets.
-2. Play.
+For Windows, download the latest ZIP from [Releases](https://github.com/Spadira/radiata-godot/releases/latest), unzip it and run **Radiata Stories Setup.exe** with your own US disc image. Choose **Play now** when available and keep Setup open until it finishes.
 
-OR
+To run from source, follow these steps.
 
 1. **Get this repository**: green button *Code*, *Download ZIP*, and unpack it. Spaces in the path do no harm.
 2. **Say where things are.** Copy `local.cmd.example` to `local.cmd` and open the copy in Notepad (right click, *Edit*). Set three paths, without quotation marks:
@@ -110,6 +109,8 @@ A mod is a folder in `mods/`. Nothing is overwritten, and `off-` before its name
         "hide": ["EVA_bag_c01"]
     }
 
+* **Gameplay** — [Configure rules, auto battle, the pause menu, input and cameras](docs/modding.md#gameplay-settings) in a mod folder. Run [SCENE-MAP.cmd](SCENE-MAP.cmd) to follow the story in game order, explore both routes and build dialogue sequences.
+* **Game content** — Rename `mods/off-example-content` to `mods/example-content` and run `PLAY.cmd a3`. Talk to the traveller and show them Village Tea. See [content mods](docs/modding.md#godot-content-mods) for dialogue, menus, items, shops, sounds, movements, walkable areas, characters, quests and scenes.
 * **Pictures:** `mods/NAME/textures/KEY.png` replaces `data/textures/KEY.png` everywhere.
 * **Objects:** `mods/NAME/rooms/ROOM.json`, as above.
 * **Models:** `MODEL.cmd rooms/a3 my-mod` opens a room in Blender and saves what you change.

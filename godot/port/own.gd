@@ -9,6 +9,9 @@ extends RefCounted
 const ITS_NAME := {"colour": "colour", "colour a": "clear", "opacity": "solid"}      # a track here -> the same in the list of a mark
 
 static var _all := {}
+static var _folder := ""
+static var _blend_folder := ""
+var _source_tints := {}
 static var _blends: Variant = null  # blend_moves.json of tools/export_blend_moves.py, once read
 
 var _length := 0.0
@@ -29,7 +32,8 @@ var films: PortFigureFilms         # pictures its movements play like a film or 
 
 ## Reads own_moves.json once; without the file nobody has a movement of his own.
 static func _known(data: String) -> void:
-	if not _all:
+	if not _all or _folder != data:
+		_folder = data
 		var path := data.path_join("own_moves.json")
 		_all = PortKnown.json(path) if FileAccess.file_exists(path) else {own = {}, tints = {}}
 		path = data.path_join("scripts/figures.json")
@@ -70,6 +74,7 @@ static func open(data: String, file: String, figure: Person) -> PortOwn:
 		return null
 	var o := PortOwn.new()
 	o._figure = figure
+	o._source_tints = _all.tints
 	o.films = plays
 	if mine:
 		o._length = maxf(mine[0], 1)
@@ -90,6 +95,7 @@ static func over_all(first: PortOwn, figure: Person) -> PortOwn:
 	var o := PortOwn.new()
 	o._figure = figure
 	if first:
+		o._source_tints = first._source_tints
 		o.films = first.films
 		o._tint = first._tint.duplicate()
 		o._marked = first._marked
@@ -98,7 +104,8 @@ static func over_all(first: PortOwn, figure: Person) -> PortOwn:
 
 ## [length, node -> tracks] of the blends in the figure's own movement, [] = none.
 static func _going_over(data: String, file: String) -> Array:
-	if _blends == null:
+	if _blends == null or _blend_folder != data:
+		_blend_folder = data
 		var path := data.path_join("blend_moves.json")
 		_blends = JSON.parse_string(FileAccess.get_file_as_string(path))["own"] if FileAccess.file_exists(path) else {}
 	return _blends.get(file, [])
@@ -164,7 +171,7 @@ func step(moves: PortMoves, jumped := false) -> void:
 			_was = _time
 	if films:
 		films.step(moves, jumped)
-	if moves.laid():
+	if moves.showing_second():
 		_tracks = {}
 	lay(moves, _time)
 
@@ -198,7 +205,8 @@ func lay(moves: PortMoves, time: float) -> void:
 						var a: Vector3 = _angles.get(i, Vector3.ZERO)
 						a[t[1]] = t[2].number(time)
 						_angles[i] = a
-						moves.turn[i] = Quaternion(Vector3.DOWN, a.y) * Quaternion(Vector3.FORWARD, a.z) * Quaternion(Vector3.LEFT, a.x)
+						if t[1] == 2:  # Motion_SetValues cases 12/13 commit on Z only.
+							moves.turn[i] = Quaternion(Vector3.DOWN, a.y) * Quaternion(Vector3.FORWARD, a.z) * Quaternion(Vector3.LEFT, a.x)
 
 
 ## Does the running movement say the same of node i as track t? named: what it says.
@@ -277,7 +285,7 @@ func show(moves: PortMoves, clear := 1.0, u := 1.0) -> void:
 func _of_now(moves: PortMoves) -> Dictionary:
 	if not _tints.has(moves.now):
 		var set_name: String = moves.sets.get(moves.now / PortMoves.SET, "")
-		_tints[moves.now] = _opened(_all.tints.get(set_name, {}).get(str(moves.now % PortMoves.SET), {}))
+		_tints[moves.now] = _opened(_source_tints.get(set_name, {}).get(str(moves.now % PortMoves.SET), {}))
 	return _tints[moves.now]
 
 

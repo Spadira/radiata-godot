@@ -40,7 +40,8 @@ func _go() -> void:
 			for i in 1500:
 				if f.room.id == ROOM and not f._led and not f.people.leaving:
 					break
-				_push(way - f.jack.at)
+				# Face the ladder from its pad instead of circling its centre.
+				_push(Vector3.RIGHT if f.jack.door == 9 and f.jack.at.x < way.x + 5 else way - f.jack.at)
 				f._talk = i % 20 == 0
 				_rounds(1)
 			_say(f.room.id == ROOM, "the ladder of 190 leads to 209")

@@ -53,7 +53,20 @@ var _add: Array[Sheet] = []  # and what is added
 var _all: Array = []                   # per layer the fifty sprites
 var _changes: Array[Change] = []  # those that run
 var _files := {}                       # place -> number of the moving pictures loaded there
-var _moving := {}                      # [layer, place, number] -> run
+var _moving := {}                      # [layer, place, number, run] -> run
+
+# Cmd64 addresses the original sprite array, independently of the draw batches.
+class LayerRun extends PortFlat.Thing:
+	var shift := 0
+
+	func _change(p: PortFlat.Piece, kind: int, add: bool, v: Variant) -> void:
+		super(p, kind, add, v)
+		if kind == 2 and not add:
+			displace(p)
+
+	func displace(p: PortFlat.Piece) -> void:
+		if shift:
+			p.at = Vector2(PortLayers._half(int(p.at.x) + shift, 0), PortLayers._half(int(p.at.y) + shift, 0))
 var _pictures := {}  # place -> name of the picture there
 var data := ""
 var mods: Mods
@@ -235,10 +248,17 @@ func _start(bits: int, a: PackedInt64Array) -> void:
 	var n := int(a[0]) & 0xffff
 	if int(s._moves.get(str(n), [0, 0, 0])[2]) + (int(a[0]) >> 16 & 0xffff) >= MANY:      # one that would fill the layer to its last sprite does not begin either (Cmd64_FlatAnimation)
 		return
+	var first := int(a[0]) >> 16 & 0xffff
+	var run := LayerRun.new(s, -1)
+	run.pieces.assign(_all[on].slice(first))
 	for i in int(s._moves.get(str(n), [0, 0, 0])[2]):
-		s.things[0].pieces[i].place = place
-	s.things[0].begin(n)
-	_moving[[on, place, n]] = s.things[0].runs.keys()[-1]
+		run.pieces[i].place = place
+	run.begin(n)
+	if bits & 0x80 and a.size() > 1:
+		run.shift = _half(a[1], 0)
+		for p in run.pieces:
+			run.displace(p)
+	_moving[[on, place, n, run]] = run
 
 
 ## Command 65: ends moving picture n of the file in this place, in every layer; its sprites stay as they are. Without a number, or when there is no such picture in that place, all of all files end
@@ -248,7 +268,6 @@ func _stop(place: int, n: int) -> void:
 	var known: bool = n != 0 and _files.has(place) and FileAccess.file_exists(file) and PortKnown.json(file).has(str(n))
 	for k: Array in _moving.keys():
 		if not known or k[2] == n and _files.get(k[1], -1) == _files[place]:
-			_mix[k[0]].things[0].stop(_moving[k])
 			_moving.erase(k)
 
 
@@ -272,12 +291,11 @@ func step() -> void:
 		c.time = 0.0 if c.back else c.rounds
 		c.over = true
 	for k: Array in _moving.keys():
-		var t := _mix[k[0]].things[0]
-		if not t.runs.has(_moving[k]):
+		var t: LayerRun = _moving[k]
+		if not t.runs:
 			_moving.erase(k)
-	for s in _mix:
-		if s.things[0].runs:
-			s.things[0].step()
+		else:
+			t.step()
 	_seen()
 
 

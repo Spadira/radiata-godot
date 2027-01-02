@@ -1,9 +1,9 @@
 """What the exporters share: how many workers they take, that they stop at an option they do not know, and one line about what of the disc they pass over.
 An exporter that knows only some of the original's numbers must not drop the rest in silence: note() counts what it leaves out, tell() says it at the end. What each number means and
 what is missing stands in docs/coverage.md."""
-import collections, sys
+import collections, os, sys
 
-WORKERS = 4                                                             # processes at once, so that the machine stays free for other work
+WORKERS = int(os.environ.get("RADIATA_WORKERS") or 4)                   # processes at once, so that the machine stays free for other work
 # kinds of tracks in a movement that some exporter takes (Motion_SetValues 002203f0; which one: docs/coverage.md). Whoever adds a kind to an exporter adds it here
 TRACKS = {*range(0, 16), *range(22, 27), *range(28, 46), 47, *range(48, 56), *range(62, 80), 82, 86, 88, *range(91, 189), *range(249, 261), 265, 267, 309, *range(324, 332), 336}
 LEFT = collections.Counter()                                            # (what, number) -> how often it was passed over

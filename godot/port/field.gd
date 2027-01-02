@@ -328,6 +328,8 @@ func new_game(finished := {}) -> void:
 	state.things.clear()
 	state.lies.clear()
 	state.worn.clear()
+	state.worn_slots.clear()
+	state.marks.clear()
 	state.chosen.clear()
 	state.lent.clear()
 	state.clock = 0
@@ -545,6 +547,7 @@ func _begin_fight() -> bool:
 		if not 1 in with:
 			with.push_front(1)
 	fight = PortFight.new(data)
+	people.current_fight = fight
 	fight.end = PortFightEnd.new(days.fight.get("rules", PortFightEnd.USUAL))
 	rewards = PortRewards.new(state, data)
 	add_child(fight)
@@ -663,6 +666,7 @@ func _leave_fight() -> void:
 		showing.queue_free()
 		showing = null
 	people.sound.stop(15, 0, 0, 1)                       # and here every noise of the fight (Fight_Free)
+	people.current_fight = null
 	fight.queue_free()
 	fight = null
 	_presses = 0                                         # the scripts read the pad anew in each round: nothing pressed in the fight is left for them
@@ -1193,7 +1197,7 @@ func _physics_process(_delta: float) -> void:
 		_kick = false
 	if jack.moves.now == PortJack.KICK:                  # nobody is spoken to in the middle of a kick
 		_talk = false
-	if people.rest_from_kick:
+	if people.rest_from_kick or state.flags[0x37c]:
 		_kick = false
 	_who_leads()
 	if people.holds_leader():
@@ -1212,9 +1216,12 @@ func _physics_process(_delta: float) -> void:
 	elif _led or driven:                                 # the walls hold him in both cases: the original asks his body, not who moves it (Body_StepRoom)
 		_led_step()
 	else:
+		jack.walk_only = state.flags[0x14e] != 0
+		jack.block_walk = state.flags[0x37a] != 0
+		jack.double_pace = not state.flags[0] and state.flags[0x1fb] != 0
 		jack.step(atan2(look.x, look.z) + atan2(stick.x, -stick.y), stick.length() * 90, _kick)
 	if people.steps.tread:                               # in a scene his speed counts as usual
-		people.steps.tread.hurry(jack, 100 if _led or state.flags[0] else roundi(jack.own_pace * 100), Vector2(jack.at.x - from.x, jack.at.z - from.z).length())
+		people.steps.tread.hurry(jack, 100 if _led or state.flags[0] else 200 if state.flags[0x1fb] else roundi(jack.own_pace * 100), Vector2(jack.at.x - from.x, jack.at.z - from.z).length())
 	_worn.step(people, stood.distance_to(jack.at))
 	_kick = false
 	_hear_kick()
@@ -1233,7 +1240,7 @@ func _physics_process(_delta: float) -> void:
 			var other: bool = state.flags[0x378] or state.flags[0x379]
 			people.sound.noise(0, MEETS_OTHER if other else MEETS, 0x30, 0x80000000, func() -> Vector3: return there)
 		var talks := false
-		if _talk and not people.message.up and not (state.flags[0] or state.flags[0x63]):      # behind the floor: a sign that takes the same press has set one of the flags by now, and nobody is spoken to; a door is asked last, and not when a talk begins (Jack_Update)
+		if _talk and not people.message.up and not (state.flags[0] or state.flags[0x63] or state.flags[0x37b]):      # behind the floor: a sign that takes the same press has set one of the flags by now, and nobody is spoken to; a door is asked last, and not when a talk begins (Jack_Update)
 			talks = people.talk()
 		if not talks:
 			_at_door()
@@ -1469,11 +1476,17 @@ func _round_done() -> void:
 		to = fight.target + fight_show.asks.quake.shift[PortShot.TARGET_SWINGS]
 		view = opening.view() if is_instance_valid(opening) and opening.flies() and fight.held_by else fight.rails.view if fight.rails else PortFight.VIEW
 		near = fight.camera.zoom
+	var settings := Mods.content.camera
+	if settings and not film and (fight or not shot.on):
+		from = to + (from - to) * float(settings.get("battle_distance" if fight else "distance", 1.0))
+		if not fight:
+			from.y += float(settings.get("height", 0.0))
+			view = clampf(view * float(settings.get("fov", 1.0)), 1.0, 170.0)
 	if fight:
 		walls.step(from, to, shot.numbers[PortShot.ROLL] if film != null else 0.0, _jumped or film != null and shot.jumped)
 	elif not PortSkip.now:                               # after the camera; when it has jumped nothing fades (bit 0 of the room's +1502)
 		var scenes := shot.on
-		walls.step(shot.eye if scenes else rails.eye, shot.target if scenes else rails.target, shot.numbers[PortShot.ROLL] if scenes else 0.0, _jumped or shot.jumped)
+		walls.step(shot.eye if scenes else (from - shot.shift[0] if settings else rails.eye), shot.target if scenes else rails.target, shot.numbers[PortShot.ROLL] if scenes else 0.0, _jumped or shot.jumped)
 	var seen := walls.opacity() if not PortSkip.now else {}
 	for n: int in seen:
 		_paint(n, seen[n])

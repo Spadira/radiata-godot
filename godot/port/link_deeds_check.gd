@@ -32,8 +32,9 @@ func _with(n: int) -> Array:
 	for i in 700:
 		fight.step()
 		if l.step == 3 and i > 400:
-			break
-	return [fight, jack, made[3], l]
+			return [fight, jack, made[3], l]
+	bad.call(n, "the deed: formation timed out")
+	return []
 
 
 ## Hits of this helper figure so far.
@@ -368,7 +369,7 @@ func _on_the_ground() -> void:
 			fight.step()
 		told.append(m.landed)
 		if how == "thrown" and not foe.push.flies():
-			told.append("not in the air")
+			bad.call(0, "the thrown target was not in the air")
 	print("Only on the ground: hits on one who stands %s, thrown %s, in a leap %s" % told)
 	if told != [1, 1, 0]:
 		bad.call(0, "a missile that meets only who stands on the ground: %s" % [told])

@@ -7,6 +7,7 @@ extends RefCounted
 const CLEAR := 4                   # mark of a node, a source of particles too: the fog leaves it alone
 
 static var on := OS.get_environment("RADIATA_FOG") != "0"      # 0: without it, for tests that compare
+static var _source := ""
 static var _clear: Variant = null  # the file, once read; by the main thread, before stock.gd lets others ask
 
 
@@ -14,9 +15,11 @@ static var _clear: Variant = null  # the file, once read; by the main thread, be
 static func over_all(data: String) -> bool:
 	if not on:
 		return false
-	if _clear == null:
+	if _clear == null or data != _source:
 		var path := data.path_join("clear_air.json")
-		_clear = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else {}
+		var table: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else {}
+		_clear = table if table is Dictionary else {}
+		_source = data
 	return not _clear.is_empty()
 
 

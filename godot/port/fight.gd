@@ -96,6 +96,7 @@ const LIKES := 10                  # so much better he likes the leader for it
 var hears_last := Callable()       # plays the noises a movement still makes when a hit breaks it off; none = nothing is heard (fight_show.gd)
 var decided := Callable()          # says at the end of a round whether the fight is over; none = nobody asks
 var wants_blast: Fighter            # who has asked for a volty attack that has not begun yet
+var _departures := {}  # Fighters_Remove counts removals per side for battle scripts.
 var everybody: Array[PortFighter] = []      # what the brains look through
 var scripted := {}                 # fighter -> true: the scene script beside the fight moves him (fight_scene.gd)
 var surprise := false              # they were caught from behind; set before begin(), and false behind it when somebody's ability calls it off
@@ -351,6 +352,7 @@ func _make(f: Fighter, folder: String, mods: Mods, show_figures: bool) -> bool:
 	if not file:
 		return false
 	var a := PortFighter.new()
+	a.departures = _departures
 	a.by_table = false
 	_fit(f, a, folder, file)
 	a.values = f.values
@@ -363,6 +365,9 @@ func _make(f: Fighter, folder: String, mods: Mods, show_figures: bool) -> bool:
 	a.id = f.id
 	a.copy = f.copy
 	a.side = f.side
+	if _state:
+		# Stats_Init chooses once, before any inventory changes during battle.
+		PortTheft.thing_of(a, _state, folder)
 	a.model = f.model
 	a.stands_at = f.place
 	var spot := spot_of(f.place)

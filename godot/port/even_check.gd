@@ -65,6 +65,10 @@ func _run() -> void:
 		rough = maxf(rough, (go - before).length())
 		off += (go - before).length()
 		steps.append((a[2] as Vector3).distance_to(b[2]))
+	if steps.is_empty():
+		print("even_check: NO VERDICT, no samples after warmup in room ", args[0])
+		quit(1)
+		return
 	steps.sort()
 	print("%s: %d pictures in %d rounds, shares %s" % [args[0], n, _rows[-1][0] - 30, shares])
 	print("his place off by at most %.3f cm, camera %.3f cm; step from picture to picture %.2f to %.2f cm, middle %.2f; change of step in the picture at most %.2f points, usual %.2f" % [worst[0], worst[1], steps[0], steps[-1], steps[steps.size() / 2], rough, off / maxi(n, 1)])

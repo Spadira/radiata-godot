@@ -56,6 +56,7 @@ func _go() -> void:
 	await _by_scene(506, 5)
 	await _close()
 	print("zoom_ways_check: %d WRONG" % _wrong)
+	PortStock.clear()  # Standalone checks bypass main._exit_tree().
 	quit(int(_wrong > 0))
 
 

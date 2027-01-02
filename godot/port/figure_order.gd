@@ -28,8 +28,9 @@ static func of(data: String, file: String) -> Dictionary:
 		var path := data.path_join("figure_order.json")
 		_all = PortKnown.take(path) if FileAccess.file_exists(path) else {}
 		_all_of = data
+	var result: Dictionary = _all.get(file, {})
 	_reads.unlock()
-	return _all.get(file, {})
+	return result
 
 
 ## Gives the parts of a body that was just read their drawing layers, and parts their mixed surfaces. as_read: no mod has changed its meshes.

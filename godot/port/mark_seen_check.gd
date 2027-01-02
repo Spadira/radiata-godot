@@ -32,17 +32,17 @@ func _run() -> void:
 		var m := await _one(file, ALL[file][0], camera, pic)
 		if m:
 			tell("%s, movement %d: these are seen" % [file, ALL[file][0]], (ALL[file][1] as Array).filter(func(n: String) -> bool: return _seen(m, n)), ALL[file][1])
-			m.free()
+			_dispose(m)
 	for file: String in HIDDEN:
 		var m := await _one(file, HIDDEN[file][0], camera, "")
 		if m:
 			tell("%s, movement %d: %s is not" % [file, HIDDEN[file][0], HIDDEN[file][1]], _seen(m, HIDDEN[file][1]), false)
-			m.free()
+			_dispose(m)
 	for file: String in FILMS:
 		var m := await _one(file, 1, camera, pic)
 		if m:
 			tell("%s, of a film: these are seen" % file, FILMS[file].filter(func(n: String) -> bool: return _seen(m, n)), FILMS[file])
-			m.free()
+			_dispose(m)
 	for file: String in AFTER:
 		var x: Array = AFTER[file]
 		var m := await _one(file, x[1], camera, "", x[0])
@@ -53,9 +53,11 @@ func _run() -> void:
 			m.step()
 			m.show_between(1.0, Basis.IDENTITY)
 			tell("%s as good as new: nothing is left of the movement before" % file, m._kept, {})
-			m.free()
+			_dispose(m)
 	_glides()
 	print("%d WRONG" % wrong)
+	PortStock.clear()
+	await process_frame
 	quit(wrong)
 
 
@@ -72,7 +74,7 @@ func _glides() -> void:
 		seen.append(snappedf(m._colour_of(i, m._parts[2][i], maxf(m._moves.time, 0)).y, 0.01))
 		m.step()
 	tell("the green of the mark on the target, round by round of its glide", seen, [0.9, 0.87, 0.79, 0.68, 0.54, 0.41, 0.3])      # a curved track: soft at the start, and with the slope of its first key at the end
-	m.free()
+	_dispose(m)
 
 
 ## Says what came out and what should have.
@@ -114,3 +116,11 @@ func _one(file: String, movement: int, camera: Camera3D, pic: String, before := 
 func _seen(m: PortMark, part: String) -> bool:
 	var i := m._names.find(part)
 	return m._figure._meshes.has(i) and (m._figure._meshes[i] as Node3D).visible
+
+
+## Release mesh references while their materials still exist in the dummy renderer.
+func _dispose(m: PortMark) -> void:
+	if DisplayServer.get_name() == "headless":
+		for node in m.find_children("*", "MeshInstance3D", true, false):
+			node.mesh = null
+	m.free()

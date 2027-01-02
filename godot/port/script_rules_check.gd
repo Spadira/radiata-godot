@@ -7,6 +7,8 @@ extends "res://port/minds_check.gd"
 func _go() -> void:
 	await process_frame
 	PortHarm.luck = func() -> float: return 0.5
+	_table_jumps()
+	_script_values()
 	_struck_down()
 	_head()
 	_not_able()
@@ -21,6 +23,92 @@ func _go() -> void:
 	_room_there()
 	print("script_rules_check: %d WRONG" % wrong)
 	quit(int(wrong > 0))
+
+
+func _table_jumps() -> void:
+	var s := PortScripts.new()
+	for row in [[1, 0x900001f0, 2, 6], [1, 0x920001f0, 2, 5], [0xffffffff, 0x900001f0, 0, 4]]:
+		var r := PortScripts.open([0, 0, 8, 0, 0, 0, row[1], row[1], 2, 6, 7], 3, 0, 1)
+		r.pc = 4
+		var result := s._do(13, 0x20, PackedInt64Array([row[0]]), r)
+		tell("table uses first match, all 20 bits and signed values", [result, r.pc], [row[2], row[3]])
+	var cleanup := PortScripts.open([0, 0, 8, 0x80e0010d, 5, 0, 0xf00005f0, 0, 1, 6], 3, 0, 1)
+	s.run(cleanup)
+	tell("table executes cleanup label", cleanup.cleaned, true)
+
+
+## Script reads while a battle is active.
+func _script_values() -> void:
+	var f := _fight([GOBLIN, GOBLIN])
+	var p := PortPeople.new()
+	p.current_fight = f
+	var o: PortFight.Fighter = f.fighters.filter(func(x: PortFight.Fighter) -> bool: return x.id == GOBLIN)[1]
+	var a := o.actor as PortFighter
+	var who := o.id | (o.copy << 16)
+	tell("field script queries the active fighter copy", [p.in_group(who, 7), p.in_group(o.id | (99 << 16), 7)], [true, false])
+	p.set_value(who, 0x0a, 5)
+	p.set_value(who, 0x0b, 8)
+	p.set_value(o.id | (99 << 16), 0x0b, 17)
+	tell("field writes counters on the matching body", [a.counted[1], a.counted[0]], [5, 8])
+	a.counted[0] += 1
+	tell("field reads live counters", [p.value(who, 0x0a), p.value(who, 0x0b), p.value(o.id | (99 << 16), 0x0b)], [5, 9, 0])
+	p.scripts.stage = p
+	p.scripts.state = PortState.new()
+	var run := PortScripts.open([0, 0, 0], 3, 0, who)
+	p.scripts._wait(128, PackedInt64Array([1, 0x3f800000]), run)
+	tell("one tick query completes immediately", run.answer, 0)
+	p.scripts._wait(0, PackedInt64Array([1, 0x40000000]), run)
+	tell("two ticks decrement once each", [p.scripts._held(run), p.scripts._held(run)], [true, false])
+	for i in 8:
+		p.scripts._wait(64, PackedInt64Array([1, 0x40000000]), run)
+	p.command(0x44, 0, PackedInt64Array(), run)
+	tell("switch proceeds without a ninth wait", [p.leaving, run.waits.size()], [true, 8])
+	run.waits.clear()
+	tell("room transition alone", [p.scripts._goes_on([9, 0]), p.scripts._goes_on([9, 1])], [true, false])
+	p.leaving = false
+	p.days.night = 1
+	tell("night alone", [p.scripts._goes_on([9, 0]), p.scripts._goes_on([9, 1])], [false, true])
+	p.days.night = 0
+	p.state = p.scripts.state
+	p.room = 0x123
+	p.command(0xc1, 0x83, PackedInt64Array([1, p.room]), run)
+	tell("same room updates the leader without a wait", [p.led.room, p.leaving, run.waits.size()], [p.room, false, 0])
+	run.vars[0] = 0x148
+	p.command(0xc1, 0x87, PackedInt64Array([1, 1000]), run)
+	tell("leader switches to variable room and waits", [p.led.room, p.ordered, p.leaving, run.waits], [0x148, 0x148, true, [[9, 0, 0, true]]])
+	tell("no attack outside battle", p.scripts.holds(19, who, 0, run), false)
+	p.scripts.state.flags[PortState.FIGHT_ON] = 1
+	a.landed = 2
+	a.guarded_landed = 1
+	tell("guarded hits optional", [p.scripts.holds(19, who, 3, run), p.scripts.holds(19, who | 0x10000000, 2, run)], [true, true])
+	a._attack_ends(false)
+	tell("counter cleared between attacks", p.scripts.holds(19, who, 0, run), true)
+	tell("absent actor stands at zero height", p.scripts.holds(18, 123, 0, run), true)
+	o.variant = 3
+	p.set_value(who, 0x3e, 9)
+	p.set_value(who, 0, 7)
+	p.set_value(who, 0x3f, 48)
+	tell("field reads battle HP, max HP, variant and gauge", [p.value(who, 0), p.value(who, 1), p.value(who, 0x3e), p.value(who, 0x3f)], [7, a.values.most_hp(), 3, 48])
+	a.stolen.append(42)
+	p.set_value(who, 0x42, 99)
+	tell("first stolen item is read-only and specific to the copy", [p.value(who, 0x42), p.value(o.id | (99 << 16), 0x42)], [42, 0])
+	a.spell.level = 2
+	a.spell.need = 28.75
+	f.thing = PortFightThing.new()
+	f.thing.by = a
+	f.thing.number = 42
+	tell("spell preparation and item are specific to that copy", [p.value(who, 0x33), p.value(who, 0x36), p.value(who, 0x39), p.value(1, 0x39)], [28, 2, 42, 0])
+	f.thing.finished = true
+	tell("finished item is gone", p.value(who, 0x39), 0)
+	a.leaves()
+	tell("departed copy no longer participates", p.in_group(who, 7), false)
+	tell("removed fighter has no stolen item", p.value(who, 0x42), 0)
+	p.current_fight = null
+	tell("no first item outside battle", p.value(who, 0x42), 0)
+	p.message.free()
+	p.sound.free()
+	p.free()
+	f.free()
 
 
 ## The companion with a script of his own, and three enemies.

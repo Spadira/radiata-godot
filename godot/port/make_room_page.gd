@@ -25,7 +25,12 @@ static func open(of: PortField, who: int) -> PortMakeRoomPage:
 
 ## Neither the leader nor somebody the story keeps. one: [person, must stay].
 static func can_leave(state: PortState, one: Array) -> bool:
-	return one[0] != state.leads and not one[1]
+	if one.is_empty() or one[0] == state.leads:
+		return false
+	for slot: Array in state.first_four():
+		if slot[0] == one[0]:
+			return not slot[1]
+	return one[0] == 0 and state.first_four().size() < PLACES
 
 
 ## One of the words above: line[0] of the windows' texts, line[1] if the data has none.

@@ -93,6 +93,13 @@ func _bits(x: float) -> int:
 
 ## The leader's double is not the leader (159).
 func _doubles() -> void:
+	var paint := PortPaint.new()
+	paint.order(PackedInt64Array([0x80000001, 0]), 0, "", -1)
+	paint.set_out(PortPaint.COLOUR, 1, [], Vector3.ONE, Vector3.ZERO, 10, false, false)
+	var after_stop := PortPaint.of_copy(paint).fades.size()
+	paint.order(PackedInt64Array([0x80000040, 0, 0]), 0, "", 10)
+	var after_start := PortPaint.of_copy(paint).fades.size()
+	tell("only a newly ordered inheritable fade reaches the double", [after_stop, after_start], [0, 1])
 	tell("159 the leader and his first double", [p.scripts.actor(0x26ac, r), p.scripts.actor(0x126ac, r)], [1, 0x10001])
 
 
@@ -127,6 +134,13 @@ func _hung() -> void:
 func _cast() -> void:
 	var a := here[1].actor
 	a.shown = true
+	var original := a.copy_of
+	a.copy_of = here[0].actor
+	p.command(0x39, 1 | 1 << 5, PackedInt64Array([here[0].id]), r)
+	p.call("_step_cast")
+	tell("a model double is exempt from the cast list", [a.staged, p.on_stage(here[1].id)], [1.0, true])
+	p.command(0x39, 0x80, PackedInt64Array([]), r)
+	a.copy_of = original
 	p.command(0x39, 1 | 1 << 5, PackedInt64Array([here[0].id]), r)
 	p.call("_step_cast")
 	tell("175 way 1: gone at once", [a.get("staged"), p.on_stage(here[1].id), p.on_stage(here[0].id)], [0.0, false, true])

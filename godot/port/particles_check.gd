@@ -7,7 +7,7 @@ const ON_MESH := ["f_1532", "f_1533", "f_1534", "f_1535", "f_1536", "f_1537", "f
 
 var _wrong := 0
 var _data := ""
-var _camera := Camera3D.new()
+var _camera: Camera3D
 
 
 ## Begins; the rest has to wait for pictures.
@@ -29,6 +29,7 @@ func _go() -> void:
 		quit(1)
 		return
 	_data = ProjectSettings.globalize_path("res://").path_join("../data").simplify_path()
+	_camera = Camera3D.new()
 	root.add_child(_camera)
 	_camera.make_current()
 	for name_: String in ON_MESH:

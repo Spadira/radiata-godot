@@ -9,10 +9,10 @@ const FIRST_LOOK := 1              # number of the lasting movement every figure
 const NEAR_WALL := 200.0            # cm: so near a wall ends a rush
 const LAST_LOOK := 3               # the one the Archdemon keeps in the end
 
-static var _all := {}              # the file, read once: starts, looks, half, moves, bumps, fades, begins, back, leaves, goes, rushes, skips, joins, comes, figures
+var _all := {}              # the file, read once: starts, looks, half, moves, bumps, fades, begins, back, leaves, goes, rushes, skips, joins, comes, figures
 
-static var _steps := {}            # feet_off.json, read once: when the feet of a fighter leave and sound like nothing
-static var _glides := {}           # own_glides.json, read once: movements that move him themselves
+var _steps := {}            # feet_off.json, read once: when the feet of a fighter leave and sound like nothing
+var _glides := {}           # own_glides.json, read once: movements that move him themselves
 
 var _fight: PortFight
 var _cloak: PortCloak              # fighters that hide behind what is behind them
@@ -22,18 +22,13 @@ var _seen := {}                    # PortFighter -> [movement, time, name of its
 var _turns := {}                   # PortFighter -> rounds until his second look goes over into the third
 
 
-## Reads the list, once for all fights. 
+## Keep the tables of this fight. PortKnown shares them by path.
 func _init(folder: String, fight: PortFight) -> void:
 	_fight = fight
 	_cloak = PortCloak.new(folder)
-	var path := PortKnown.tried(folder.path_join("battle/own_effects.json"))
-	if not _all and FileAccess.file_exists(path):
-		_all = PortKnown.json(path)
-	path = PortKnown.tried(folder.path_join("battle/own_glides.json"))
-	if not _glides and FileAccess.file_exists(path):
-		_glides = PortKnown.json(path)
-	if not _steps:
-		_steps = PortKnown.json(PortKnown.tried(folder.path_join("battle/feet_off.json")))
+	_all = PortKnown.json(PortKnown.tried(folder.path_join("battle/own_effects.json")))
+	_glides = PortKnown.json(PortKnown.tried(folder.path_join("battle/own_glides.json")))
+	_steps = PortKnown.json(PortKnown.tried(folder.path_join("battle/feet_off.json")))
 
 
 ## He is shown: what his own file starts for his variant of the record (script 2 of set 20).

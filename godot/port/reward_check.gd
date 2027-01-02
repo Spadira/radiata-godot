@@ -118,6 +118,15 @@ func _brought() -> void:
 	var f := _fight([[12, 0], [5, 0], [0, 0]], s, [one, 1020, two])
 	var foes := f.fighters.filter(func(o: PortFight.Fighter) -> bool: return o.side != 0)
 	var r := PortRewards.new(s, data)
+	tell("the personal item is chosen at entry", (foes[0].actor as PortFighter).has_along, 838)
+	var sample := PortState.new()
+	var blade := _of_sort(f.data, 1)
+	sample.things[one] = {blade: 3, 838: 1}
+	sample.marks[one] = {blade: [0, 2], 838: true}
+	sample.lies[one] = [blade, 838, blade, blade]
+	var choices := PortTheft._marked_entries(sample, data, one)
+	tell("two marked blades and one legacy mark have three chances", [choices.size(), choices.count(blade), choices.count(838)], [3, 2, 1])
+	s.marks[one].erase(838)
 	r._defeated(foes[0], f)
 	tell("a listed person leaves", [r.things, r._lucky[0]], [[[by_piece, 2, one]], 838])
 	for i: int in [1, 2]:

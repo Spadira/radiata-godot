@@ -23,8 +23,8 @@ var _touched := false         # he has landed in this round and goes up again
 
 ## Weight and drag of a class (0 to 10); 0 or an unknown one cannot be thrown.
 func of_class(n: int) -> void:
-	weight = CLASSES[n][0] if n < CLASSES.size() else 0.0
-	drag = CLASSES[n][1] if n < CLASSES.size() else 0.0
+	weight = CLASSES[n][0] if n >= 0 and n < CLASSES.size() else 0.0
+	drag = CLASSES[n][1] if n >= 0 and n < CLASSES.size() else 0.0
 
 
 ## up: radians above the ground; way: the direction, 0 = along z.
@@ -160,6 +160,6 @@ func hurry(high: float) -> float:
 	var n := 0
 	while (v.y < 0 if state in [RISES, BOUNCES] else y < 0) and n < 1000:
 		y += v.y
-		v = _slower(v, n == 0 and _touched)
+		v = _slower(v, false)  # Throw_CountPictures (002b2660) predicts in air even on the first bounce step.
 		n += 1
 	return parts[state - RISES] / maxi(n, 1)

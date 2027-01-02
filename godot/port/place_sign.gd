@@ -43,7 +43,8 @@ func say(text: String, right := true) -> void:
 	held = false
 	_right = right
 	_age = 0
-	visible = there() and text != ""
+	# TextWindow_TextMade requires a terminator within 32 slots. Custom text may be longer.
+	visible = there() and text != "" and (text.length() < 32 or not Mods.content.layers.is_empty() or not Mods.content.dialogues.is_empty())
 	if not visible:
 		return
 	_all = make(-1)

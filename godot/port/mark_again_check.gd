@@ -58,7 +58,7 @@ func _run() -> void:
 			var fresh := PortMark.open(data, mods, file)
 			root.add_child(fresh)
 			should[n] = _looks(fresh, n)
-			fresh.free()
+			_dispose(fresh)
 		for before: int in should:
 			for n: int in should:
 				m.begin_new()
@@ -73,11 +73,13 @@ func _run() -> void:
 						if _wrong <= TOLD:
 							print("WRONG  %s, movement %d behind %d, %s: %s, should be %s" % [file, n, before, k, here[k], should[n][k]])
 						break
-		m.free()
+		_dispose(m)
 	print("%d figures, %d pairs of movements" % [opened, _pairs])
 	if not _pairs:
 		_wrong += 1
 	print("%d WRONG" % _wrong)
+	PortStock.clear()
+	await process_frame
 	quit(mini(_wrong, 100))
 
 
@@ -89,3 +91,11 @@ func _dress(m: PortMark) -> void:
 	m.look_so({own = [0.4, 1.2, 0.1], extra = [1.5, 0.7, 0.9, 1.2], over = 1}, {"1": [60, parts]} if m._figure else {})
 	m.step(false)
 	m.show_between(1.0, Basis.IDENTITY)
+
+
+## Release mesh references while their materials still exist in the dummy renderer.
+func _dispose(m: PortMark) -> void:
+	if DisplayServer.get_name() == "headless":
+		for node in m.find_children("*", "MeshInstance3D", true, false):
+			node.mesh = null
+	m.free()

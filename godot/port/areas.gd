@@ -28,7 +28,7 @@ static func starts(who: int, shape: Dictionary) -> bool:
 func step(who: int, w: PortActor) -> void:
 	if not w.shown or not w.starts_areas or not w._from_ground or w.hung_on or w.part or not w.ground:
 		return
-	var numbers := w.ground.areas(w.at)
+	var numbers := w.ground.areas(w.at) & 0xffffff  # three script numbers, even for a zone
 	while numbers:
 		if numbers & 255:
 			_people.scripts.start(3, numbers & 255, who)

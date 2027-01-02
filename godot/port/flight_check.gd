@@ -221,6 +221,8 @@ func _whole(data: String, r: Dictionary, who: int) -> void:
 		result = fight.end.step(fight)
 		rounds += 1
 		for f in fight.fighters:
+			if not before.has(f):  # Helpers can arrive during the fight.
+				before[f] = int(f.values.record["hp"])
 			var a := f.actor as PortFighter
 			if a.flight and a.shown and not a.defeated and a.state() in [1, 2]:
 				lowest = minf(lowest, _high(a))

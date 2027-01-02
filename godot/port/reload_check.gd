@@ -32,10 +32,16 @@ func _go() -> void:
 	PortSettings.kept_in = "user://reload_settings.json"
 	data = ProjectSettings.globalize_path("res://").path_join("../data").simplify_path()
 	mods = Mods.new(data.path_join("../mods"), false)
-	for name in DirAccess.get_files_at(data.path_join("hunt")):
-		var path := data.path_join("hunt").path_join(name)
-		if (JSON.parse_string(FileAccess.get_file_as_string(path)) as Dictionary).get("playing", []).is_empty():
+	var hunt := data.path_join("hunt")
+	for name in DirAccess.get_files_at(hunt) if DirAccess.dir_exists_absolute(hunt) else PackedStringArray():
+		var path := hunt.path_join(name)
+		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if saved is Dictionary and saved.get("playing", []) == []:
 			states.append(path)
+	if states.is_empty():
+		_wrong("no idle story states in " + hunt)
+		quit(1)
+		return
 	var args := Array(OS.get_cmdline_user_args())
 	says = "say" in args
 	args.erase("say")

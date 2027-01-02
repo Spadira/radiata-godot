@@ -151,17 +151,16 @@ func _put(a: PortFighter, movement: int, set_of: String, from: int, attack: Dict
 	var donor: PortMoves.Move = a.moves.moves[place * PortMoves.SET + from]
 	a.moves.moves[movement] = PortLentMove.fit(donor, own, a.moves.moves.get(place * PortMoves.SET + PortFighter.STAND, donor), a.moves.node_names()) if own else donor
 	a.blows.attacks[str(movement)] = attack
-	var orders: Array = _orders_file(set_of).get(str(from), [])
+	var orders: Array = _orders_file(_data, set_of).get(str(from), [])
 	if orders:
 		a.blows.orders[movement] = PortBlows._orders(PackedInt64Array(orders))
 	a.lent[movement] = [set_of, from]
 
 
-static var _orders_of := {}  # set -> movement -> script
-
-## The scripts of a set that was lent, by the movement.
-static func _orders_file(set_of: String) -> Dictionary:
-	return _orders_of.get(set_of, {})
+## Directly borrowed attacks skip donor discovery. Resolve their scripts by data path too.
+static func _orders_file(data: String, set_of: String) -> Dictionary:
+	var table: Variant = PortKnown.json(data.path_join("battle/moves/%s.json" % set_of))
+	return table if table is Dictionary else {}
 
 
 ## Which set of the donor has this movement.
@@ -169,9 +168,7 @@ func _set_with(who: int, movement: int) -> String:
 	var all: Dictionary = _fight._sets.get(str(who), {})
 	for n: String in all:
 		var name := "%d_3_%s" % [PortPeople.file_of(who), n]
-		if not _orders_of.has(name):
-			_orders_of[name] = PortRecords._read(_data, "moves/%s.json" % name)
-		if _orders_of[name].has(str(movement)):
+		if _orders_file(_data, name).has(str(movement)):
 			return name
 	return ""
 
@@ -362,10 +359,14 @@ func step() -> void:
 		_next(next, fell)
 		_after()
 		return
+	# A manual support target must still expire after switching to auto.
+	if auto and _aim and a.target != _aim[2].actor:
+		_aim = []  # The AI has already selected someone else.
+	else:
+		_keep_aim()
 	if fell or auto:
 		_after()
 		return
-	_keep_aim()
 	_read_buttons(f, a)
 	if _grow(f, a):
 		_waits_for_him = true

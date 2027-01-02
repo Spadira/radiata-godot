@@ -21,11 +21,24 @@ func _initialize() -> void:
 func _go() -> void:
 	var data := ProjectSettings.globalize_path("res://").path_join("../data")
 	var args := OS.get_cmdline_user_args()
+	if args.size() < 2 or not args[1].is_valid_int() or int(args[1]) < 0:
+		printerr("Usage: room_check.gd -- RESULTS SECONDS [ROOM,..]")
+		quit(1)
+		return
 	var until := Time.get_ticks_msec() + int(args[1]) * 1000
 	var done := {}
+	var needs_separator := false
 	if FileAccess.file_exists(args[0]):
-		for line in FileAccess.get_file_as_string(args[0]).split("\n", false):
-			done[JSON.parse_string(line)["scene"]] = true
+		var previous := FileAccess.get_file_as_string(args[0])
+		for line in previous.split("\n", false):
+			var row := JSON.new()
+			if row.parse(line) != OK or not row.data is Dictionary or not row.data.get("scene") is String:
+				printerr("Invalid room result in ", args[0], ". Existing results left intact.")
+				quit(1)
+				return
+			done[row.data.scene] = true
+		if not previous.is_empty() and not previous.ends_with("\n"):
+			needs_separator = true
 	var rooms: Array = args[2].split(",") if args.size() > 2 else Array(DirAccess.get_directories_at(data.path_join("rooms")))
 	rooms = rooms.filter(func(r: String) -> bool: return FileAccess.file_exists(data.path_join("rooms/%s/walk.json" % r)) and FileAccess.file_exists(data.path_join("scripts/rooms/%s.json" % r)))
 	await process_frame
@@ -45,7 +58,13 @@ func _go() -> void:
 		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
 			was[p.name] = _copy(field.state.get(p.name))
 	var out := FileAccess.open(args[0], FileAccess.READ_WRITE if FileAccess.file_exists(args[0]) else FileAccess.WRITE)
+	if not out:
+		printerr("Cannot open room results: ", args[0])
+		quit(1)
+		return
 	out.seek_end()
+	if needs_separator:
+		out.store_string("\n")
 	var many := 0
 	var left := 0
 	for hour: int in HOURS:
@@ -59,6 +78,10 @@ func _go() -> void:
 			print("@ ", x)
 			out.store_line(JSON.stringify(_visit(r, hour)))
 			out.flush()
+			if out.get_error() != OK:
+				printerr("Cannot save room results: ", args[0])
+				quit(1)
+				return
 			many += 1
 			await process_frame
 	print("%d played, %d left" % [many, left])

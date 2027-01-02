@@ -6,12 +6,14 @@ const PLACES := 100  # for all that is not important
 const IMPORTANT := 10  # further places, only for the things of the story
 const PILE := 99  # most that lie on one place
 
+static var _trade_root := ""
 static var _more := {}  # what data/scripts/trade.json holds, read once
 
 
 ## Prices, books, abilities and links (tools/export_trade.py).
 static func more(data: String) -> Dictionary:
-	if not _more:
+	if data != _trade_root or not _more:
+		_trade_root = data
 		var path := data.path_join("scripts/trade.json")
 		var all: Variant = PortKnown.json(path) if FileAccess.file_exists(path) else null
 		_more = all if all is Dictionary else {things = {}, abilities = {}, about = {}, points = {}, links = {}, whom = {}, books = {}, said = {}, shop = []}
@@ -54,18 +56,57 @@ static func lying(state: PortState, data: String, who: int) -> Array:
 	return story + others
 
 
-## The piece at this place of `lying` goes, and those behind it move up. place -1: the first piece of thing n, or the first that is not in use.
-## Of equal pieces those in use are the first ones.
-static func _leaves(state: PortState, who: int, n: int, in_use: bool, place := -1) -> void:
-	if not state.lies.has(who):
-		return
-	var all: Array = state.lies[who]
-	if place < 0 or place >= all.size() or all[place] != n:
-		place = all.find(n)
-		for i in 0 if in_use else state.wears(who, n):
-			place = all.find(n, place + 1) if place >= 0 else -1
-	if place >= 0:
-		all.remove_at(place)
+## Marks and wear belong to an occurrence of the item, not every copy of it.
+## Saves before 0.55 store true for the first marked entry (Cmd19_Items).
+static func marked(state: PortState, who: int, n: int) -> Array:
+	var value: Variant = state.marks.get(who, {}).get(n, false)
+	return value if value is Array else [0] if value else []
+
+
+static func marked_at(state: PortState, data: String, who: int, n: int, place: int) -> bool:
+	if place < 0 or not state.marks.get(who, {}).has(n):
+		return false
+	return lying(state, data, who).slice(0, place).count(n) in marked(state, who, n)
+
+
+static func wearing(state: PortState, who: int, n: int) -> Array:
+	var count := state.wears(who, n)
+	var slots: Variant = state.worn_slots.get(who, {}).get(n, [])
+	return slots if slots is Array and slots.size() == count else range(count)
+
+
+static func _positions(table: Dictionary, who: int, n: int, slots: Array) -> void:
+	if slots.is_empty():
+		table.get(who, {}).erase(n)
+	else:
+		table.get_or_add(who, {})[n] = slots
+
+
+static func _shift(slots: Array, removed: int, inserted := -1) -> Array:
+	var result := []
+	for i: int in slots:
+		if i != removed:
+			var j := i - int(i > removed)
+			result.append(j + int(inserted >= 0 and j >= inserted))
+		elif inserted >= 0:
+			result.append(inserted)
+	return result
+
+
+static func _leaves(state: PortState, who: int, n: int, in_use: bool, place := -1) -> bool:
+	var all: Array = state.lies.get(who, [])
+	var worn := wearing(state, who, n)
+	var ordinal := 0
+	for i in all.size():
+		if all[i] != n:
+			continue
+		if (place < 0 or i == place) and (ordinal in worn) == in_use:
+			_positions(state.marks, who, n, _shift(marked(state, who, n), ordinal))
+			_positions(state.worn_slots, who, n, _shift(worn, ordinal))
+			all.remove_at(i)
+			return true
+		ordinal += 1
+	return false
 
 
 ## What was put in last of thing n goes to this place, and what lies there moves back (Items_Replace, once the old piece is out).
@@ -73,6 +114,11 @@ static func put_at(state: PortState, who: int, n: int, place: int) -> void:
 	var all: Array = state.lies.get(who, [])
 	var from := all.rfind(n)
 	if from >= 0 and place >= 0 and place < all.size():
+		var last := all.count(n) - 1
+		if last > 0:
+			var dest := all.slice(0, place).count(n)
+			_positions(state.marks, who, n, _shift(marked(state, who, n), last, dest))
+			_positions(state.worn_slots, who, n, _shift(wearing(state, who, n), last, dest))
 		all.remove_at(from)
 		all.insert(place, n)
 
@@ -120,8 +166,9 @@ static func add(state: PortState, data: String, who: int, n: int, many: int) -> 
 		if moved > 0:
 			has[n] = have + moved
 	elif single(data, n):
-		var on := state.wears(who, n)
-		moved = clampi(-many - on, 0, have - on)
+		var worn := wearing(state, who, n)
+		for i in mini(-many, have):
+			moved += int(i not in worn)
 	else:
 		moved = mini(-many, have)
 	if many < 0 and moved:
@@ -139,11 +186,26 @@ static func take_piece(state: PortState, who: int, n: int, in_use: bool, place :
 	var has: Dictionary = state.things.get(who, {})
 	if int(has.get(n, 0)) <= 0:
 		return false
+	if not state.lies.has(who) and (state.marks.get(who, {}).has(n) or state.worn_slots.get(who, {}).has(n)):
+		# A legacy save may contain only counts. For an individually selected item the occurrence is still known.
+		var index := 0
+		var worn := wearing(state, who, n)
+		while index < int(has[n]) and (index in worn) != in_use:
+			index += 1
+		if index == int(has[n]):
+			return false
+		_positions(state.marks, who, n, _shift(marked(state, who, n), index))
+		_positions(state.worn_slots, who, n, _shift(worn, index))
 	if state.lies.get(who, []).count(n) >= int(has[n]):  # of a pile the place stays until the last is gone
-		_leaves(state, who, n, in_use, place)
+		if not _leaves(state, who, n, in_use, place):
+			return false
 	has[n] = int(has[n]) - 1
 	if in_use:
-		put_on(state, who, n, -1)
+		var on: Dictionary = state.worn.get(who, {})
+		if state.wears(who, n) <= 1:
+			on.erase(n)
+		else:
+			on[n] -= 1
 	if has[n] <= 0:
 		_forget(state, who, n)
 	return true
@@ -156,24 +218,32 @@ static func _forget(state: PortState, who: int, n: int) -> void:
 		state.lies[who].erase(n)
 	state.marks.get(who, {}).erase(n)
 	state.worn.get(who, {}).erase(n)
+	state.worn_slots.get(who, {}).erase(n)
 
 
 ## One more or one less of these in use.
 static func put_on(state: PortState, who: int, n: int, by: int) -> void:
 	var on: Dictionary = state.worn.get_or_add(who, {})
 	var now := clampi(state.wears(who, n) + by, 0, int(state.things.get(who, {}).get(n, 0)))
+	var slots := wearing(state, who, n).duplicate()
+	while slots.size() > now:
+		slots.pop_back()
+	for i in now:
+		if slots.size() < now and i not in slots:
+			slots.append(i)
+	_positions(state.worn_slots, who, n, slots)
 	if now:
 		on[n] = now
 	else:
 		on.erase(n)
 
 
-## A line for each place, as lists show it: [thing, how many, in use, which place]. Of equal pieces those in use are the first ones.
+## A line for each place, as lists show it: [thing, how many, in use, which place].
 static func entries(state: PortState, data: String, who: int) -> Array:
 	var out := []
 	var has: Dictionary = state.things.get(who, {})
 	var seen := {}                                       # thing -> pieces of it so far
 	for n: int in lying(state, data, who):
-		out.append([n, 1 if single(data, n) else int(has[n]), seen.get(n, 0) < state.wears(who, n), out.size()])
+		out.append([n, 1 if single(data, n) else int(has[n]), seen.get(n, 0) in wearing(state, who, n), out.size()])
 		seen[n] = seen.get(n, 0) + 1
 	return out

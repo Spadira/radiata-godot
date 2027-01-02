@@ -135,8 +135,10 @@ static func set_time(m: Moving, t: float) -> void:
 
 ## Which step of a film is shown at a time in 1/60 s (PictureStrip_Choose).
 static func step_of(m: Moving, t: int) -> int:
-	var r := posmod(t, m.length)
-	var round_ := floori(t / float(m.length))
+	# PictureStrip_Choose divides the unsigned clock, then adjusts the cycle for negative time.
+	var clock := t & 0xffffffff
+	var r := clock % m.length
+	var round_ := clock / m.length - int(t < 0)
 	if round_:
 		if m.end == 1 and round_ & 1:
 			r = m.length - r - 1

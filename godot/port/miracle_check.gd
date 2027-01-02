@@ -73,6 +73,7 @@ func _one(data: String, r: Dictionary, who: int, movement: String, attack: Dicti
 	for i in 520:
 		if i == 5 and not priest.spell.pray(priest, int(movement)):
 			print("%d movement %s: he cannot pray" % [who, movement])
+			fight.free()
 			return 1
 		for f in fight.fighters:
 			hp[f] = int(f.values.record["hp"])

@@ -252,7 +252,7 @@ func _parts() -> Array:
 
 ## The attack at this place of the combo, -1 = none.
 func at(n: int) -> int:
-	return int(combo[n]) if n < combo.size() else -1
+	return int(combo[n]) if n >= 0 and n < combo.size() else -1
 
 
 ## Rounds attack `from` glides into attack `to` in the combo; 0 when the table does not hold one of them.

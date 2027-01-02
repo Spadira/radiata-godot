@@ -242,7 +242,7 @@ func _put(first: String, x0: Variant) -> void:
 func _compares(a: Dictionary, b: Dictionary, all: bool) -> void:
 	var kinds := {}
 	var number := RegEx.create_from_string("[0-9]+")
-	for way: String in a.keys() + b.keys():
+	for way: String in a.merged(b):
 		if a.get(way) == b.get(way) and a.has(way) == b.has(way):
 			continue
 		if not all and (way.ends_with(".maker") or way.begins_with("field._ahead._stage._to_order") or way.begins_with("field._ahead._stage._seen") or way.begins_with("static pad.gd") or way.begins_with("bus ") or way.ends_with("._here_of") or way in ["field.game", "field._tell._left"] or way.ends_with(".seen") or "face._blink" in way or "face._shapes" in way or "._turns[" in way and way.ends_with("][6]")):

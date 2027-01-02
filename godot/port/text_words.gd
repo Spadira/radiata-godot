@@ -27,12 +27,21 @@ static func fill(page: Dictionary, variable: Callable, person: Callable, thing: 
 	while at >= 0:
 		var end := text.find("}", at)
 		var two := text.substr(at + 1, end - at - 1).split(" ") if end > 0 else PackedStringArray()
-		var word := ""
-		if two.size() == 2 and two[0].is_valid_int() and two[1].is_valid_int():
-			word = _word(int(two[0]), int(two[1]), variable, person, thing).left(MOST)
-			text = text.substr(0, at) + word + text.substr(end + 1)
-			_move(out, at, word.length() - (end + 1 - at))
-		at = text.find("{", at + maxi(word.length(), 0 if two.size() == 2 else 1))
+		if two.size() != 2 or not two[0].is_valid_int() or not two[1].is_valid_int():
+			# Preserve literal braces and always advance past malformed tokens.
+			at = text.find("{", at + 1)
+			continue
+		var what := int(two[0])
+		var limit := MOST
+		# Message_GetName reads fixed-size tables. Keep room for longer mod names.
+		if Mods.content.layers.is_empty() and Mods.content.guests.is_empty() and Mods.content.dialogues.is_empty():
+			match what & 255:
+				PERSON: limit = 16
+				THING: limit = 21
+		var word := _word(what, int(two[1]), variable, person, thing).left(limit)
+		text = text.substr(0, at) + word + text.substr(end + 1)
+		_move(out, at, word.length() - (end + 1 - at))
+		at = text.find("{", at + word.length())
 	out["text"] = text
 	return out
 

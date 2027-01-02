@@ -15,7 +15,11 @@ func _initialize() -> void:
 	var files := Array(DirAccess.get_directories_at(data.path_join("persons"))).filter(func(f: String) -> bool: return FileAccess.file_exists(data.path_join("persons/%s/layers.json" % f)))
 	var rooms := Array(DirAccess.get_directories_at(data.path_join("rooms"))).filter(func(r: String) -> bool: return FileAccess.file_exists(data.path_join("rooms/%s/walk.json" % r)))
 	var longest := 0
-	for i in mini(files.size(), 40):
+	var count := mini(40, mini(files.size(), rooms.size()))
+	if count < 40:
+		wrong += 1
+		print("WRONG  need 40 layered figures and 40 rooms, have %d and %d" % [files.size(), rooms.size()])
+	for i in count:
 		var path := data.path_join("rooms/%s/walk.json" % rooms[i])
 		PortStock.order_person(data, files[i], mods)
 		PortKnown.order_one(path)
@@ -27,7 +31,7 @@ func _initialize() -> void:
 			print("WRONG  %s behind %s: nothing read" % [rooms[i], files[i]])
 		if i % 8 == 7:
 			await process_frame
-	print("40 files, each behind a figure: the longest wait %d ms" % longest)
+	print("%d files, each behind a figure: the longest wait %d ms" % [count, longest])
 	if threads != 4:
 		wrong += 1
 		print("WRONG  not four threads: see the head of this file")

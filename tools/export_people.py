@@ -240,7 +240,9 @@ def pages(b, p, end, of):
             follow = c & 15 == 4                                 # else the answers stand before the command
             now['lines'] = [1] if follow else beside(words[3::2], [y for (page, _), y in sorted(heights.items()) if page == len(out)])
             if words[0] not in (0, 0xffff):
-                told.note('questions with a time to answer', str(words[0]))
+                now['choice_limit'] = words[0]
+            if not follow:
+                now['choice_at'] = True
         elif a == 15 and c & 15 == 6 and len(words) > 1:
             now['text'] += '{%d %d}' % (words[0], words[1])
         elif a in (14, 15) and (a << 4 | c & 15) not in ELSEWHERE:
@@ -248,7 +250,7 @@ def pages(b, p, end, of):
     left = []                                                    # marks of a page that is left out: they come with the next
     for x in out:
         whole, stays = x['text'], kept(x['text'])
-        if 'lines' in x and whole[x['mark']:].strip():           # empty lines behind the last answer are left out with the rest
+        if x.get('lines') and whole[x['mark']:].strip():           # empty lines behind the last answer are left out with the rest
             x['lines'][-1] -= whole[x['mark']:].count('\n') - whole[x['mark']:].rstrip().count('\n')
         x['text'] = ''.join(c for c, k in zip(whole, stays) if k)
         at = lambda n: sum(stays[:n])                            # the same place in what is left

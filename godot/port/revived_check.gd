@@ -62,4 +62,18 @@ func _where() -> void:
 			[Vector2(a.at.x - should[0].x, a.at.z - should[0].z).length() < 1, absf(wrapf(a.heading - should[1], -PI, PI)) < 0.01], [true, true])
 	tell("he aims at nobody, and his hits count from none", [a.target == null, a.counted, a.hits[0][0], a.taken.count], [true, [0, 0], 0, 0])
 	tell("he is as heavy as before", a.push.weight, weight)
+	var jack := _one(f, 1)
+	foe.taken.by = a
+	foe.given.by = a
+	foe.taken.damage = 42
+	foe.target = a
+	jack.given.by = foe
+	jack.orders.lasting = [[1, a], [2, foe]]
+	jack.orders.timed = [[3, a, 20]]
+	a.leaves()
+	tell("departed fighter is forgotten without removing orders", [foe.target == null, foe.taken.by == null, foe.given.by == null, foe.taken.damage, jack.given.by == foe, jack.orders.lasting, jack.orders.timed], [true, true, true, 42, true, [[1, null], [2, foe]], [[3, null, 20]]])
+	a.defeated = true
+	foe.taken.by = a
+	f.bring_back(mine)
+	tell("reviving a reused fighter cannot restore an old attacker", [a.shown, foe.taken.by == null], [true, true])
 	f.free()

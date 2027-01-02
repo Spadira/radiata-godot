@@ -102,7 +102,11 @@ func step(fight: PortFight) -> void:
 static func chance_to_flee(fight: PortFight, who: PortFighter) -> int:
 	var highest := -1
 	for f in fight.fighters:
-		if f.side != who.side and f.actor.shown and not (f.actor as PortFighter).defeated:
+		# Fighter_LevelRoll (20387850) filters other sides, people and living participants.
+		if f.actor == who or (who.side != 15 and f.side == who.side) or f.id < 0 or f.id >= 2000:
+			continue
+		var a := f.actor as PortFighter
+		if a.shown and not a.gone and not a.defeated and int(f.values.record["hp"]) > 0:
 			highest = maxi(highest, int(f.values.record["level"]))
 	if highest < 0:
 		return 0

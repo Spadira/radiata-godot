@@ -8,6 +8,7 @@ const PETRIFIED := 10              # ailment that a light for him does not reach
 
 ## What its script does with it before it flies: its own place, and how it is turned.
 static func begin(m: PortMissiles.Missile, fight: PortFight) -> void:
+	m.pushed = Vector3.ZERO
 	m.moves_on = m.way.has("push") or m.way.has("throw")
 	var turns: Dictionary = m.way.get("turns", {})
 	if turns.has("level"):
@@ -48,7 +49,7 @@ static func fly(m: PortMissiles.Missile, all: PortMissiles) -> void:
 	elif m.way.has("push"):
 		var p: Dictionary = m.way["push"]
 		var far := float(p.get("far", 0.0))
-		if far > 0 and m.gone - m.pushed_at >= far:      # asked before the step, so the last one may go beyond it
+		if far > 0 and m.pushed.length() >= far:      # asked before the step, so the last one may go beyond it
 			m.moves_on = false
 			return
 		var bits := int(p.get("bits", 0))
@@ -58,6 +59,7 @@ static func fly(m: PortMissiles.Missile, all: PortMissiles) -> void:
 			m.speed = m.speed.max(_three(p["least"]))
 		if bits & 4:
 			m.speed = m.speed.min(_three(p["most"]))
+		m.pushed += m.speed  # Push_Step accumulates before rotation. A reversal cancels earlier travel.
 		step = along(m, m.speed)
 		m.at += step
 	else:
@@ -144,7 +146,7 @@ static func end(m: PortMissiles.Missile, all: PortMissiles, which: int) -> void:
 	if m.end.has("push"):
 		m.way = m.way.merged({push = m.end["push"]}, true)
 		m.speed = _three(m.end["push"]["speed"])
-		m.pushed_at = m.gone
+		m.pushed = Vector3.ZERO
 		m.moves_on = true
 	if m.end.get("stops", -1) == 0:
 		m.moves_on = false

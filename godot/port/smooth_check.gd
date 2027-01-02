@@ -51,6 +51,7 @@ func _go() -> void:
 						field.state.set_flag(x.hex_to_int(), 0, 1)
 			if not field.start(data, mods, what.get_slice("@", 0) if "@" in what else from, 1):
 				print(what, " cannot be opened")
+				field.free()
 				continue
 			if "@" in what:
 				field.state.clock = int(float(what.get_slice("@", 1)) * 216000)

@@ -49,7 +49,8 @@ func _init() -> void:
 	_wings()
 	_sizes()
 	print("hangs_check: %d WRONG" % wrong)
-	quit()
+	PortStock.clear()
+	quit(int(wrong > 0))
 
 
 ## All outfits of a figure.
@@ -145,6 +146,23 @@ func _stays() -> void:
 
 ## Tracks with jumbled times, step by step as FindPair of the original does it.
 func _jumbled() -> void:
+	var h := PortHangs.new()
+	tell("empty attachment leaves the current parent alone", h.at(0) == -1)
+	h.times = PackedFloat32Array([0, 2])
+	h.on = PackedInt32Array([0, 1])
+	var actor := PortMoves.new()
+	actor.parent = PackedInt32Array([-1, 0, 0])
+	actor.size.assign([Vector3.ONE, Vector3.ONE, Vector3.ONE])
+	var move := PortMoves.Move.new()
+	move.hangs[2] = h
+	move.sizes[2] = PortTrack.open(["line", 0, 0, [[0, 1, 1, 1], [4, 5, 5, 5]]])
+	actor._hand_on(move, 1.5)
+	tell("scale before a handoff uses whole time", actor.size[2] == Vector3.ONE * 2)
+	actor._hand_on(move, 2.5)
+	tell("compare the old parent before reassignment", actor.parent[2] == 1 and actor.size[2] == Vector3.ONE * 3)
+	actor.size[2] = Vector3.ONE * 3.5
+	actor._hand_on(move, 2.5)
+	tell("keep fractional scale once attached", actor.size[2] == Vector3.ONE * 3.5)
 	var t := PortTrack.open(["line", 0, 0, [[0, 0], [10, 1], [30, 2], [20, 3], [40, 4], [50, 5]]])
 	var i := 0
 	var off := 0

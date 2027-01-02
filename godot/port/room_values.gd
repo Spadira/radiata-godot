@@ -49,7 +49,7 @@ static func open(data: String, id: String, room: Room, info: Dictionary, particl
 		var n := int(k)
 		for b: Array in from["blends"][k][1]:
 			var on := Room.own_materials(room.part(n), str(b[0]))
-			var goal := PortStock.blend_picture(str(b[1])) if on else null
+			var goal := PortStock.blend_picture(str(b[1]), data) if on else null
 			for m: ShaderMaterial in on:
 				m.set_shader_parameter("goal", goal)
 				m.set_shader_parameter("gone", b[2])         # so it stands until somebody has it move

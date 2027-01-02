@@ -230,7 +230,7 @@ func _night() -> void:
 		curve.append(loud.call())
 		_game(1)
 		i += 1
-	_say(curve.size() > 15 and curve[15] > 0 and curve[15] < curve[0], "its noises fade: %.3f, after 15 rounds %.3f" % [curve[0], curve[15] if curve.size() > 15 else -1.0])
+	_say(curve.size() > 15 and curve[15] > 0 and curve[15] < curve[0], "its noises fade: %.3f, after 15 rounds %.3f" % [curve[0] if curve else -1.0, curve[15] if curve.size() > 15 else -1.0])
 	_say(curve.size() >= 30 and curve[28] < 0.01, "and are gone after 30, %d rounds before the morning is heard" % (curve.size() - 30))
 	_game(5)
 	_say(loud.call() > 0, "the morning is heard at waking up, %d days" % (_f.state.clock / PortState.DAY))

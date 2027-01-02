@@ -21,8 +21,9 @@ func _go() -> void:
 		print("room_lights.json is missing: tools/export_room_lights.py makes it. 1 WRONG")
 		quit(1)
 		return
-	if OS.has_environment("PORT_CARRIED_LAMPS"):
-		PortCarriedLamps._all = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("PORT_CARRIED_LAMPS")))
+	_tables()
+	_corner_kinds()
+	_switched_off()
 	var shadows := PortShadows.new()
 	root.add_child(shadows)
 	shadows.open(data)
@@ -72,6 +73,7 @@ func _go() -> void:
 	print("%d rooms, %d places, %d of them beside the shadows: %d WRONG" % [ids.size(), many, _places, _wrong])
 	if args.size() > 1 and args[0] == "shots":
 		await _shots(data, args[1])
+	PortStock.clear()
 	quit(int(_wrong > 0))
 
 
@@ -295,6 +297,81 @@ func _open(data: String, id: String, shadows: PortShadows) -> PortRoomLamps:
 	var r := PortRoomLamps.open(data, id, null, shadows)
 	r.step()
 	return r
+
+
+## Switching data folders must select the matching tables.
+func _tables() -> void:
+	for tag: String in ["one", "two", "one"]:
+		var root_path := "user://lamp_check_" + tag
+		PortKnown.give(root_path + "/room_lights.json", {"figures": {tag: {}}})
+		PortKnown.give(root_path + "/carried_lamps.json", {"people": {tag: {}}})
+		PortKnown.give(root_path + "/particle_lamps.json", {"bits": {}, "colours": {tag: {}}})
+		PortKnown.give(root_path + "/seen_ground.json", {"1": []} if tag == "one" else {})
+		PortRoomLamps.open(root_path, "none", null, null)
+		_is("lit figures " + tag, PortRoomLamps._all["figures"].keys(), [tag])
+		if not OS.has_environment("PORT_CARRIED_LAMPS"):
+			_is("carried lamps " + tag, PortCarriedLamps._all["people"].keys(), [tag])
+		_is("lamp colours " + tag, PortParticles.lamp_colours(root_path).keys(), [tag])
+		_is("grid selection " + tag, PortSeenGround.open(root_path, 1) != null, tag == "one")
+	var surface := PortSeenGround.new()
+	for heights: Array in [[32767,32767,32767,32767], [1,3,5,7]]:
+		var grid := PortSeenGround.Grid.new()
+		grid.box = Rect2(0, 0, 1, 1)
+		grid.many = Vector2i(2, 2)
+		grid.high = PackedInt32Array(heights)
+		surface.grids.append(grid)
+	var at := Vector3(0.5, 6, 0.5)
+	_is("skip holes, no limit at zero, strict positive limit", [surface.below(at, 0), surface.below(at, 2), surface.below(at, 3)], [4.0, INF, 4.0])
+
+
+func _switched_off() -> void:
+	var s := PortShadows.new()
+	s.add_child(s._shade)  # This isolated test skips open(), which normally owns the drawing node.
+	var row := {node=1, who=1, kind=1, corner=0, place=[0,0,0], axis=[1,0,0], target=[], half=100, fade=1, fades=1, ends=0, least=0, dark=1, shadow=1, below=0}
+	s._lamps.append(row)
+	for power: float in [0.00009, -0.00009, 0.0001, -0.0001]:
+		row.strength = power
+		row.corner = 0
+		var count := int(absf(power) >= 0.0001)
+		_is("regular lamp switch %s" % power, s._chosen(Vector3.ZERO, 1).size(), count)
+		row.corner = 1
+		_is("corner lamp switch %s" % power, s._corner_lamps(Vector3.ZERO, 0, 1, INF).size(), count)
+	s._always = [1, 2, 3]
+	for node in [2, 3, 4]:
+		var extra := row.duplicate()
+		extra.node = node
+		extra.strength = 1.0
+		s._lamps.append(extra)
+	_is("three reserved points leave no shadow slot for a fourth point", s.lamps_for(Vector3.ZERO), [])
+	s._always.clear()
+	_is("unreserved point casts a shadow", s.lamps_for(Vector3.ZERO).size(), 3)
+	s.free()
+	var rows := [[1, true, 1.2, 0, true], [2, true, 1.2, 0, true], [3, true, 1.8, 0, true]]
+	var order := PortShadows._rank(rows).map(func(x: Array) -> int: return x[0])
+	_is("rank before saturation, using original pair swaps", order, [3, 2, 1])
+	rows.append([4, true, -0.5, 0, true])
+	_is("negative share before saturation", PortShadows._rank(rows)[0][2], 0.9)
+	_is("preserve values just above the drawing cutoff", PortShadows._rank([[1, true, 0.00101, 0, true]], true)[0][2], 0.00101)
+
+
+func _corner_kinds() -> void:
+	var r := PortRoomLamps.new()
+	var p := PortRoomLamps.Part.new()
+	var lamp := PortRoomLamps.Lamp.new()
+	r._near_bits = 1
+	p.bits = 1
+	lamp.who = 1
+	lamp.always = true
+	lamp.steep = 1
+	r._near_ones.append(lamp)
+	for kind in 3:
+		lamp.kind = kind
+		_is("always-on corner light kind %d" % kind, r._corners(Vector3.ZERO, p)[0].size(), int(kind != 0))
+	lamp.always = false
+	lamp.strength = 1.0
+	lamp.half = 0.0
+	lamp.least = 0.0
+	_is("zero contribution cannot win a slot", r._corners(Vector3.ZERO, p)[0].size(), 0)
 
 
 ## Says it only when something is not as it should be, and counts it.

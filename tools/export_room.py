@@ -280,6 +280,10 @@ if __name__ == '__main__':
     if not os.path.isdir(a.disc + '/kods'):
         sys.exit('No extracted disc: give --disc FOLDER (the one with "kods" in it) or set RADIATA_DISC')
     rooms = sorted(FILES) if a.rooms == ['all'] else [int(r, 16) for r in a.rooms]
+    if a.rooms == ['all']:
+        # First room requests in the trial and the first outing (scripts 500 and 501).
+        early = [0x180, 0x87, 0xa5, 0xa3, 0x182, 0xb6, 0xa0, 0x1f5, 0x1f4, 0x31, 0x14, 0x15]
+        rooms.sort(key=lambda r: early.index(r) if r in early else len(early))
     bad = 0
     with ProcessPoolExecutor(told.WORKERS) as ex:
         for r, i, why in told.spread(ex, export, [(r, a.disc, a.out) for r in rooms]):

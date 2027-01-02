@@ -9,6 +9,7 @@ const NAMES := ["the lock", "Wave", "Box", "Line", "Guard", "Circle", "Wide", "A
 
 const OWN_WAY := [PortLinks.BOX, PortLinks.KAMIKAZE, PortLinks.SQUARE, PortLinks.ATTACK]      # their members do not simply strike along: they need a target, jump or circle (link_deeds_check.gd)
 
+var _ran_links := false
 var _wrong := 0  # how many tests failed
 var _blocked := {}                 # members whose place cannot be reached
 
@@ -16,7 +17,15 @@ var _blocked := {}                 # members whose place cannot be reached
 ## Runs every link 1 to 10 in the recorded fight given as the first argument and ends the program.
 func _init() -> void:
 	var data := ProjectSettings.globalize_path("res://").path_join("../data")
-	var r: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(OS.get_cmdline_user_args()[0]))
+	var args := OS.get_cmdline_user_args()
+	if args.is_empty() or not FileAccess.file_exists(args[0]):
+		print("links_check requires a fight recording after --")
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+	if not parsed is Dictionary or not parsed.get("who") is Dictionary or not parsed.get("combo") is Array or not parsed.get("room") is String:
+		print("links_check requires a recording with who, combo and room")
+		return
+	var r: Dictionary = parsed
 	for n in range(1, 11):
 		_one(data, r, n)
 	_row(data, r)
@@ -26,10 +35,15 @@ func _init() -> void:
 	deeds.bad = _bad
 	deeds.party = _party.bind(data, r)
 	deeds.all()
+	_ran_links = true
 
 
 ## After the links: the lock of the page, which needs a whole game and pictures to wait for.
 func _initialize() -> void:
+	if not _ran_links:
+		print("links_check: 1 WRONG, recorded fight checks did not complete")
+		quit(1)
+		return
 	await _lock(ProjectSettings.globalize_path("res://").path_join("../data"))
 	print("%d WRONG" % _wrong)
 	OS.kill(OS.get_process_id())
@@ -127,6 +141,8 @@ func _one(data: String, r: Dictionary, n: int) -> void:
 	for k: String in r["who"]:
 		var o: Dictionary = r["who"][k]
 		order.append({who = int(k.get_slice("#", 0)), copy = int(k.get_slice("#", 1)), words = [int(o["place"]), 20, int(o["bits"])]})
+		if o.get("worn") is Array:  # Jack needs his weapon motions, as in _party.
+			order[-1]["worn"] = o["worn"].map(func(x: float) -> int: return int(x))
 		clothes[int(k.get_slice("#", 0))] = int(o["clothes"])
 	var fight := PortFight.new(data)
 	fight.begin(data, null, PortGround.open(JSON.parse_string(FileAccess.get_file_as_string(data.path_join("rooms/%s/walk.json" % r["room"])))), order, [1], 1, clothes, false)
@@ -296,7 +312,7 @@ func _party(data: String, r: Dictionary) -> Array:
 	for k: String in r["who"]:
 		var o: Dictionary = r["who"][k]
 		order.append({who = int(k.get_slice("#", 0)), copy = int(k.get_slice("#", 1)), words = [int(o["place"]), 20, int(o["bits"])]})
-		if o["worn"] is Array:                           # with their weapons: here they strike
+		if o.get("worn") is Array:                           # with their weapons: here they strike
 			order[-1]["worn"] = o["worn"].map(func(x: float) -> int: return int(x))
 		clothes[int(k.get_slice("#", 0))] = int(o["clothes"])
 	var fight := PortFight.new(data)
@@ -490,8 +506,15 @@ func _row(data: String, r: Dictionary) -> void:
 	var leapt := {}                                      # member -> length of his leap
 	var held := 0                                        # rounds the leader could do nothing
 	fight.strike = true
+	# LinkWave_Update clamps the destination before the hit delay. The attack
+	# can keep moving Jack during that delay, before Leap_Update takes off.
+	var requested := -1.0
 	for i in 900:
+		var origin := jack.at
 		fight.step()
+		if requested < 0 and (l.waits.has(jack) or l.leaps.has(jack)):
+			var goal: Vector3 = l.waits[jack][1] if l.waits.has(jack) else l.leaps[jack][7]
+			requested = Vector2(goal.x - origin.x, goal.z - origin.z).length()
 		fight.strike = fight.strike and not struck.has(jack)
 		held += int(jack.forbidden == PortLinks.HELD)
 		for a: PortFighter in members:
@@ -515,8 +538,8 @@ func _row(data: String, r: Dictionary) -> void:
 			_bad(PortLinks.WAVE, "the row: %d did not strike or did not leap" % members[i].id)
 		elif i > 0 and struck[members[i]] <= struck[members[i - 1]]:
 			_bad(PortLinks.WAVE, "the row: %d struck before the one before him" % members[i].id)
-	if leapt.has(jack) and (leapt[jack] < 399 or leapt[jack] > 551):
-		_bad(PortLinks.WAVE, "the row: the leader leaps %.0f" % leapt[jack])
+	if requested < 399 or requested > 551:
+		_bad(PortLinks.WAVE, "the row: the leader requested %.0f" % requested)
 	if held < 10 or fight.links.forbids(jack):
 		_bad(PortLinks.WAVE, "the row: the leader was held %d rounds, still held %s" % [held, fight.links.forbids(jack) != 0])
 	fight.links.close()

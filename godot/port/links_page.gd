@@ -30,8 +30,8 @@ static func on_button(state: PortState, n: int) -> int:
 
 
 ## The links that are known, in the order of the list.
-static func known(state: PortState) -> Array:
-	return range(10).map(func(i: int) -> int: return state.flag(LIST + 4 * i, 3)).filter(func(n: int) -> bool: return n > 0 and n <= 14 and state.flags[KNOWN + n])
+static func known(state: PortState, keep_empty := false) -> Array:
+	return range(10).map(func(i: int) -> int: return state.flag(LIST + 4 * i, 3)).filter(func(n: int) -> bool: return (keep_empty and n == 0) or (n > 0 and n <= 14 and state.flags[KNOWN + n]))
 
 
 ## Name of link n.
@@ -76,14 +76,20 @@ func _fill(to := 0) -> void:
 	elif _button < 0:
 		list.fill(WAYS.map(func(w: String) -> Array: return [w, _called(on_button(field.state, WAYS.find(w))), true]), to)
 	else:
-		_links = [0] + known(field.state)
-		list.fill(_links.map(func(n: int) -> Array: return [_called(n) if n else said(field.data, "captions", 38, "Remove"), "", n > 0 or on_button(field.state, _button) > 0]), to)
+		# Row zero maps to the separate Remove widget. Empty slots in the ten
+		# collected entries are selectable even when nothing is assigned.
+		var entries := known(field.state, true)
+		_links = [0] + entries
+		var rows := [[said(field.data, "captions", 38, "Remove"), "", on_button(field.state, _button) > 0]]
+		for n: int in entries:
+			rows.append([_called(n), "", true])
+		list.fill(rows, to)
 	_moved()
 
 
 ## The link that is spoken of.
 func shown() -> int:
-	return _link if _link else on_button(field.state, list.at) if _button < 0 else _links[list.at] if _links[list.at] else on_button(field.state, _button)
+	return _link if _link else on_button(field.state, list.at) if _button < 0 else _links[list.at] if list.at > 0 else on_button(field.state, _button)
 
 
 ## Shows the link under the cursor big, with its line-up.
@@ -131,7 +137,7 @@ func _chosen(n: int) -> void:
 		_place(n)
 	elif _button < 0:
 		_button = n
-		var all := known(field.state)
+		var all := known(field.state, true)
 		_fill(all.find(on_button(field.state, n)) + 1 if on_button(field.state, n) else int(not all.is_empty()))
 	else:
 		if _links[n] == 0:

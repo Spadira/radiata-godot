@@ -206,7 +206,7 @@ func _play(f: PortField, id: String, who: int, computer: bool) -> void:
 		for k in g.fighters.size():
 			var a := g.fighters[k].actor as PortFighter
 			var now := [a.at, a.moves.now, a.hurt, a.shown]
-			hit = hit or int(g.fighters[k].values.record["hp"]) != before[k] or a.taken["time"] == PortFighter.clock
+			hit = hit or (k < before.size() and int(g.fighters[k].values.record["hp"]) != before[k]) or a.taken["time"] == PortFighter.clock
 			changed = changed or hit or seen.get(k) != now
 			seen[k] = now
 			air[k] = air.get(k, 0) + 1 if a.push.flies() and a.shown else 0

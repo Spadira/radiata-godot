@@ -77,6 +77,11 @@ static func _people(path: String) -> Dictionary:
 	return all if all is Dictionary else {}
 
 
+## Shop_FillList and LeftItems_VisitPerson both test the two-bit field after the wear bit.
+static func _marked(flags: int) -> bool:
+	return (flags & 6) != 0
+
+
 ## Everything of it, or {} when it is damaged or none at all.
 static func read(path: String, data: String) -> Dictionary:
 	var b := FileAccess.get_file_as_bytes(path)
@@ -112,18 +117,21 @@ static func read(path: String, data: String) -> Dictionary:
 	for who in range(1, 305):
 		var r := b.slice(PEOPLE + who * PERSON, PEOPLE + (who + 1) * PERSON)
 		var has := {}
+		var equipped := {}
 		var lies := []                                       # place by place
 		var on := {}
-		var marks := {}                                      # bit 1: may be lost in a fight, and is not for sale
+		var marks := {}                                      # bits 1-2: may be lost in a fight, and is not for sale
 		var second := {}                                     # an ornament at the second of its two places (bit 7), after the others
 		for o in range(0x84, PERSON, 4):                     # ten places for skills, a hundred for things
 			var item := r.decode_u16(o)
 			if item:
 				has[item] = has.get(item, 0) + r[o + 2]
+				var occurrence := lies.count(item)
 				lies.append(item)
-				if r[o + 3] & 2:
-					marks[item] = true
+				if _marked(r[o + 3]):
+					marks.get_or_add(item, []).append(occurrence)
 				if r[o + 3] & 1:
+					equipped.get_or_add(item, []).append(occurrence)
 					var at := second if r[o + 3] & 0x80 else on
 					at[item] = at.get(item, 0) + 1
 		for item: int in second:
@@ -133,17 +141,24 @@ static func read(path: String, data: String) -> Dictionary:
 			state.lies[who] = lies
 		if on:
 			state.worn[who] = on
+			state.worn_slots[who] = equipped
 		if marks:
 			state.marks[who] = marks
+		var previous := r.decode_u16(0x72)
+		if previous:
+			state.previous_plans[who] = previous
 		plans[str(who)] = [r.decode_u16(0x70), r[0x76], r.decode_u16(0x74), r[0x77]]
 		book[who] = {
 			0x06: r.decode_s32(0x5c), 0x09: r.decode_s16(0x7a), 0x0d: r[0x10] >> 4 & 1, 0x48: r[0x11] >> 3 & 3, 0x0f: r[0x7c], 0x10: r[0x7d], 0x11: r[0x7e],
-			0x12: r[0x81], 0x1d: r[0x82], 0x1e: r[0x83], 0x14: r[0x55], 0x0c: r[0x54], 0x43: r[0x25], 0x44: r.decode_s32(0x50),
+			0x12: r[0x81], 0x13: r.decode_s32(0x60), 0x1d: r[0x82], 0x1e: r[0x83], 0x14: r[0x55], 0x0c: r[0x54], 0x43: r[0x25], 0x44: r.decode_s32(0x50),
 			0x00: r.decode_s32(0), 0x01: r.decode_s32(4), 0x02: r.decode_s32(0xc),
 		}
 		for n: int in book[who].keys():                      # what is not noted counts as 0
 			if not book[who][n]:
 				book[who].erase(n)
+		# A saved script override of ActorValue_IsWoman may also be zero.
+		if (r[0x10] & 1) != PortPersonValues.woman(data, who):
+			book[who][0x38] = r[0x10] & 1
 		var own := {}
 		for from: Dictionary in start:                       # what the game has of everybody beside that
 			var first: Dictionary = from.get(str(who), {})

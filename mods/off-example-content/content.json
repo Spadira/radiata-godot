@@ -1,0 +1,20 @@
+{
+  "patches": {
+    "scripts/menu.json": {"captions": {"0": "Might"}},
+    "scripts/trade.json": {"things": {"823": {"0": 7, "1": 3}}},
+    "battle/things.json": {"823": {"name": "Village Tea", "whole": 100}}
+  },
+  "shops": {"112": {"only": [823, 824]}},
+  "characters": {
+    "900": {
+      "name": "Traveller", "figure": "1084", "room": "a3",
+      "at": [-40, 0, -290], "heading": 0,
+      "text": "Could you show me some Village Tea?",
+      "quest": {
+        "id": "example.tea", "need": 823, "reward": 824,
+        "reminder": "Found any tea yet?",
+        "done": "That's the one! Thanks for your help."
+      }
+    }
+  }
+}

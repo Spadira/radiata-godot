@@ -124,18 +124,24 @@ func _party_place(a: PortFighter, number: int) -> int:
 	if not state:                                        # a check without a saved game: the order of the fight stands for the party
 		var at := a.stands_at - PortFight.JACKS_PLACES
 		return at if at >= 0 and at <= 3 else -1
-	var slot := state.first_four().map(func(p: Array) -> int: return p[0]).find(a.id) if a.side == 0 else -1
+	# Fighter_Init (2038a8e0) reads the four physical party places, including gaps.
+	var slot := -1
+	if a.side == 0 and a.id < 2000:
+		for i in state.party.size():
+			if state.party[i][0] == a.id:
+				slot = state.place_of(i)
+				break
 	var places := PortMore.places(state, data, number)
-	return int(places[slot]) if slot >= 0 and slot < places.size() else -1
+	return int(places[slot]) if slot >= 0 and slot < 4 and slot < places.size() else -1
 
 
-## Fighter_CanLink: who would take part, the leader first; [] = not now. number 0 ends the running one, -1 = any link.
+## Fighter_CanLink: who would take part, the leader first; [] = not now. 0 ends the link, -1 ends it quietly, 0xffff asks about any link.
 func can(a: PortFighter, number: int, fighters: Array) -> Array:
 	if not a.leads:
 		return []
-	if number != -1 and a.link and not may_end(a.link):
+	if number not in [-1, 0xffff] and a.link and not may_end(a.link):
 		return []
-	if number == 0:
+	if number in [0, -1]:
 		return [a]
 	if a.effects.ailment or a.gauge < NEEDS or not a.state() in [1, 2]:
 		return []
@@ -143,10 +149,10 @@ func can(a: PortFighter, number: int, fighters: Array) -> Array:
 	for f: PortFighter in fighters:
 		if f == a or f.side != a.side or not f.shown or f.defeated or f.effects.ailment or outside.call(f):
 			continue
-		if a.side == 0 and (number == -1 or _party_place(f, number) < 0 or _party_place(f, number) > 3):
+		if a.side == 0 and (number == 0xffff or _party_place(f, number) < 0 or _party_place(f, number) > 3):
 			continue
 		out.append(f)
-	if a.side == 0 and number == -1:                     # the party is never asked for "any link"
+	if a.side == 0 and number == 0xffff:                     # the party is never asked for "any link"
 		return []
 	return out if out.size() >= 3 else []
 
@@ -530,7 +536,9 @@ func _send_wave(by: PortFighter, how: Dictionary, width: float, at: Vector3) -> 
 	m.solid = true                                       # its own script lets its shapes strike from the beginning, and 200 on it only begins to fade: recorded, it goes 580 in all and strikes to the last
 	m.info = m.info.duplicate(true)
 	for ball: Array in m.info["balls"]:
-		if int(ball[1]) & 12 and int(ball[2]) == 0:      # the first part that strikes, if it is a box: +0 is half its width
+		if int(ball[1]) & 12:
+			if int(ball[2]) != 0:
+				break  # Only the first striking shape is eligible (Link_CreateWave).
 			width = minf(2.0 * float(ball[3]), width)
 			var share := 0.5 * width / float(ball[3])
 			for k in [3, 4, 5]:
@@ -732,10 +740,19 @@ func _pick_any(f: PortFighter) -> int:
 	return 0
 
 
-## LinkCircle_Update: while all stand at their places everybody gets 1 to 10 HP every half second.
+## LinkCircle_Update uses the same readiness test for healing and its sign.
+static func circle_ready(l: Link) -> bool:
+	if l.step != 3 or not l.leaps.is_empty():
+		return false
+	for f: PortFighter in l.all():
+		if f.state() != 1 or (f != l.leader() and l.how[f].step != STAND):
+			return false
+	return true
+
+
+## While all stand at their places everybody gets 1 to 10 HP every half second.
 func _heal(l: Link) -> void:
-	var still := l.all().all(func(f: PortFighter) -> bool: return f.state() == 1 and (f == l.leader() or l.how[f].step == STAND))
-	if not still:
+	if not circle_ready(l):
 		l.rest = HEALS_EVERY
 		return
 	l.rest -= 1

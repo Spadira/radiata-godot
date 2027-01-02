@@ -19,12 +19,13 @@ const CRITICAL := 1.399999976      # times the damage: 1.4 as a float of the con
 enum {NOTHING, FLINCHES, FALLS, GUARD_BROKEN, BURNT}      # what a blow does to who takes it; burnt: it has set him on fire, he shows that
 enum {OPEN, GUARDED, BROKEN}
 
-static var luck := func() -> float: return randf()      # 0 to below 1; checks put their own in
+static var luck := func() -> float: return randf()      # 0 to 1 inclusive; checks put their own in
 
 
-## A whole number from 0 to most - 1.
+## Random_Range(0, most) excludes the high endpoint. Godot randf() can return 1.
 static func dice(most: int) -> int:
-	return int(luck.call() * most)
+	var count := absi(most)
+	return mini(int(luck.call() * count), count - 1) if count else 0
 
 
 ## A number as the console keeps it, a float of 24 bits with the rest cut off: 0.85 becomes a little less.

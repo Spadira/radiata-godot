@@ -20,7 +20,9 @@ func _init() -> void:
 		print("letters_check: NO VERDICT, no letters in data/flat")
 		quit(1)
 		return
-	for line in FileAccess.get_file_as_string(data.path_join("texts.txt")).split("\n"):
+	var full := FileAccess.file_exists(data.path_join("texts.txt"))
+	var source := FileAccess.get_file_as_string(data.path_join("texts.txt")) if full else ""
+	for line in source.split("\n"):
 		if not line.begins_with("#") and not line.begins_with("["):
 			_notes(line, "texts.txt")
 	var texts := seen.size()
@@ -46,7 +48,11 @@ func _init() -> void:
 			wrong += 1
 			print("WRONG  '%s' (U+%04X) %s: %d texts, the first in %s: %s" % [c, c.unicode_at(0), fault, seen[c][0], seen[c][2], seen[c][1].left(80).replace("\n", "/")])
 	print("signs: %d in texts.txt, %d with all others" % [texts, seen.size()])
-	print(preload("res://port/verdict.gd").line("letters_check", seen.size() if texts > 60 else 0, wrong, "signs"))
+	if not full:
+		print("Installed tables only, texts.txt unavailable")
+		print(preload("res://port/verdict.gd").line("installed_letters", seen.size() if seen.size() > 60 else 0, wrong, "signs"))
+	else:
+		print(preload("res://port/verdict.gd").line("letters_check", seen.size() if texts > 60 else 0, wrong, "signs"))
 	quit(int(wrong > 0))
 
 
@@ -94,4 +100,4 @@ func _own() -> void:
 				continue
 			for q in quoted.search_all(line.get_slice("  # ", 0)):
 				var text := q.get_string(1).c_unescape()
-				_notes(text if page else "".join(Array(text.split("")).filter(func(c: String) -> bool: return c.unicode_at(0) > 126)), name_)
+				_notes(text if page else "".join(Array(text.split("")).filter(func(c: String) -> bool: return not c.is_empty() and c.unicode_at(0) > 126)), name_)

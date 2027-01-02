@@ -18,10 +18,29 @@ func _init() -> void:
 	PortFight.recorded_rate = true
 	var data := ProjectSettings.globalize_path("res://").path_join("../data")
 	var args := OS.get_cmdline_user_args()
-	var r: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+	if args.size() < 2:
+		print("1 WRONG: supply a fight recording and at least one link recording after --")
+		quit(1)
+		return
+	var fight: Variant = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+	if not fight is Dictionary or not fight.get("who") is Dictionary or not fight.get("room") is String:
+		print("1 WRONG: invalid fight recording ", args[0])
+		quit(1)
+		return
 	for i in range(1, args.size()):
-		_one(data, r, JSON.parse_string(FileAccess.get_file_as_string(args[i])), args[i].get_file())
+		var rec: Variant = JSON.parse_string(FileAccess.get_file_as_string(args[i]))
+		if not rec is Dictionary or not rec.get("rounds") is Array or not rec.rounds or not rec.has("link"):
+			_bad("invalid link recording " + args[i])
+			continue
+		var press := int(rec.get("press", -1))
+		if press < 0 or press + 1 >= mini(int(rec.get("until", rec.rounds.size())), rec.rounds.size()):
+			_bad("no rounds after the press in " + args[i])
+			continue
+		_one(data, fight, rec, args[i].get_file())
 	print("%d WRONG" % _wrong)
+	if _wrong:
+		quit(1)
+		return
 	OS.kill(OS.get_process_id())
 
 
@@ -67,6 +86,7 @@ func _begin(data: String, r: Dictionary, rec: Dictionary) -> Array:
 	jack.blows.combo = r["combo"]
 	_put(jack, was["1#0"])
 	if not fight.links.begin(jack, int(rec["link"]), by.values()):
+		fight.free()
 		return []
 	for i in 400:
 		fight.step()

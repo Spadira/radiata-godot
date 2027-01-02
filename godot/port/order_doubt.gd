@@ -112,7 +112,7 @@ func _doubts(w: Watch, me: PortFighter, all: Array) -> bool:
 		PortOrders.BACK_AWAY:
 			if w.age < PATIENCE:
 				return false
-			var foes := all.filter(func(f: PortFighter) -> bool: return f.side != me.side and f.shown)      # who has fallen counts until he has faded
+			var foes := all.filter(func(f: PortFighter) -> bool: return f.side != me.side and f.shown and f.id < 2000)      # who has fallen counts until he has faded
 			if not foes:
 				return false
 			if w.turn >= foes.size():

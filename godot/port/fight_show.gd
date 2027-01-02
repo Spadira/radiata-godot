@@ -463,8 +463,8 @@ func add_to_sum(value: int, tone: int) -> void:
 			p.digit = TOTAL_DIGITS
 			p.number = [digits[3 - i]] if digits[3 - i] >= 0 else []
 			p.show(false)
-			if behind and tone % 3:
-				p.tint = TONES[tone % 3]
+			if behind:
+				p.tint = TONES[tone % 3] if tone % 3 else Color.TRANSPARENT
 
 
 ## The sum goes. DamageTotal_Leave.
@@ -747,7 +747,7 @@ func _read_orders(f: PortFight.Fighter) -> void:
 				out[int(k)] = found
 	var a := f.actor as PortFighter
 	for m: int in a.lent:                                # spells he has learned from others
-		var words: Array = PortPlayed._orders_file(a.lent[m][0]).get(str(a.lent[m][1]), [0, 0, 0])
+		var words: Array = PortPlayed._orders_file(_data, a.lent[m][0]).get(str(a.lent[m][1]), [0, 0, 0])
 		asks.take(f, m, words)
 		var found := _orders_in(PackedInt64Array(words))
 		if found:

@@ -12,6 +12,17 @@ const FAR := 5000.0  # cm, nobody looks so far
 func _go() -> void:
 	await process_frame
 	PortHarm.luck = func() -> float: return 0.5
+	var flight := PortThrow.new()
+	flight.of_class(-1)
+	flight.prepare(10, 1, 0)
+	tell("unknown weight cannot be thrown", flight.is_set(), false)
+	flight.of_class(5)
+	flight.lay(Vector3(0, 0.4, 0), 0)
+	flight.begin([1, 2, 6, 7])
+	flight.step(0)
+	tell("bounce timing uses airborne prediction", [flight.springs(), flight.hurry(0)], [true, 4.0])
+	flight.step(0)
+	tell("actual first bounce step still has ground friction", flight.state, PortThrow.BOUNCES)
 	_broken_link()
 	_quake()
 	_poisoned()

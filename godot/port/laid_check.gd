@@ -30,8 +30,8 @@ func _go() -> void:
 		moves.own_laid.step(1)
 		var at := _step(moves, sparks)
 		quarters[int(floorf(at.angle() / (PI / 2)))] = true
-		if i == 28:
-			_tell("after 29 rounds, turned by 30.37 x 29 / 118 in radians, as degrees beyond a full turn", _turned(moves), 68.0)
+		if i == 29:
+			_tell("at sample 29, turned by 30.37 x 29 / 118 in radians, as degrees beyond a full turn", _turned(moves), 68.0)
 	_tell("stars a second, large and small", [sparks._rates.get(5), sparks._rates.get(6)], [13.0, 20.0])
 	_tell("quarters of the ring the small ones come from", quarters.size(), 4)
 	moves.own_laid.play(3)

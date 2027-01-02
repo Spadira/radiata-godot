@@ -26,6 +26,11 @@ class Run:
 	var due := 0                   # beside a movement: the time in it at which the next turn is due (+2fc of the player)
 	var waiting := 0               # when this round began: 2 held up, 1 waits run beside it, 0 none
 
+	## Explicit and implicit waits share the same eight slots.
+	func add_wait(entry: Array) -> void:
+		if waits.size() < 8:
+			waits.append(entry)
+
 	## The marks behind the commands, in the order of the file.
 	func labels() -> PackedInt64Array:
 		var t := int(words[2])
@@ -121,6 +126,7 @@ func running(kind: int, number: int, who := -1, but: Run = null) -> Run:
 	return null
 
 
+const ACTOR_VALUES := 0x4b  # Cmd14_Set and Cond_ActorValue share this table.
 const CLOSING_MOST := 5000         # turns; the original has no end here, a part that goes round for ever would stop the game
 
 
@@ -275,6 +281,8 @@ func rewind(r: Run, time: float) -> void:
 			i += 1
 			continue
 		r.due = time_of(w) if kind == 3 else NEVER
+		if r.due == 0x7ffff:  # Player_Rewind uses >= here, Player_NextEvent uses >.
+			r.due -= 0x100000
 		if r.due == time:
 			r.pc = labels[i]
 			_next_turn(r)
@@ -335,8 +343,8 @@ func _do(op: int, bits: int, a: PackedInt64Array, r: Run) -> int:
 				stage.note_script(r.who, bits & 15, c & 0xffff)
 				return 0
 			var made := start(bits & 15, c & 0xffff, whom, 0.0, r, c >> 16 & 15)
-			if bits & 0x80 and made and made.pc and r.waits.size() < 8:      # for this one, not for one like it of somebody else; not when it ended at once or was refused (Cmd04_Start)
-				r.waits.append([7, c & 0xffff, bits & 15, true, made])
+			if bits & 0x80 and made and made.pc:      # for this one, not for one like it of somebody else; not when it ended at once or was refused (Cmd04_Start)
+				r.add_wait([7, c & 0xffff, bits & 15, true, made])
 		0x05:
 			if holds(bits, int(a[0]), int(a[1]), r):
 				_over(r)
@@ -354,25 +362,32 @@ func _do(op: int, bits: int, a: PackedInt64Array, r: Run) -> int:
 				var o := running(k, c & 0xffff, whose)
 				if o:
 					stop(o)
-		0x0d:
-			var x := 0
+		0x0d: # Cmd0d_Table jumps to the label itself so its effects and pause bit run.
+			var x := -1
 			match bits & 7:
-				0: x = int(a[0])
-				1: x = state.flag(int(a[0]) & 0xffff, int(a[0]) >> 16)
+				0: x = signed(int(a[0]) & 0xffffffff)
+				1: x = signed(state.flag(int(a[0]) & 0xffff, int(a[0]) >> 16) & 0xffffffff)
 				2: x = read(int(a[0]), r)
 				3: x = state.second() / 60
-			var to := -1
+			if x < 0:
+				return 0
+			var exact := (bits & 8) != 0
+			var to := r.pc + a.size()
 			for l in r.labels():
+				if l < 0 or l >= r.words.size():
+					continue
 				var word := int(r.words[l])
-				if word >> 28 & 7 == bits >> 5:
-					var v := word >> 8 & (0x1ffff if bits >> 5 == 1 else 0xfffff)
-					if v == x or v < x and not bits & 8:
-						to = int(l) + 1
-			if to >= 0:
+				if word >> 28 & 7 != bits >> 5:
+					continue
+				var v := word >> 8 & 0xfffff
+				if v == x:
+					r.pc = int(l)
+					return 2
+				if not exact and v > x:
+					break
+				to = int(l)
+			if not exact:
 				r.pc = to
-				return 2
-			if not bits & 8:
-				r.pc += a.size()
 				return 2
 		0x0f, 0xff, 0xf1:
 			pass
@@ -382,16 +397,17 @@ func _do(op: int, bits: int, a: PackedInt64Array, r: Run) -> int:
 			if flag in [0, 0x63]:
 				holder = r
 		0x12:
-			if bits >> 2 & 3 == 1:
+			var mode := bits >> 2 & 3
+			var old := state.clock
+			if mode == 1:
 				write(int(a[0]), state.clock, r)
-			elif bits & 3 < 2:                                   # the second clock is not there
-				var old := state.clock
-				if bits >> 2 & 3 == 2:
-					state.clock = read(int(a[0]), r)
-				else:
+			elif (bits & 3) < 2:                       # the second clock is not there
+				if mode == 2:
+					state.clock = read(int(a[0]), r) & 0xffffffff
+				elif mode == 0:
 					state.set_clock(int(a[0]), bits & 16 != 0)
-				if bits & 16 and old / PortState.DAY == state.clock / PortState.DAY:
-					stage.follow_clock(state.clock <= old)
+			if (bits & 3) < 2 and bits & 16 and old / PortState.DAY == state.clock / PortState.DAY:
+				stage.follow_clock(state.clock <= old)
 		0x14:
 			_reckon(a, r)
 		0x15:
@@ -431,11 +447,24 @@ func _by_level(there: Array) -> Array:
 
 ## The number of a person or figure, with its copy in the bits above 16.
 func actor(word: int, r: Run) -> int:
+	var packed := _actor_word(word, r)
+	var copy := packed >> 16 & 255
+	if copy < 0xc8:
+		return packed
+	# Script_ResolveActor reads script-created copies from the last variable byte backwards.
+	copy -= 0xc7
+	if copy <= 40:
+		var offset := 40 - copy
+		copy = (r.vars[offset / 4] >> (8 * (offset % 4))) & 255 if offset / 4 < r.vars.size() else 0
+	return (packed & 0xffff) | (copy << 16)
+
+
+func _actor_word(word: int, r: Run) -> int:
 	var n := word & 0xffff
 	if n == 0:
 		return r.who
 	if n == LEADER:
-		return 1 | word & 0xff0000                       # with the number of a second figure of him, which stands ready while he himself is seen (Script_ReadActor)
+		return (state.leads if state else 1) | word & 0xff0000                       # with the number of a second figure of him, which stands ready while he himself is seen (Script_ReadActor)
 	if n >= 0x26ad and n <= 0x26b7 and n != 0x26b2:      # who is in the party, by place or by level
 		var there := [0, 0, 0, 0, 0]
 		for i in mini(state.party.size(), 5):
@@ -443,16 +472,16 @@ func actor(word: int, r: Run) -> int:
 		if n > 0x26b2:
 			there = _by_level(there)
 		n = (n - 0x26ad) % 6
-		return there[n] | word & 0xff0000 if there[n] else 0
+		return there[n] | word & 0xff0000
 	if n == 0x26b2:
-		return stage.message.speaker() & 0xffff | word & 0xff0000      # only the person is filled in, the copy stands in the word itself (ResolvePerson)
+		return (stage.message.speaker() & 0xffff if stage.message.up else n) | word & 0xff0000      # only the person is filled in, the copy stands in the word itself (ResolvePerson)
 	if n in [0x26f2, 0x26f3]:                            # what the script's own person has with them
 		return stage.carried(r.who, n - 0x26f2)
 	if n >= 0x26de and n <= 0x26e0:                      # what he wears: figure of his weapon, shield, third thing
 		return stage.worn_figure(r.who, n - 0x26de)
 	if n >= 0x26e1 and n <= 0x26ea:
 		return r.vars[n - 0x26e1] & 0xffffff
-	return word & 0xffffff
+	return 0 if n >= 0x26de else word & 0xffffff
 
 
 ## A variable: 1000 to 1009 the script's own, 44c and 44d (hex) what its waits say, 44e whether it was asked to start again, 0 chance, else one of the game.
@@ -469,7 +498,7 @@ func read(n: int, r: Run) -> int:
 		var drawn := state.vars[0]                       # the one drawn the last time; it is saved, so a game that is loaded goes on with it (Script_GetVar)
 		state.vars[0] = PortState.draw()
 		return drawn
-	return state.vars[n] if n < 256 else 0
+	return state.vars[n] if n >= 0 and n < 256 else 0
 
 
 ## Sets a variable of the game or of the script; all others cannot be written.
@@ -485,7 +514,7 @@ func _side(kind: int, w: int, r: Run) -> int:
 	match kind:
 		0: return state.flag(w & 0xffff, w >> 16 & 255)
 		1: return read(w & 0xffff, r)
-		2: return stage.value(actor(w & 0xffffff, r), w >> 24)
+		2: return stage.value(actor(w & 0xffffff, r), w >> 24) if w >> 24 < ACTOR_VALUES else 0
 		3:                                                   # of the game
 			match w & 0xffff:
 				0: return int(stage.wide)
@@ -506,8 +535,9 @@ func _reckon(a: PackedInt64Array, r: Run) -> void:
 	var k := int(a[0])
 	var target := int(a[1])
 	var kind := k >> 4 & 15
+	# Cmd14 reads both operands left to right even for assignment. Reading variable zero advances it.
+	var old := _side(kind, target, r)
 	var x := _side(k >> 8 & 15, int(a[2]), r)
-	var old := _side(kind, target, r) if k & 7 else 0
 	match k & 7:
 		1: x = old + x
 		2: x = old - x
@@ -519,7 +549,7 @@ func _reckon(a: PackedInt64Array, r: Run) -> void:
 	match kind:
 		0: state.set_flag(target & 0xffff, target >> 16 & 255, x)
 		1: write(target & 0xffff, x, r)
-		2: stage.set_value(actor(target & 0xffffff, r), target >> 24, x)
+		2 when target >> 24 < ACTOR_VALUES: stage.set_value(actor(target & 0xffffff, r), target >> 24, x)
 		5:
 			if target & 0xffff == 1011 and target >> 24 & 3 < 3:
 				r.place[target >> 24 & 3] = x
@@ -529,12 +559,12 @@ func _reckon(a: PackedInt64Array, r: Run) -> void:
 
 ## A condition; bit 7 of its kind turns the answer round (Script_Condition).
 func holds(kind: int, a: int, b: int, r: Run) -> bool:
-	return _asks(kind & 127, a, b, r) != (kind & 128 != 0)
+	return (kind & 127) < 20 and (_asks(kind & 127, a, b, r) != (kind & 128 != 0))
 
 
 ## Compares with a number, or with a variable when bit 31 is set; bits 29 and 30 say how: equal, at least, more.
 func _compare(x: int, a: int, b: int, r: Run) -> bool:
-	var y := read(b & 0xffff, r) if a >> 31 & 1 else signed(b)
+	var y := read(b, r) if a >> 31 & 1 else signed(b)
 	match a >> 29 & 3:
 		0: return x == y
 		2: return x >= y
@@ -553,6 +583,13 @@ func _asks(kind: int, a: int, b: int, r: Run) -> bool:
 				asked_buttons = true
 				_asks_for = ASKS_ON
 			var down: int = stage.pressed if a >> 17 & 1 else stage.held_down
+			# Cond_Buttons removes locked actions before expansion. Raw masks stay intact.
+			if state.flags[0x37b]:
+				b &= ~4
+			if state.flags[0x37c]:
+				b &= ~8
+			if stage.fading() or stage.dark > 0:
+				down &= ~0xf000
 			var mask := a & 0xffff
 			for i in 4:                                  # what it is for, and the button that lies on it
 				if b >> i & 1:
@@ -565,9 +602,12 @@ func _asks(kind: int, a: int, b: int, r: Run) -> bool:
 				if a >> i & 1:
 					x += t - t % PortState.DAY if i == 3 else t % [3600, PortState.HOUR, PortState.DAY][i] - t % [60, 3600, PortState.HOUR][i]
 			return _compare(x, a, b, r)
-		5: return a & 1 == 0 and _compare(stage.message.answer, a, b, r)      # bit 0: how long the message has been there; not yet
+		5: return _compare(stage.message.choice_rounds if a & 1 else stage.message.choice_answer(), a, b, r)
 		6: return stage.near(a, b, r)
-		7: return _compare(stage.value(actor(a & 0xffff, r), a >> 16 & 255), a, b, r)
+		7:
+			var which := a >> 16 & 255
+			var value := stage.value(actor(a & 0xffff, r), which) if which < ACTOR_VALUES else 0
+			return _compare(value, a, b, r)
 		8: return stage.in_group(actor(a & 0xffff, r), a >> 24)
 		9: return stage.faces(a, b, r)
 		10:
@@ -581,25 +621,60 @@ func _asks(kind: int, a: int, b: int, r: Run) -> bool:
 			return running(sort, number, of, r) != null        # who asks does not count himself
 		11 when a >> 28 & 1:                              # one of all who are here fits (Cond_Ground); no script turns this question round, which the original does wrongly
 			return stage.bodies_here().any(func(who: int) -> bool: return _compare(stage.ground_value(who, a >> 24 & 15), a, b, r))
-		11: return _compare(stage.ground_value(actor(a & 0xffffff, r), a >> 24 & 15), a, b, r)
+		11:
+			var who := actor(a & 0xffffff, r)
+			# Cond_Ground reports no comparison when the named actor is absent.
+			return stage._walker(who) != null and _compare(stage.ground_value(who, a >> 24 & 15), a, b, r)
 		12:
 			if b >> 29 & 7:                                  # which room is loaded in a place, counted from 1; here there is only the first (Cond_Room: the top bits of the word with the room)
 				return b >> 29 & 7 == 1 and stage.room == b & 0xffff
 			return stage.room_of(actor(a & 0xffff, r)) == b & 0xffff
-		13: return stage.plan_of(actor(a & 0xffff, r)) == b & 0xffff
+		13:
+			var who := PortSave.person(actor(a & 0xffff, r))
+			if who < 0 or who >= PortRecords.PEOPLE:
+				return false
+			var plan := int(state.previous_plans.get(who, 0)) if b & 0x80000000 else stage.plan_of(who)
+			return plan == (b & 0xffff)
 		14:
 			var who := actor(a & 0xffffff, r)
 			return stage.has_model(who)
 		15:
 			var was: int = stage.days.last_fight
-			if a & 0x8000 and not was & 0x8000:            # somebody fled; alone it means that, however it ended
-				return false
-			if a & 0xffff == 0x8000:
-				return true
-			var fits := 0x7f00 | (0xff if a & 0xff else 0)
-			return was & fits == a & fits
+			# Cond_LastFight: 0x80xx asks for flight under rule xx regardless of result list.
+			var want := a & 0xffff
+			if not (want & 0xff):
+				was &= 0xff00
+			if not (want & 0x8000):
+				was &= 0x7fff
+			elif want >> 8 == 0x80:
+				was &= 0x80ff
+			return was == want
 		17: return stage.wild.wall_between(a, b, r)
-		16: return _compare(stage.days.count(actor(a & 0x3fff, r), thing(a >> 14 & 0x3fff, r)), a, b, r)
+		18: # Cond_Height, positive above the floor in the original downward Y coordinates.
+			var height := 0
+			if stage.ground:
+				if a & 0x10000000:
+					var spot := stage._known_spot(a & 0xffff, r)
+					if spot:
+						stage.ground.under(spot[0])
+						height = int(stage.ground.y - spot[0].y)
+				else:
+					var walker := stage._walker(actor(a & 0xffffff, r))
+					if walker:
+						stage.ground.under(walker.at)
+						height = int(stage.ground.y - walker.at.y)
+			return _compare(height, a, b, r)
+		19: # Cond_HitsLanded. Missing bodies fail even when testing for zero.
+			if not state.flags[PortState.FIGHT_ON]:
+				return false
+			var body := stage._fighter_of(actor(a & 0xffffff, r))
+			if not body:
+				return false
+			return _compare(body.landed + (0 if a & 0x10000000 else body.guarded_landed), a, b, r)
+		16: # Cond_Items resolves a person record, shared by all copies.
+			var person := PortSave.person(actor(a & 0x3fff, r))
+			var count := stage.days.count(person, thing(a >> 14 & 0x3fff, r)) if person >= 0 and person < PortRecords.PEOPLE else 0
+			return _compare(count, a, b, r)
 	unknown["asks %x" % kind] = unknown.get("asks %x" % kind, 0) + 1
 	return false
 
@@ -608,7 +683,7 @@ func _asks(kind: int, a: int, b: int, r: Run) -> bool:
 func _wait(bits: int, a: PackedInt64Array, r: Run) -> void:
 	if not a:
 		return
-	var kind := int(a[0]) & 0xffff
+	var kind := int(a[0]) & 0xff
 	var which := int(a[0]) >> 16
 	var word := int(a[1]) if a.size() > 1 else 0
 	var one := [kind, which, word, bits >> 6 == 0]
@@ -624,8 +699,7 @@ func _wait(bits: int, a: PackedInt64Array, r: Run) -> void:
 		one = [7, word & 0xffff, word >> 16 & 255, bits >> 6 == 0]
 	match bits >> 6:
 		0, 1:
-			if r.waits.size() < 8:
-				r.waits.append(one)
+			r.add_wait(one)
 		2: r.answer = 1 if _goes_on(one) else 0
 		3: r.waits = r.waits.filter(func(x: Array) -> bool: return x[0] != kind)
 
@@ -635,8 +709,6 @@ func _held(r: Run) -> bool:
 	var held := false
 	var left := []
 	for x: Array in r.waits:
-		if x[0] == 1:
-			x[2] -= 1
 		if _goes_on(x):
 			left.append(x)
 			held = held or x[3]
@@ -648,7 +720,10 @@ func _held(r: Run) -> bool:
 ## Is this one still going on? kind: 1 time, 3 fading, 4 message, 5 camera, 6 an actor, 7 a script, 9 change of room, 10 part of the room, 11 film, 12 sprites (Wait_GoesOn).
 func _goes_on(x: Array) -> bool:
 	match x[0]:
-		1: return x[2] > 0
+		1:
+			# The original tests a temporary wait the same way as a queued one.
+			x[2] -= 1
+			return x[2] > 0
 		2: return stage.loading()
 		4: return stage.message.up and (x[1] == 0 or stage.message.mark < x[1])
 		3: return x[1] & 1 == 0 and stage.fading()       # with 1 only until the old picture is caught, and here it is at once
@@ -660,6 +735,6 @@ func _goes_on(x: Array) -> bool:
 		7: return running(x[2] if x[2] != 255 else -1, x[1] if x[1] != 0xffff else -1) != null
 		8: return shakes > 0
 		13: return stage.sound.changing() or x[1] == 0 and stage.sound.playing >= 0
-		9: return stage.changes_room() or stage.days.night > 0
+		9: return (x[1] == 0 and stage.changes_room()) or (x[1] == 1 and stage.days.night > 0)
 		10: return x[1] & 1 and stage.motion != null and stage.motion.moving(x[2], x[1] & 0x8000 != 0) or stage.paint != null and (x[1] & 2 and stage.paint.running(PortPaint.OPACITY) or x[1] & 4 and stage.paint.running(PortPaint.COLOUR) or x[1] & 8 and stage.paint.running(PortPaint.SIZE))
 	return false                                         # everything else is there at once here

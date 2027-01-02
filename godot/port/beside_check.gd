@@ -99,9 +99,16 @@ func _step(one: String) -> void:
 			await _wait(0.5)
 		"p":
 			await RenderingServer.frame_post_draw
-			root.get_texture().get_image().save_png(folder.path_join(what[1] + ".png"))
+			var saved := root.get_texture().get_image().save_png(folder.path_join(what[1] + ".png"))
 			var wrong := PortPageList.write(field.page as PortPage, folder.path_join(what[1] + ".json"), field.showing._drawn.flat if field.showing and field.showing._drawn else null)
-			print("WRONG: the list is not written, " + wrong if wrong else "picture " + str(what[1]))
+			if saved != OK or wrong:
+				failed += 1
+				if saved != OK:
+					print("WRONG: picture ", what[1], ": ", error_string(saved))
+				if wrong:
+					print("WRONG: the list is not written, ", wrong)
+			else:
+				print("picture ", what[1])
 
 var _mouse := Vector2.ZERO  # where the mouse of this check is
 

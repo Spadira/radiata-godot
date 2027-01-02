@@ -213,7 +213,6 @@ func _every_state(d: Dictionary, at: Callable, path: String, clear: Callable) ->
 			var want := best
 			var held: FileAccess = null
 			var right := true
-			many += 1
 			match how:
 				"mended":
 					PortSave.read(6)
@@ -235,6 +234,7 @@ func _every_state(d: Dictionary, at: Callable, path: String, clear: Callable) ->
 					var told := PortSave.write(6, later)
 					held.close()
 					want = later.date if told == "" or PortSave.read(6).get("date") == later.date else best
+			many += 1
 			if not right or str(PortSave.read(6).get("date", "")) != want:
 				lost.append([how, kinds, PortSave.read(6).get("date"), want])
 	clear.call()

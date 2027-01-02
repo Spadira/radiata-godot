@@ -34,9 +34,11 @@ func _run() -> void:
 	_listed()
 	_heads()
 	_walls()
+	_zones()
 	_people(data)
 	_plans(data)
 	_feet(data)
+	_field_flags(data)
 	_seen(data)
 	_near(data)
 	_kicked(data)
@@ -52,6 +54,7 @@ func _run() -> void:
 	_party(data)
 	_bodies_by_clothes(data)
 	_turn_of_movement()
+	_script_values(data)
 	print("%d WRONG" % wrong)
 	OS.kill(OS.get_process_id())
 
@@ -352,6 +355,24 @@ func _walls() -> void:
 	tell("looking down by 45 degrees: ahead of it as well", w.ball(Vector3.ZERO, Vector3(0, 100, 100)).snappedf(0.1), Vector3(0, -35.4, 35.4))
 
 
+func _sound_parts(p: PortPeople) -> void:
+	var r := PortScripts.Run.new()
+	r.who = 1
+	r.part = "MissingNodeForTest"
+	var before := p.sound
+	p.sound = PortSound.new()
+	p.sound._noises = {"sets": {}, "noises": {}}
+	p.sound.noting = true
+	var first := p.sound.notes.size()
+	for kind in [0, 29]:
+		p._noise(0x44, PackedInt64Array([kind << 16, 99999, 64]), r)
+	tell("missing inherited actor part suppresses noise and speech", p.sound.notes.size() - first, 0)
+	p._noise(0x40, PackedInt64Array([0, 99999, 64]), r)
+	tell("root sound ignores the inherited part", p.sound.notes.size() - first, 1)
+	p.sound.free()
+	p.sound = before
+
+
 ## With the people of the game: who is out of the picture, the mark behind the clock, places in the bag, the menu in the air.
 func _people(data: String) -> void:
 	PortField.silent = true
@@ -366,6 +387,7 @@ func _people(data: String) -> void:
 	for i in 20:
 		f._physics_process(1 / 60.0)
 	var p := f.people
+	_sound_parts(p)
 	var one: PortPeople.One = null
 	for o: PortPeople.One in p.ones.values():
 		if o.actor and o.actor.shown and o.actor.bumps and o.id != 1 and not one:
@@ -546,6 +568,47 @@ func _bodies_by_clothes(data: String) -> void:
 	b.size_of(266, 50, 50, 50)
 	b.dress(266, 3)
 	tell("the size a script gave him is over when he comes anew", roundi(b.shapes[266]["radius"]), 31)
+
+
+## Floor_Move and Floor_Height distinguish missing plans, holes and overlapping zones.
+func _zones() -> void:
+	var src := Vector3(0, 100, 0)
+	var dst := Vector3(10, 120, 0)
+	var bare := PortGround.new()
+	tell("no floor plan", [bare.move(src, dst, -1), bare.slope(), bare.word], [[dst, true], Vector3.DOWN, 0])
+	var empty := PortGround.open({"spots": {}, "floor": []})
+	tell("hole in a loaded plan", empty.move(src, dst, -1), [src, false])
+	var floor_parts := []
+	for x: Array in [[1, 1], [3, 0x81000002], [1, 4]]:
+		floor_parts.append({"layer": x[0], "number": 1, "off": 0, "bytes": 7, "box": [0, 0, 0, 10, 0, 10], "tri": [[0,0,0, 10,0,0, 0,0,10]], "no": [x[1]], "walls": []})
+	var g := PortGround.open({"spots": {}, "floor": floor_parts})
+	for y: int in [-51, -50, 50, 51]:
+		var pos := Vector3(1, y, 1)
+		g.under(pos)
+		var expected := 6 if absi(y) <= 50 else 0
+		tell("zone overwrites earlier events at height %d" % y, [g.event & 0xffffff, g.areas(pos) & 0xffffff], [expected, expected])
+	g.pieces[1].off = 1
+	tell("hidden zone leaves both events", g.areas(Vector3.ONE), 5)
+
+
+func _field_flags(data: String) -> void:
+	var f := _field(data, "115", 1)
+	f.hand = Vector2.UP
+	f.jack.middle_only = true
+	f.state.flags[0x14e] = 1
+	f.state.flags[0x1fb] = 1
+	f.state.flags[0x37c] = 1
+	f._kick = true
+	f._physics_process(1 / 60.0)
+	tell("walk overrides equipment and kick is blocked", [f.jack._mode, f.jack._group, f.jack._pace], [PortJack.WALK, 0, 2.0])
+	f.state.flags[0x37a] = 1
+	f._physics_process(1 / 60.0)
+	tell("block slow walking", f.jack._mode, PortJack.STAND)
+	f.state.flags[0x14e] = 0
+	f.state.flags[0x1fb] = 0
+	f._physics_process(1 / 60.0)
+	tell("middle pace is still allowed", [f.jack._mode, f.jack._group, f.jack._pace], [PortJack.WALK, 2, f.jack.own_pace])
+	f.free()
 
 
 ## What a kick throws up from the ground, and the smoke behind who runs faster than usual (Steps_Update, Jack_CountRun).
@@ -1086,3 +1149,43 @@ func _party(data: String) -> void:
 	f.people.play_scene(401, 1, false)
 	tell("a scene the program begins is nobody's script", f.people.scripts.running(1, 1).who, 0)
 	f.free()
+
+## Saved body flags, figure values, and clocks changed by script commands.
+func _script_values(data: String) -> void:
+	var stage := Stage.new()
+	var a := PortActor.new()
+	stage.leader = a
+	stage.bodies = PortBodies.new()
+	stage.bodies.shapes[1] = {"radius": 2.0}
+	var r := PortScripts.open([0, 0, 0], 3, 0, 1)
+	a.moves = PortMoves.empty()
+	for value: int in [0, 79]:
+		a.embody(value ^ 79, true)
+		a.starts_areas = not bool(value)
+		a.hang(2, "hand")
+		stage.command(0x2f, 0, PackedInt64Array([79, value]), r)
+		stage.command(0x27, 192, PackedInt64Array(), r)
+		tell("keep both ties", a.hung_on, 2)
+		stage.command(0x27, 0, PackedInt64Array(), r)
+		var flags := int(a.bumps) + 2 * int(a.on_ground) + 4 * int(a.walls) + 8 * int(a.starts_areas) + 64 * int(a.can_be_kicked)
+		tell("body flags restored after a script change", flags, value)
+	stage.command(0x31, 0, PackedInt64Array([0x1800, 0x640064, 300]), r)
+	stage.command(0x31, 0, PackedInt64Array([0xc00]), r)
+	tell("new radius and unchanged silence", [stage.bodies.of(1).radius, a.footsteps], [3.0, 2])
+	a.moves = PortMoves.open(data, "1781")
+	a.moves.own_laid.play(2)
+	stage.command(0x24, 64, PackedInt64Array([1, 0x40000000]), r)
+	a.moves.step()
+	a.moves.step()
+	tell("figure overlay at twice the pace", a.moves.own_laid.time(), 2.0)
+	stage.free()
+	var b := PortBeast.new()
+	var goal := func() -> float: return 2.5
+	b.face_to(goal, 1, 0xffff, 0.04, 0.0)
+	b.face_to(goal, 1, 0xffff, 0.0, 60.0)
+	var matched := true
+	for i in 63:
+		var old := b.heading
+		b._aim()
+		matched = matched and absf(b.heading - old - 0.04 * maxf(0, 1 - i / 60.0)) < 0.00001
+	tell("turn pace sampled from tick zero through full stop", matched, true)

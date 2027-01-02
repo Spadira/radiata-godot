@@ -36,6 +36,9 @@ func _init() -> void:
 		print("against %d, seeds %s, rounds in all: %s" % [int(foe), args[2], sum])
 		for side: String in ["foes", "party"]:               # what one fighter led by a script does in a minute
 			var minutes: float = _does.get(side, 0) / 3600.0
+			if minutes == 0.0:
+				print("   %s: no scripted rounds" % side)
+				continue
 			print("   %s at %s pace, each in a minute: %.1f attacks (%.1f blows with their combos), %.1f guards, %.1f dodges; %.1f minutes" % [side, "the recordings'" if PortFight.recorded_rate else "the PS2's", _does.get(side + " attack", 0) / minutes, _does.get(side + " blow", 0) / minutes, _does.get(side + " guard", 0) / minutes, _does.get(side + " dodge", 0) / minutes, minutes])
 		_does = {}
 	OS.kill(OS.get_process_id())

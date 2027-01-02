@@ -136,6 +136,7 @@ func _sheet(shader: Shader) -> Node:
 ## Bars, letters and papers.
 func _flat_one() -> Node:
 	var f := PortFlat.new()
+	f.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	f.size = Vector2(16, 16)
 	f.draw.connect(func() -> void: f.draw_colored_polygon(PackedVector2Array([Vector2.ZERO, Vector2(16, 0), Vector2(16, 16)]), Color.WHITE))
 	return f

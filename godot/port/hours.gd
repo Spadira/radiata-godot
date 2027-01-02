@@ -67,6 +67,13 @@ func _go() -> void:
 	OS.kill(OS.get_process_id())
 
 
+func _missing_fixture(title: PortTitle) -> void:
+	print("Skipped %s (no usable fixture), playing a new game instead." % _kind)
+	_kind = "new"
+	counts["new games"] += 1
+	title._new_game()
+
+
 ## Rounds of the whole run.
 func _played() -> int:
 	return _rounds_before + (p.rounds if p else 0)
@@ -100,15 +107,22 @@ func _game() -> void:
 				counts.loads += 1
 				title._go_on(PortSave.read(place))
 		"cards":
-			var all := PortSaveOriginal.files(PortSave.cards)
-			title._go_on(JSON.parse_string(JSON.stringify(PortSaveOriginal.read(all[_part % all.size()], data))))
+			var all := PortSaveOriginal.files(PortSave.cards) if DirAccess.dir_exists_absolute(PortSave.cards) else PackedStringArray()
+			if not all:
+				_missing_fixture(title)
+			else:
+				title._go_on(JSON.parse_string(JSON.stringify(PortSaveOriginal.read(all[_part % all.size()], data))))
 		"states":
-			var all := Array(DirAccess.get_files_at(data.path_join("hunt"))).filter(func(one: String) -> bool: return one.ends_with(".json"))
-			for i in 20:                                 # not one from the middle of a scene: nobody can save there
+			var all := Array(DirAccess.get_files_at(data.path_join("hunt"))).filter(func(one: String) -> bool: return one.ends_with(".json")) if DirAccess.dir_exists_absolute(data.path_join("hunt")) else []
+			var loaded := false
+			for i in (20 if all else 0):                                 # not one from the middle of a scene: nobody can save there
 				var d := data.path_join("hunt").path_join(all[dice.randi() % all.size()])
 				if (JSON.parse_string(FileAccess.get_file_as_string(d)) as Dictionary).get("playing", []).is_empty():
 					title._go_on(JSON.parse_string(JSON.stringify(PortHuntWatch.of_robot(d, data))))
+					loaded = true
 					break
+			if not loaded:
+				_missing_fixture(title)
 	var ends := 0
 	while p.rounds < part_long and p.ends.size() < 2 and _played() < _hours * HOUR:
 		PortHuntWatch.bound("part %d, %s" % [_part, p.where()])

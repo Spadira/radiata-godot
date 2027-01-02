@@ -109,11 +109,15 @@ func _room_not_taken() -> void:
 	PortStock.order_room(data, PASSED, mods)
 	var there := paths.filter(FileAccess.file_exists)
 	var key := PortStock._key("room", PASSED, mods)
-	for i in 6000:
-		if WorkerThreadPool.is_task_completed(PortStock._tasks[key][0]) and there.all(PortKnown.have):
-			break
+	# Fixed-fps headless runs can exhaust a frame budget before the loader finishes.
+	var deadline := Time.get_ticks_msec() + 30000
+	while not WorkerThreadPool.is_task_completed(PortStock._tasks[key][0]) or not there.all(PortKnown.have):
+		if Time.get_ticks_msec() >= deadline:
+			tell("room and side files finished loading before eviction", false, true)
+			return
+		OS.delay_msec(1)
 		await process_frame
-	var had := there.all(PortKnown.have)
+	var had := not there.is_empty() and there.all(PortKnown.have)
 	PortStock.order_room(data, TAKEN, mods)
 	tell("files of a room not entered: read, and still kept", [had, there.any(PortKnown.have)], [true, false])
 	PortStock.room(data, TAKEN, mods).free()

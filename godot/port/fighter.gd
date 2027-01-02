@@ -62,6 +62,7 @@ var look_now := PortLasting.FIRST_LOOK      # number of the lasting movement his
 var lets_through := false          # others walk through him: his own movement has switched the bumping off
 var unhurt := false                # loses no HP at all, whatever the numbers say (bit 23 of the order)
 var sure := false                  # his blows never miss by chance (bit 25)
+var last_stolen := 0               # Fighter_TakeFirstItem leaves slot zero intact after the last call.
 var stolen: Array[int] = []         # things he has stolen, or that were stolen from him, until he has spoken of them (theft.gd)
 var robbed := false                # his thing was stolen
 var has_along := -1                # that thing, -1 = not chosen yet, 0 = none
@@ -177,6 +178,8 @@ var hits: Array = [[0, 0.0], [0, 0.0], [0, 0.0]]      # taken, guarded, taken in
 var _guarded := 0.0                # rounds left after a hit he guarded: an attack begun meanwhile is a just guard
 var _just := 0.0                   # and so long its first hit counts as one
 var _through := 0.0                # and hits pass through him
+var landed := 0
+var guarded_landed := 0
 var _met := false                  # this attack has hit somebody, or was guarded
 var had_critical := false          # one in each attack
 var _comes: Array = []             # the movement that begins with the next round: [number, glide]
@@ -192,6 +195,7 @@ var entrance: Array[int] = []      # movements of his entrance that are still to
 var entering := 0                  # the one he plays now, 0 = none
 var flash := PortGuardFlash.new()    # his flashing after a guarded hit
 var returning := false             # brought back, and not quite there yet
+var departures := {}               # shared by all fighters, retained across revival
 var gone := false                   # defeated, and that is over: the end of a fight asks for it
 var _stopped := false              # his blow was guarded: no other follows
 var _struck := {}                  # whom this blow has met -> rounds until it can again
@@ -595,6 +599,11 @@ func take(by: PortFighter, hit: Dictionary, attack: Dictionary, blast := false, 
 		d.hit = hit
 	if d.missed:
 		return
+	if not blast and not sent:
+		if d.how == PortHarm.GUARDED:
+			by.guarded_landed += 1
+		else:
+			by.landed += 1
 	if not int(hit["damage"]):                           # help, or an ailment alone: it has met him, and lessons count it
 		if not blast:
 			by._met = by._met or not sent
@@ -659,6 +668,8 @@ func _attack_ends(combo_over: bool) -> void:
 		notes.ends(planned, _met, combo_over)
 	_just = 0
 	_met = false
+	landed = 0
+	guarded_landed = 0
 	if combo_over:
 		_stopped = false                                 # not when the next one begins: a missile of his may be guarded when its attack is long over, and then his next combo has one blow (Fighter_MotionChanged)
 
@@ -848,6 +859,9 @@ func goes_at_once() -> void:
 
 ## Defeated, and alive again: he stands there, fades in, and until then nobody can meet him.
 func come_back(points: int) -> void:
+	stolen.clear()
+	last_stolen = 0
+	_forget_departed()  # Revival reuses this object even if the fade was skipped.
 	defeated = false
 	beaten_by = null
 	gone = false
@@ -906,9 +920,27 @@ func has_met() -> bool:
 
 ## He is taken out of the fight with the HP he has: not defeated, nothing is got for him (Actor_away, script 3 of set 20 of his own file).
 func leaves() -> void:
+	if not gone and side != 15:
+		departures[side] = departures.get(side, 0) + 1
 	gone = true
 	shown = false
 	target = null
+	_forget_departed()
+
+
+## Fighter_BodyForget (203afee0). Only references disappear, not the orders or hit data.
+func _forget_departed() -> void:
+	for other in around:
+		if other.target == self:
+			other.target = null
+		if other.taken.by == self:
+			other.taken.by = null
+		if other.given.by == self:
+			other.given.by = null
+		if other.orders:
+			for order: Array in other.orders.lasting + other.orders.timed:
+				if order[1] == self:
+					order[1] = null
 
 
 ## Somebody who is called joins the fight: he fades in over so many rounds, plays these movements one after the other and only then thinks. untouched: nothing hits him before that.
@@ -1203,9 +1235,8 @@ func suffer() -> void:
 			_faint = -1
 	elif _faint < 0:
 		step_fades()
-		if clear <= 0:
-			shown = false
-			gone = true
+		if clear <= 0 and not gone:
+			leaves()
 	var was := moves.time
 	var way := moves.step()
 	if flight and not held_down():                       # getting up some of them rise to their height again
@@ -1271,8 +1302,11 @@ func suffer() -> void:
 		ENDS:
 			if moves.ended:
 				moves.time = moves.moves[moves.now].length
-				gone = true
-				shown = by_hand
+				if by_hand:
+					gone = true
+					shown = true
+				elif not gone:
+					leaves()
 
 
 ## The fight he was in goes: he lets go of everybody else and of what holds him.
@@ -1906,9 +1940,11 @@ func _around(goal: Vector3, others: Array, spared: PortFighter) -> Vector3:
 				if Geometry2D.segment_intersects_segment(here, a, Vector2(w[0], w[1]), Vector2(w[2], w[3])) != null:
 					return goal
 	if share >= 0.9 and hits > 1:
+		# Movement_SteerOthers narrows the original candidate list a second time.
+		var close := minf(far, 100.0)
 		for o: Array in others:
 			var d := Vector2(o[0].x, o[0].z) - here
-			if not (spared and o[2] == spared) and _flat(at, o[0]) <= 100 and d.dot(new) >= 0 and absf(d.cross(new)) <= wide + o[1]:
+			if not (spared and o[2] == spared) and _flat(at, o[0]) <= close and d.dot(new) >= 0 and absf(d.cross(new)) <= wide + o[1]:
 				new = Vector2(sin(heading), cos(heading))
 				break
 	return Vector3(here.x + new.x * far, goal.y, here.y + new.y * far)

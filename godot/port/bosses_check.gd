@@ -466,7 +466,7 @@ func _fought(lose: bool) -> void:
 			await _picture()
 	say(not field.fight or title, "the fight is over after %.0f s, %s" % [i / 60.0, "the title comes: lost" if title else "result %x" % field.people.days.last_fight])
 	if not lose:
-		say(not title, "and it is won")
+		say(not title and not field.fight and (field.people.days.last_fight & 0x7f00) == PortFightEnd.WON, "and it is won")
 	var stood := []
 	for f: PortFight.Fighter in longest:
 		if longest[f] > STILL and f.id != BALL and not (lose and f.side == 0):

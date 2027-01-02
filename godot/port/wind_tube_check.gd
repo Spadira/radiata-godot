@@ -16,6 +16,7 @@ func _go() -> void:
 	await _smoke()
 	await _sword()
 	print("wind_tube_check: %d WRONG" % wrong)
+	PortStock.clear()
 	quit(wrong)
 
 

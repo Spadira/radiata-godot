@@ -108,8 +108,38 @@ func _film(n: int, order: int) -> void:
 	if film or n == 0 or PortSkip.now:                   # in a skipped scene it is over at once
 		return
 	var file := data.path_join("films/%d.ogv" % n)
+	if n in [8, 9] and not FileAccess.file_exists(file) and FileAccess.file_exists(data.path_join("films/pending")) and is_inside_tree():
+		var wait := CanvasLayer.new()
+		wait.layer = 120
+		wait.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(wait)
+		var shade := ColorRect.new()
+		shade.color = Color(0.02, 0.03, 0.05, 0.94)
+		wait.add_child(shade)
+		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var message := Label.new()
+		message.text = "Preparing this film…\nKeep Setup running or restart it to resume."
+		message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		message.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		shade.add_child(message)
+		message.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var tree := get_tree()
+		var previous := tree.paused
+		tree.paused = true
+		wait.tree_exiting.connect(func() -> void: tree.paused = previous, CONNECT_ONE_SHOT)
+		film = n
+		while not FileAccess.file_exists(file) and film == n:
+			await tree.create_timer(0.25, true, false, true).timeout
+		wait.queue_free()
+		if film != n:
+			return
+		film = 0
 	if not FileAccess.file_exists(file):
 		return
+	if n in [8, 9] and not _longs.has(str(n)):
+		var latest: Variant = JSON.parse_string(FileAccess.get_file_as_string(data.path_join("films/long.json")))
+		if latest is Dictionary:
+			_longs = latest
 	film = n
 	film_at = 0
 	silent = n in PACKED

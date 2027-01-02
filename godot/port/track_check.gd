@@ -37,6 +37,17 @@ func _room_track(room: String, node: int, rounds: int, value: float, long: float
 
 ## Every rule with numbers worked out by hand, single tracks of rooms against the original, then all files of single axes.
 func _init() -> void:
+	var empty := PortTrack.open(["curve", 0, 0, []])
+	_say(empty.number(1) == 0 and empty.number_in(1, 0.5) == 0, "empty number curve")
+	_say(empty.place(1) == Vector3.ZERO and empty.place_in(Vector3.ONE, 0.5) == Vector3.ZERO, "empty vector curve")
+	var mixed := PortTrack.open(["line", 4, 4, [[0, 0], [8, 8], [2, 102], [9, 109], [10, 110]]])
+	mixed.number(11)
+	_say(mixed.number(5) == 105, "extrapolation from the end moves the cursor to the last pair")
+	mixed.number(-1)
+	_say(mixed.number(5) == 5, "extrapolation before the start resets the cursor")
+	mixed.number(11)
+	mixed.forget()
+	_say(mixed.number(5) == 5, "forget starts a fresh search")
 	var line := [[10, 0.0], [20, 5.0], [30, 2.0]]
 	_numbers("rule 0 holds the ends", ["line", 0, 0, line], [[0, 0.0], [15, 2.5], [30, 2.0], [99, 2.0]])
 	_numbers("rule 1 begins anew", ["line", 1, 1, line], [[5, 3.5], [30, 0.0], [35, 2.5], [59, 4.5]])
@@ -55,6 +66,16 @@ func _init() -> void:
 	# a second turn per key, whose numbers lie more than a quarter apart: the direct way, not the short one
 	var long := PortTrack.open(["double", 0, 0, [[0, 0, 0, 0, 1, 0, 0, 0, 1], [60, 0, 0.866025, 0, -0.5, 0, 0.866025, 0, -0.5]]])
 	_say(rad_to_deg(long.turn(30).angle_to(Quaternion(0, 0.866025, 0, 0.5))) < 0.1, "a turn with a second turn per key goes the direct way round")
+	for form: String in ["short", "double"]:
+		var frames := []
+		for key: Array in [[0, 0, 0, 0, 1], [10, 0, 0, 0, 1], [20, 0, 1, 0, 0]]:
+			frames.append(key + key.slice(1) if form == "double" else key)
+		var straight := PortTrack.open([form, 4, 4, frames])
+		_say(straight.turn(25).is_equal_approx(Quaternion.IDENTITY), form + " extends the first interval safely")
+		_say(straight.turn(15).y > 0.7, form + " returns to the last interval")
+		var cycle := PortTrack.open([form, 5, 5, frames])
+		_say(cycle.turn(45).is_equal_approx(Quaternion(0, 2, 0, -1)), form + " adds two component deltas")
+		_say(cycle.turn(-15).is_equal_approx(Quaternion(0, -1, 0, 2)), form + " subtracts a component delta")
 	var files := 0
 	var sets := 0
 	var odd := []

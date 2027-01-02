@@ -20,6 +20,10 @@ func _init() -> void:
 func _run() -> void:
 	await process_frame
 	var data := ProjectSettings.globalize_path("res://").path_join("../data").simplify_path()
+	_actor_queries(data)
+	_wall_between()
+	_record_bounds(data)
+	_battle_text(data)
 	_women(data)
 	_places(data)
 	_words()
@@ -27,6 +31,177 @@ func _run() -> void:
 	_copies(data)
 	print("%d WRONG" % wrong)
 	OS.kill(OS.get_process_id())
+
+
+func _battle_text(data: String) -> void:
+	var folder := "user://test_battle_text"
+	var missing := "user://unused_data_root"
+	var original := Mods.content
+	Mods.content = preload("res://content_mods.gd").new()
+	Mods.content.layers[folder.path_join("scripts/figures.json")] = [["test", {"1": {"1": "mod_1"}}]]
+	tell("mod figure by outfit and copy", PortPeople.figure_of(folder, 0x10001, 1), "mod_1")
+	tell("other data has no cached figure", PortPeople.figure_of(missing, 1, 1), "")
+	tell("original mod figure remains", PortPeople.figure_of(folder, 1, 1), "mod_1")
+	var path := folder.path_join("battle/attack_names.json")
+	Mods.content.layers[path] = [["test", {"2": {"0_0": ["Estocada", "Detalle"]}}]]
+	tell("battle records use text layers", PortRecords._read(folder, "attack_names.json").get("2", {}).get("0_0", []), ["Estocada", "Detalle"])
+	tell("companion reads translated attack", PortCompanion.words(folder, 2, 0), ["Estocada", "Detalle"])
+	tell("different data has no cached name", PortCompanion.words(missing, 2, 0), ["", ""])
+	Mods.content = original
+	var before := PortComboPage.called(data, 1, 0)
+	tell("missing menu table uses fallback", PortComboPage.called(missing, 1, 0), ["Attack 1", ""])
+	tell("menu name restored", PortComboPage.called(data, 1, 0), before)
+
+
+func _wall_between() -> void:
+	var p := PortPeople.new()
+	p.scripts.stage = p
+	p.wild = PortWild.new()
+	p.wild.people = p
+	p.ground = PortGround.new()
+	p.ground.pieces = [{shift = Vector3.ZERO, box = PackedFloat32Array([4,0,-2,6,0,2]), off = false, walls = [PackedFloat32Array([5,-2,5,2])]}]
+	p.leader = PortJack.new()
+	var other := PortPeople.One.new()
+	other.id = 2
+	other.actor = PortActor.new()
+	other.actor.at = Vector3(10,0,0)
+	other.actor._piece = 0
+	p.ones[2] = other
+	var run := PortScripts.open([0, 0, 0],3,0,1)
+	var pair := p.scripts.holds(17, 1, 2, run)
+	var point := p.scripts.holds(17, 1, 0x805a000a, run)
+	other.actor._piece = -1
+	var neither := p.scripts.holds(17, 1, 2, run)
+	p.leader._piece = 0
+	var first := p.scripts.holds(17, 1, 2, run)
+	tell("wall on second piece, direction, neither, first", [pair, point, neither, first], [true, false, false, true])
+	p.message.free()
+	p.sound.free()
+	p.free()
+
+
+func _actor_queries(data: String) -> void:
+	var p := PortPeople.new()
+	p.data = data
+	p.state = PortState.new()
+	p.state.party = [[45, false]]
+	p.scripts.stage = p
+	p.scripts.state = p.state
+	var run := PortScripts.open([0, 0, 0], 3, 0, 1)
+	p.scripts._reckon(PackedInt64Array([0xf20, 0x4b000001, 37]), run)
+	tell("invalid actor field is never stored", p.value(1, 0x4b), 0)
+	p.set_value(1, 0x4b, 37)
+	tell("scripts cannot read outside the actor table", [p.scripts._side(2, 0x4b000001, run), p.scripts.holds(7, 0x4b0001, 0, run)], [0, true])
+	tell("absent actor has no ground comparison", [p.scripts.holds(11, 45, 0, run), p.scripts.holds(0x8b, 45, 0, run)], [false, true])
+	p.leader = PortJack.new()
+	var actor_place := 1 | ((1011 & 255) << 24)
+	var distance := (1 << 30) | (90 << 16) | (1011 >> 8)
+	p.leader.at = Vector3(90, 0, 0)
+	tell("exact distance is near", p.near(actor_place, distance, run), true)
+	p.leader.at.y = 0.024
+	tell("height takes him just outside the radius", [p.near(actor_place, distance, run), p.near(actor_place, distance | (1 << 31), run)], [false, true])
+	p.leader = null
+	p.state.leads = 45
+	tell("leader placeholder with copy", p.scripts.actor(0x126ac, run), 0x1002d)
+	tell("leader condition follows party changes", p.scripts.holds(8, 0x26ac, 0, run), true)
+	p.state.leads = 1
+	tell("empty slot matches zero in five places", p.scripts.holds(8, 0x010026ae, 0, run), true)
+	tell("no speaker keeps placeholder", p.scripts.actor(0x126b2, run), 0x126b2)
+	run.vars[9] = 0x05000000
+	run.vars[0] = 7
+	tell("script copy byte boundaries", [p.scripts.actor(0xc70001, run), p.scripts.actor(0xc80001, run), p.scripts.actor(0xef0001, run), p.scripts.actor(0xf00001, run)], [0xc70001, 0x50001, 0x70001, 0x290001])
+	run.vars.fill(0)
+	var copy := 45 | (1 << 16)
+	tell("leader and party membership are distinct", [p.in_group(1, 0), p.in_group(1, 1), p.in_group(copy, 1)], [true, false, true])
+	for bounds in [[2, 1, 304], [3, 1001, 1176], [4, 2001, 2250], [5, 3001, 3186], [6, 4001, 4299]]:
+		var g: int = bounds[0]
+		var lo: int = bounds[1]
+		var hi: int = bounds[2]
+		tell("group %d boundaries" % g, [p.in_group(lo - 1, g), p.in_group(lo, g), p.in_group(hi, g), p.in_group(hi + 1, g)], [false, true, true, false])
+	PortBag.add(p.state, data, 45, WEAPON, 1)
+	tell("copy shares record values", [p.value(copy, 0x2b), p.value(copy, 0x38)], [1, 1])
+	p.set_value(45, 0x23, 7)
+	tell("daily reset is one bit on the person only", [p.value(45, 0x23), p.value(copy, 0x23)], [1, 0])
+	p.set_value(copy, 0x23, 0)
+	tell("copy cannot clear reset", p.value(45, 0x23), 1)
+	p.set_value(45, 0x11, 256)
+	tell("activity above byte range", p.value(45, 0x11), 255)
+	p.set_value(45, 0x11, -2)
+	tell("negative activity uses the low byte", p.value(45, 0x11), 254)
+	p.set_value(1001, 0x38, 1)
+	tell("creature has no person record", p.value(1001, 0x38), 0)
+	tell("field spell level", p.value(45, 0x36), 1)
+	p.set_value(45, PortPeople.JUST_LOADED, 1)
+	tell("a script cannot forge the load marker", p.value(45, PortPeople.JUST_LOADED), 0)
+	for key in [0x12, 0x1d, 0x1e]:
+		p.set_value(45, key, 256)
+		tell("story byte %x above range" % key, p.value(45, key), 255)
+		p.set_value(45, key, -2)
+		tell("story byte %x negative" % key, p.value(45, key), 254)
+	p.set_value(45, 0x13, 100000000)
+	tell("record +6c maximum", p.value(45, 0x13), 99999999)
+	p.set_value(45, 0x13, -1)
+	tell("record +6c minimum", p.value(45, 0x13), 0)
+	p.days.state = p.state
+	p.scripts.state = p.state
+	p.command(0x18, 3, PackedInt64Array([copy]), PortScripts.Run.new())
+	tell("party mark uses person number", p.state.marked, 45)
+	var bad := [0, 0, 0, 0, 0]
+	var all := PortMenu.things_of(data).things
+	for key: String in all:
+		var t: Dictionary = all[key]
+		var n := int(key)
+		var bits := int(t.bits)
+		p.state.flags[PortState.FIGHT_ON] = 0
+		bad[0] += int(p.thing_value(n, 1) != (int(t.word) >> 3 & 1))
+		bad[1] += int(p.thing_value(n, 2) != (bits >> 1 & 1))
+		bad[2] += int(p.thing_value(n, 3) != (bits >> 7 & 1))
+		bad[3] += int(p.thing_value(n, 4) != (bits & 1))
+		p.state.flags[PortState.FIGHT_ON] = 1
+		bad[4] += int(p.thing_value(n, 2) != (bits >> 2 & 1))
+	tell("script item flags across %d items, field and battle" % all.size(), bad, [0, 0, 0, 0, 0])
+	p.message.free()
+	p.sound.free()
+	p.free()
+
+
+func _record_bounds(data: String) -> void:
+	var s := PortState.new()
+	var r := {hp = 90, hp_most = 100, hp_bonus = 7, hp_limit = 120, group = 1}
+	s.records[RIDLEY] = r
+	PortRecords.set_value(s, data, RIDLEY, 0x14, 16)
+	PortRecords.set_value(s, data, RIDLEY, 0x14, 17)
+	tell("group 16 accepted, 17 ignored", r.group, 16)
+	PortRecords.set_value(s, data, RIDLEY, 0x14, -1)
+	tell("negative group stores low byte", r.group, 255)
+	PortRecords.set_value(s, data, RIDLEY, 1, 30)
+	tell("lowering the maximum alone leaves HP", r.hp, 90)
+	PortRecords.set_value(s, data, RIDLEY, 1, -1)
+	tell("negative maximum cuts HP, retaining bonus", [r.hp_most, r.hp], [0, 7])
+	PortRecords.set_value(s, data, RIDLEY, 2, -1)
+	tell("negative ceiling clears HP", [r.hp_limit, r.hp], [0, 0])
+	var missing := "user://unused_data_root"
+	PortRecords.more(data)
+	PortBag.more(data)
+	var v := PortFightValues.new()
+	v.data = PortMenu.things_of(data)
+	v.record = {level = 1, experience = 0, curve = 0}
+	tell("stock level table", PortMenu.to_next(v, 1), PortRecords.needs(data, 0, 2))
+	v.data = PortFightData.new(missing)
+	tell("another root has no level table", PortMenu.to_next(v, 1), -1)
+	v.data = PortMenu.things_of(data)
+	tell("level table restored", PortMenu.to_next(v, 1), PortRecords.needs(data, 0, 2))
+	v.record.curve = -1
+	tell("invalid curve does not alias the final row", [PortMenu.to_next(v, 1), PortRecords.needs(data, -1, 2)], [-1, PortRecords.MOST_EXPERIENCE + 1])
+	var spell := PortSpell.new()
+	PortSpell.set_up(spell, PortMenu.things_of(data), "1117_3_1")
+	tell("preparation of 1117", spell.count_from, 133.0)
+	var other := PortSpell.new()
+	PortSpell.set_up(other, PortFightData.new(missing), "1117_3_1")
+	tell("another root has no preparation table", other.count_from, 1.0)
+	tell("another root has no rewards", PortRecords.more(missing).is_empty(), true)
+	tell("another root has no prices", PortBag.more(missing).things.is_empty(), true)
+	tell("back at the game data", [PortRecords.more(data).is_empty(), PortBag.more(data).things.is_empty()], [false, false])
 
 
 ## Prints what was found, and counts it when it is not what it should be.
@@ -126,6 +301,11 @@ func _field(data: String) -> void:
 	r.vars.resize(10)
 	r.vars[4] = PILE
 	tell("the condition for a thing by its number, and by a variable of the script", [PILE, 0x26b0].map(func(n: int) -> bool: return p.scripts.holds(16, 1 | n << 14, 3, r)), [true, true])
+	r.who = 1 | (2 << 16)
+	r.vars[5] = r.who
+	tell("a copy sees the person's stack and occupied slots", [p.scripts.holds(16, PILE << 14, 3, r), p.scripts.holds(16, 0x26e6, 1, r)], [true, true])
+	tell("inverted item condition on a copy", p.scripts.holds(0x90, 0x26e6 | (PILE << 14), 3, r), false)
+	r.who = 0
 	p.days.things(1, 2, PackedInt64Array([0x6326b0]), r)
 	tell("a buyer takes all of what stands in his variable", f.state.things[1].get(PILE, 0), 0)
 	f.state.things[1] = {WEAPON: 2}
@@ -232,7 +412,8 @@ func _window(p: PortPeople, s: PortState) -> void:
 		order.call(5)
 		if s.vars[18] == 1:
 			break
-		p.pressed = 0x2000 if i % 10 == 0 else 0
+		p.pressed = 0x4000 if i % 10 == 0 else 0
+	tell("window 24 finished before closing", s.vars[18], 1)
 	order.call(2)
 	tell("window 24: each thing once, a full pile stays at 99", [s.things[1].get(PILE), s.things[1].get(WEAPON), s.things[1].get(PLAIN)], [2, 2, 99])
 

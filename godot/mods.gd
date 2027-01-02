@@ -6,6 +6,17 @@ class_name Mods
 
 static var _mistakes := {}            # what is wrong in a mod -> whether the player has been told; for all that read one, threads too
 static var _of_mistakes := Mutex.new()
+static var content := preload("res://content_mods.gd").new()
+
+
+## Main game only. Mount before PortKnown or movement readers start.
+func mount(data: String) -> void:
+	content = preload("res://content_mods.gd").new()
+	content.mount(data, folder, active, wrong)
+	PortPad.bind_keys(content.controls)
+	PortPad.bind_buttons(content.buttons)
+
+
 var active: Array[String] = []  # names of the folders that count
 var folder := ""  # where they lie
 var off := false  # only the original is shown

@@ -60,7 +60,13 @@ func _init(flat: PortFlat) -> void:
 
 ## Can these answers stand in clouds? The pictures have to be there, and a text wider than a cloud would land far outside in the original (Message_MakeChoices); none of the disc is.
 func can(answers: PackedStringArray) -> bool:
-	return answers.size() >= FEWEST and answers.size() <= MOST and _flat.move(CLOUD)[2] > 0 and Array(answers).all(func(a: String) -> bool: return _wide(a) <= SIZE.x)
+	if answers.size() < FEWEST or answers.size() > MOST:
+		return false
+	# show wraps the cloud time and uses the first piece of both animations.
+	var cloud := _flat.move(CLOUD)
+	if cloud[0] <= 0 or cloud[2] < 1 or _flat.move(BUBBLE)[2] < 1:
+		return false
+	return Array(answers).all(func(a: String) -> bool: return _wide(a) <= SIZE.x)
 
 
 ## Shows them, the first one chosen. answers: a new line inside one is a new line of it; right: the leader's portrait stands at the right (MessageMarks_MakeBoxes).
@@ -73,8 +79,7 @@ func show(answers: PackedStringArray, right: bool) -> void:
 		t.begin(CLOUD)
 		var run: PortFlat.Run = t.runs[0]
 		run.time = LATER * i
-		while run.time >= run.move[0]:                   # it goes round
-			run.time -= run.move[0]
+		run.time = fmod(run.time, run.move[0])
 		t._keys(run)
 		t.part(1).show()                                 # its movement leaves that to the game
 		t.place = _place(PLACES[n][i], SIZE.x)

@@ -96,6 +96,15 @@ func _go() -> void:
 	field = PortField.new()
 	field.data = data
 	field.state = state
+	var bag := PortState.new()
+	bag.things[1] = {HERB: 2, 824: 1}
+	bag.lies[1] = [HERB, 824]
+	bag.marks[1] = {HERB: true}
+	var items := PortFightData.new(data)
+	PortFightMenu.take_out(bag, items, HERB)
+	tell("partial stack keeps slot and mark", [bag.lies[1], bag.marks[1].has(HERB)], [[HERB, 824], true])
+	PortFightMenu.take_out(bag, items, HERB)
+	tell("last use clears slot and mark", [bag.lies[1], bag.marks[1].has(HERB)], [[824], false])
 	state.party = [[2, false], [47, false]]
 	state.things[1] = {SWORD: 1}
 	state.worn[1] = {SWORD: 1}
@@ -104,6 +113,14 @@ func _go() -> void:
 	state.flags[0x1b9] = 1
 	tell("without commands and things it does not open", PortFightMenu.may_open(field), false)
 	state.flags[0x1b9] = 0
+	tell("both menus before the link sign", [PortFightMenu.may_open(field), PortFightPause.may_open(field)], [true, true])
+	fight.links.held = 1
+	tell("both menus wait during the link sign", [PortFightMenu.may_open(field), PortFightPause.may_open(field)], [false, false])
+	fight.links.held = 0
+	var hp_before: int = jack.values.record["hp"]
+	jack.values.record["hp"] = 0
+	tell("zero HP before the defeat motion blocks commands", PortFightMenu.may_open(field), false)
+	jack.values.record["hp"] = hp_before
 	var m := _press("")
 	tell("without the flag for commands: things", m.step, PortFightMenu.WHICH_THING)
 	tell("circle closes there, with the noise for back", m._noise_of_no(), PortPage.BACK)

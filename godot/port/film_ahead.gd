@@ -26,12 +26,15 @@ static func order(file: String, now := false) -> void:
 
 ## Notes the file, and begins a thread if none is at work.
 static func _put(file: String, now: bool) -> void:
+	if file.is_empty():  # Empty is the reader's stop sentinel.
+		return
 	_turn.lock()
 	if not (_read_at.has(file) and Time.get_ticks_msec() - _read_at[file] < KEEPS):
 		if now:
 			_wanted.erase(file)
 			_wanted.push_front(file)
-			_wanted.resize(mini(_wanted.size(), MOST))
+			if _wanted.size() > MOST:
+				_place.erase(_wanted.pop_back())
 		elif not _wanted.has(file) and _wanted.size() < MOST:
 			_wanted.append(file)
 	var begins := not _works and not _wanted.is_empty()

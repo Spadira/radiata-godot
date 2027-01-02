@@ -189,6 +189,7 @@ func _people(room: String, info: Dictionary) -> void:
 		people.motion = motion
 		var spots := ground.spots.keys()
 		if not spots:
+			people.free()
 			return
 		var spot := ground.entry(int(spots[0]))
 		jack.enter(ground, spot[0], spot[1])
@@ -290,7 +291,8 @@ func _person(room: String, ground: PortGround, hour: int, r: int, id: int, from:
 		if stood_well:
 			_note(who + " goes off the ground", room, where)
 	elif ground.word & 0x80 and stood_well:
-		_note(who + " goes into closed ground", room, where)
+		var ignores_walls := a is PortActor and not (a as PortActor).walls
+		_note(who + (" enters closed ground with walls disabled" if ignores_walls else " goes into closed ground"), room, where)
 	elif absf(ground.y - a.at.y) > 0.5 and not a.falling and id < THING:     # things lie where a script put them
 		_note(who + " is not on the ground (rounds)", room, where + " ground %.1f" % ground.y)
 	if ground.word >= 0 and ground.word >> 8 & 255 == 1 and far > 0.3 and a.moves.now % PortJack.GROUP in [3, 4]:

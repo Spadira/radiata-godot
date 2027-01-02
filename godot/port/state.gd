@@ -7,8 +7,10 @@ const DAY := 24 * HOUR  # 24 hours
 const COMBOS := [[0x92, 0x96, 0x9a, 0x9e, 0xa2], [0xa6, 0xaa, 0xae, 0xb2, 0xb6], [0xba, 0xbe, 0xc2, 0xc6, 0xca], [0xce, 0xde, 0xe2, 0xe6, 0xea]]      # table 372680: the first of four flags
 const ROUND := 60                  # a real second is a minute there
 
+var mod_quests := {}  # stable quest id -> accepted or finished, retained while disabled
 var flags := PackedByteArray()     # 8192
 var vars := PackedInt32Array()     # 256 that are saved; 0 is the next number by chance
+var previous_plans := {}            # person -> plan before the last People_NewDay (Cond_DayPlan)
 var clock := 12 * HOUR             # with the days
 var clock_stands := false  # no time passes
 var waits := false                 # nor while somebody answers Jack, or a night goes by (Calendar_Runs)
@@ -19,7 +21,8 @@ var marked := 1                    # who of the party has the sign on the card i
 var things := {}                   # person -> thing -> how many
 var lies := {}                     # person -> the things in their pockets place by place, a single one once for each piece (bag.gd); who is missing has them in the order of `things`
 var worn := {}                     # person -> thing -> how many of it are in use
-var marks := {}                    # person -> thing -> true: may be left behind in a fight
+var marks := {}                    # person -> item -> true (first entry, legacy saves) or marked occurrence numbers
+var worn_slots := {}               # optional zero-based occurrence numbers of worn copies
 var records := {}                  # person -> HP, level, experience, money and so on (records.gd)
 var after := [0, 0]                # scene and script behind the fight that runs
 var chosen := {}                   # person -> attacks, support and ability the player has chosen for a companion (companion.gd)
@@ -85,7 +88,7 @@ const LATEST := DAY - 3600         # 23:59: here the clock waits for the night
 ## One round. In a scene, and with flag 63, the clock stands. true = it is a minute to midnight, where it is held, and nothing keeps the night from beginning (Field_Walk).
 func step() -> bool:
 	if not clock_stands and not waits and not flags[0] and not flags[0x63]:
-		clock += ROUND
+		clock += roundi(ROUND * Mods.content.rules.clock)
 	if second() < LATEST:
 		return false
 	clock -= second() - LATEST

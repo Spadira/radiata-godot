@@ -16,8 +16,9 @@ static func of(data: String, kind: String, id: String) -> Dictionary:
 		_all_of = data
 		var path := PortKnown.tried(data.path_join("surface_more.json"))
 		_all = PortKnown.take(path) if FileAccess.file_exists(path) else {}
+	var result: Dictionary = _all.get(kind, {}).get(id, {}) if not off else {}
 	_reads.unlock()
-	return _all.get(kind, {}).get(id, {}) if not off else {}
+	return result
 
 
 ## Gives the triangles that the file draws in one colour that of their last corner, and its normal: PRIM of their material has no bit 3 (IIP), so the console takes the colour of the corner that

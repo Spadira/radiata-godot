@@ -16,7 +16,7 @@ const UNSURE := "The saved file could not be verified."  # what is in the file i
 const FLEETING := 0x61             # flags 1 to this one are forgotten in loading, as in the original: marks of doors in use (1 to 1f) and knocked at (32 to 47). The scripts that would clear them are gone, so a kept one would leave its door dead
 
 const NEEDED := ["flags", "vars", "clock", "party", "leads", "things", "worn", "records"]  # of PortState: without these it is no saved game
-const OF_PEOPLE := ["things", "worn", "marks", "records", "chosen", "lent"]  # of PortState: person -> a list of its own
+const OF_PEOPLE := ["things", "worn", "marks", "worn_slots", "records", "chosen", "lent"]  # of PortState: person -> a list of its own
 
 const COPY := 0x10000               # person + COPY * n is their nth copy
 
@@ -36,7 +36,7 @@ static func _give_back(state: Dictionary) -> void:
 	for copy: int in all.keys():
 		if copy < COPY or all.get(person(copy), {}):
 			continue
-		for name: String in ["things", "worn", "marks"]:
+		for name: String in ["things", "worn", "marks", "worn_slots", "lies"]:
 			var of: Dictionary = state.get(name, {})
 			if of.has(copy):
 				of[person(copy)] = of[copy]
@@ -184,6 +184,14 @@ static func _values(d: Dictionary) -> Dictionary:
 	for name: String in OF_PEOPLE:
 		if not _of_people(state.get(name, {})):
 			return {}
+	# Old marks are booleans. New marks and wear positions contain occurrence numbers.
+	for key: String in ["worn_slots", "marks"]:
+		for items: Dictionary in state.get(key, {}).values():
+			for slots: Variant in items.values():
+				if key == "marks" and slots is bool:
+					continue
+				if not slots is Array or not slots.all(func(i: Variant) -> bool: return i is int and i >= 0 and i < PortBag.PLACES + PortBag.IMPORTANT):
+					return {}
 	if not state.get("lies", {}).values().all(func(x: Variant) -> bool: return x is Array):
 		return {}
 	for one: Array in state.party:                       # each joins anew, on the first free place: loading closes a gap (Save_Apply)

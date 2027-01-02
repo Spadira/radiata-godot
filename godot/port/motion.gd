@@ -21,6 +21,7 @@ class Part:
 	var drift := Vector2.ZERO  # how fast its picture slides
 	var stream := Vector2.ZERO
 	var slide := Vector2.ZERO  # how far it has slid
+	var shifted := 0  # Which offsets were nonzero at the previous paint.
 	var spin := 0.0                # degrees a round
 	var spun := 0.0  # degrees so far
 	var angles := Vector3.ZERO  # when the file turns it axis by axis
@@ -483,10 +484,14 @@ func paint(room: Room) -> Array[int]:
 			p.painted = false
 			if not i in out:
 				out.append(i)
-		if p.drift:
+		# Send the zero sample when a track wraps, leaving unanimated surfaces alone.
+		var now := int(p.drift != Vector2.ZERO) | (int(p.stream != Vector2.ZERO) << 1) | (int(p.slide != Vector2.ZERO) << 2)
+		var send := now | p.shifted
+		p.shifted = now
+		if send & 1:
 			room.slides(i, p.drift, &"drift")
-		if p.stream:
+		if send & 2:
 			room.slides(i, p.stream, &"stream")
-		if p.slide:
+		if send & 4:
 			room.slides(i, p.slide)
 	return out

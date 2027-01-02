@@ -1,0 +1,20 @@
+{
+  "rules": {"experience": 1.5, "dagols": 2, "clock": 0.5},
+  "auto_battle": {"delay": 12, "guard": 35, "retry": 25, "force": 100, "threat": 450},
+  "menu": {"order": ["Items", "Status", "Save"], "hide": ["Links"]},
+  "buttons": {"cross": "square", "square": "cross"},
+  "controls": {"cross": ["V"], "square": ["Space"]},
+  "camera": {"distance": 1.15, "height": 15, "fov": 1.05, "battle_distance": 1.1},
+  "characters": {
+    "901": {
+      "name": "Guide", "room": "a3", "figure": "1084",
+      "at": [-40, 0, -225], "text": "Welcome!",
+      "dialogue": "guide.welcome"
+    }
+  },
+  "dialogues": {
+    "guide.welcome": {"text": "Ready for a walk?", "next": "guide.directions"},
+    "guide.directions": {"text": "Look for the door.", "next": "guide.farewell"},
+    "guide.farewell": {"text": "See you outside!"}
+  }
+}

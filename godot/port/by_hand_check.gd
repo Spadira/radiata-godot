@@ -351,6 +351,8 @@ func _book(p: PortByHand) -> void:
 		var page := f.page as PortLessonsPage
 		if not page:
 			_say(false, "book with the %s, kind %d: it opens; %s" % [name_of, kind, p.where()])
+			f.queue_free()
+			await process_frame
 			continue
 		await p.round_(20)
 		await p.tap("cross")

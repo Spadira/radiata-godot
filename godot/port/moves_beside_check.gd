@@ -140,7 +140,26 @@ func _table(words: Array) -> Array:
 
 ## The rules of a jump in time (Player_Rewind), with a script made up: noise 1 at 10, noise 2 from then on, noise 3 at 20, noise 9 at the end.
 func _rules() -> void:
+	var boundary := PortScripts.open([0, 0, 5, 0xb7fffff0, 0, 1, 3], PortBeside.KIND, 1, 1)
+	_people.scripts.rewind(boundary, 0)
+	_say(boundary.due == -524289 and PortScripts.time_of(0xb7fffff0) == 524287, "rewind and next event differ at the last positive 20-bit time")
 	var words := [0, 0, 25, 0xb0000af0, 0x80000375, 0, 1, 100, 0xb0000af0, 0x00000375, 0, 2, 100, 0xb00014f0, 0x80000375, 0, 3, 100, 0x300014f0, 0xf00000f0, 0x00000375, 0, 9, 100, 0, 5, 3, 8, 13, 18, 19]
+	var fast := PortActor.new()
+	fast.moves = PortMoves.empty()
+	fast.moves.sets[0] = "repeat_test"
+	var clip := PortMoves.Move.new()
+	clip.length = 30
+	fast.moves.moves[2] = clip
+	var beside := PortBeside.new(_people)
+	beside._sets["repeat_test"] = {"2": words}
+	_heard()
+	fast.play(2, 0, 0, -1, true, true, true, {"speed": 65.0})
+	beside.step(1, fast)
+	fast._advance()
+	beside.step(1, fast)
+	var events := _heard().map(func(o: Array) -> int: return o[1])
+	_say(events == [1, 2, 3, 1, 2, 3] and fast.moves.time == 5, "two whole passes and a partial one in a single round")
+
 	var moves := PortMoves.empty()
 	for row: Array in [[0.0, [], 10.0], [10.0, [1, 2], 20.0], [12.0, [2], 20.0], [20.0, [3], float(PortScripts.NEVER)], [25.0, [], float(PortScripts.NEVER)]]:
 		var r := PortScripts.open(words, PortBeside.KIND, 1, 1)

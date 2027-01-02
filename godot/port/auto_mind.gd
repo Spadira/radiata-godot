@@ -7,13 +7,14 @@ const SHORT := 20.0                # rounds he stands, guards or walks about bef
 const GUARDED := 50.0              # the same while an opponent beside him strikes: then his guard stays a little
 const AGAIN := 40.0                # and so many later once more, if nothing came of it
 const MOST := 150.0                # then he strikes whatever his script is about: with the way of a wish to his arms he never stands for three seconds
+const DAZED := 50.0                # the same while he is confused: his target changes then, and with each change his script begins anew
 const BESIDE := 400.0              # an opponent so near can hit him soon
 const STRIKES := 2                 # state "attack" in each mode of the four scripts he borrows
 const BLOW_OR_SHOT := 108          # sort of attack it is told
 
 var _of: PortBrain                 # his script
 var _stands := 0.0                 # rounds without a walk up or a blow
-var _next := SHORT                 # when he is sent next
+var _next: float = Mods.content.auto_battle.get("delay", SHORT)                 # when he is sent next
 var _past := false                 # he strikes past his script: it waits until that is over
 
 
@@ -32,14 +33,14 @@ func step(by: float) -> bool:
 	var foe := _whom()
 	if _is_busy() or not foe:
 		_stands = 0
-		_next = SHORT
+		_next = Mods.content.auto_battle.get("delay", SHORT)
 		return _past and (_of.me.striking or _of.me.plan != PortFighter.NO_PLAN)
 	_past = false
 	_stands += by
-	if _stands >= MOST:
+	if _stands >= (DAZED if _of.me.effects.ailment == PortEffects.CONFUSED else Mods.content.auto_battle.get("force", MOST)):
 		_strike_now(foe)
-	elif _stands >= (maxf(_next, GUARDED) if _is_threatened() else _next):
-		_next = _stands + AGAIN
+	elif _stands >= (maxf(_next, Mods.content.auto_battle.get("guard", GUARDED)) if _is_threatened() else _next):
+		_next = _stands + Mods.content.auto_battle.get("retry", AGAIN)
 		_send(foe)
 	return _past
 
@@ -69,12 +70,13 @@ static func _can_be_struck(f: PortFighter) -> bool:
 
 ## Does an opponent beside him strike just now?
 func _is_threatened() -> bool:
-	return _of.all.any(func(f: PortFighter) -> bool: return f.side != _of.me.side and f.shown and f.striking and PortBrain.apart(_of.me, f) < BESIDE)
+	return _of.all.any(func(f: PortFighter) -> bool: return f.side != _of.me.side and f.shown and f.striking and PortBrain.apart(_of.me, f) < Mods.content.auto_battle.get("threat", BESIDE))
 
 
-## His script goes to its state "attack", as if it had chosen that itself.
+## His script goes to its state "attack", as if it had chosen that itself. Another target than before is no target lost: for that it would begin anew.
 func _send(foe: PortFighter) -> void:
 	_of._set_target(foe)
+	_of._target_before = _of.me.target
 	_of._again = false
 	_of._go((_of._word(8) >> 16) - 1, STRIKES)
 	_of.handed[0] = BLOW_OR_SHOT

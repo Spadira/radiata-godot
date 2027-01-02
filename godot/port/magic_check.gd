@@ -62,6 +62,7 @@ func _recorded(data: String, r: Dictionary) -> int:
 		return Vector2(from_[0] - to_[0], from_[2] - to_[2]).length() > 300)
 	if not far:
 		print("recorded: no missile in this recording")
+		fight.free()
 		return 0
 	var last: Dictionary = far[-1]
 	var n := int(last["n"])
@@ -121,8 +122,10 @@ func _recorded(data: String, r: Dictionary) -> int:
 				fits = false
 				wrong += 1
 			print("recorded: %s sends %d at round %d (time %.0f); %s loses %d of %d in round %d, here %d in round %d, hit %d times%s" % [k, rows.size(), from, w[5], e["on"], e["loss"], e["hp"], e["n"], got[1], got[0], times, "" if fits else "  WRONG"])
+		fight.free()
 		return wrong
 	print("recorded: nobody had sent anything")
+	fight.free()
 	return 1
 
 
@@ -137,7 +140,9 @@ func _by_itself(data: String, r: Dictionary) -> int:
 		var k := "%d on %d" % [(h[1] as PortFighter).id, (h[2] as PortFighter).id]
 		by[k] = by.get(k, 0) + 1
 	print("by itself, 900 rounds: %d sent, %d hits %s, %d still flying" % [fight.missiles.sent, fight.missiles.hits.size(), by, fight.missiles.all.size()])
-	return int(fight.missiles.sent == 0)
+	var failed := fight.missiles.sent == 0
+	fight.free()
+	return int(failed)
 
 
 ## Part 3. Returns 1 if anything still flies after 700 rounds.
@@ -160,7 +165,9 @@ func _all_end(data: String, r: Dictionary) -> int:
 		fight.missiles.step()
 		took += 1
 	print("all rows: %d rows, %d missiles with what they leave %s, the last gone after %d rounds, %d left" % [rows, fight.missiles.sent, kinds, took, fight.missiles.all.size()])
-	return int(fight.missiles.all.size() > 0)
+	var left := fight.missiles.all.size()
+	fight.free()
+	return int(left > 0)
 
 
 ## A mage and a priest in the places of two companions of the recording, led by their own scripts: what they cast and what comes of it.
@@ -195,4 +202,5 @@ func _spells(data: String, r: Dictionary, mage: int, priest: int) -> int:
 	for h: Array in fight.missiles.hits:
 		figures[h[4]] = figures.get(h[4], 0) + 1
 	print("spells, 1500 rounds: %s; %d sent, hits by figure %s, HP gained %d" % [", ".join(told), fight.missiles.sent, figures, gained])
+	fight.free()
 	return int(cast == 0)

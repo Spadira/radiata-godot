@@ -21,24 +21,35 @@ func _go() -> void:
 	var mods := Mods.new("", true)
 	_watch.start(_look)
 	var n := 0
-	for id: String in _with_layers(data.path_join("rooms")):
+	var failed := 0
+	var rooms := _with_layers(data.path_join("rooms"))
+	for id: String in rooms:
 		_at = "room " + id
 		PortStock.order_room(data, id, mods)
 		OS.delay_msec(n % 7 * 5)
-		PortStock.room(data, id, mods).free()
+		var room := PortStock.room(data, id, mods)
+		if not room:
+			failed += 1
+			print("WRONG  cannot load room ", id)
+			continue
+		room.free()
 		n += 1
-	print("right  %d rooms" % n if n else "WRONG  no room with second pictures is there")
+	print("right  %d rooms" % n if rooms else "WRONG  no room with second pictures is there")
 	var figures := 0
-	for file: String in _with_layers(data.path_join("persons")).slice(0, FIGURES):
+	var people := _with_layers(data.path_join("persons")).slice(0, FIGURES)
+	for file: String in people:
 		_at = "figure " + file
 		PortStock.order_person(data, file, mods)
 		OS.delay_msec(figures % 7 * 5)
 		var got := PortStock.body(data, file, mods)
-		if got:
-			got[0].free()
+		if not got:
+			failed += 1
+			print("WRONG  cannot load figure ", file)
+			continue
+		got[0].free()
 		figures += 1
-	print("right  %d figures" % figures if figures else "WRONG  no figure with second pictures is there")
-	print("%d WRONG" % (int(n == 0) + int(figures == 0)))
+	print("right  %d figures" % figures if people else "WRONG  no figure with second pictures is there")
+	print("%d WRONG" % (failed + int(rooms.is_empty()) + int(people.is_empty())))
 	OS.kill(OS.get_process_id())
 
 

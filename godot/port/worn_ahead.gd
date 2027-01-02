@@ -17,7 +17,7 @@ func order(field: PortField, who: int) -> bool:
 			var path := field.data.path_join("scripts/people/%d.json" % who)
 			var out := []                                    # by its full name below, or the thread would hold this object, and perhaps be the last to let it go
 			_looks[who] = [WorkerThreadPool.add_task(func() -> void:
-				out.append(FileAccess.file_exists(path) and PortWornAhead.shows(JSON.parse_string(FileAccess.get_file_as_string(path))))), out]
+				out.append(Mods.content.exists(path) and PortWornAhead.shows(Mods.content.read(path)))), out]
 		var t: Array = _looks[who]
 		if not WorkerThreadPool.is_task_completed(t[0]):
 			return true

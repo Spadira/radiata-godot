@@ -5,11 +5,16 @@ extends SceneTree
 
 ## Every body of every moment: as many lamps, the first from the same place, as dark, on the same plane? Prints the sums.
 func _init() -> void:
+	var args := OS.get_cmdline_user_args()
+	if not args or not FileAccess.file_exists(args[0]):
+		printerr("Pass the saved shadow moments JSON after --")
+		quit(2)
+		return
 	var data := ProjectSettings.globalize_path("res://").path_join("../data")
 	var s := PortShadows.new()
 	s.open(data)
 	var n := {bodies = 0, as_many = 0, lamps = 0, same_way = 0, as_dark = 0, plane = 0}
-	for m: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(OS.get_cmdline_user_args()[0])):
+	for m: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(args[0])):
 		var folder := data.path_join("rooms/%s" % m.get("room", ""))
 		if not m.get("bodies") or not FileAccess.file_exists(folder.path_join("walk.json")):
 			continue
@@ -37,7 +42,7 @@ func _init() -> void:
 			n.as_dark += int(dark)
 			if not b["flat"]:
 				var way: Vector3 = (at - mine[0][0]).normalized() if mine[0][1] else mine[0][0]
-				n.plane += int(absf(s._under(at, way, b.get("feet", at.y), b.get("rise", 0.0)).w - real[7]) < 5)
+				n.plane += int(absf(s._under(at, way, b.get("feet", at.y), b.get("rise", 0.0), mine[0][0] if mine[0][1] else Vector3.INF).w - real[7]) < 5)
 			if not same or not dark:
 				off.append("%s %.3f here, there %s %.3f" % [mine[0][0], mine[0][2], point, real[8]])
 		if off:

@@ -39,8 +39,36 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 
+func _push_distance() -> void:
+	var m := PortMissiles.Missile.new()
+	m.way = {push = {bits = 1, change = [-2, 0, 0], far = 2}}
+	m.speed = Vector3(3, 0, 0)
+	PortMissileFlight.begin(m, null)
+	var xs := []
+	for i in 4:
+		PortMissileFlight.fly(m, null)
+		xs.append(m.at.x)
+	tell("push distance cancels on reversal, total travel still counts", [xs, m.gone], [[1.0, 0.0, -3.0, -3.0], 5.0])
+	m.way = {push = {bits = 0, far = 5}}
+	m.speed = Vector3(3, 0, 0)
+	PortMissileFlight.begin(m, null)
+	for i in 3:
+		PortMissileFlight.fly(m, null)
+	tell("a new push may overshoot once", [m.at.x, m.gone], [3.0, 11.0])
+
+
+func _spin_names() -> void:
+	var mark := PortMark.new()
+	mark._names = ["root", "RandomRotate04", "RandomRotate", "RandomRotate05", "RandomRotate01", "RandomRotate01"]
+	mark.spin()
+	tell("only the first matching numbered nodes spin", mark._spin.keys(), [4, 1])
+	mark.free()
+
+
 ## All of it.
 func _run() -> void:
+	_push_distance()
+	_spin_names()
 	_begin(HEALER)
 	tell("battle/missiles.json is new enough", fight.missiles.get("_names") == true, true)
 	_helps()

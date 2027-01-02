@@ -229,10 +229,11 @@ func _find_wall(from: Vector3, to: Vector3, i: int) -> Array:
 		var over := way.cross(along)
 		if over == 0:
 			continue
-		var t := (c - a).cross(along) / over
-		var u := (c - a).cross(way) / over
-		if t >= 0 and t <= 1 and u >= 0 and u <= 1:
-			var at := a + way * t
+		# Floor_FindWall (002b3430) requires opposite sides in both tests.
+		# Starting or ending exactly on a wall is not a crossing.
+		var end := Vector2(w[2], w[3])
+		if way.cross(c - a) * way.cross(end - a) < 0 and along.cross(a - c) * along.cross(b - c) < 0:
+			var at := a + way * ((c - a).cross(along) / over)
 			return [w[0] + p.shift.x, w[1] + p.shift.z, w[2] + p.shift.x, w[3] + p.shift.z, at.x + p.shift.x, at.y + p.shift.z]
 	return []
 

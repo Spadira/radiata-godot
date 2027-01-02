@@ -22,6 +22,8 @@ func _go() -> void:
 	for beside: bool in [false, true]:
 		for buttons: Array in [["cross"], ["circle", "cross"], ["cross", "circle"]]:
 			await _case(beside, buttons)
+	await _case(true, ["circle", "cross"], 0x37b)
+	await _case(true, ["cross"], 0x37c)
 	print("both_buttons_check: %d WRONG" % wrong)
 	OS.kill(OS.get_process_id())
 
@@ -33,7 +35,7 @@ func _say(right: bool, what: String) -> void:
 
 
 ## A new game at noon, Jack alone or before somebody who can be talked to; the buttons go down in one round.
-func _case(beside: bool, buttons: Array) -> void:
+func _case(beside: bool, buttons: Array, blocked := 0) -> void:
 	if is_instance_valid(field):
 		field.free()
 	field = PortField.new()
@@ -55,6 +57,8 @@ func _case(beside: bool, buttons: Array) -> void:
 	if not beside and field.people.whom_to_talk_to():
 		_say(false, name + ": somebody stands near")
 		return
+	if blocked:
+		field.state.flags[blocked] = 1
 	for b: String in buttons:
 		var e := InputEventKey.new()
 		e.physical_keycode = PortPad.KEYS[b][0]
@@ -70,7 +74,9 @@ func _case(beside: bool, buttons: Array) -> void:
 		hit = hit or field.people.scripts.running(KICKED, -1) != null
 		if i % 20 == 0:
 			await process_frame
-	if buttons.size() == 1:
+	if blocked:
+		_say(not kicks and not hit and not talks, "%s: flag %x blocks the action" % [name, blocked])
+	elif buttons.size() == 1:
 		_say(kicks and not talks, "%s: he kicks" % name)
 	else:
 		_say(not kicks and not hit and talks == beside, "%s: %s and does not kick (kicks %s, somebody kicked %s, talks %s)" % [name, "he talks" if beside else "he stands", kicks, hit, talks])

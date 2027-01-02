@@ -42,6 +42,7 @@ func _run() -> void:
 			await process_frame
 	_moves()
 	print(preload("res://port/verdict.gd").line("facing_check", _cases, wrong))
+	PortStock.clear()  # Standalone checks bypass main._exit_tree().
 	quit(mini(wrong, 1))
 
 

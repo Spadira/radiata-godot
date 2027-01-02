@@ -11,6 +11,9 @@ static func read(path: String) -> Array:
 		Mods.wrong(path, "%s cannot be read" % path)
 		return []
 	var root := doc.generate_scene(state)
+	if not root:
+		Mods.wrong(path, "%s cannot be instantiated" % path)
+		return []
 	var says: Dictionary = {}
 	var scenes: Array = state.json.get("scenes", [])
 	if scenes:
@@ -84,6 +87,7 @@ static func into_person(body: Node3D, path: String) -> Array:
 		return [0, []]
 	var skeletons := body.find_children("*", "Skeleton3D", true, false)
 	var new := []
+	var applied := 0
 	for o: MeshInstance3D in all[1]:
 		var there := body.find_child(String(o.name), true, false) as MeshInstance3D
 		if not there:
@@ -107,9 +111,10 @@ static func into_person(body: Node3D, path: String) -> Array:
 			there.set_meta("faces", range(there.mesh.get_blend_shape_count()).map(func(k: int) -> StringName: return there.mesh.get_blend_shape_name(k)))
 		there.mesh = o.mesh
 		there.skin = o.skin
+		applied += 1
 	var gone := _away(body, all[2], path)
 	all[0].free()
-	return [all[1].size() + gone, new]
+	return [applied + gone, new]
 
 
 ## Empties the meshes of these names; how many there were.

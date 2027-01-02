@@ -33,8 +33,35 @@ func _go() -> void:
 	_clear_again()
 	_copies()
 	_back_again()
+	_folders()
 	print("ends: %d WRONG" % wrong)
 	OS.kill(OS.get_process_id())
+
+
+## Alternate data roots in one process. Use an unused item to avoid launching a battle effect.
+func _folders() -> void:
+	var x := _made()
+	var f: PortFight = x[0]
+	var original := f.missiles._folder
+	for label: String in ["A", "B", "A"]:
+		var folder := "user://audit_fight_" + label
+		PortKnown._all[folder + "/battle/command_names.json"] = {"1": [label, "long"]}
+		PortKnown._all[folder + "/battle/command_notes.json"] = {"1": label}
+		PortKnown._all[folder + "/battle/rewards.json"] = {"words": [label]}
+		PortKnown._all[folder + "/battle/used_things.json"] = {"attacks": {"831": {"target": 1, "label": label}}}
+		PortKnown._all[folder + "/scripts/trade.json"] = {"abilities": {"1": [label]}}
+		for file: String in ["own_effects", "own_glides", "feet_off"]:
+			PortKnown._all[folder + "/battle/" + file + ".json"] = {"label": label}
+		var tables := PortLasting.new(folder, f)
+		tell("motion tables from " + label, [tables._all.get("label"), tables._glides.get("label"), tables._steps.get("label")], [label, label, label])
+		f.missiles._folder = folder
+		PortEffects.read(folder)
+		var s := PortThingShow.open(f, x[1], x[1], 831, false)
+		var line := PortFightMenu.said_of(folder, 1)
+		tell("battle data from " + label, [PortFightMenu.word(folder, 0, ""), line, PortFightMenu.said_of(folder, 1), s._attack.get("label"), PortEffects._abilities["1"]], [label, [label, "long", label], [label, "long", label], label, [label]])
+	f.missiles._folder = original
+	PortEffects.read(original)
+	f.free()
 
 
 ## All dice fall like this from now on, 0 to below 1.
@@ -270,7 +297,7 @@ func _doses() -> void:
 	var x := _made()
 	var me: PortFighter = x[1]
 	me.values.record["hp"] = 1
-	me.effects._begin(56, 180 << 16)
+	me.effects.start([PortEffects.THING << 12 | 56, 180, 0.0])
 	var first := me.news.size()
 	me.effects.tick()
 	var at_once := me.news.size() - first
@@ -278,6 +305,17 @@ func _doses() -> void:
 		me.effects.tick()
 	tell("effect 56: doses in the first round and in all", [at_once, me.news.size() - first], [1, 9])
 	me.values.record["hp"] = me.values.most_hp()
+	var doses := []
+	for duration in [47, 23]:
+		me.effects.start([PortEffects.THING << 12 | 56, duration, 0.0])
+		var ticks := []
+		for i in duration + 1:
+			var prior := me.news.size()
+			me.effects.tick()
+			if me.news.size() > prior:
+				ticks.append(i + 1)
+		doses.append(ticks)
+	tell("slow healing starts immediately regardless of duration", doses, [[1, 21, 41], [1, 21]])
 	me.effects._own[55] = 5.0
 	first = me.news.size()
 	for i in SECOND + 1:
@@ -373,6 +411,15 @@ func _flight() -> void:
 	x[1].values.record["level"] = 20
 	x[3].values.record["level"] = 50
 	x[4].values.record["level"] = 1
+	var foe: PortFight.Fighter = x[0].fighters.filter(func(f: PortFight.Fighter) -> bool: return f.actor == x[3])[0]
+	var number := foe.id
+	foe.id = 2000
+	tell("a helper does not raise the escape threshold", PortFightThing.chance_to_flee(x[0], x[1]), 100)
+	foe.id = number
+	var hp: int = x[3].values.record["hp"]
+	x[3].values.record["hp"] = 0
+	tell("zero HP before the defeat motion", PortFightThing.chance_to_flee(x[0], x[1]), 100)
+	x[3].values.record["hp"] = hp
 	var all := [PortFightThing.chance_to_flee(x[0], x[1])]
 	x[3].defeated = true
 	all.append(PortFightThing.chance_to_flee(x[0], x[1]))

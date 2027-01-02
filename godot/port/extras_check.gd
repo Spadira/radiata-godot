@@ -773,6 +773,7 @@ func _pictures(to: String) -> void:
 		r["level"] = next - 1
 	field.press_talk()
 	_rounds(2)
+	var cp_up := false
 	for i in 3000:
 		if not field.showing:
 			break
@@ -781,7 +782,8 @@ func _pictures(to: String) -> void:
 		_rounds(1)
 		# "CP UP" stands on the card of the new level while that shows its new numbers
 		if field.showing and field.showing._rows.any(func(r: Dictionary) -> bool: return r.card and r.new and r.more_cp):
+			cp_up = true
 			break
-	tell("CP UP on the card of a new level", field.showing != null, true)
+	tell("CP UP on the card of a new level", cp_up, true)
 	_rounds(10)
 	await _shot(to, "cp", 3)

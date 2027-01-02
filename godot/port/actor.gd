@@ -90,7 +90,13 @@ var _too_far := false              # he keeps looking at something and has still
 var stops_from := INF              # radians: with so much left to turn he does not walk on, his feet go on the spot (value +10 of his figure, export_turning.py)
 var _look := Callable()            # where he should look, asked every round (Turner_Target); NAN = as before
 var _look_for := 0                 # rounds left, -1 = without an end
-var _look_pace := 0.0              # radians a round; 0 = by a share of the rest
+var turns_at := 0.0873             # figure speed for negative script speeds
+var _look_pace := 0.0
+var _fixed_pace := false           # explicit zero is different from proportional turning
+var _pace_time := 0.0
+var _pace_duration := 0.0
+var _pace_start := 0.0
+var _pace_target := 0.0
 var _look_share := 0.2  # of the rest, each round
 var _look_wish := 0.0  # the direction he last wanted
 var leans_to := Callable()         # and how far up or down, asked with it; not valid = he stays upright
@@ -459,12 +465,35 @@ static func eased(share: float) -> float:
 	return share * share * (3 - 2 * share)
 
 
-## Keeps looking where goal says, for so many rounds, -1 = without end. at_once: he is turned there each round, else at this pace.
-func keep_looking(goal: Callable, rounds: int, pace: float, at_once: bool) -> void:
+## Turner_SetSpeed. A missing speed uses a share of the remaining angle.
+func _set_pace(pace: float, duration: float) -> void:
+	_fixed_pace = duration >= 0 or pace != 0
+	_pace_target = turns_at if pace < 0 else minf(PI, pace)
+	_pace_start = _look_pace
+	_pace_time = 0.0
+	_pace_duration = duration
+	if _fixed_pace and duration <= 0:
+		_look_pace = _pace_target
+
+
+func _turn_step(delta_angle: float, share: float, rounds := 1) -> float:
+	if not _fixed_pace:
+		return delta_angle * share
+	# Turner_Update samples at the current time before advancing the curve.
+	if _pace_duration > 0:
+		_look_pace = lerpf(_pace_start, _pace_target, minf(1.0, _pace_time / _pace_duration))
+		_pace_time += rounds
+		if _pace_time > _pace_duration:
+			_pace_duration = 0
+	return clampf(delta_angle, -_look_pace, _look_pace)
+
+
+## Follow the goal for the specified rounds, or indefinitely for -1.
+func keep_looking(goal: Callable, rounds: int, pace: float, at_once: bool, duration := -1.0) -> void:
 	_swing = []
 	_look = goal
 	_look_for = rounds
-	_look_pace = pace
+	_set_pace(pace, duration)
 	_look_share = 1.0 if at_once else 0.2
 	_look_wish = heading
 	leans_to = Callable()
@@ -492,7 +521,7 @@ func look_on(rounds := 1) -> void:
 		if _look_for > 0:
 			_look_for -= rounds
 	var d := wrapf(_look_wish - heading, -PI, PI)
-	var by := clampf(d, -_look_pace, _look_pace) if _look_pace else d * _look_share
+	var by := d if _look_share == 1 else _turn_step(d, _look_share, rounds)
 	heading = wrapf(heading + by, -PI, PI)
 	_too_far = absf(d - by) >= stops_from
 	if not _look_for and absf(d) < 0.001:
@@ -569,6 +598,12 @@ func drift_to(place: Vector3, rounds: float) -> void:
 
 ## The player has him back.
 func let_go() -> void:
+	# No queued order from the previous scene should take control again.
+	waiting.clear()
+	with_order = {}
+	again = 0
+	_then_usual = false
+	_refused = false
 	order = 0
 	hurry = 1.0
 	if face:
@@ -602,6 +637,7 @@ func let_go() -> void:
 ## Towards the next point of the route. fast: cm he goes in a round, 0 = he sets out.
 func _begin_turn(fast := 0.0) -> void:
 	if no_turn:
+		_bend.clear()  # Mover_BeginTurn releases the turn curve on a no-turn route.
 		return
 	var d: Vector3 = route[to][0] - at
 	if not d.x and not d.z:
@@ -750,6 +786,16 @@ func hang(on_whom: int, at_what: String, room_part := "") -> void:
 	on_ground = false
 
 
+## Body_SetBits updates the saved body too, but only for the requested flags.
+func remember_body(mask: int) -> void:
+	if _put_away.is_empty():
+		return
+	_stood = on_ground
+	for pair: Array in [[1, "bumps"], [4, "walls"], [8, "starts_areas"], [0x40, "can_be_kicked"]]:
+		if mask & int(pair[0]):
+			_put_away[pair[1]] = get(pair[1])
+
+
 ## Actor_LetGo. stays: where it is in the room, else its place counts from the room's middle now.
 func let_go_of(stays: bool) -> void:
 	if not hung_on and part == "":
@@ -765,7 +811,7 @@ func let_go_of(stays: bool) -> void:
 	part = ""
 	over = Transform3D.IDENTITY
 	on_ground = _stood
-	for what: String in _put_away:                       # as they were before, whatever a script has ordered meanwhile (Cmd27_Detach)
+	for what: String in _put_away:                       # saved body including script changes (Cmd27_Detach)
 		set(what, _put_away[what])
 	_put_away = {}
 
@@ -904,7 +950,7 @@ func _swing_on() -> void:
 ## One round of the movement, and what comes behind it; returns its way (x to the side, z ahead).
 func _advance() -> Vector3:
 	if moves.halted and to < 0:
-		return Vector3.ZERO
+		return moves.step()  # Player_Stop clears the primary motion only.
 	moves.halted = false
 	if _refused:
 		_refused = false
@@ -922,6 +968,23 @@ func _advance() -> Vector3:
 	var gone := moves.step()
 	if moves.ended:
 		if order or waiting:
+			# Player_Advance can cross several whole repeats before the last partial one.
+			if order and again and (again > 0 or not waiting):
+				var from: float = with_order.get("from", 0.0)
+				var span := moves.end() - from
+				if span > 0 and moves.over() >= span:
+					var loops := floori(moves.over() / span)
+					if again > 0:
+						loops = mini(loops, again)
+						again -= loops
+					moves.whole_loops = loops
+					moves.loop_from = from
+					moves.loop_end = moves.end()
+					var turn_before := moves.turned
+					gone += moves._travel(moves.moves[order], from, moves.end()) * loops
+					moves.turned += (moves.turned - turn_before) * (loops - 1)
+					moves.time -= loops * span
+					moves.note_way(gone)
 			if waiting and (not order or again <= 0):        # those that are left of the running one come first
 				var next: Array = waiting.pop_front()
 				order = next[0]
@@ -931,10 +994,16 @@ func _advance() -> Vector3:
 				moves.begin(order, absf(next[1]), next[2], next[1] < 0)
 				_goes_with(next[6])
 			elif again:
-				again -= 1
-				moves.begin(order, 0, with_order.get("from", 0.0) + moves.over())      # from where the order lets it begin (Player_Advance)
+				var start: float = with_order.get("from", 0.0)
+				var rest := moves.over()
+				if again > 0:
+					again -= 1
+				moves.begin(order, 0, start + rest)
 				_goes_with(with_order, false)
 				moves.repeats = true
+				if rest > 0 and start < moves.end():
+					gone += moves._travel(moves.moves[order], start, minf(moves.time, moves.end()))
+					moves.note_way(gone)
 			elif _then_usual:
 				_then_usual = false
 				order = 0
@@ -981,16 +1050,16 @@ func _walk_route(gone: Vector3) -> void:
 	if _ground_bit:
 		d.y = 0
 	left = d.length()
-	if own_speed:
-		gone = Vector3(0, 0, route[to][1])
-	var fast := Vector2(gone.x, gone.z).length()
+	# Mover_BeginTurn measures the motion itself, even on a point-speed route.
+	var motion_length := gone.length()
 	if left <= route[to][2]:
 		to += 1
 		unstick_end()                                    # what was left to the last point says nothing about this one
 		if to >= route.size():
 			to = -1
 			_leave_course()
-			var rounds := maxf(left / maxf(fast, 1), 1)
+			var final_speed: float = route[-1][1] if own_speed else motion_length
+			var rounds := maxf(left / maxf(final_speed, 1), 1)
 			_rest = [at, p, 0.0, rounds]
 			if route[-1][3]:                             # he stands in the group he is in; what is left of his step no longer moves him (Mover_StandMotion)
 				_mode = STAND
@@ -1001,7 +1070,11 @@ func _walk_route(gone: Vector3) -> void:
 		left = route[to][5]
 		if route[to][3]:
 			usual(route[to][3], route[to][1], true, false)
-		_begin_turn(fast)
+		_begin_turn(motion_length)
+	# Keep the approach direction for this tick but take the new point's speed.
+	if own_speed:
+		gone = Vector3(0, 0, route[to][1])
+	var fast := gone.length()
 	if route[to][3]:                                     # every round: who is told to stand on his way walks on
 		var u: Array = USUAL.get(route[to][3], [_mode, _group])
 		_mode = u[0]
@@ -1026,7 +1099,7 @@ func _walk_route(gone: Vector3) -> void:
 		if _turn_on():
 			gone = Vector3.ZERO
 		if not _bend or _bend[2] > _bend[3] or fast - _bend[4] >= 4:      # over, or he has become much faster since: from the next round on anew
-			_begin_turn(fast)
+			_begin_turn(motion_length)
 		else:
 			_bend[2] += 1
 	if not _ground_bit:

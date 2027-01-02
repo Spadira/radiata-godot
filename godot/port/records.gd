@@ -10,6 +10,8 @@ const MOST_MONEY := 99999999  # dagols
 const GROWS := ["hp_most", "atk", "def", "eva", "luk"]  # what a level adds to
 const NUMBERS := [0, 1, 2, 3, 6, 7, 9, 0xc, 0xd, 0x14, 0x16, 0x17, 0x3f, 0x43, 0x44, 0x48]      # what scripts can ask of a record
 
+static var _records_root := ""
+static var _kinds_root := ""
 static var _start := {}            # as on the disc
 static var _more := {}  # battle/rewards.json: curves of experience, what each level adds
 static var _kinds := {}            # thing -> 1 weapon, 2 armour
@@ -17,7 +19,8 @@ static var _kinds := {}            # thing -> 1 weapon, 2 armour
 
 ## Reads the tables of levels and rewards once.
 static func more(folder: String) -> Dictionary:
-	if not _more:
+	if folder != _records_root or not _more:
+		_records_root = folder
 		_start = _read(folder, "persons.json")
 		_more = _read(folder, "rewards.json")
 	return _more
@@ -26,7 +29,11 @@ static func more(folder: String) -> Dictionary:
 ## One file of data/battle, {} if it is not there.
 static func _read(folder: String, name: String) -> Dictionary:
 	var path := folder.path_join("battle").path_join(name)
-	return JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else {}
+	if not Mods.content.exists(path):
+		return {}
+	# Keep independent tables for mutable records while applying the mounted layers.
+	var table: Variant = Mods.content.read(path)
+	return table if table is Dictionary else {}
 
 
 ## {} for creatures and those the game has no record of.
@@ -51,7 +58,7 @@ static func of(state: PortState, folder: String, who: int) -> Dictionary:
 ## What a level needs, for somebody of this curve.
 static func needs(folder: String, curve: int, level: int) -> int:
 	var all: Array = more(folder).get("curves", [])
-	return int(all[curve][level - 1]) if curve < all.size() and level >= 1 and level <= MOST_LEVEL else MOST_EXPERIENCE + 1
+	return int(all[curve][level - 1]) if curve >= 0 and curve < all.size() and level >= 1 and level <= MOST_LEVEL and level <= all[curve].size() else MOST_EXPERIENCE + 1
 
 
 ## Adds experience. The answer: one entry for each level that was reached, {level, hp_most, atk, def, eva, luk} as they are then.
@@ -123,16 +130,21 @@ static func set_value(state: PortState, folder: String, who: int, which: int, x:
 		return
 	match which:
 		0: r["hp"] = clampi(x, 0, most_hp(r))
-		1: r["hp_most"] = clampi(x, 0, int(r["hp_limit"]))
+		1:
+			r["hp_most"] = clampi(x, 0, int(r["hp_limit"]))
+			if x < 0:                                    # ActorValue_MaxHp only adjusts current HP on a negative write
+				r["hp"] = clampi(int(r["hp"]), 0, most_hp(r))
 		2:
 			r["hp_limit"] = maxi(x, 0)
 			r["hp_most"] = mini(int(r["hp_most"]), int(r["hp_limit"]))
+			if x < 0:
+				r["hp"] = 0
 		3: r["eva"] = clampi(x, 0, 999)
 		6: r["money"] = clampi(x, 0, MOST_MONEY)
 		7: r["luk"] = clampi(x, 0, 999)
 		9: r["affection"] = clampi(x, -1000, 1000)
 		0xd: r["friend"] = x & 1
-		0x14: r["group"] = x & 255
+		0x14 when x <= 16: r["group"] = x & 255
 		0x3f: r["volty"] = clampi(x, 0, PortVolty.FULL)      # the next fight begins with it (ActorValue_VoltyPercent)
 		0x44: give(state, folder, who, x - int(r["experience"]))
 		0x48: r["won_over"] = x & 3
@@ -140,7 +152,9 @@ static func set_value(state: PortState, folder: String, who: int, which: int, x:
 
 ## The thing of this kind he wears: 1 weapon, 2 armour; 0 = none.
 static func _wears(state: PortState, folder: String, who: int, kind: int) -> int:
-	if not _kinds:
+	if folder != _kinds_root or not _kinds:
+		_kinds_root = folder
+		_kinds = {}
 		var all := _read(folder, "things.json")
 		for n: String in all:
 			_kinds[int(n)] = int(all[n]["kind"])

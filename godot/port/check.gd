@@ -64,10 +64,14 @@ func _one(data: String, r: Dictionary) -> void:
 		for n: String in off:
 			sums[n] = sums.get(n, 0.0) + off[n]
 			if off[n] > worst.get(n, [-1.0])[0]:
-				worst[n] = [snappedf(off[n], 0.01), k + int(r["first"]), which if n == "bones" else ""]
+				worst[n] = [off[n], k + int(r["first"]), which if n == "bones" else ""]
 		if k < all:
 			print(k + int(r["first"]), " move ", jack.moves.now, " time ", snappedf(jack.moves.time, 0.01), " at ", jack.at.snappedf(0.1), " real ", Vector3(real[0], real[1], real[2]).snappedf(0.1), " heading ", snappedf(rad_to_deg(jack.heading), 0.1), " real ", snappedf(rad_to_deg(real[3]), 0.1), " bones ", snappedf(far, 0.01), " ", which, " eye ", snappedf(off["eye"], 0.1))
 		used += 1
+	if not used:
+		push_error("Walk recording has no pictures")
+		return
 	print("room %s, %d pictures, %.2f ms each. Off by (cm, degrees), on average and at worst [picture]:" % [r["room"], used, took / 1000.0 / used])
 	for n: String in sums:
+		worst[n][0] = snappedf(worst[n][0], 0.01)
 		print("  %-8s %8.3f   %s" % [n, sums[n] / used, worst[n]])

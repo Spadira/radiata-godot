@@ -283,6 +283,12 @@ func _same() -> void:
 
 ## Walls and barriers that are there or not by a flag, as script 0 of the room leaves them: room, piece of floor, flag that opens.
 func _walls() -> void:
+	for w: Array in [["285", 200, [], true], ["295", 212, [], false], ["295", 212, [0x329], true]]:
+		if await open(w[0], 1, w[2], 12.0):
+			await play(90)
+			tell("%s area %d flags %s: stand, kick from nearby" % [w[0], w[1], w[2]], [_put_on(w[1], 0), _put_before(w[1])], [false, w[3]])
+		else:
+			tell("load room %s for kick check" % w[0], false, true)
 	for w: Array in [["14", 14, 0x323], ["14", 15, 0x324], ["1b8", 4, 0x323], ["1bd", 4, 0x323], ["1c8", 2, 0x324], ["19b", 2, 0x40b], ["275", 2, 0x281], ["295", 2, -0x329]]:
 		var off := []
 		for on: bool in [false, true]:
@@ -498,18 +504,19 @@ func _knock(n: int, home: Dictionary, what: String) -> bool:
 	var people := field.people
 	people.set_value(home.owner, KNOWS, people.value(home.owner, KNOWS) | 1)
 	await play(300, at_leisure)
-	var spot := Vector3.INF
+	var spots: Array[Vector3] = []
 	var way: float = field.ground.entry(n)[1] + PI if field.ground.entry(n) else 0.0
 	for p: Dictionary in field.ground.pieces:
 		for t: PackedFloat32Array in p.tri:
 			var at: Vector3 = Vector3(t[0] + t[3] + t[6], t[1] + t[4] + t[7], t[2] + t[5] + t[8]) / 3 + p.shift
-			if spot == Vector3.INF and in_door(n).call(at) and field.ground._open():
-				spot = Vector3(at.x, field.ground.y, at.z)
-	if spot == Vector3.INF:
+			if in_door(n).call(at) and field.ground._open():
+				spots.append(Vector3(at.x, field.ground.y, at.z))
+	if spots.is_empty():
 		tell(what + ": a place to stand at the door", false, true)
 		return false
-	field.jack.enter(field.ground, spot, way)
+	field.jack.enter(field.ground, spots[0], way)
 	field.jack.wish_heading = way
+	var attempt := 0
 	people.lacks.clear()
 	var at_home: bool = people.plan_of(home.owner) != 0 and people.room_of(home.owner) == home.home
 	var said := []
@@ -517,6 +524,11 @@ func _knock(n: int, home: Dictionary, what: String) -> bool:
 	var ran := false
 	var nobody := false                                   # scene 810 script 10 says the "..." of an empty house; some owners have no more to say than that either
 	for i in 2400:
+		# A passerby can push Jack outside the trigger before the first knock.
+		if not ran and i > 0 and i % 120 == 0 and at_leisure() and field.jack.door != n and field.room.id == seen_rooms[0]:
+			attempt = (attempt + 1) % spots.size()
+			field.jack.enter(field.ground, spots[attempt], way)
+			field.jack.wish_heading = way
 		if not ran and i % 20 == 0:
 			field.press_talk()
 			if i >= 100 and at_leisure() and field.state.flags[0x63] == 0:                                      # not this way: he turns on by an eighth until the door hears him
@@ -538,7 +550,7 @@ func _knock(n: int, home: Dictionary, what: String) -> bool:
 			break
 	var answered := ran and not nobody and said.size() > 0
 	if not ran and not at_home and field.room.id != seen_rooms[0]:
-		print("right  %s: open, he goes in to %s" % [what, field.room.id])      # a shop or hall by day
+		tell(what + ": open, he goes in to " + field.room.id, at_leisure(), true)      # a shop or hall by day
 		return false
 	tell(what, [ran, answered, empty, people.lacks.keys().any(func(x: String) -> bool: return x.begins_with("line")), at_leisure(), field.room.id], [true, at_home, false, false, true, seen_rooms[0]])
 	print("       %s, lacks %s, said %s" % ["at home" if at_home else "in room %x by plan %d" % [people.room_of(home.owner), people.plan_of(home.owner)], people.lacks, said])

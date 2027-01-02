@@ -38,7 +38,7 @@ static func open(data: String, mods: Mods, fight: PortFight) -> PortFightClock:
 func step(left: int) -> void:
 	_age += 1
 	_rise()
-	_stands_at = clampf(WHOLE - left, 0, WHOLE)
+	_stands_at = WHOLE - left  # FightActor_Load writes the raw time. Each track handles its own limits.
 	_mark.stand_at(_stands_at)
 
 

@@ -34,6 +34,19 @@ func step(who: int, a: PortActor) -> void:
 			return
 		s = Line.new()
 		_lines[who] = s
+	# Finish each pass before handling the final repeat or a queued replacement.
+	var loops := m.whole_loops
+	m.whole_loops = 0
+	if s.run and loops:
+		var begun := m.begun
+		for i in loops:
+			_stage.scripts.go_by_time(s.run, s.time, m.loop_end, m)
+			if not s.run or m.begun != begun or m.jumped or a.moves != m:
+				return
+			s.time = m.loop_from
+			_stage.scripts.rewind(s.run, s.time)
+			if not s.run or m.begun != begun or m.jumped or a.moves != m:
+				return
 	if s.begun != m.begun:
 		if s.run:                                        # the last piece of the movement before (it ended in this round)
 			var at := m.time

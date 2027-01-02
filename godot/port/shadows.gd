@@ -83,7 +83,7 @@ func _chosen(at: Vector3, bits: int, own_y := INF) -> Array:
 	var on := []
 	var many := _lamps.filter(func(l: Dictionary) -> bool: return not int(l["corner"]) and absf(_strength(l)) >= 0.0001).size() > PLACES      # that shine in the room, whoever they count for (Lights_Prepare 001e63e0)
 	for l: Dictionary in _lamps:
-		if not int(l["who"]) & bits or int(l["corner"]):
+		if not int(l["who"]) & bits or int(l["corner"]) or absf(_strength(l)) < 0.0001:
 			continue
 		var from := _place(int(l["node"]), l["place"])
 		var axis := Vector3(l["axis"][0], l["axis"][1], l["axis"][2]).normalized()
@@ -121,15 +121,25 @@ func light_at(at: Vector3, bits: int) -> Vector3:
 ## The lamps that light every corner by itself (corner = 1, four rooms), as _chosen gives the others; they come behind those (Lights_ForObjectPerCorner): the strongest two spots and three others.
 ## Asked from the near edge of the ball round the mesh. A spot counts everywhere before it, inside its cone or not. One that always counts has no strength here, for the game works out none: it throws no shadow.
 func _corner_lamps(middle: Vector3, radius: float, bits: int, own_y: float) -> Array:
+	var reserved := [[], []]
 	var kinds := [[], []]                                    # spots, others
 	for l: Dictionary in _lamps:
-		if not int(l["corner"]) or not int(l["who"]) & bits or _always.has(l["node"]):
+		var mask := int(l["who"])
+		if not int(l["corner"]) or not mask & bits or absf(_strength(l)) < 0.0001:
+			continue
+		var high := mask & ~0xff
+		if high and not high & bits:  # Lights_ForObjectPerCorner also requires an upper-bit match
 			continue
 		var from := _place(int(l["node"]), l["place"])
 		var axis := Vector3(l["axis"][0], l["axis"][1], l["axis"][2]).normalized()
 		if l["target"]:
 			axis = (_place(int(l["looks_at"]), l["target"]) - from).normalized()
 		var spot := int(l["kind"]) == 2
+		if _always.has(l["node"]):
+			# Add consumes an output slot even when this lamp casts no shadow.
+			if spot or int(l["kind"]) == 1:
+				reserved[0 if spot else 1].append([from, true, 0.0, 0.0, false, 1, int(l["node"]), 0.0])
+			continue
 		if spot and (middle - from).dot(axis) + radius < 0:
 			continue
 		var share := float(l["half"]) / maxf(middle.distance_to(from) - radius, 0.01)
@@ -139,18 +149,24 @@ func _corner_lamps(middle: Vector3, radius: float, bits: int, own_y: float) -> A
 		kinds[0 if spot else 1].append([from, true, power * float(l["dark"]), absf(power), int(l["shadow"]) and (not int(l["below"]) or from.y <= own_y), 0, int(l["node"]), power])
 	for k: Array in kinds:
 		k.sort_custom(func(a: Array, b: Array) -> bool: return a[3] > b[3])
-	return kinds[1].slice(0, POINTS) + kinds[0].slice(0, SPOTS)
+	return (reserved[1] + kinds[1]).slice(0, POINTS) + (reserved[0] + kinds[0]).slice(0, SPOTS)
 
 
 ## The lamps for a figure at this place: [[place or direction, stands there, how dark], ..], the darkest first. bits: which lamps count for it; own_y: height of the simple body, for lamps that only count from above;
 ## middle and radius: the ball round the mesh, INF = the place itself.
-func lamps_for(at: Vector3, bits := 1, own_y := NAN, middle := Vector3.INF, radius := 0.0) -> Array:
+func lamps_for(at: Vector3, bits := 1, own_y := NAN, middle := Vector3.INF, radius := 0.0, raw := false) -> Array:
 	if is_nan(own_y):
 		own_y = at.y
 	var on := _chosen(at, bits, own_y)
 	for l: Array in _corner_lamps(at if middle == Vector3.INF else middle, radius, bits, own_y):
 		if on.size() < PLACES:
 			on.append(l)
+	return _rank(on, raw)
+
+
+## Shadow_Draw and FloorShadow_Prepare exchange pairs by unscaled weight.
+## Diagnostics show capped opacity. Drawing applies its own percentage before capping.
+static func _rank(on: Array, raw := false) -> Array:
 	var less := 1.0
 	for l: Array in on:
 		if l[4] and l[2] < 0:                                # takes darkness away from all of them
@@ -158,8 +174,15 @@ func lamps_for(at: Vector3, bits := 1, own_y := NAN, middle := Vector3.INF, radi
 	var out := []
 	for l: Array in on:
 		if l[4] and l[2] > 0 and less > 0:
-			out.append([l[0], l[1], snappedf(minf(l[2] * less, 1), 0.0001), out.size()])
-	out.sort_custom(func(a: Array, b: Array) -> bool: return a[2] > b[2] or a[2] == b[2] and a[3] < b[3])      # as strong: the earlier one
+			out.append([l[0], l[1], l[2], out.size()])
+	for i in out.size():
+		for j in range(i + 1, out.size()):
+			if out[i][2] < out[j][2]:
+				var swap: Array = out[i]
+				out[i] = out[j]
+				out[j] = swap
+		var weight: float = out[i][2] * less
+		out[i][2] = weight if raw else minf(weight, 1.0)
 	return out
 
 
@@ -201,7 +224,7 @@ func _ball(a: PortActor, n: int, at: Vector3, ball: Array) -> Array:
 ## Light that comes in very flat should fall on a plane behind the figure; the maps look straight down and cannot show that, so it is left out here, as are shadows nearly invisible are left out.
 func _body(body: MeshInstance3D, how: Array, at: Vector3, mesh: Vector3, own: Vector3, middle: Vector3, radius: float, rise := 0.0) -> void:
 	var flat := not how.is_empty() and int(how[0]) == 1
-	var lamps := lamps_for(mesh, 1, own.y, middle, radius)
+	var lamps := lamps_for(mesh, 1, own.y, middle, radius, true)
 	var pale: float = body.get_meta("pale", 1.0)            # as far as he has faded, his shadow has too (ObjectFade_AlphaByName 00270380 leaves out no part, ShadowBody_MixColours 0030fbc0)
 	if pale <= 0:
 		return

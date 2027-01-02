@@ -39,6 +39,7 @@ static func open(data: String, room: String, mods: Mods) -> Room:
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
 	if not bare and doc.append_from_file(folder.path_join("room.gltf"), state) != OK:
+		r.free()
 		return null
 	r.objects = doc.generate_scene(state) if not bare else Node3D.new()
 	if not bare:
@@ -329,10 +330,12 @@ static func _front_mixed(how: ShaderMaterial, mixed: bool) -> void:
 
 
 ## Mixes the pictures of an object with others. goals: [.., picture, the other one, ..]
-static func go_over(o: Node3D, goals: Array, share: float) -> void:
-	if o.get_meta("gone", 0.0) == share:
+static func go_over(o: Node3D, goals: Array, share: float, data := "") -> void:
+	if o.get_meta("gone", 0.0) == share and (share == 0 or o.get_meta("blend_goals", []) == goals and o.get_meta("blend_data", "") == data):
 		return
 	o.set_meta("gone", share)
+	o.set_meta("blend_goals", goals)
+	o.set_meta("blend_data", data)
 	var all: Array = o.find_children("*", "MeshInstance3D", true, false)
 	if o is MeshInstance3D:
 		all.append(o)
@@ -344,7 +347,7 @@ static func go_over(o: Node3D, goals: Array, share: float) -> void:
 			var goal: Texture2D = null
 			for g: Array in goals:
 				if m.mesh.surface_get_material(s).resource_name.begins_with(str(g[1])):
-					goal = PortStock.blend_picture(str(g[2]))
+					goal = PortStock.blend_picture(str(g[2]), data)
 			if goal:
 				on.set_shader_parameter("goal", goal)
 			on.set_shader_parameter("gone", share if goal else 0.0)

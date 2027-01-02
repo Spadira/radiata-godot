@@ -62,13 +62,14 @@ func _ride(c: Array, side: Vector2, part: float) -> bool:
 	var whole := 0.0                                     # of its way, from the first ride of this cap
 	var key := "%s %d" % [c[0], c[1]]
 	if not _ways_of.has(key):
-		while true:
+		for i in 700:
 			low = _height(cap)
 			await play(3)
 			if absf(_height(cap) - low) < 0.01:
-				break
-		_ways_of[key] = absf(low - rests)
-		return await _ride(c, side, part)
+				_ways_of[key] = absf(low - rests)
+				return await _ride(c, side, part)
+		tell("%s cap movement settled" % key, false, true)
+		return false
 	whole = _ways_of[key]
 	if not await play(700, func() -> bool: return absf(_height(cap) - rests) >= whole * part - 1):
 		return false
@@ -165,10 +166,8 @@ func _elsewhere() -> void:
 		var p := field.people
 		p.led.room = 0x148                               # as a script of the night does it (command 1c, or his plan)
 		p.way_in = 1
-		if how:
-			await _morning()
-		else:
-			await _midnight()
+		var woke := await _morning() if how else await _midnight()
+		tell("wake transition finished", woke, true)
 		var spot := field.ground.entry(1)
 		tell("he wakes in another room by its way 1 (%s)" % ["midnight", "another hour"][how], [field.room.id, field.jack.at.distance_to(spot[0]) < 30 if spot else false], ["148", true])
 
@@ -209,12 +208,15 @@ func _floors() -> void:
 				var far := await _gets_away()
 				tried += 1
 				told.append("%.0f down, %s" % [field.jack.at.y - spot.y, "away" if far > AWAY else "%.0f cm" % far])
-				if far <= AWAY:                              # could he have, without the midnight?
+				if far > AWAY:
+					_cases += 1
+				else:                              # could he have, without the midnight?
 					await open(id, 1)
 					await play(300, at_leisure)
 					field.jack.enter(field.ground, spot, 0)
 					await play(1 + wait_)
 					if await _gets_away() <= AWAY:
+						_cases += 1
 						told[-1] += " (as without midnight)"
 						continue
 					tell("%s floor %d after %d rounds, %s: gets away after midnight" % [id, n, wait_, before.snappedf(1)], false, true)
@@ -291,8 +293,9 @@ func _tell_night(text: String, began: bool) -> void:
 		field.state.clock = day * PortState.DAY + PortState.LATEST - 5
 	var did := await play(4000, func() -> bool: return field.state.clock / PortState.DAY > day and not field.people.days.night) and await play(600, at_leisure)
 	var at := field.jack.at.round()
+	var woke_in := field.room.id  # Walking away can itself cross a doorway.
 	var far := await _gets_away()
-	tell("%s: he wakes at %s, gets %.0f cm away" % [text, at, far], [began, did, id, far > AWAY], [true, true, id, true])
+	tell("%s: he wakes at %s, gets %.0f cm away" % [text, at, far], [began, did, woke_in, far > AWAY], [true, true, id, true])
 
 
 ## A place on this piece of floor that is open to him, nearest its middle; INF = none.

@@ -551,9 +551,9 @@ func _lamps_on(t: Store, at: Vector3) -> void:
 
 ## particle_lamps.json, read once: name of a room or figure -> node of a source -> bits (tools/export_particle_lamps.py).
 static func lamps_of(data: String) -> Dictionary:
+	_lamps = PortKnown.json(data.path_join("particle_lamps.json"))
 	if not _lamps:
-		var file := data.path_join("particle_lamps.json")
-		_lamps = PortKnown.take(file) if FileAccess.file_exists(file) else {"colours": {}, "bits": {}}
+		_lamps = {"colours": {}, "bits": {}}
 	return _lamps["bits"]
 
 

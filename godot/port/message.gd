@@ -43,6 +43,7 @@ var leader_right := Callable()     # page -> does the portrait of whoever leads 
 var name_right := Callable()       # page -> does the name stand at the right? (busts.gd)
 var portrait := Callable()         # page -> where the portrait of its speaker stands: 0 left, 1 right, -1 = he has none (busts.gd)
 var is_there := Callable()         # person with the copy above 16 -> is there a figure of him?
+var choice_rounds := 0             # Cond_Message, whole 1/60 s since the dialogue choice began
 var _choice := 1                   # which answer the hand is at, 1 the first; not its line, since an answer may have several
 var _rows := {}                    # page (as a text) -> lines of each answer of its question, where one has more than one
 var _deaf := 0.0                   # rounds a question that has just come does not listen
@@ -129,6 +130,7 @@ func start(number: int, said: Array, name_of: Callable, speaker: int, marks := [
 	begun += 1
 	up = true
 	answer = 0
+	choice_rounds = 0
 	spoken = false
 	mark = 0
 	_mark_is = 0
@@ -183,6 +185,10 @@ func _open(n: int) -> void:
 	_to_make = p.get("faces", []).map(func(f: Array) -> Array: return [speaker(int(f[0]) - 1), int(f[1]) >> 8, int(f[1]) & 255, int(f[2]) if f.size() > 2 else 0, int(f[3]) if f.size() > 3 else 0])
 	_choice = clampi(int(p.get("first", 1)), 1, maxi(int(p.get("choices", 1)), 1))
 	_deaf = ON_PAPER if p.get("ends", false) or p.get("note", false) else DEAF
+	if _choices() and not p.get("ends", false):
+		choice_rounds = 0
+		if p.get("choice_at", false):
+			_deaf = 0
 	var say: int = PortSettings.now.speech
 	if sound and say != Say.TEXT:
 		for s: Array in p.get("sounds", []):
@@ -229,6 +235,9 @@ func _open(n: int) -> void:
 	elif _look:
 		_look.close()
 	_box.visible = (not _look or _choices() > MOST) and not _unseen
+	if _box.visible and _choices():
+		_all_at_once()
+		_text.visible_characters = -1
 
 
 ## The text as it is drawn: buttons by their names, and nothing of what only the voice says.
@@ -366,6 +375,13 @@ func _pass(letters: int) -> void:
 			_hurried = false
 
 
+## Cond_Message sees the current zero-based cursor until the final answer replaces it.
+func choice_answer() -> int:
+	if up and _choices() and not _pages[_page].get("ends", false):
+		return _choice - 1
+	return answer
+
+
 ## How many answers the question of this page has, 0 = it is none.
 func _choices() -> int:
 	return int(_pages[_page].get("choices", 0))
@@ -462,10 +478,17 @@ func step(pressed: bool, up_down := 0, leave := false) -> void:
 	if _look and not _choices():
 		_look.letters(_drawn(), _rests[0][2] and not is_finite(_left) and not _unseen)
 	if _choices():
+		var on_paper: bool = p.get("ends", false)
+		var at_places: bool = not on_paper and p.get("choice_at", false)
+		if not on_paper:
+			choice_rounds += 1
+			var limit := int(p.get("choice_limit", 0))
+			if limit > 0 and limit < 0xffff and choice_rounds >= limit:
+				_give(0)
+				return
 		if _deaf > 0:
 			_deaf -= 1
 			return
-		var on_paper: bool = p.get("ends", false)
 		if up_down:
 			var to := _choice + up_down
 			if not on_paper:                             # inside a talk the hand goes round (Message_ChoiceMove)
@@ -480,9 +503,10 @@ func step(pressed: bool, up_down := 0, leave := false) -> void:
 			_look.choose(_choice)
 		if on_paper and _deaf > 0:                       # the pen has just set out: no other button of this round counts
 			return
-		var leaves: bool = leave and p.get("leave", false) and not (pressed and on_paper)      # both at once: circle wins in a talk (MessageCmd_Choice), cross on paper
+		var leaves: bool = leave and not at_places and p.get("leave", false) and not (pressed and on_paper)      # both at once: circle wins in a talk (MessageCmd_Choice), cross on paper
 		if pressed or leaves:
-			_noise(PortPage.BACK if leaves else PortPage.CHOOSE)
+			if not at_places:
+				_noise(PortPage.BACK if leaves else PortPage.CHOOSE)
 			var which: int = 0 if leaves else PortForge.answer(p, _choice)
 			if on_paper:
 				_leave_paper(which)

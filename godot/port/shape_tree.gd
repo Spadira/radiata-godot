@@ -35,12 +35,12 @@ static var _trees := {}            # what is asked for -> Array of Part
 ## The tree of a person's figure; own: his shapes as in battle/shapes.json, taken in their order when the file has no tree.
 static func of_person(folder: String, who: int, model: int, own: Array) -> Array:
 	var kinds: Dictionary = PortMissileShapes.known(folder).get("people", {}).get(str(who), {})
-	return _open([who, model], kinds.get(str(model), kinds.get("", [])), own)
+	return _open([folder, who, model], kinds.get(str(model), kinds.get("", [])), own)
 
 
 ## That of a figure that is sent off; own: `balls` of missiles.json.
 static func of_figure(folder: String, file: int, own: Array) -> Array:
-	return _open(file, PortMissileShapes.known(folder).get("trees", {}).get(str(file), []), own)
+	return _open([folder, file], PortMissileShapes.known(folder).get("trees", {}).get(str(file), []), own)
 
 
 ## Only shapes in a row: all hang on one part without any.

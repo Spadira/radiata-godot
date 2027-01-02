@@ -36,6 +36,15 @@ func _go() -> void:
 	if folder:
 		await _pictures(folder[0])
 	else:
+		var flat := PortFlat.new()
+		var clouds := PortClouds.new(flat)
+		var answers := PackedStringArray(["", ""])
+		flat._moves = {"3": [24, 1, 1, [], 0]}
+		_tell("missing bubble uses fallback", clouds.can(answers), false)
+		flat._moves["4"] = [27, 1, 1, [], 0]
+		flat._moves["3"][0] = 0
+		_tell("zero cloud duration uses fallback", clouds.can(answers), false)
+		flat.free()
 		_places()
 		_shops()
 		var room := _field.people.room
@@ -94,7 +103,7 @@ func _places() -> void:
 				for k in n:
 					far = maxf(far, maxf(absf(c._letters[k].at.x - c._at[k].x), absf(c._letters[k].at.y - c._at[k].y)))
 			_tell(what + ": letters tremble, up to 4 dots", far > 0 and far <= 4, true)
-			_tell(what + ": rounds between two bubbles", arrives[2] - arrives[1] in [33, 34], true)
+			_tell(what + ": rounds between two bubbles", arrives.size() >= 3 and arrives[2] - arrives[1] in [33, 34], true)
 	_ask(4)
 	var c := _m._look._clouds
 	c.choose(3)                                              # behind each other now: 3, 1, 2, 4
