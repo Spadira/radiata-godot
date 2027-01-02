@@ -678,7 +678,7 @@ func _turn_on() -> bool:
 
 ## The route is over: his body turns on to where he went last.
 func _leave_course() -> void:
-	_swing = [] if is_nan(_course) else [heading, heading + wrapf(_course - heading, -PI, PI), 0.0, 0.0, false]
+	_swing = [] if is_nan(_course) or _look.is_valid() else [heading, heading + wrapf(_course - heading, -PI, PI), 0.0, 0.0, false]
 	_course = NAN
 	_bend = []
 

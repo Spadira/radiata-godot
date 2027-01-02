@@ -1311,6 +1311,8 @@ func _led_step() -> void:
 		jack.walls = _net_walls
 		_net_way = []
 	jack.live()
+	jack.way = jack.at - from
+	jack.look_on()
 	var wish := jack.at
 	var bumps := jack.bumps and not _net_way and jack.part == "" and not jack.hung_on
 	if bumps and jack.at != from:                        # people push him round them, or stop him, as they do everybody
