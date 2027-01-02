@@ -77,9 +77,17 @@ static func bus(of: String) -> StringName:
 	return BUSES[of]
 
 
+static var _master_limiter: AudioEffectHardLimiter
+
+
 ## Puts everything into force: loudness, size of the picture, full screen, V-Sync. Without a window full screen and V-Sync are left alone.
 static func apply() -> void:
 	_read()
+	# Catch peaks when voices, music and effects sum above full scale.
+	if not _master_limiter:
+		_master_limiter = AudioEffectHardLimiter.new()
+		_master_limiter.ceiling_db = -0.3
+		AudioServer.add_bus_effect(0, _master_limiter)
 	AudioServer.set_bus_volume_linear(0, now.volume / 10.0)
 	for k: String in BUSES:
 		AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(bus(k)), now[k] / 10.0)

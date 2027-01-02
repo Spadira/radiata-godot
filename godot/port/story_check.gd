@@ -47,7 +47,11 @@ func _go() -> void:
 		var row := file.get_csv_line()
 		if row.size() == top.size() and row[2] == "scene" and int(row[0]) >= 400 and row[11] == "yes":
 			list.append([int(row[0]), int(row[1]), row[5]])
-	list.sort_custom(func(a: Array, b: Array) -> bool: return (a[0] < 500) < (b[0] < 500) or (a[0] < 500) == (b[0] < 500) and a < b)      # the jobs only when the story has nothing
+	# Gerald (437) is on the road to Cross. Trying 759.7 first jumps past his trigger in Dysett.
+	list.sort_custom(func(a: Array, b: Array) -> bool:
+		var job_a: bool = a[0] < 500 and a[0] != 437
+		var job_b: bool = b[0] < 500 and b[0] != 437
+		return a < b if job_a == job_b else not job_a)
 	if _saves:
 		DirAccess.make_dir_recursive_absolute(_saves)
 		PortSave.folder = _saves                             # never the places of the player
@@ -647,7 +651,7 @@ func _raise(r: Dictionary) -> void:
 		return
 	var by := HELPED_HP - PortRecords.most_hp(r)
 	_raised.append([r, by, int(r["hp_limit"])])
-	r["hp_limit"] = HELPED_HP
+	r["hp_limit"] = int(r["hp_limit"]) + by  # leave room for level gains before removing the temporary HP
 	r["hp_most"] = int(r["hp_most"]) + by
 
 
